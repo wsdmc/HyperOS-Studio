@@ -1,0 +1,6 @@
+system_ext/priv-app/qcrilmsgtunnel 0 0 0755
+system_ext/priv-app/qcrilmsgtunnel/oat 0 0 0755
+system_ext/priv-app/qcrilmsgtunnel/oat/arm64 0 0 0755
+system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk 0 0 0644
+system_ext/priv-app/qcrilmsgtunnel/oat/arm64/qcrilmsgtunnel.odex 0 0 0644
+system_ext/priv-app/qcrilmsgtunnel/oat/arm64/qcrilmsgtunnel.vdex 0 0 0644

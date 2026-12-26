@@ -1,0 +1,4 @@
+require	project	system/system/op13-compat/millet_core.ko
+require	project	system/system/op13-compat/load_millet.sh
+require	project	system/system/etc/init/init.op13_millet.rc
+policy	vendor_policy	config/selinux_policy.cil.in

@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/Maga-King/ROMPolicyMerge",
+  "commit": "d8c988dc0255032beed00ac31759faa8b8299ffd",
+  "unchanged_merge_logic": [
+    "Cil.java",
+    "ExtraRules.java",
+    "ContextPriority.java",
+    "RuntimeLog.java"
+  ],
+  "host_adaptations": [
+    "Debian workspace roots",
+    "cp/sync executable paths",
+    "reversible byte comparisons instead of SHA",
+    "exact-key registry for generated-attribute namespace IDs"
+  ],
+  "compiler": "original Xiaomi OS4 secilc, unchanged Maga -G -N -c 33 invocation",
+  "source_permissive": true,
+  "merge_semantics": "original assertions/dontaudit exclusions, invalid permissions, transition conflicts and context priority"
+}

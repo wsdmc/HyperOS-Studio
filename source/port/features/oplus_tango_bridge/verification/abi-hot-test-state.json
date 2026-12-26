@@ -1,0 +1,24 @@
+{
+  "old_system_server": "3102",
+  "original_tags": {
+    "log.tag.AndroidRuntime": "",
+    "log.tag.PackageManager": "",
+    "log.tag.ActivityManager": "",
+    "log.tag.PhoneApp": "",
+    "log.tag.PhoneGlobals": "",
+    "log.tag.RILJ": "",
+    "log.tag.System.err": ""
+  },
+  "physical_reboot": false,
+  "mount": "14712 48 0:30 /services-tango-abi-fixed.jar /system/framework/services.jar rw,relatime shared:38 - tmpfs tmpfs rw,seclabel,size=7716936k,nr_inodes=1929234",
+  "state": "16223\r\n17231\r\nLOADED,LOADED\r\npackage:/product/app/LyraSdkSpp/LyraSdkSpp.apk\r\nService phone: found\r\nService isub: found",
+  "tags_restored": {
+    "log.tag.AndroidRuntime": true,
+    "log.tag.PackageManager": true,
+    "log.tag.ActivityManager": true,
+    "log.tag.PhoneApp": true,
+    "log.tag.PhoneGlobals": true,
+    "log.tag.RILJ": true,
+    "log.tag.System.err": true
+  }
+}

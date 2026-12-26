@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "tests": 10,
+  "runtime_build_id": "op13-rust-runtime-20261119-zstd-guest-15",
+  "real_appliance_execution": false,
+  "marker_filesystem_guards_tested": true,
+  "ROM_IMG_or_APK_read": false,
+  "work_disk_touched": false,
+  "hashes_calculated": false
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source_apk": "MIUISecurityCenter.apk",
+  "source_bytes": 71955073,
+  "purpose": "Preserve pre-existing scheduler refresh callbacks from the device source",
+  "witnesses": [
+    {
+      "class": "Llh/h;",
+      "signature": "a(Landroid/content/Context;)V",
+      "exact": ".method public a(Landroid/content/Context;)V\n    .locals 0\n\n    return-void\n.end method"
+    },
+    {
+      "class": "Llh/h;",
+      "signature": "b(Landroid/content/Context;)V",
+      "exact": ".method public b(Landroid/content/Context;)V\n    .locals 0\n\n    return-void\n.end method"
+    },
+    {
+      "class": "Llh/h;",
+      "signature": "c(Landroid/content/Context;Lmh/f;)V",
+      "exact": ".method public c(Landroid/content/Context;Lmh/f;)V\n    .locals 0\n\n    return-void\n.end method"
+    }
+  ]
+}

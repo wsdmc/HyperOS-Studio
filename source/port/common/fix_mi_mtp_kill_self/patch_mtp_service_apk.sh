@@ -1,0 +1,225 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+ISOLATED_PROCESS='android.process.mtp'
+
+PATCHER_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+PORT_ROOT=$(cd -- "$PATCHER_DIR/../.." && pwd)
+SIGNING_BLOCK_TOOL="$PORT_ROOT/tools/apk_signing_block.py"
+# shellcheck source=../../tools/toolchain.sh
+# shellcheck disable=SC1091 # 仓库根目录由补丁目录运行时定位。
+source "$PORT_ROOT/tools/toolchain.sh"
+if [[ "${_port_is_msys_win:-false}" == true ]]; then
+	PATCHER_DIR=$(_port_pwd_p "$PATCHER_DIR")
+	PORT_ROOT=$(_port_pwd_p "$PORT_ROOT")
+	SIGNING_BLOCK_TOOL="$PORT_ROOT/tools/apk_signing_block.py"
+fi
+
+WORK_DIR=''
+REPLACEMENT_PATH=''
+
+log() {
+	printf '[*] %s\n' "$*"
+}
+
+fail() {
+	printf '[!] %s\n' "$*" >&2
+	exit 1
+}
+
+cleanup() {
+	if [[ -n "$REPLACEMENT_PATH" && -e "$REPLACEMENT_PATH" ]]; then
+		rm -f -- "$REPLACEMENT_PATH"
+	fi
+	if [[ -n "$WORK_DIR" && -d "$WORK_DIR" ]]; then
+		find "$WORK_DIR" -depth -delete >/dev/null 2>&1 || true
+	fi
+}
+
+require_command() {
+	command -v "$1" >/dev/null 2>&1 || fail "缺少依赖命令：$1"
+}
+
+resolve_apktool() {
+	toolchain_resolve_apktool || fail "无法解析 Apktool"
+	APKTOOL_COMMAND=("${PORT_TOOL_APKTOOL_COMMAND[@]}")
+}
+
+resolve_zipalign() {
+	toolchain_resolve_zipalign || fail "无法解析 zipalign"
+	ZIPALIGN_COMMAND="$PORT_TOOL_ZIPALIGN"
+}
+
+compare_archive_contract() {
+	local before_apk=$1
+	local after_apk=$2
+	local excluded_entry=${3:-}
+
+	python3 - "$before_apk" "$after_apk" "$excluded_entry" <<'PY'
+import sys
+import zipfile
+import zlib
+
+before_path, after_path, excluded_entry = sys.argv[1:]
+
+
+def fail(message):
+	print(f"归档契约校验失败：{message}", file=sys.stderr)
+	raise SystemExit(1)
+
+
+def open_archive(path):
+	try:
+		archive = zipfile.ZipFile(path)
+		infos = archive.infolist()
+	except (OSError, EOFError, IndexError, MemoryError, OverflowError, RuntimeError,
+			ValueError, zipfile.BadZipFile, zipfile.LargeZipFile) as error:
+		fail(f"无法读取 {path}: {error}")
+	names = [info.filename for info in infos]
+	if len(names) != len(set(names)):
+		archive.close()
+		fail(f"{path} 包含重复 ZIP 条目")
+	return archive, infos
+
+
+before, before_infos = open_archive(before_path)
+after, after_infos = open_archive(after_path)
+try:
+	if len(before_infos) != len(after_infos):
+		fail(f"条目数量变化：{len(before_infos)} -> {len(after_infos)}")
+	if excluded_entry:
+		before_excluded = [info for info in before_infos if info.filename == excluded_entry]
+		after_excluded = [info for info in after_infos if info.filename == excluded_entry]
+		if len(before_excluded) != 1 or len(after_excluded) != 1:
+			fail(f"目标条目 {excluded_entry!r} 数量异常")
+
+	for index, (before_info, after_info) in enumerate(zip(before_infos, after_infos)):
+		if before_info.filename != after_info.filename:
+			fail(f"条目顺序或名称变化（位置 {index}: {before_info.filename!r} -> {after_info.filename!r}）")
+		if (
+			before_info.filename != excluded_entry
+			and before_info.compress_type != after_info.compress_type
+		):
+			fail(f"条目压缩方式变化（{before_info.filename!r}: {before_info.compress_type} -> {after_info.compress_type}）")
+		if before_info.filename == excluded_entry:
+			continue
+		try:
+			before_content = before.read(before_info)
+			after_content = after.read(after_info)
+		except (EOFError, IndexError, KeyError, MemoryError, NotImplementedError,
+			OSError, OverflowError, RuntimeError, ValueError, zipfile.BadZipFile,
+			zipfile.LargeZipFile, zlib.error) as error:
+			fail(f"条目 {before_info.filename!r} 内容读取失败：{error}")
+		if before_content != after_content:
+			fail(f"非目标条目内容变化：{before_info.filename!r}")
+finally:
+	before.close()
+	after.close()
+PY
+}
+
+manifest_state() {
+	local manifest=$1
+	local mode=$2
+	python3 "$PATCHER_DIR/patch_mtp_manifest.py" --decoded "$(dirname -- "$manifest")" --mode "$mode"
+}
+
+validate_and_install_apk() {
+	python3 "$SIGNING_BLOCK_TOOL" insert "$PATCHED_APK" "$SIGNING_BLOCK_BEFORE"
+	python3 "$SIGNING_BLOCK_TOOL" extract "$PATCHED_APK" "$SIGNING_BLOCK_AFTER" >/dev/null
+	cmp -s "$SIGNING_BLOCK_BEFORE" "$SIGNING_BLOCK_AFTER" ||
+		fail "更新后 APK Signing Block 内容发生变化"
+	"$ZIPALIGN_COMMAND" -c -P 16 4 "$PATCHED_APK" ||
+		fail "更新后的 APK 未通过 zipalign 校验"
+	unzip -tq "$PATCHED_APK" >/dev/null || fail "更新后的 APK 完整性校验失败"
+	cmp -s "$MANIFEST_REPLACEMENT" <(unzip -p "$PATCHED_APK" AndroidManifest.xml) ||
+		fail "AndroidManifest.xml 未正确写入 APK"
+
+	compare_archive_contract "$APK_PATH" "$PATCHED_APK" AndroidManifest.xml ||
+		fail "更新后 APK 的非目标归档契约发生变化"
+
+	cp --attributes-only --preserve=all -- "$APK_PATH" "$PATCHED_APK" ||
+		fail "无法恢复原 MtpService.apk 文件属性"
+	REPLACEMENT_PATH=$(mktemp "$APK_DIR/.MtpService.apk.patch.XXXXXX")
+	cp -a -- "$PATCHED_APK" "$REPLACEMENT_PATH"
+	mv -fT -- "$REPLACEMENT_PATH" "$APK_PATH"
+	REPLACEMENT_PATH=''
+
+	log "APPLY：MtpService 已迁移至独立进程 $ISOLATED_PROCESS"
+	log "MtpService versionCode=2147483647，全部组件有效进程已校验"
+	log "已原样保留 Signing Block 与 META-INF 证书材料；AndroidManifest 修改会使 v1/v2/v3 内容完整性签名失效"
+}
+
+(( $# == 1 )) || fail "用法：$0 <MtpService.apk>"
+APK_PATH=$1
+
+for command_name in cmp cp dirname find java mkdir mktemp mv python3 rm sort tail unzip zip; do
+	require_command "$command_name"
+done
+resolve_apktool
+resolve_zipalign
+[[ -r "$SIGNING_BLOCK_TOOL" ]] || fail "找不到 Signing Block 工具：$SIGNING_BLOCK_TOOL"
+[[ -f "$APK_PATH" && ! -L "$APK_PATH" ]] || fail "MtpService.apk 必须是普通文件：$APK_PATH"
+APK_PATH=$(_port_pwd_p "$(dirname -- "$APK_PATH")")/$(basename -- "$APK_PATH")
+APK_DIR=$(dirname -- "$APK_PATH")
+
+WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/fix-mi-mtp-kill-self.XXXXXX")
+if [[ "${_port_is_msys_win:-false}" == true ]]; then
+	WORK_DIR=$(_port_pwd_p "$WORK_DIR")
+fi
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+DECODE_DIR="$WORK_DIR/decoded"
+REBUILT_APK="$WORK_DIR/rebuilt.apk"
+MANIFEST_DIR="$WORK_DIR/manifest"
+MANIFEST_REPLACEMENT="$MANIFEST_DIR/AndroidManifest.xml"
+PATCHED_APK="$WORK_DIR/MtpService.apk.patched"
+ALIGNED_APK="$WORK_DIR/MtpService.apk.aligned"
+SIGNING_BLOCK_BEFORE="$WORK_DIR/apk-signing-block.before"
+SIGNING_BLOCK_AFTER="$WORK_DIR/apk-signing-block.after"
+
+log "反编译 MtpService.apk"
+# 必须解码 manifest；-r 会原样保留二进制 AndroidManifest.xml。
+"${APKTOOL_COMMAND[@]}" d -f -s "$APK_PATH" -o "$DECODE_DIR"
+MANIFEST_PATH="$DECODE_DIR/AndroidManifest.xml"
+[[ -f "$MANIFEST_PATH" ]] || fail "反编译结果缺少 AndroidManifest.xml"
+[[ -f "$DECODE_DIR/apktool.yml" ]] || fail "反编译结果缺少 apktool.yml"
+[[ -r "$PATCHER_DIR/patch_mtp_manifest.py" ]] || fail "找不到 MTP manifest 校验器"
+
+STATE=$(manifest_state "$MANIFEST_PATH" check)
+if [[ "$STATE" == patched ]]; then
+	"$ZIPALIGN_COMMAND" -c -P 16 4 "$APK_PATH" >/dev/null 2>&1 ||
+		fail "MtpService 已隔离进程，但 APK 未对齐，拒绝静默改写"
+	log "SKIP：MtpService 全部组件已使用 $ISOLATED_PROCESS 且版本码最大"
+	exit 0
+fi
+[[ "$STATE" == original ]] || fail "MtpService manifest 状态异常：$STATE"
+
+log "记录原 APK 的 Signing Block"
+python3 "$SIGNING_BLOCK_TOOL" extract "$APK_PATH" "$SIGNING_BLOCK_BEFORE" >/dev/null
+
+manifest_state "$MANIFEST_PATH" patch >/dev/null
+[[ "$(manifest_state "$MANIFEST_PATH" check)" == patched ]] ||
+	fail "AndroidManifest.xml 进程隔离写入后校验失败"
+
+log "回编译 APK 以生成新的 AndroidManifest.xml"
+"${APKTOOL_COMMAND[@]}" b "$DECODE_DIR" -o "$REBUILT_APK"
+mkdir -p "$MANIFEST_DIR"
+unzip -p "$REBUILT_APK" AndroidManifest.xml > "$MANIFEST_REPLACEMENT" ||
+	fail "回编译结果中缺少 AndroidManifest.xml"
+[[ -s "$MANIFEST_REPLACEMENT" ]] || fail "生成的 AndroidManifest.xml 为空"
+
+log "仅将 AndroidManifest.xml 增量写入原 APK 副本"
+cp -a -- "$APK_PATH" "$PATCHED_APK"
+(
+	cd -- "$MANIFEST_DIR"
+	zip -q -0 "$PATCHED_APK" AndroidManifest.xml
+)
+
+log "重新对齐并回插原 APK Signing Block"
+"$ZIPALIGN_COMMAND" -f -P 16 4 "$PATCHED_APK" "$ALIGNED_APK" ||
+	fail "zipalign 对齐失败"
+mv -- "$ALIGNED_APK" "$PATCHED_APK"
+validate_and_install_apk

@@ -1,0 +1,530 @@
+{
+  "schema": 3,
+  "built_at": "2026-11-17T19:11:15.729358+08:00",
+  "runtime": "minimal glibc Linux appliance, x86_64; no services or package manager",
+  "kernel": "7.0.0-43-generic",
+  "root_format": "squashfs",
+  "root_device": "/dev/vda",
+  "root_readonly": true,
+  "work_device": "/dev/vdb",
+  "work_format": "ext4 on qcow2",
+  "root_compression": "zstd",
+  "root_block_bytes": 1048576,
+  "root_measurement": {
+    "files": 12869,
+    "logical_bytes": 4789191211,
+    "allocated_bytes": 4819533824
+  },
+  "root_file": "rootfs.squashfs",
+  "squashfs_bytes": 2026131456,
+  "kernel_bytes": 17349000,
+  "initrd_bytes": 1270206,
+  "build_seconds": 116.58,
+  "guest_integrated": true,
+  "port_source": "/root/oneplus13-hyperos4-work/port",
+  "port_measurement": {
+    "files": 2993,
+    "logical_bytes": 3053465210,
+    "allocated_bytes": 3060699136
+  },
+  "ndk_source": "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c",
+  "ndk_measurement": {
+    "files": 2120,
+    "logical_bytes": 566674022,
+    "allocated_bytes": 571387904
+  },
+  "includes": [
+    "Python3.14 standard library and actual extensions",
+    "OpenJDK21 with java/javac/jar",
+    "GNU commands and DT_NEEDED closure",
+    "ARM64 Android NDK r25c clang/LTO/CFI/sysroot",
+    "latest port sources and approved fixed payloads",
+    "selected Xiaomi secilc/Bionic preparation code",
+    "BusyBox static init and poweroff",
+    "ripgrep 15.1.0 required by current runtime_repairs; existing ELF closure",
+    "e2fsck and resize2fs 1.47.2: required current LHDC lifecycle gate; actual existing ELF closure",
+    "OpenSSL 3.5.5 CLI: existing AVB key extraction/signing flow, matching staged config/providers/ELF closure"
+  ],
+  "excludes": [
+    "distro package manager",
+    "systemd services",
+    "development .git history",
+    "debugger binaries",
+    "unrelated NDK target architectures",
+    "Python bytecode caches",
+    "distribution update services"
+  ],
+  "validation": {
+    "standalone_execution": "passed 11/11 in Windows QEMU TCG, including ARM64 CFI/LTO compile",
+    "formal_guest": "Pending actual guest10 packed Windows default diagnostic with 15 cache groups and five integration checks; separate guest09 actual 1699 benchmark retained",
+    "selected_donor_compiler": "actual MI secilc/Bionic compiled a 566-byte tiny policy; separate WSL staging test",
+    "full_selected_rom_pipeline": "No full ROM build rerun for cache optimization; historical evidence retained separately",
+    "physical_phone": "not tested",
+    "reports": [
+      "reports/runtime-boot-validation.json",
+      "reports/runtime-guest-boot-validation.json",
+      "reports/runtime-selected-policy.json",
+      "reports/runtime-source-sync.json",
+      "reports/runtime-rg-repair-RESULTS.md",
+      "reports/qemu-unicode-path-RESULTS.md",
+      "reports/runtime-tools-repair-RESULTS.md",
+      "reports/runtime-openssl-repair-RESULTS.md",
+      "reports/runtime-recipe11-RESULTS.md",
+      "reports/runtime-privacy-failure-RESULTS.md",
+      "validation/runtime-verifier-repair-20261116/result.json",
+      "validation/runtime-verifier-repair-20261116/float-default-fixture-result.json",
+      "validation/runtime-dolby107-20261116/result.json",
+      "validation/runtime-dolby107-20261116/migration-fixture-result.json",
+      "validation/runtime-dolby107-20261116/cleanup-resume-refinement.json",
+      "validation/cli-guest07-final05-refined-20261116-1404/result.json",
+      "validation/runtime-usb-repair-20261116/result.json",
+      "validation/runtime-usb-repair-20261116/usb-fixture-result.json",
+      "validation/runtime-usb-repair-20261116/dolby-fixture-result.json",
+      "validation/cli-guest08-final05-20261116/result.json",
+      "reports/windows-cache-optimization-20261117/source-integration.json"
+    ]
+  },
+  "build_id": "op13-rust-runtime-20261117-zstd-guest-10",
+  "phases": [
+    "base",
+    "display",
+    "services",
+    "runtime",
+    "tango",
+    "native",
+    "voice",
+    "display-stack",
+    "scheduler",
+    "camera",
+    "xiaomi-camera",
+    "dolby",
+    "wallet",
+    "privacy",
+    "native-runtime",
+    "health",
+    "log-repairs",
+    "usb",
+    "upstream-policy",
+    "policy"
+  ],
+  "patch_groups": {
+    "base": [
+      "common/merge_mi_ext",
+      "common/fix_pangu",
+      "common/fuck_oplus_hybridzram",
+      "common/disable_mi_vulkan",
+      "common/disable_odm_imports",
+      "common/fix_sn",
+      "common/fix_launcher",
+      "common/fix_device_identity"
+    ],
+    "display": [
+      "common/coloros_display",
+      "common/fix_boot_refresh_rate",
+      "devices/oneplus13/fix_refresh_rate_switch",
+      "features/fix_oplus_ltpo"
+    ],
+    "display-stack": [
+      "features/oplus_displayfeature_bridge"
+    ],
+    "services": [
+      "common/fix_mi_account",
+      "common/fix_face_unlock",
+      "features/fix_nci_nfc",
+      "common/fix_wechat_safe_mode",
+      "common/fix_modem_xts",
+      "features/fuck_audio_appname",
+      "features/enable_linear_motor_only"
+    ],
+    "usb": [
+      "common/fix_mtp",
+      "common/fix_mi_mtp_kill_self"
+    ],
+    "runtime": [
+      "common/qcrilmsgtunnel",
+      "features/enable_linear_motor_only",
+      "devices/oneplus13/runtime_repairs"
+    ],
+    "tango": [
+      "features/oplus_tango_bridge"
+    ],
+    "scheduler": [
+      "devices/oneplus13/scheduler_native"
+    ],
+    "voice": [
+      "devices/oneplus13/voice_wakeup"
+    ],
+    "camera": [
+      "devices/oneplus13/camera_c17"
+    ],
+    "xiaomi-camera": [
+      "devices/oneplus13/xiaomi_camera"
+    ],
+    "dolby": [
+      "features/dolby_native"
+    ],
+    "wallet": [
+      "features/cos_wallet_native"
+    ],
+    "privacy": [
+      "common/privacy_cloud_patch",
+      "common/pui_package_installer",
+      "common/disable_privapp_allowlist"
+    ],
+    "native-runtime": [
+      "devices/oneplus13/native_runtime"
+    ],
+    "health": [
+      "features/fix_oplus_health_current"
+    ],
+    "log-repairs": [
+      "devices/oneplus13/log_repairs"
+    ],
+    "upstream-policy": [
+      "common/fix_vendor_avc"
+    ]
+  },
+  "patch_versions": {
+    "privacy_security": "0.5.1 recipe 11; Analytics, MiTrust and phone manager retained; only explicitly withdrawn profiles/methods reverted",
+    "display": "0.8; Fusion/hardware-CWB and four linear methods; historical config revision v0.6-native retained",
+    "tango": "current source; native ABI and post-fs-data integration",
+    "usb": "current source; configfs/service state, MtpService isolation and DownloadProvider repair",
+    "dolby": "1.0.7; code d571f82b175c98646b55e2eee347dc6f919f6932; fixed payload 92ac0f96c01cd5775631124b4fe11bed1df22616",
+    "usb_configfs": "Exact current ramdump disable normal MTP / enable diagnostic branch partition; old supported output preserved",
+    "cache_cleanup": "Literal-prefix indexed preflight and batch metadata; original per-path deletion API retained"
+  },
+  "source_sync": {
+    "checked_files": 315,
+    "all_equal": false,
+    "unchanged_shared_source_files": 313,
+    "comparison": "Direct normalized source text, no digests",
+    "report": "validation/runtime-usb-repair-20261116/source-freeze.json",
+    "authorized_private_differences": [
+      "common/privacy_cloud_patch/verify_classes.py: static positive F 0.0f normalization",
+      "common/fix_mtp/patch_usb_configfs.py: exact mutually exclusive current ramdump MTP branches"
+    ]
+  },
+  "windows_qemu": {
+    "version": "11.1.0 (v11.1.0-12130-ge470268ff4)",
+    "default_accelerator": "auto",
+    "whpx_verified": true,
+    "whpx_cpu_option": "max",
+    "utf8_paths": "Process-local activeCodePage UTF-8 resource; Chinese, spaces and emoji passed actual WHPX and TCG host/guest diagnostics, 13/13 each. Windows 10 version 1903 or newer.",
+    "signature": "Resource-modified QEMU copies are not signed. Original Authenticode certificate was removed and not replaced; original distribution files remain unchanged.",
+    "whpx_kernel_append": "noxsave"
+  },
+  "boot_protocol": {
+    "root_device": "/dev/vda",
+    "work_device": "/dev/vdb",
+    "append": "console=ttyS0 panic=5 quiet op13.port=<host-loopback-port> op13.token=<hex-session-token>",
+    "network": "QEMU user NAT, guest 10.0.2.15/24, host 10.0.2.2",
+    "root_drive": "format=raw,if=virtio,readonly=on",
+    "work_drive": "format=qcow2,if=virtio,discard=unmap,detect-zeroes=unmap"
+  },
+  "distribution_measurement": {
+    "files_without_manifest": 234,
+    "logical_bytes_without_manifest": 2504890482,
+    "root_already_compressed": true,
+    "expanded_10gib_root_or_root_qcow2_required": false,
+    "final_rust_exe_size": "measured by host package builder, not inferred from these raw files",
+    "allocation_measurement_method": "Fresh Windows FILE_STANDARD_INFO allocation is measured during final host package/cache validation; source logical lengths are measured here."
+  },
+  "formal_guest_measurement": {
+    "success": true,
+    "exit_code": 0,
+    "seconds": 5.953,
+    "host": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\validation\\host-release-final-05\\op13-desktop.exe",
+    "runtime": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-usb",
+    "runtime_build_id": "op13-rust-runtime-20261116-zstd-guest-08",
+    "status": "completed",
+    "guest_finished": "completed",
+    "cleanup": {
+      "allocated_bytes_released": 3997696,
+      "owned_files": [
+        "runtime/work.qcow2",
+        "runtime/.op13-owned.json"
+      ],
+      "shared_runtime_retained": true,
+      "status": "removed"
+    },
+    "peak_guest_work_bytes": 692224,
+    "peak_host_allocated_bytes": 4132248,
+    "full_rom_completed": false
+  },
+  "resume_compatible_builds": [
+    "op13-rust-runtime-20261116-zstd-guest-08"
+  ],
+  "resume_compatibility_basis": "guest08 upgrades only before log-repairs starts; completed old cache stages otherwise retain old semantics. Dolby execution supports exact guest10 identity with original guest06-to-guest07 migration unchanged.",
+  "runtime_repair": {
+    "candidate_root": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/runtime-candidate-openssl/rootfs.squashfs",
+    "image_bytes": 2026102784,
+    "previous_guest03_candidate_bytes": 2025701376,
+    "image_byte_growth_vs_guest03": 401408,
+    "build_seconds": 28.8543,
+    "exit_code": 0,
+    "staging_added_paths": [
+      "usr/bin/openssl"
+    ],
+    "existing_staging_changed": [],
+    "source_preservation": {
+      "all_existing_stage_files_links_inode_size_mtime_owner_mode_unchanged": true,
+      "whole_staged_port_unchanged": true,
+      "guest_three_files_byte_unchanged": true,
+      "guest_three_current_sources_equal": true,
+      "all_308_selected_sources_equal": true,
+      "native_avb_source_files_unchanged": true,
+      "canonical_runtime_manifest_unchanged": true
+    },
+    "openssl_original_public_key_call_passed": true,
+    "config_default_legacy_provider_passed": true,
+    "native_following_paths_passed": true,
+    "generated_signature": false,
+    "signing_substitute_created": false,
+    "digests_computed": false,
+    "image_mount_readback": false,
+    "package_installation": false,
+    "parent_owns_guest04_manifest_compatibility_resume": true,
+    "full_rom_completion": "not claimed"
+  },
+  "root_measurement_basis": "Fresh temporary overlay view after isolated cache-batch and exact guest10 diagnostic/provenance integration",
+  "privacy_recipe11_refresh": {
+    "exit_code": 0,
+    "candidate": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/runtime-candidate-recipe11",
+    "image_bytes": 2026106880,
+    "build_seconds": 23.3332,
+    "recipe": 11,
+    "privacy_version": "0.5.1",
+    "changed_paths": [
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/README.md",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/apply.sh",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/build_project.py",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/fresh_evidence.py",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/patch_decoded.py",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/privacy_recipe_upgrade.py",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/profiles.json",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/tests/test_recipe_migration.py",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/verify_classes.py"
+    ],
+    "added_paths": [
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/SCOPE-0.5.1.md",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/selective_withdrawal.py",
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/withdrawal_original_registers.json"
+    ],
+    "other_existing_stage_files_unchanged": true,
+    "guest_three_files_unchanged": true,
+    "selected_sources_equal": true,
+    "selected_source_files": 311,
+    "source_differences": [],
+    "root_measurement_at_attempt_start": {
+      "files": 12860,
+      "logical_bytes": 4789083306,
+      "allocated_bytes": 4399296512
+    },
+    "root_measurement": {
+      "files": 12860,
+      "logical_bytes": 4789083306,
+      "allocated_bytes": 4399296512
+    },
+    "continued_after_fixture_start_path_failure": true,
+    "recipe_fixture_exit_code": 0,
+    "recipe_fixture_seconds": 0.9598,
+    "shared_sources_written": false,
+    "input_or_work_disk_touched": false,
+    "signing_materials_changed": false,
+    "canonical_runtime_unchanged": true,
+    "digests_computed": false,
+    "image_mount_readback": false,
+    "full_rom_completion": "pending preserved job resume"
+  },
+  "static_float_verifier_repair": {
+    "exit_code": 0,
+    "candidate": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/runtime-candidate-verifier",
+    "root_bytes": 2026106880,
+    "build_seconds": 22.5931,
+    "root_measurement": {
+      "files": 12860,
+      "logical_bytes": 4789083365,
+      "allocated_bytes": 4399296512
+    },
+    "staged_delta": [
+      "root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/verify_classes.py"
+    ],
+    "selected_source_files": 311,
+    "authorized_source_difference": [
+      "common/privacy_cloud_patch/verify_classes.py"
+    ],
+    "fixture_exit_code": 0,
+    "guest_protocol_unchanged": true,
+    "patch_recipe_unchanged": 11,
+    "signing_and_fixed_payloads_unchanged": true,
+    "shared_sources_written": false,
+    "source_rom_or_work_disk_written": false
+  },
+  "resume_requires_unstarted_stages": [
+    "patch:log-repairs"
+  ],
+  "dolby107_integration": {
+    "exit_code": 0,
+    "candidate": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/runtime-candidate-dolby107",
+    "root_bytes": 2026110976,
+    "build_seconds": 30.779,
+    "root_measurement": {
+      "files": 12861,
+      "logical_bytes": 4789100193,
+      "allocated_bytes": 4399321088
+    },
+    "port_measurement": {
+      "files": 2992,
+      "logical_bytes": 3053449285,
+      "allocated_bytes": 3060682752
+    },
+    "staged_delta": [
+      "opt/op13/dolby_migration.py",
+      "opt/op13/guest.py",
+      "root/oneplus13-hyperos4-work/port/devices/oneplus13/config/dolby_native.json",
+      "root/oneplus13-hyperos4-work/port/features/dolby_native/README.md",
+      "root/oneplus13-hyperos4-work/port/features/dolby_native/upstream/core.py",
+      "root/oneplus13-hyperos4-work/port/features/dolby_native/upstream/discovery.py"
+    ],
+    "selected_source_files": 315,
+    "shared_source_matches": 314,
+    "private_verifier_delta": "common/privacy_cloud_patch/verify_classes.py",
+    "migration_fixture_exit_code": 0,
+    "migration_fixture_seconds": 2.008,
+    "code_version": "1.0.7",
+    "code_commit": "d571f82b175c98646b55e2eee347dc6f919f6932",
+    "payload_commit": "92ac0f96c01cd5775631124b4fe11bed1df22616",
+    "shared_sources_written": false,
+    "active_work_disk_touched": false,
+    "img_contents_read": false,
+    "digests_computed": false,
+    "full_rom_completion": "pending real Dolby rerun and remaining phases",
+    "cleanup_resume_refinement": {
+      "staged_delta": [
+        "opt/op13/dolby_migration.py"
+      ],
+      "fixture_exit_code": 0,
+      "build_exit_code": 0,
+      "build_seconds": 30.261,
+      "root_bytes_before": 2026110976,
+      "root_bytes": 2026110976,
+      "reason": "Allow same-version report validation after completed temporary cleanup; pending migration still forbidden.",
+      "command": [
+        "mksquashfs",
+        "/root/op13-rust-runtime-build/root",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/runtime-candidate-dolby107/rootfs.squashfs.building",
+        "-noappend",
+        "-all-root",
+        "-comp",
+        "zstd",
+        "-b",
+        "1048576",
+        "-processors",
+        "6",
+        "-no-progress",
+        "-no-exports",
+        "-no-recovery",
+        "-Xcompression-level",
+        "9"
+      ],
+      "img_contents_read": false,
+      "shared_sources_written": false
+    }
+  },
+  "usb_repair_integration": {
+    "exit_code": 0,
+    "runtime_build_id": "op13-rust-runtime-20261116-zstd-guest-08",
+    "root_bytes": 2026110976,
+    "build_seconds": 31.108,
+    "root_measurement": {
+      "files": 12862,
+      "logical_bytes": 4789104677,
+      "allocated_bytes": 4399325184
+    },
+    "port_measurement": {
+      "files": 2992,
+      "logical_bytes": 3053452592,
+      "allocated_bytes": 3060682752
+    },
+    "fixtures": [
+      {
+        "name": "usb",
+        "command": [
+          "chroot",
+          "/root/op13-rust-runtime-build/root",
+          "/usr/bin/python3",
+          "-B",
+          "/tmp/op13-guest08-tests/test_usb.py",
+          "--patcher",
+          "/root/oneplus13-hyperos4-work/port/common/fix_mtp/patch_usb_configfs.py",
+          "--baseline-patcher",
+          "/tmp/op13-guest08-tests/baseline_usb.py",
+          "--report",
+          "/tmp/op13-guest08-tests/usb-result.json",
+          "--current-system",
+          "/tmp/op13-guest08-tests/current-system.rc",
+          "--current-vendor",
+          "/tmp/op13-guest08-tests/current-vendor.rc",
+          "--current-base",
+          "/tmp/op13-guest08-tests/current-base.rc",
+          "--current-root-rc",
+          "/tmp/op13-guest08-tests/current-root-rc.rc",
+          "--current-importer",
+          "/tmp/op13-guest08-tests/current-importer.rc"
+        ],
+        "exit_code": 0,
+        "seconds": 3.003
+      },
+      {
+        "name": "dolby",
+        "command": [
+          "chroot",
+          "/root/op13-rust-runtime-build/root",
+          "/usr/bin/python3",
+          "-B",
+          "/tmp/op13-guest08-tests/test_dolby.py",
+          "--guest-source",
+          "/opt/op13",
+          "--report",
+          "/tmp/op13-guest08-tests/dolby-result.json"
+        ],
+        "exit_code": 0,
+        "seconds": 2.174
+      }
+    ],
+    "staged_delta": [
+      "opt/op13/dolby_migration.py",
+      "opt/op13/runtime-build-id",
+      "root/oneplus13-hyperos4-work/port/common/fix_mtp/patch_usb_configfs.py"
+    ],
+    "selected_sources": 315,
+    "shared_source_matches": 313,
+    "private_source_differences": [
+      "common/privacy_cloud_patch/verify_classes.py",
+      "common/fix_mtp/patch_usb_configfs.py"
+    ],
+    "guest_runtime_build_id": "op13-rust-runtime-20261116-zstd-guest-08",
+    "dolby_completed_guest07_provenance_retained": true,
+    "shared_sources_written": false,
+    "digests_computed": false,
+    "work_disk_touched": false,
+    "img_contents_read": false,
+    "full_rom_completion": "pending real USB and policy/IMG completion"
+  },
+  "cache_batch_integration": {
+    "test_groups": 15,
+    "integration_checks": 5,
+    "staged_tests_passed": true,
+    "actual_windows_guest_test": "pending",
+    "source_root_unchanged": true,
+    "cache_only_optimization": true,
+    "diagnose_has_synthetic_benchmark": false,
+    "benchmark_supported": true,
+    "benchmark_default": false,
+    "benchmark_explicit_argument": "--benchmark",
+    "benchmark_count": 1699,
+    "benchmark_retained_rows": 3000,
+    "actual_benchmark_evidence": "reports/windows-cache-optimization-20261117/guest09-benchmark/actual-windows-guest-cache-result.json",
+    "report": "reports/windows-cache-optimization-20261117"
+  }
+}

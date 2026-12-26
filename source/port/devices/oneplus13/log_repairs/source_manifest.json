@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "state": "integrated_source_selective_withdrawal",
+  "entrypoint": "apply.sh",
+  "modules": 8,
+  "artifacts_included": false,
+  "private_keys_included": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6630
+    },
+    {
+      "path": "apply.sh",
+      "bytes": 6284
+    },
+    {
+      "path": "boot_cache.py",
+      "bytes": 22157
+    },
+    {
+      "path": "boot_cache.sh",
+      "bytes": 2334
+    },
+    {
+      "path": "boot_experiments.py",
+      "bytes": 11093
+    },
+    {
+      "path": "bundle/README.md",
+      "bytes": 2731
+    },
+    {
+      "path": "bundle/coordinator/audio-apex/HANDOFF.md",
+      "bytes": 11828
+    },
+    {
+      "path": "bundle/coordinator/audio-apex/apex_common.py",
+      "bytes": 3051
+    },
+    {
+      "path": "bundle/coordinator/audio-apex/build_current.py",
+      "bytes": 12479
+    },
+    {
+      "path": "bundle/coordinator/audio-apex/check_key.py",
+      "bytes": 4333
+    },
+    {
+      "path": "bundle/coordinator/audio-apex/module/apply.sh",
+      "bytes": 2261
+    },
+    {
+      "path": "bundle/coordinator/audio-apex/module/lifecycle.py",
+      "bytes": 8263
+    },
+    {
+      "path": "bundle/coordinator/audio-apex/status.json",
+      "bytes": 2158
+    },
+    {
+      "path": "bundle/coordinator/audio-hal/HANDOFF.md",
+      "bytes": 7561
+    },
+    {
+      "path": "bundle/coordinator/audio-hal/module/apply.sh",
+      "bytes": 2805
+    },
+    {
+      "path": "bundle/coordinator/audio-hal/module/patch_hal.py",
+      "bytes": 30963
+    },
+    {
+      "path": "bundle/coordinator/audio-hal/status.json",
+      "bytes": 1794
+    },
+    {
+      "path": "bundle/coordinator/audio-jni/module/patch_jni_logs.py",
+      "bytes": 36002
+    },
+    {
+      "path": "bundle/coordinator/constraints.json",
+      "bytes": 309
+    },
+    {
+      "path": "bundle/coordinator/evidence/charger-review/final-candidate-review.json",
+      "bytes": 1897
+    },
+    {
+      "path": "bundle/coordinator/evidence/mimd-review/V2_PASS.md",
+      "bytes": 3116
+    },
+    {
+      "path": "bundle/coordinator/evidence/mishare-review/HANDOFF.md",
+      "bytes": 5844
+    },
+    {
+      "path": "bundle/coordinator/evidence/powerkeeper-review/HANDOFF.md",
+      "bytes": 6238
+    },
+    {
+      "path": "bundle/coordinator/evidence/sidebar-review/FOLLOWUP.md",
+      "bytes": 2959
+    },
+    {
+      "path": "bundle/coordinator/evidence/sla-logging-review/CORRECTION_REVIEW.md",
+      "bytes": 6319
+    },
+    {
+      "path": "bundle/coordinator/evidence/systemui-review/FINAL_REVIEW.md",
+      "bytes": 6363
+    },
+    {
+      "path": "bundle/coordinator/evidence/ui-native-review/FINAL_REVIEW.md",
+      "bytes": 5179
+    },
+    {
+      "path": "bundle/coordinator/integration-ubuntu/MIMD_SLA_HANDOFF.md",
+      "bytes": 4590
+    },
+    {
+      "path": "bundle/coordinator/invoke_modules.sh",
+      "bytes": 1598
+    },
+    {
+      "path": "bundle/coordinator/miui_services_cache.py",
+      "bytes": 4802
+    },
+    {
+      "path": "bundle/coordinator/miui_services_cache.sh",
+      "bytes": 1580
+    },
+    {
+      "path": "bundle/coordinator/policy/delivery/README.md",
+      "bytes": 2111
+    },
+    {
+      "path": "bundle/coordinator/policy/delivery/config/selinux_bundle.tsv",
+      "bytes": 84
+    },
+    {
+      "path": "bundle/coordinator/policy/delivery/logd-bluetooth-prop.cil",
+      "bytes": 127
+    },
+    {
+      "path": "bundle/coordinator/policy/delivery/sepolicy.rule",
+      "bytes": 133
+    },
+    {
+      "path": "bundle/coordinator/run_heavy.sh",
+      "bytes": 1274
+    },
+    {
+      "path": "bundle/coordinator/sla/module/apply.sh",
+      "bytes": 1536
+    },
+    {
+      "path": "bundle/coordinator/sla/module/patch_jar.sh",
+      "bytes": 1123
+    },
+    {
+      "path": "bundle/coordinator/sla/module/sla_capability.py",
+      "bytes": 13023
+    },
+    {
+      "path": "bundle/coordinator/sla/module/sla_logging.py",
+      "bytes": 17423
+    },
+    {
+      "path": "bundle/coordinator/sla/status.json",
+      "bytes": 4490
+    },
+    {
+      "path": "bundle/defaults/HANDOFF.md",
+      "bytes": 14547
+    },
+    {
+      "path": "bundle/defaults/README.md",
+      "bytes": 26
+    },
+    {
+      "path": "bundle/defaults/module/apply.sh",
+      "bytes": 3078
+    },
+    {
+      "path": "bundle/defaults/module/bt_trash_log_disable.rc",
+      "bytes": 1993
+    },
+    {
+      "path": "bundle/defaults/module/log-tags-provenance.json",
+      "bytes": 2346
+    },
+    {
+      "path": "bundle/defaults/module/log-tags.prop",
+      "bytes": 205
+    },
+    {
+      "path": "bundle/defaults/module/prepare.py",
+      "bytes": 39411
+    },
+    {
+      "path": "bundle/defaults/status.json",
+      "bytes": 6237
+    },
+    {
+      "path": "bundle/external_dependencies.json",
+      "bytes": 5049
+    },
+    {
+      "path": "bundle/interconnect/HANDOFF.md",
+      "bytes": 6647
+    },
+    {
+      "path": "bundle/interconnect/module/apply.sh",
+      "bytes": 2286
+    },
+    {
+      "path": "bundle/interconnect/module/build.py",
+      "bytes": 8095
+    },
+    {
+      "path": "bundle/interconnect/module/publish.py",
+      "bytes": 14969
+    },
+    {
+      "path": "bundle/interconnect/module/version_code.py",
+      "bytes": 10262
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/module/apply.sh",
+      "bytes": 2051
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/module/build.py",
+      "bytes": 7432
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/module/java/org/op13/repairs/MxBindingOwnership.java",
+      "bytes": 5767
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/module/patch.py",
+      "bytes": 20066
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/module/templates/headset.smali",
+      "bytes": 2383
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/module/templates/nearby.smali",
+      "bytes": 1792
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/module/templates/owner.txt",
+      "bytes": 69
+    },
+    {
+      "path": "bundle/interconnect/mxbluetooth/status.json",
+      "bytes": 7583
+    },
+    {
+      "path": "bundle/interconnect/nfc_lyra/module/getter_flow.py",
+      "bytes": 16718
+    },
+    {
+      "path": "bundle/interconnect/nfc_lyra/module/logger_contract.json",
+      "bytes": 33774
+    },
+    {
+      "path": "bundle/interconnect/nfc_lyra/module/logger_flow.py",
+      "bytes": 12029
+    },
+    {
+      "path": "bundle/interconnect/nfc_lyra/module/patch.py",
+      "bytes": 12024
+    },
+    {
+      "path": "bundle/interconnect/nfc_lyra/module/wrapper_contract.py",
+      "bytes": 5523
+    },
+    {
+      "path": "bundle/interconnect/nfc_lyra/module/wrapper_flow.py",
+      "bytes": 6396
+    },
+    {
+      "path": "bundle/interconnect/status.json",
+      "bytes": 4642
+    },
+    {
+      "path": "bundle/interconnect/tapdata/module/patch.py",
+      "bytes": 37629
+    },
+    {
+      "path": "bundle/repair_modules.json",
+      "bytes": 12413
+    },
+    {
+      "path": "bundle/run_repairs.py",
+      "bytes": 14297
+    },
+    {
+      "path": "bundle/source_manifest.json",
+      "bytes": 29303
+    },
+    {
+      "path": "bundle/thermal-power/charger/module/apply.sh",
+      "bytes": 1204
+    },
+    {
+      "path": "bundle/thermal-power/charger/module/backoff.c",
+      "bytes": 1721
+    },
+    {
+      "path": "bundle/thermal-power/charger/module/build_candidate.sh",
+      "bytes": 656
+    },
+    {
+      "path": "bundle/thermal-power/charger/module/hooks.S.in",
+      "bytes": 914
+    },
+    {
+      "path": "bundle/thermal-power/charger/module/patch.py",
+      "bytes": 29540
+    },
+    {
+      "path": "bundle/thermal-power/charger/status.json",
+      "bytes": 2911
+    },
+    {
+      "path": "bundle/thermal-power/freeze/module/apply.sh",
+      "bytes": 1543
+    },
+    {
+      "path": "bundle/thermal-power/freeze/module/mimd_node.py",
+      "bytes": 34574
+    },
+    {
+      "path": "bundle/thermal-power/freeze/module/patch_jar.sh",
+      "bytes": 2262
+    },
+    {
+      "path": "bundle/thermal-power/freeze/status.json",
+      "bytes": 4560
+    },
+    {
+      "path": "bundle/ui-logs/native-rendering/module/apply.sh",
+      "bytes": 1836
+    },
+    {
+      "path": "bundle/ui-logs/native-rendering/module/patch_wallpaper_logs.py",
+      "bytes": 22568
+    },
+    {
+      "path": "bundle/ui-logs/native-rendering/status.json",
+      "bytes": 5005
+    },
+    {
+      "path": "bundle/ui-logs/sidebar/module/apply.sh",
+      "bytes": 3101
+    },
+    {
+      "path": "bundle/ui-logs/sidebar/module/build.py",
+      "bytes": 4942
+    },
+    {
+      "path": "bundle/ui-logs/sidebar/module/framework_api.py",
+      "bytes": 3545
+    },
+    {
+      "path": "bundle/ui-logs/sidebar/module/patch.py",
+      "bytes": 11194
+    },
+    {
+      "path": "bundle/ui-logs/sidebar/module/preflight.py",
+      "bytes": 2478
+    },
+    {
+      "path": "bundle/ui-logs/sidebar/module/publication.py",
+      "bytes": 827
+    },
+    {
+      "path": "bundle/ui-logs/sidebar/status.json",
+      "bytes": 3713
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/apply.sh",
+      "bytes": 6028
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/apply_systemui.sh",
+      "bytes": 334
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/build_archive.py",
+      "bytes": 6625
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/build_archive.sh",
+      "bytes": 267
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/patch_ui_logs.py",
+      "bytes": 18526
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/preflight.py",
+      "bytes": 3011
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/run_session.sh",
+      "bytes": 1618
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/module/smali_contracts.py",
+      "bytes": 19787
+    },
+    {
+      "path": "bundle/ui-logs/systemui-wallpaper/status.json",
+      "bytes": 4244
+    },
+    {
+      "path": "bundle/vendor-interfaces/perf-interfaces/module/build_touch.sh",
+      "bytes": 2386
+    },
+    {
+      "path": "bundle/vendor-interfaces/perf-interfaces/module/reopen_touch.sh",
+      "bytes": 757
+    },
+    {
+      "path": "bundle/vendor-interfaces/perf-interfaces/module/touch_hidl.py",
+      "bytes": 25292
+    },
+    {
+      "path": "bundle/vendor-interfaces/perf-interfaces/module/touch_preflight.py",
+      "bytes": 7344
+    },
+    {
+      "path": "bundle/vendor-interfaces/perf-interfaces/module/touchfeature-apply.sh",
+      "bytes": 5251
+    },
+    {
+      "path": "bundle/vendor-interfaces/perf-interfaces/module/verify_touch.py",
+      "bytes": 5809
+    },
+    {
+      "path": "bundle/vendor-interfaces/perf-interfaces/status.json",
+      "bytes": 3685
+    },
+    {
+      "path": "check_adapter.py",
+      "bytes": 14436
+    },
+    {
+      "path": "config/selinux_bundle.tsv",
+      "bytes": 105
+    },
+    {
+      "path": "policy/generate.py",
+      "bytes": 2567
+    },
+    {
+      "path": "preflight.py",
+      "bytes": 8408
+    },
+    {
+      "path": "test_log_tags.py",
+      "bytes": 15599
+    }
+  ],
+  "withdrawn_modules": [
+    "audio-hal",
+    "audio-apex",
+    "charger-max-w-power",
+    "touchfeature-powerkeeper"
+  ],
+  "withdrawal_note": "Eight regular modules plus framework UI remain active. Four regular code modules and the TouchFeature framework experiment are withdrawn. Source/evidence retained; production/device restores are recorded separately.",
+  "withdrawn_experiments": [
+    "touchfeature-framework"
+  ],
+  "active_experiments": [
+    "framework-ui-logs"
+  ],
+  "log_tags_source_revision": "global-s-20261109-r4"
+}

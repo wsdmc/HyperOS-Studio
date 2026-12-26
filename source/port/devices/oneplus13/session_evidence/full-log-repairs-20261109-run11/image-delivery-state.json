@@ -1,0 +1,35 @@
+{
+  "status": "partition_images_built",
+  "out": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs",
+  "completed_at": "2026-11-09T11:36:00+0800",
+  "policy_installed": true,
+  "image_validation": "omitted per user instruction",
+  "device_boot_verified": false,
+  "partitions": {
+    "system": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/system.img",
+      "bytes": 1195933696,
+      "exit_code": 0
+    },
+    "system_ext": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/system_ext.img",
+      "bytes": 1522278400,
+      "exit_code": 0
+    },
+    "product": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/product.img",
+      "bytes": 5948448768,
+      "exit_code": 0
+    },
+    "vendor": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/vendor.img",
+      "bytes": 662126592,
+      "exit_code": 0
+    },
+    "odm": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/odm.img",
+      "bytes": 2588827648,
+      "exit_code": 0
+    }
+  }
+}

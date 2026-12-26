@@ -1,0 +1,28 @@
+﻿{
+    "success":  true,
+    "runtime_build_id":  "op13-rust-runtime-20261117-zstd-guest-10",
+    "executable":  "E:\\HyperOS Studio Windows optimized 20261117.exe",
+    "executable_bytes":  2545371955,
+    "output":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\validation\\windows-cache-final-20261117\\diagnose",
+    "cache":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\validation\\windows-cache-final-20261117\\cache",
+    "cache_reuse_preserved_metadata":  true,
+    "diagnostic_export":  "records/files/00000001-cache-batch-diagnostic.json",
+    "guest_status":  "completed",
+    "host_status":  "completed",
+    "cleanup":  {
+                    "allocated_bytes_released":  4390912,
+                    "owned_files":  [
+                                        "runtime/work.qcow2",
+                                        "runtime/.op13-owned.json"
+                                    ],
+                    "shared_runtime_retained":  true,
+                    "status":  "removed"
+                },
+    "cache_tests":  15,
+    "cache_smoke":  5,
+    "actual_windows_guest":  true,
+    "external_runtime_env":  false,
+    "full_ROM_rerun":  false,
+    "img_readback":  false,
+    "external_G_accessed":  false
+}

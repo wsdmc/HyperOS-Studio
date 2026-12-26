@@ -1,0 +1,137 @@
+{
+  "schema": 2,
+  "tag_prefix": "MiShare:",
+  "handler_thread_name": "LogWrite",
+  "roots": {
+    "$oklog": {
+      "flags": [
+        "public",
+        "static"
+      ],
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+      "android_log": "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+      "forbidden_android_logs": [
+        "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I",
+        "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I"
+      ]
+    },
+    "$errorlog": {
+      "flags": [
+        "public",
+        "static"
+      ],
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+      "android_log": "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I",
+      "forbidden_android_logs": [
+        "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+        "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I"
+      ]
+    }
+  },
+  "allowed_framework_instances": [
+    "Landroid/os/Handler;",
+    "Landroid/os/HandlerThread;",
+    "Ljava/lang/Object;",
+    "Ljava/lang/StringBuilder;",
+    "Ljava/util/concurrent/CopyOnWriteArrayList;",
+    "Ljava/util/concurrent/CountDownLatch;",
+    "Ljava/util/concurrent/atomic/AtomicBoolean;",
+    "Ljava/util/concurrent/atomic/AtomicReference;"
+  ],
+  "allowed_framework_static_fields": [
+    "Ljava/util/concurrent/TimeUnit;->MICROSECONDS:Ljava/util/concurrent/TimeUnit;",
+    "Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;",
+    "Ljava/util/concurrent/TimeUnit;->NANOSECONDS:Ljava/util/concurrent/TimeUnit;",
+    "Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;"
+  ],
+  "allowed_catch_exceptions": [
+    "Ljava/lang/Exception;",
+    "Ljava/lang/IllegalAccessException;",
+    "Ljava/lang/InterruptedException;",
+    "Ljava/lang/NoSuchFieldError;",
+    "Ljava/lang/NoSuchFieldException;",
+    "Ljava/lang/ReflectiveOperationException;",
+    "Ljava/lang/Throwable;"
+  ],
+  "allowed_framework_methods": {
+    "Landroid/os/Handler;-><init>(Landroid/os/Looper;)V": "direct",
+    "Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z": "virtual",
+    "Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V": "direct",
+    "Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;": "virtual",
+    "Landroid/os/Process;->myTid()I": "static",
+    "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I": "static",
+    "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I": "static",
+    "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I": "static",
+    "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I": "static",
+    "Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I": "static",
+    "Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I": "static",
+    "Landroid/util/Log;->isLoggable(Ljava/lang/String;I)Z": "static",
+    "Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I": "static",
+    "Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I": "static",
+    "Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I": "static",
+    "Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I": "static",
+    "Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;": "virtual",
+    "Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V": "direct",
+    "Ljava/lang/Enum;->compareTo(Ljava/lang/Enum;)I": "virtual",
+    "Ljava/lang/Enum;->ordinal()I": "virtual",
+    "Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;": "static",
+    "Ljava/lang/Math;->min(JJ)J": "static",
+    "Ljava/lang/Object;-><init>()V": "direct",
+    "Ljava/lang/Object;->getClass()Ljava/lang/Class;": "virtual",
+    "Ljava/lang/Object;->toString()Ljava/lang/String;": "virtual",
+    "Ljava/lang/Object;->wait()V": "virtual",
+    "Ljava/lang/Object;->wait(J)V": "virtual",
+    "Ljava/lang/String;->equals(Ljava/lang/Object;)Z": "virtual",
+    "Ljava/lang/String;->isEmpty()Z": "virtual",
+    "Ljava/lang/StringBuilder;-><init>()V": "direct",
+    "Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V": "direct",
+    "Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;": "virtual",
+    "Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;": "virtual",
+    "Ljava/lang/StringBuilder;->toString()Ljava/lang/String;": "virtual",
+    "Ljava/lang/System;->currentTimeMillis()J": "static",
+    "Ljava/lang/Thread;->sleep(J)V": "static",
+    "Ljava/lang/Thread;->start()V": "virtual",
+    "Ljava/lang/Throwable;->getMessage()Ljava/lang/String;": "virtual",
+    "Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V": "virtual",
+    "Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;": "virtual",
+    "Ljava/util/Iterator;->hasNext()Z": "interface",
+    "Ljava/util/Iterator;->next()Ljava/lang/Object;": "interface",
+    "Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V": "direct",
+    "Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;": "virtual",
+    "Ljava/util/concurrent/CountDownLatch;-><init>(I)V": "direct",
+    "Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z": "virtual",
+    "Ljava/util/concurrent/CountDownLatch;->countDown()V": "virtual",
+    "Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V": "interface",
+    "Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;": "static",
+    "Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V": "direct",
+    "Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V": "direct",
+    "Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z": "virtual",
+    "Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z": "virtual",
+    "Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V": "virtual",
+    "Ljava/util/concurrent/atomic/AtomicReference;-><init>()V": "direct",
+    "Ljava/util/concurrent/atomic/AtomicReference;-><init>(Ljava/lang/Object;)V": "direct",
+    "Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;": "virtual"
+  },
+  "sdk_level_names": [
+    "VERBOSE",
+    "DEBUG",
+    "INFO",
+    "WARNING",
+    "ERROR",
+    "FATAL"
+  ],
+  "sdk_factory_markers": [
+    "LoggerFactory",
+    "maxBackup",
+    "maxFileMbSize"
+  ],
+  "boundary": {
+    "claim": "Selected current MiShare logger entry, singleton/thread initialization, runnable captures/run, facade severity forwarding, logger threshold and appender dispatch are diagnostic-only under the observed SDK sink contracts.",
+    "sdk_sink_boundary": [
+      "miuix LoggerFactory and existing configured appenders/file writers",
+      "miuix PrintLogRunnable pool",
+      "Android/Java framework primitives"
+    ],
+    "unproven": "No ART execution or exhaustive verification of every SDK file writer, global appender mutation, inherited/subclass dispatch, or external framework implementation. Unknown changes inside the selected diagnostic controller methods fail before writes."
+  }
+}

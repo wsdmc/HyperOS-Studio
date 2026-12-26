@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "modules": {
+    "patch_msa_splash": {
+      "msa_splash_service_v1": {"locals": 5, "prototype": "(Landroid/content/Intent;Landroid/content/pm/ActivityInfo;)Landroid/content/Intent;"},
+      "msa_splash_service_v2": {"locals": 6, "prototype": "(Landroid/content/Intent;Landroid/content/pm/ActivityInfo;)Landroid/content/Intent;"},
+      "msa_splash_controller": {"locals": 26, "prototype": "(Landroid/content/Intent;Landroid/content/pm/ActivityInfo;)Landroid/content/Intent;"}
+    },
+    "patch_market_privacy": {
+      "market_active_schedule": {"locals": 8, "prototype": "()V"},
+      "market_active_worker": {"locals": 12, "prototype": "()V"},
+      "market_profile_event": {"locals": 8, "prototype": "(Ljava/lang/String;Ljava/lang/String;ILorg/json/JSONArray;)V"},
+      "market_cold_event": {"locals": 7, "prototype": "(Ljava/util/List;)V"},
+      "market_cold_schedule": {"locals": 8, "prototype": "()V"},
+      "market_cold_worker": {"locals": 7, "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"}
+    }
+  }
+}

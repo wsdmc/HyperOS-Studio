@@ -1,0 +1,20 @@
+{
+  "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\hyperprivacy-0.9.8-audit\\nonime-integration\\decoded\\security",
+  "read_only": true,
+  "classes": 33002,
+  "methods": 209448,
+  "targets": 13,
+  "witnesses": 39,
+  "files": [
+    "smali_classes3/eb/p.smali",
+    "smali_classes3/gb/i.smali",
+    "smali_classes3/gb/m.smali",
+    "smali_classes3/ib/a.smali",
+    "smali_classes3/ib/h.smali",
+    "smali_classes3/ib/r.smali",
+    "smali_classes3/ib/t.smali",
+    "smali_classes3/kb/q.smali"
+  ],
+  "contract_match": true,
+  "elapsed_seconds": 13.969
+}

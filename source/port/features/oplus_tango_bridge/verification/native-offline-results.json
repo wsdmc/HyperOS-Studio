@@ -1,0 +1,240 @@
+{
+  "scope": "QEMU ARM64 isolated mount namespace; no phone",
+  "checks": [
+    {
+      "command": [
+        "tango-test-driver"
+      ],
+      "code": 0,
+      "stdout": "PASS: genuine Bionic Update, per-key/global serial and futex, idempotence, unrelated data, readonly restoration",
+      "stderr": "op13-tango-postfs: fixed properties ready (4 changed)\nop13-tango-postfs: fixed properties ready (0 changed)"
+    },
+    {
+      "case": "unrelated-context-concurrent-observation",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: fixed properties ready (4 changed)",
+      "observation": "OBSERVATION: concurrent unrelated context updates=16703, final_serial=16714, observed_decrease=false; Bionic single-writer race freedom is not established"
+    },
+    {
+      "command": [
+        "op13-tango-postfs",
+        "arbitrary"
+      ],
+      "code": 64,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: only --fallback is supported"
+    },
+    {
+      "command": [
+        "op13-tango-postfs",
+        "--self-test"
+      ],
+      "code": 64,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: only --fallback is supported"
+    },
+    {
+      "case": "bad-magic",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "libc: Access denied finding property \"debug.fdsan\"\nlibc: Access denied finding property \"arm64.memtag.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.device_config.memory_safety_native.mode_override.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.arm64.memtag.default\"\nlibc: Access denied finding property \"ro.arch\"\nlibc: Access denied finding property \"ro.product.cpu.abilist64\"\nlibc: Access denied finding property \"ro.product.cpu.abilist32\"\nlibc: Access denied finding property \"ro.product.cpu.abilist\"\nop13-tango-postfs: required property area was not mapped by bionic (errno=22)"
+    },
+    {
+      "case": "bad-version",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "libc: Access denied finding property \"debug.fdsan\"\nlibc: Access denied finding property \"arm64.memtag.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.device_config.memory_safety_native.mode_override.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.arm64.memtag.default\"\nlibc: Access denied finding property \"ro.arch\"\nlibc: Access denied finding property \"ro.product.cpu.abilist64\"\nlibc: Access denied finding property \"ro.product.cpu.abilist32\"\nlibc: Access denied finding property \"ro.product.cpu.abilist\"\nop13-tango-postfs: required property area was not mapped by bionic (errno=22)"
+    },
+    {
+      "case": "bad-reserved",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: property area reserved layout changed (errno=22)"
+    },
+    {
+      "case": "bad-size",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: unsupported property area capacity (errno=22)"
+    },
+    {
+      "case": "bad-used",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: property area identity/layout validation failed (errno=22)"
+    },
+    {
+      "case": "world-write",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "libc: Access denied finding property \"debug.fdsan\"\nlibc: Access denied finding property \"arm64.memtag.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.device_config.memory_safety_native.mode_override.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.arm64.memtag.default\"\nlibc: Access denied finding property \"ro.arch\"\nlibc: Access denied finding property \"ro.product.cpu.abilist64\"\nlibc: Access denied finding property \"ro.product.cpu.abilist32\"\nlibc: Access denied finding property \"ro.product.cpu.abilist\"\nop13-tango-postfs: required property area was not mapped by bionic (errno=22)"
+    },
+    {
+      "case": "bad-owner",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "libc: Access denied finding property \"debug.fdsan\"\nlibc: Access denied finding property \"arm64.memtag.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.device_config.memory_safety_native.mode_override.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.arm64.memtag.default\"\nlibc: Access denied finding property \"ro.arch\"\nlibc: Access denied finding property \"ro.product.cpu.abilist64\"\nlibc: Access denied finding property \"ro.product.cpu.abilist32\"\nlibc: Access denied finding property \"ro.product.cpu.abilist\"\nop13-tango-postfs: required property area was not mapped by bionic (errno=22)"
+    },
+    {
+      "case": "symlink",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "libc: Access denied finding property \"debug.fdsan\"\nlibc: Access denied finding property \"arm64.memtag.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.device_config.memory_safety_native.mode_override.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.arm64.memtag.default\"\nlibc: Access denied finding property \"ro.arch\"\nlibc: Access denied finding property \"ro.product.cpu.abilist64\"\nlibc: Access denied finding property \"ro.product.cpu.abilist32\"\nlibc: Access denied finding property \"ro.product.cpu.abilist\"\nop13-tango-postfs: required property area was not mapped by bionic (errno=40)"
+    },
+    {
+      "case": "bad-info",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "libc: Could not find context for property \"debug.fdsan\"\nlibc: Access denied finding property \"debug.fdsan\"\nlibc: Could not find context for property \"arm64.memtag.process.tango-test-driver\"\nlibc: Access denied finding property \"arm64.memtag.process.tango-test-driver\"\nlibc: Could not find context for property \"persist.device_config.memory_safety_native.mode_override.process.tango-test-driver\"\nlibc: Access denied finding property \"persist.device_config.memory_safety_native.mode_override.process.tango-test-driver\"\nlibc: Could not find context for property \"persist.arm64.memtag.default\"\nlibc: Access denied finding property \"persist.arm64.memtag.default\"\nlibc: Could not find context for property \"ro.arch\"\nlibc: Access denied finding property \"ro.arch\"\nop13-tango-postfs: current property_info cannot be parsed safely (errno=22)"
+    },
+    {
+      "case": "all-five-absent-rejected",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: required fixed property is missing or has unsupported value (errno=22)"
+    },
+    {
+      "command": [
+        "tango-test-driver",
+        "--seed"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "all-five-existing",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: fixed properties ready (4 changed)"
+    },
+    {
+      "case": "all-five-ready",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: fixed properties ready (0 changed)"
+    },
+    {
+      "case": "unsupported-old-value-rejected",
+      "command": [
+        "tango-test-driver",
+        "--properties-only"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: required fixed property is missing or has unsupported value (errno=22)"
+    },
+    {
+      "case": "fixed-filesystem-and-register-handler",
+      "command": [
+        "tango-test-driver",
+        "--filesystem-only"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "fixed-filesystem-and-existing-handler",
+      "command": [
+        "tango-test-driver",
+        "--filesystem-only"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "production-default",
+      "command": [
+        "op13-tango-postfs"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: fixed properties ready (0 changed)"
+    },
+    {
+      "case": "fallback-existing-socket",
+      "command": [
+        "op13-tango-postfs",
+        "--fallback"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "fallback-nonsocket-rejected",
+      "command": [
+        "op13-tango-postfs",
+        "--fallback"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "op13-tango-postfs: secondary socket path is not a socket (errno=22)"
+    },
+    {
+      "case": "fallback-missing-socket-bounded",
+      "command": [
+        "op13-tango-postfs",
+        "--fallback"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "libc: Using old property service protocol (\"ro.property_service.version\" is not set)\nop13-tango-postfs: secondary zygote fallback request failed (errno=2)"
+    }
+  ]
+}

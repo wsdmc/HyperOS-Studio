@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "command": [
+    "python3",
+    "-B",
+    "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+    "log-repairs",
+    "--project",
+    "/root/oneplus13-hyperos4-work/project",
+    "--port",
+    "/root/oneplus13-hyperos4-work/port",
+    "--record-dir",
+    "/root/oneplus13-hyperos4-work/audit-records/log-tail-20261109"
+  ],
+  "module_record": "/root/oneplus13-hyperos4-work/audit-records/log-tail-20261109",
+  "log_record": "/root/oneplus13-hyperos4-work/log-repair-records/tail-20261109",
+  "completed_at": "2026-11-09T08:49:41.373869+08:00",
+  "scope": "Targeted actual log repair and experiment validation; full final pipeline follows; no IMG"
+}

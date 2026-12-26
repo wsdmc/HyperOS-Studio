@@ -1,0 +1,272 @@
+{
+  "date": "2026-11-09",
+  "status": "independent-final-static-and-fresh-decode-coexistence-review-passed",
+  "scope": "privacy fresh-decode source integration and existing decoded-session in-memory replay; no APK builds or decoding, project mutation, image or device operations",
+  "fixed_findings": [
+    "Register alias normalization previously changed class descriptors; final operand-only normalization preserves invoke identities.",
+    "Global const-string/jumbo replacement previously changed class descriptors; final replacement is opcode-only.",
+    "Annotation element names and runtime parameter annotation ownership previously collapsed; final parser preserves both and ignores only parameter debug names.",
+    "Evidence class field order previously assumed schema-first; final parser collects numbered fragments by name and checks schema/cardinality/continuity.",
+    "Equivalent freshly decoded evidence previously rewrote its DEX; final write verifies payload equality and returns unchanged while retaining original carrier text.",
+    "Legacy migration previously required old patched bodies even for new stock; all recorded outputs matching selects migration, zero matching selects current semantic locator, partial matching rejects.",
+    "Registry repeat previously attempted collecting absent legacy states from new evidence replay sessions; new method_evidence results skip legacy collection.",
+    "Smali apostrophe escape in original coroutine strings previously failed JSON decoding; final implementation accepts the legal escape."
+  ],
+  "independent_checks": {
+    "canonical_pure_memory": {
+      "checks": 8,
+      "passed": 8,
+      "details": [
+        "class descriptor mutation rejected",
+        "jumbo class descriptor mutation rejected",
+        "annotation key mutation rejected",
+        "parameter annotation reassignment rejected",
+        "register aliases accepted",
+        "annotated parameter debug name ignored",
+        "branch destination mutation rejected",
+        "switch target mutation rejected"
+      ]
+    },
+    "carrier_pure_memory": {
+      "checks": 5,
+      "passed": 5,
+      "details": [
+        "field name reordering accepted",
+        "equal payload returns no-op",
+        "executable carrier collision rejected",
+        "duplicate schema rejected",
+        "noncontiguous fragment rejected"
+      ]
+    },
+    "migration_pure_memory": {
+      "checks": 3,
+      "passed": 3,
+      "details": [
+        "all patched accepted for migration",
+        "zero old outputs permits new stock semantic locator",
+        "partial patched rejected"
+      ]
+    },
+    "exception_restore_pure_memory": true,
+    "actual_existing_session_replay": [
+      {
+        "profile": "installer",
+        "stages": 1,
+        "methods": 13
+      },
+      {
+        "profile": "analytics",
+        "stages": 2,
+        "methods": 26
+      },
+      {
+        "profile": "systemhelper",
+        "stages": 1,
+        "methods": 28
+      },
+      {
+        "profile": "msa",
+        "stages": 2,
+        "methods": 22
+      }
+    ],
+    "actual_installer_tree_in_memory": [
+      "modified target constant rejected before builder",
+      "forged after evidence matching altered current code rejected by rebuilt semantic plan",
+      "unrelated executable nop preserved exactly",
+      "12 involved classes remapped to smali_classes17; full replay passed"
+    ],
+    "windows_ast": [
+      "fresh_evidence.py",
+      "patch_decoded.py",
+      "build_project.py",
+      "test_fresh_evidence.py"
+    ]
+  },
+  "dex_capacity_header_only": [
+    {
+      "profile": "guard",
+      "fields": 22695,
+      "methods": 41640,
+      "types": 8204,
+      "added_carrier_fields": 6
+    },
+    {
+      "profile": "security",
+      "fields": 38108,
+      "methods": 65381,
+      "types": 11489,
+      "added_carrier_fields": 5
+    },
+    {
+      "profile": "systemhelper",
+      "fields": 5899,
+      "methods": 10968,
+      "types": 1828,
+      "added_carrier_fields": 2
+    },
+    {
+      "profile": "analytics",
+      "fields": 2209,
+      "methods": 4920,
+      "types": 1266,
+      "added_carrier_fields": 3
+    },
+    {
+      "profile": "msa",
+      "fields": 38245,
+      "methods": 53330,
+      "types": 8668,
+      "added_carrier_fields": 2
+    },
+    {
+      "profile": "installer",
+      "fields": 32751,
+      "methods": 65281,
+      "types": 11909,
+      "added_carrier_fields": 2
+    }
+  ],
+  "capacity_scope": "Each current APK classes.dex header read only 112 bytes; no DEX body audit. Carrier adds zero methods; current field/type headroom sufficient.",
+  "accepted_fast_path": "Only identical recipe number and full recipe_sources permit registry reuse, followed by current APK/corresponding candidate byte equality. --fresh-decode bypasses optimization.",
+  "remaining_validation": [],
+  "known_fail_closed_boundary": "Security completion generated helper moved independently to a DEX different from its manager may fail file metadata comparison; no old code overwrite or false success. Arbitrary independent helper relocation is not certified.",
+  "runtime_verified": false,
+  "source_edited_by_reviewer": false,
+  "project_written_by_reviewer": false,
+  "heavy_build_performed_by_reviewer": false,
+  "digest_performed": false,
+  "image_operations": false,
+  "device_operations": false,
+  "additional_actual_fresh_decode_analysis": {
+    "run": "/root/oneplus13-hyperos4-work/.project-privacy-cloud-record/run-20261109-092604-1031-1794187564390541589",
+    "profile": "analytics",
+    "failure": "separate channel conversion: selection semantics changed",
+    "method": "La/b/a/e/f0/f;->r()La/b/a/e/f0/x;",
+    "cause": "Fresh baksmali escapes apostrophes in the SQL literal. Old and fresh transform differ only in this representation, with complete canonical methods equal.",
+    "investigation_result": "Normalizing only apostrophe literal representation in a temporary Method object makes complete fresh Analytics replay pass, 2 stages / 26 methods.",
+    "required_fix": "Compare precisely decoded smali string values against existing SQL whitelist; preserve rejection of genuine predicate/AND/OR/event-list changes.",
+    "source_mutated": false,
+    "decoded_mutated": false,
+    "build_performed": false,
+    "fix_verified": true,
+    "final_fix": "Complete decoded smali string values compared with two exact existing SQL predicates; source inspection confirms no relaxed SQL operators or event filters."
+  },
+  "final_acceptance": {
+    "status": "passed",
+    "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052",
+    "result": "E:/MIO/OnePlus13-HyperOS4-work/research/log-repairs-final-integration-20261108/privacy-coexistence-validation-result.json",
+    "four_steps": [
+      {
+        "step": 1,
+        "description": "persistent privacy invocation",
+        "exit_code": 0,
+        "seconds": 1.66
+      },
+      {
+        "step": 2,
+        "description": "current sidebar semantic check",
+        "exit_code": 0,
+        "seconds": 6.25
+      },
+      {
+        "step": 3,
+        "description": "empty registry all-six forced current APK fresh decode",
+        "exit_code": 0,
+        "seconds": 291.57
+      },
+      {
+        "step": 4,
+        "description": "persistent privacy repeat",
+        "exit_code": 0,
+        "seconds": 1.7
+      }
+    ],
+    "fresh_registry_run": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/fresh-registry/run-20261109-094101-3215-1794188461696375941",
+    "fresh_profiles": [
+      {
+        "profile": "guard",
+        "changed_entries": [],
+        "method_evidence_source": "current-apk",
+        "evidence_changed": false,
+        "current_methods_verified": true,
+        "idempotence_entries": [],
+        "idempotence_evidence_source": "current-apk",
+        "verification_status": "static-contract-passed",
+        "original_signing_block_preserved": true
+      },
+      {
+        "profile": "security",
+        "changed_entries": [],
+        "method_evidence_source": "current-apk",
+        "evidence_changed": false,
+        "current_methods_verified": true,
+        "idempotence_entries": [],
+        "idempotence_evidence_source": "current-apk",
+        "verification_status": "static-contract-passed",
+        "original_signing_block_preserved": true
+      },
+      {
+        "profile": "systemhelper",
+        "changed_entries": [],
+        "method_evidence_source": "current-apk",
+        "evidence_changed": false,
+        "current_methods_verified": true,
+        "idempotence_entries": [],
+        "idempotence_evidence_source": "current-apk",
+        "verification_status": "static-contract-passed",
+        "original_signing_block_preserved": true
+      },
+      {
+        "profile": "analytics",
+        "changed_entries": [],
+        "method_evidence_source": "current-apk",
+        "evidence_changed": false,
+        "current_methods_verified": true,
+        "idempotence_entries": [],
+        "idempotence_evidence_source": "current-apk",
+        "verification_status": "static-contract-passed",
+        "original_signing_block_preserved": true
+      },
+      {
+        "profile": "msa",
+        "changed_entries": [],
+        "method_evidence_source": "current-apk",
+        "evidence_changed": false,
+        "current_methods_verified": true,
+        "idempotence_entries": [],
+        "idempotence_evidence_source": "current-apk",
+        "verification_status": "static-contract-passed",
+        "original_signing_block_preserved": true
+      },
+      {
+        "profile": "installer",
+        "changed_entries": [],
+        "method_evidence_source": "current-apk",
+        "evidence_changed": false,
+        "current_methods_verified": true,
+        "idempotence_entries": [],
+        "idempotence_evidence_source": "current-apk",
+        "verification_status": "static-contract-passed",
+        "original_signing_block_preserved": true
+      }
+    ],
+    "sidebar": {
+      "state": "already_patched",
+      "method": ".method private W1(Ljava/util/List;)V",
+      "file": "smali_classes3/tb/l0.smali",
+      "entry": "classes3.dex",
+      "publish_required": false,
+      "device_tested": false
+    },
+    "persistent_repeat": {
+      "profiles": 6,
+      "all_statuses": "already-patched-exact-artifact-match",
+      "installed_profiles": [],
+      "current_to_corresponding_candidate_byte_equality_independently_verified": true,
+      "second_forced_fresh_decode": false
+    },
+    "full_pipeline_r9": "separate parent-owned work; not represented as completed by this privacy acceptance",
+    "runtime_verified": false
+  }
+}

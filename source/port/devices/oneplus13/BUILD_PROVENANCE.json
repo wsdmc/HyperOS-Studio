@@ -1,0 +1,18 @@
+{
+  "upstream": "https://github.com/yangFenTuoZi/OnePlus15-Port-Script",
+  "commit": "dc3e1f63484a75b98c2eed56078913ba4b6e0c87",
+  "merge_upstream": "https://github.com/Maga-King/ROMPolicyMerge",
+  "merge_commit": "d8c988dc0255032beed00ac31759faa8b8299ffd",
+  "native_worktree": "/root/oneplus13-hyperos4-work/port",
+  "export": "E:/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script",
+  "apk_workflow": "Original repo Apktool/ZIP delta/zipalign/original Signing Block; no re-signing",
+  "source_assets_manifest": "sources/source_manifest.json",
+  "required_native_ndk": "configure_host.py --ndk points to local NDK",
+  "policy_dependencies": [
+    "OpenJDK",
+    "QEMU user aarch64",
+    "libselinux",
+    "com.android.json.jar"
+  ],
+  "delivery": "tooling/assets export, existing ROM images retained separately"
+}

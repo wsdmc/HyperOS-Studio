@@ -1,0 +1,89 @@
+{
+  "schema": 2,
+  "status": "passed",
+  "success": true,
+  "runtime_build_id": "op13-rust-runtime-20261117-zstd-guest-10",
+  "platform": {
+    "sys_platform": "linux",
+    "python": "3.14.4",
+    "python_full": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "kernel_release": "7.0.0-43-generic",
+    "execution_environment": "Windows QEMU Linux appliance",
+    "filesystem": "ext4",
+    "work_mount": "/work",
+    "runtime_build_id": "op13-rust-runtime-20261117-zstd-guest-10",
+    "runtime_root_read_only": true,
+    "wsl": false
+  },
+  "elapsed_seconds": 6.700857,
+  "check_groups": 15,
+  "cache_test_groups": 15,
+  "integration_checks": 5,
+  "full_synthetic_integration_checks": 5,
+  "tests": {
+    "status": "passed",
+    "checks": [
+      "contexts_literal_regex_boundaries_backslashes_duplicates_empty",
+      "fsconfig_literal_regex_boundaries_backslashes_duplicates_empty",
+      "160_randomized_original_filter_equivalence_cases",
+      "exact_written_bytes_CRLF_comments_duplicates_mode_owner_and_idempotence",
+      "empty_plan_metadata_untouched",
+      "10_path_traversal_partition_filename_and_unknown_layout_rejections",
+      "plan_identity_duplicate_scope_count_and_carrier_rejections",
+      "present_and_dangling_cache_leaf_blocks_metadata_commit",
+      "symlink_cache_parent_rejected_after_deletions",
+      "already_deleted_known_boot_link_row_commits_without_following",
+      "hardlinked_metadata_rejected",
+      "symlink_metadata_outside_project_rejected",
+      "concurrent_metadata_change_rejected_before_any_write",
+      "retained_malformed_contexts_rejected_before_any_write",
+      "removed_malformed_contexts_matches_original_full_preflight"
+    ],
+    "check_groups": 15,
+    "elapsed_seconds": 0.58011,
+    "metadata_reference": "/root/oneplus13-hyperos4-work/port/tools/partition_metadata.py",
+    "candidate_source": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/cache_batch_metadata.py",
+    "fixtures_cleaned": true,
+    "ROM_IMG_or_APK_read": false,
+    "product_modified": false
+  },
+  "smoke": {
+    "status": "passed",
+    "checks": [
+      "original_vs_patched_create_plan_exact_equality",
+      "known_boot_vdex_leaf_link_selected_without_following",
+      "original_shell_remove_API_then_batch_exact_metadata",
+      "unselected_cache_carrier_and_other_partition_metadata_preserved",
+      "full_preflight_unknown_ISA_and_outside_cache_symlink_rejected"
+    ],
+    "fixtures_cleaned": true,
+    "source_port_read_only": "/work/tmp/cache-batch-diagnostic-z_mq1xfp/baseline-port",
+    "installed_port_tested": "/root/oneplus13-hyperos4-work/port",
+    "candidate_source": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/cache_batch_metadata.py",
+    "real_ROM_or_IMG_read": false,
+    "product_modified": false
+  },
+  "benchmark": null,
+  "benchmark_requested": false,
+  "executions": {
+    "tests": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.524755
+    },
+    "smoke": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.083596
+    }
+  },
+  "fixtures_cleaned": true,
+  "cleanup": {
+    "status": "removed",
+    "scratch_location": "/work/tmp/cache-batch-diagnostic-z_mq1xfp"
+  },
+  "source_port_read_only": "/root/oneplus13-hyperos4-work/port",
+  "runtime_root_read_only": true,
+  "ROM_IMG_or_APK_read": false,
+  "full_rom_build_rerun": false,
+  "device_boot_verified": false,
+  "hashes_calculated": false
+}

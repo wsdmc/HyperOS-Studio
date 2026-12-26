@@ -1,0 +1,291 @@
+{
+  "kind": "read-only selected split-CIL name audit; no compilation or project writes",
+  "variants": [
+    {
+      "variant": "normal",
+      "vendor_interface": "202404",
+      "inputs": [
+        "system/system/etc/selinux/plat_sepolicy.cil",
+        "system/system/etc/selinux/mapping/202404.cil",
+        "system/system/etc/selinux/mapping/202404.compat.cil",
+        "system_ext/etc/selinux/system_ext_sepolicy.cil",
+        "system_ext/etc/selinux/mapping/202404.cil",
+        "system_ext/etc/selinux/mapping/202404.compat.cil",
+        "product/etc/selinux/product_sepolicy.cil",
+        "product/etc/selinux/mapping/202404.cil",
+        "vendor/etc/selinux/plat_pub_versioned.cil",
+        "vendor/etc/selinux/vendor_sepolicy.cil"
+      ],
+      "type_and_attribute_names": 19537,
+      "classes": 108,
+      "rules_checked": {
+        "allow": 57123,
+        "dontaudit": 673,
+        "allowx": 993,
+        "auditallow": 32,
+        "dontauditx": 3,
+        "auditallowx": 4
+      },
+      "top_level_heads": {
+        "role": 4,
+        "typeattribute": 14349,
+        "roleattribute": 1,
+        "handleunknown": 1,
+        "mls": 1,
+        "policycap": 6,
+        "sid": 27,
+        "sidcontext": 27,
+        "sidorder": 1,
+        "fsuse": 21,
+        "genfscon": 2439,
+        "common": 5,
+        "typealias": 3,
+        "typealiasactual": 3,
+        "class": 108,
+        "mlsconstrain": 90,
+        "classcommon": 76,
+        "classorder": 1,
+        "roletype": 7454,
+        "typeattributeset": 16240,
+        "expandtypeattribute": 2139,
+        "type": 7300,
+        "user": 1,
+        "userrole": 2,
+        "userlevel": 1,
+        "userrange": 1,
+        "sensitivity": 1,
+        "sensitivitycategory": 1,
+        "sensitivityorder": 1,
+        "category": 1024,
+        "categoryorder": 1,
+        "neverallow": 6539,
+        "allow": 57123,
+        "dontaudit": 673,
+        "typetransition": 1321,
+        "allowx": 993,
+        "neverallowx": 410,
+        "auditallow": 32,
+        "dontauditx": 3,
+        "auditallowx": 4,
+        "typepermissive": 48
+      },
+      "scoped_forms_requiring_review": [],
+      "undefined_declaration_references": [],
+      "unhandled_rule_shapes": [],
+      "missing_symbols": {
+        "system_app_202504": [
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70006,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 hal_bluetooth_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70007,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 hal_bootctl_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70008,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 hal_contexthub_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70009,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 vendor_hal_gatekeeper_qti (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70010,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 vendor_hal_gnss_qti (binder (call)))"
+          }
+        ],
+        "shell_202504": [
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70011,
+            "role": "source",
+            "symbol": "shell_202504",
+            "rule": "(allow shell_202504 vendor_hal_perf_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70012,
+            "role": "source",
+            "symbol": "shell_202504",
+            "rule": "(allow shell_202504 zygote (unix_stream_socket (getopt)))"
+          }
+        ],
+        "vendor_init_202504": [
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70014,
+            "role": "source",
+            "symbol": "vendor_init_202504",
+            "rule": "(allow vendor_init_202504 radio_prop (property_service (set)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+            "line": 70016,
+            "role": "source",
+            "symbol": "vendor_init_202504",
+            "rule": "(allow vendor_init_202504 config_prop (property_service (set)))"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "debug",
+      "vendor_interface": "202404",
+      "inputs": [
+        "system/system/etc/selinux/plat_sepolicy.cil",
+        "system/system/etc/selinux/mapping/202404.cil",
+        "system/system/etc/selinux/mapping/202404.compat.cil",
+        "system_ext/etc/selinux/system_ext_sepolicy.cil",
+        "system_ext/etc/selinux/mapping/202404.cil",
+        "system_ext/etc/selinux/mapping/202404.compat.cil",
+        "product/etc/selinux/product_sepolicy.cil",
+        "product/etc/selinux/mapping/202404.cil",
+        "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+        "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+      ],
+      "type_and_attribute_names": 24808,
+      "classes": 108,
+      "rules_checked": {
+        "allow": 57858,
+        "dontaudit": 673,
+        "allowx": 1023,
+        "auditallow": 36,
+        "dontauditx": 3,
+        "auditallowx": 4
+      },
+      "top_level_heads": {
+        "role": 4,
+        "typeattribute": 19617,
+        "roleattribute": 1,
+        "handleunknown": 1,
+        "mls": 1,
+        "policycap": 6,
+        "sid": 27,
+        "sidcontext": 27,
+        "sidorder": 1,
+        "fsuse": 21,
+        "genfscon": 2439,
+        "common": 5,
+        "typealias": 3,
+        "typealiasactual": 3,
+        "class": 108,
+        "mlsconstrain": 90,
+        "classcommon": 76,
+        "classorder": 1,
+        "roletype": 7457,
+        "typeattributeset": 21518,
+        "expandtypeattribute": 2139,
+        "type": 7303,
+        "user": 1,
+        "userrole": 2,
+        "userlevel": 1,
+        "userrange": 1,
+        "sensitivity": 1,
+        "sensitivitycategory": 1,
+        "sensitivityorder": 1,
+        "category": 1024,
+        "categoryorder": 1,
+        "neverallow": 6539,
+        "allow": 57858,
+        "dontaudit": 673,
+        "typetransition": 1333,
+        "allowx": 1023,
+        "neverallowx": 410,
+        "auditallow": 36,
+        "dontauditx": 3,
+        "auditallowx": 4,
+        "typepermissive": 50
+      },
+      "scoped_forms_requiring_review": [],
+      "undefined_declaration_references": [],
+      "unhandled_rule_shapes": [],
+      "missing_symbols": {
+        "system_app_202504": [
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81310,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 hal_bluetooth_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81311,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 hal_bootctl_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81312,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 hal_contexthub_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81313,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 vendor_hal_gatekeeper_qti (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81314,
+            "role": "source",
+            "symbol": "system_app_202504",
+            "rule": "(allow system_app_202504 vendor_hal_gnss_qti (binder (call)))"
+          }
+        ],
+        "shell_202504": [
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81315,
+            "role": "source",
+            "symbol": "shell_202504",
+            "rule": "(allow shell_202504 vendor_hal_perf_default (binder (call)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81316,
+            "role": "source",
+            "symbol": "shell_202504",
+            "rule": "(allow shell_202504 zygote (unix_stream_socket (getopt)))"
+          }
+        ],
+        "vendor_init_202504": [
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81318,
+            "role": "source",
+            "symbol": "vendor_init_202504",
+            "rule": "(allow vendor_init_202504 radio_prop (property_service (set)))"
+          },
+          {
+            "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+            "line": 81320,
+            "role": "source",
+            "symbol": "vendor_init_202504",
+            "rule": "(allow vendor_init_202504 config_prop (property_service (set)))"
+          }
+        ]
+      }
+    }
+  ]
+}

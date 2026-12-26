@@ -1,0 +1,11 @@
+[
+  {
+    "file": "/mnt/e/MIO/OnePlus13-ColorOS16-plantHyperOS4/vendor/etc/selinux/vendor_mac_permissions.xml",
+    "seinfo": [
+      {
+        "value": "platform"
+      }
+    ],
+    "packages": []
+  }
+]

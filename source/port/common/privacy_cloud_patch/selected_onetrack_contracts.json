@@ -1,0 +1,147 @@
+{
+  "schema": 2,
+  "variants": {
+    "aicr": {
+      "package": "com.xiaomi.aicr",
+      "methods": [
+        "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+      ],
+      "contract": [
+        ".method public static method0()Z\n.locals 1\nsget-boolean v0, Lcom/xiaomi/onetrack/OneTrack;->a:Z\nreturn v0\n.end method",
+        ".method public method1(Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\nconst/4 v0, 0x0\ninvoke-virtual {p0, p1, p2, v0}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method2(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {p0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method3(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nif-eqz p3, :label_19\ninvoke-virtual {v0, p3}, Ljava/util/HashMap;->putAll(Ljava/util/Map;)V\n:label_19\nconst-string p3, \",\"\ninvoke-static {p3, p2}, Ljava/lang/String;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;\nmove-result-object p2\nconst-string p3, \"exp_id\"\ninvoke-virtual {v0, p3, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {p0, p1, v0}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method4(Ljava/lang/String;Ljava/util/Map;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {p0, p1, p2}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method5(Ljava/lang/String;)V\n.locals 0\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {p0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;)V\nreturn-void\n.end method",
+        ".method public method6(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {p0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method7(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\n.locals 0\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {p0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\nreturn-void\n.end method"
+      ]
+    },
+    "market": {
+      "package": "com.xiaomi.market",
+      "methods": [
+        "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+      ],
+      "contract": [
+        ".method public static method0()Z\n.locals 1\nsget-boolean v0, Lcom/xiaomi/onetrack/OneTrack;->a:Z\nreturn v0\n.end method",
+        ".method public method1(Ljava/lang/String;Ljava/util/Map;)V\n.locals 2\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\nconst/4 v1, 0x0\ninvoke-virtual {v0, p1, p2, v1}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method2(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {v0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method3(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nif-eqz p3, :label_19\ninvoke-interface {v0, p3}, Ljava/util/Map;->putAll(Ljava/util/Map;)V\n:label_19\nconst-string p3, \",\"\ninvoke-static {p3, p2}, Lcom/xiaomi/market/model/u;->a(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;\nmove-result-object p2\nconst-string p3, \"exp_id\"\ninvoke-interface {v0, p3, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\niget-object p2, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {p2, p1, v0}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method4(Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {v0, p1, p2}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method5(Ljava/lang/String;)V\n.locals 1\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {v0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;)V\nreturn-void\n.end method",
+        ".method public method6(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {v0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method7(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\n.locals 1\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/an;\ninvoke-virtual {v0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\nreturn-void\n.end method"
+      ]
+    },
+    "misight_cn": {
+      "package": "com.miui.misightservice",
+      "methods": [
+        "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+      ],
+      "contract": [
+        ".method public static method0()Z\n.locals 1\nsget-boolean v0, Lcom/xiaomi/onetrack/OneTrack;->b:Z\nreturn v0\n.end method",
+        ".method public method1(Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\nconst/4 v0, 0x0\ninvoke-virtual {p0, p1, p2, v0}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method2(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method3(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nif-eqz p3, :label_19\ninvoke-virtual {v0, p3}, Ljava/util/HashMap;->putAll(Ljava/util/Map;)V\n:label_19\nconst-string p3, \",\"\ninvoke-static {p3, p2}, Ljava/lang/String;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;\nmove-result-object p2\nconst-string p3, \"exp_id\"\ninvoke-virtual {v0, p3, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, v0}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method4(Ljava/lang/String;Ljava/util/Map;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, p2}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method5(Ljava/lang/String;)V\n.locals 0\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;)V\nreturn-void\n.end method",
+        ".method public method6(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V\n.locals 10\nmove-object v0, p0\niget-object v0, v0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\nconst/4 v8, 0x0\nconst/4 v9, 0x1\nmove-object v1, p1\nmove-object v2, p2\nmove-object v3, p3\nmove-object v4, p4\nmove-object v5, p5\nmove-wide/from16 v6, p6\ninvoke-virtual/range {v0 .. v9}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/util/Map;Z)V\nreturn-void\n.end method",
+        ".method public method7(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method8(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\n.locals 0\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\nreturn-void\n.end method"
+      ]
+    },
+    "misight_base": {
+      "package": "com.miui.misightservice",
+      "methods": [
+        "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+      ],
+      "contract": [
+        ".method public static method0()Z\n.locals 1\nsget-boolean v0, Lcom/xiaomi/onetrack/OneTrack;->b:Z\nreturn v0\n.end method",
+        ".method public method1(Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\nconst/4 v0, 0x0\ninvoke-virtual {p0, p1, p2, v0}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method2(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method3(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nif-eqz p3, :label_19\ninvoke-interface {v0, p3}, Ljava/util/Map;->putAll(Ljava/util/Map;)V\n:label_19\nconst-string p3, \",\"\ninvoke-static {p3, p2}, Ljava/lang/String;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;\nmove-result-object p2\nconst-string p3, \"exp_id\"\ninvoke-interface {v0, p3, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, v0}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method4(Ljava/lang/String;Ljava/util/Map;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, p2}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method5(Ljava/lang/String;)V\n.locals 0\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;)V\nreturn-void\n.end method",
+        ".method public method6(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V\n.locals 10\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\nconst/4 v8, 0x0\nconst/4 v9, 0x1\nmove-object v1, p1\nmove-object v2, p2\nmove-object v3, p3\nmove-object v4, p4\nmove-object v5, p5\nmove-wide/from16 v6, p6\ninvoke-virtual/range {v0 .. v9}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/util/Map;Z)V\nreturn-void\n.end method",
+        ".method public method7(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\n.locals 0\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method8(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\n.locals 0\niget-object p0, p0, Lcom/xiaomi/onetrack/OneTrack;->g:Lcom/xiaomi/onetrack/api/as;\ninvoke-virtual {p0, p1}, Lcom/xiaomi/onetrack/api/c;->a(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\nreturn-void\n.end method"
+      ]
+    },
+    "wmsvc": {
+      "package": "com.miui.wmsvc",
+      "methods": [
+        "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+      ],
+      "contract": [
+        ".method public static method0()Z\n.locals 1\nsget-boolean v0, Lcom/xiaomi/onetrack/OneTrack;->a:Z\nreturn v0\n.end method",
+        ".method public method1(Ljava/lang/String;Ljava/util/Map;)V\n.locals 2\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->d:Lcom/xiaomi/onetrack/api/m;\nconst/4 v1, 0x0\ninvoke-virtual {v0, p1, p2, v1}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method2(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->d:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method3(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nif-eqz p3, :label_19\ninvoke-interface {v0, p3}, Ljava/util/Map;->putAll(Ljava/util/Map;)V\n:label_19\nconst-string p3, \",\"\ninvoke-static {p3, p2}, Lprivate/C1;->method6(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;\nmove-result-object p2\nconst-string p3, \"exp_id\"\ninvoke-interface {v0, p3, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\niget-object p2, p0, Lcom/xiaomi/onetrack/OneTrack;->d:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {p2, p1, v0}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method4(Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->d:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1, p2}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method5(Ljava/lang/String;)V\n.locals 1\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->d:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;)V\nreturn-void\n.end method",
+        ".method public method6(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->d:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method7(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\n.locals 1\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->d:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1}, Lcom/xiaomi/onetrack/api/m;->a(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\nreturn-void\n.end method"
+      ]
+    },
+    "installer_device_20261107": {
+      "package": "com.miui.packageinstaller",
+      "methods": [
+        "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+        "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+      ],
+      "contract": [
+        ".method public static method0()Z\n.locals 1\nsget-boolean v0, Lcom/xiaomi/onetrack/OneTrack;->a:Z\nreturn v0\n.end method",
+        ".method public method1(Ljava/lang/String;Ljava/util/Map;)V\n.locals 2\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/m;\nconst/4 v1, 0x0\ninvoke-virtual {v0, p1, p2, v1}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method2(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V\nreturn-void\n.end method",
+        ".method public method3(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/List<\",\n\"Ljava/lang/String;\",\n\">;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nif-eqz p3, :label_19\ninvoke-interface {v0, p3}, Ljava/util/Map;->putAll(Ljava/util/Map;)V\n:label_19\nconst-string p3, \",\"\ninvoke-static {p3, p2}, Ljava/lang/String;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;\nmove-result-object p2\nconst-string p3, \"exp_id\"\ninvoke-interface {v0, p3, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\niget-object p2, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {p2, p1, v0}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method4(Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1, p2}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method5(Ljava/lang/String;)V\n.locals 1\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;)V\nreturn-void\n.end method",
+        ".method public method6(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\n.locals 1\n.annotation system Lprivate/C0;\nvalue = {\n\"(\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/String;\",\n\"Ljava/util/Map<\",\n\"Ljava/lang/String;\",\n\"Ljava/lang/Object;\",\n\">;)V\"\n}\n.end annotation\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1, p2, p3}, Lcom/xiaomi/onetrack/api/m;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method",
+        ".method public method7(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\n.locals 1\niget-object v0, p0, Lcom/xiaomi/onetrack/OneTrack;->e:Lcom/xiaomi/onetrack/api/m;\ninvoke-virtual {v0, p1}, Lcom/xiaomi/onetrack/api/m;->a(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V\nreturn-void\n.end method"
+      ]
+    }
+  }
+}

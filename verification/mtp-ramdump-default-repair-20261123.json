@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "status": "staged",
+  "predecessor_build_id": "op13-rust-runtime-20261119-zstd-guest-16",
+  "runtime_build_id": "op13-rust-runtime-20261123-zstd-guest-17",
+  "software_rootfs": "/mnt/e/OP13-runtime-cache/op13-rust-runtime-20261119-zstd-guest-16/rootfs.squashfs",
+  "source_root": "/root/op13-mtp-guest17-20261123/root",
+  "candidate": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate",
+  "target_files": [
+    "root/oneplus13-hyperos4-work/port/common/fix_mtp/patch_usb_configfs.py",
+    "root/oneplus13-hyperos4-work/port/common/fix_mtp/test_patch_usb_configfs.py",
+    "root/oneplus13-hyperos4-work/port/common/fix_mtp/README.md"
+  ],
+  "changed_existing_files": [
+    "root/oneplus13-hyperos4-work/port/common/fix_mtp/patch_usb_configfs.py",
+    "root/oneplus13-hyperos4-work/port/common/fix_mtp/test_patch_usb_configfs.py",
+    "root/oneplus13-hyperos4-work/port/common/fix_mtp/README.md",
+    "opt/op13/runtime-build-id",
+    "opt/op13/dolby_migration.py",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/fusion_bootstrap.cpp",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/hook_engine.h",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/generate_contract.py",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/build.py",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/hook_engine_test.cpp",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/README.md"
+  ],
+  "evidence": {
+    "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/test-result.json": {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/test_patch_usb_configfs.py"
+      ],
+      "cwd": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate",
+      "exit_code": 0,
+      "utc": "2026-11-23T04:08:13.886331+00:00"
+    },
+    "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/validation.json": {
+      "schema": "mtp-ramdump-selector-candidate-v1",
+      "utc": "2026-11-23T04:08:22.105468+00:00",
+      "candidate_root": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate",
+      "source_baseline": "/opt/hyperos-studio/runtime/root/root/oneplus13-hyperos4-work/port/common/fix_mtp",
+      "tests": {
+        "exit_code": 0,
+        "total": 24,
+        "passed": 23,
+        "skipped": 1,
+        "skip_reason": "optional USB_CURRENT_SYSTEM current-project input not supplied",
+        "log": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/tests.log",
+        "command": [
+          "/usr/bin/python3",
+          "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/test_patch_usb_configfs.py"
+        ]
+      },
+      "phone_input": {
+        "system": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/phone-inputs/system-init-usb-configfs.rc",
+        "vendor": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/phone-inputs/vendor-init-qcom-usb.rc",
+        "version": "OP13 direct-flash OS4.0.31.0"
+      },
+      "phone_output": {
+        "path": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/system-init-usb-configfs.rc",
+        "accepted": true,
+        "changed": true,
+        "initializer_added": 1,
+        "gates_renamed": 8,
+        "other_bytes_unchanged": true,
+        "diagnostic_commands_unchanged": true,
+        "idempotent": true,
+        "matrix_rows": 80,
+        "matrix_passed": true,
+        "report": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/phone-output-report.json",
+        "semantic_diff": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/phone-semantic-diff.json",
+        "matrix": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/phone-behavior-matrix.json",
+        "output_mode_preserved": true,
+        "output_owner_preserved": true
+      },
+      "selector": {
+        "state": "normalized",
+        "property": "sys.usb.config.ramdump",
+        "boot_property": "ro.boot.ramdump",
+        "initializer_event": "early-init",
+        "empty_or_missing": "disable",
+        "disable": "normal_binding",
+        "enable": "preserved_diagnostic_binding",
+        "unknown": "no_mtp_binding",
+        "binding_actions": 8
+      },
+      "rejections_verified": [
+        "unknown_layout",
+        "partial_migration",
+        "missing_initializer",
+        "duplicate_initializer",
+        "unknown_initializer",
+        "late_initializer",
+        "extra_selector_writer",
+        "extra_selector_reference",
+        "extra_init_closure_selector_writer",
+        "global_composition_binder",
+        "wildcard_binder"
+      ],
+      "scope": {
+        "production_writes": false,
+        "phone_access": false,
+        "apk_or_image_redecode": false,
+        "actual_phone_import_closure_verified": false,
+        "runtime_verified": false
+      },
+      "unresolved": [
+        "actual OS4.0.31.0 full init import closure and installed integration check",
+        "cold boot selector initialization, host enumeration and real file transfer"
+      ],
+      "artifact_exit_code": 0
+    }
+  },
+  "phone_source_candidate_report": {
+    "changed": true,
+    "modes": [
+      {
+        "mode": "mtp",
+        "state": "already_split",
+        "gadget": "/config/usb_gadget/g1",
+        "preserved_ramdump_actions": 2
+      },
+      {
+        "mode": "mtp,adb",
+        "state": "already_split",
+        "gadget": "/config/usb_gadget/g1",
+        "preserved_ramdump_actions": 2
+      },
+      {
+        "mode": "ptp",
+        "state": "already_split",
+        "gadget": "/config/usb_gadget/g1"
+      },
+      {
+        "mode": "ptp,adb",
+        "state": "already_split",
+        "gadget": "/config/usb_gadget/g1"
+      }
+    ],
+    "restored_actions": [],
+    "base_restoration": "not_requested",
+    "runtime_verified": false,
+    "import_order": "not_checked_content_api",
+    "ramdump_selector": {
+      "state": "normalized",
+      "property": "sys.usb.config.ramdump",
+      "boot_property": "ro.boot.ramdump",
+      "initializer_event": "early-init",
+      "empty_or_missing": "disable",
+      "disable": "normal_binding",
+      "enable": "preserved_diagnostic_binding",
+      "unknown": "no_mtp_binding",
+      "binding_actions": 8
+    },
+    "system_rc": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/phone-inputs/system-init-usb-configfs.rc",
+    "vendor_rc": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/phone-inputs/vendor-init-qcom-usb.rc",
+    "output": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/system-init-usb-configfs.rc",
+    "exact_gate_only_diff": true,
+    "structural_idempotence": true,
+    "matrix_rows": 80,
+    "matrix_passed": true,
+    "repeat_report": {
+      "changed": false,
+      "modes": [
+        {
+          "mode": "mtp",
+          "state": "already_split",
+          "gadget": "/config/usb_gadget/g1",
+          "preserved_ramdump_actions": 2
+        },
+        {
+          "mode": "mtp,adb",
+          "state": "already_split",
+          "gadget": "/config/usb_gadget/g1",
+          "preserved_ramdump_actions": 2
+        },
+        {
+          "mode": "ptp",
+          "state": "already_split",
+          "gadget": "/config/usb_gadget/g1"
+        },
+        {
+          "mode": "ptp,adb",
+          "state": "already_split",
+          "gadget": "/config/usb_gadget/g1"
+        }
+      ],
+      "restored_actions": [],
+      "base_restoration": "not_requested",
+      "runtime_verified": false,
+      "import_order": "not_checked_content_api",
+      "ramdump_selector": {
+        "state": "already_normalized",
+        "property": "sys.usb.config.ramdump",
+        "boot_property": "ro.boot.ramdump",
+        "initializer_event": "early-init",
+        "empty_or_missing": "disable",
+        "disable": "normal_binding",
+        "enable": "preserved_diagnostic_binding",
+        "unknown": "no_mtp_binding",
+        "binding_actions": 8
+      }
+    },
+    "audit_reference": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/audit-report/RC-AUDIT.md",
+    "scope": {
+      "phone_access": false,
+      "production_writes": false,
+      "image_build": false,
+      "runtime_verified": false
+    }
+  },
+  "fixture_evidence_sources": [
+    "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/test-result.json",
+    "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/candidate/validation.json"
+  ],
+  "rom_images_modified": false,
+  "installed_runtime_modified": false,
+  "rootfs_compressed": false,
+  "exe_packaged": false,
+  "phone_tested": false,
+  "other_root_entry_metadata_preserved": true,
+  "software_root_entries_before": 15490,
+  "execution_identity_allowlist_synchronized": true,
+  "execution_identity_source": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/delivery-audit/guest17-dolby-migration.py",
+  "added_source_files": [
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/near_code.h",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/near_hook_test.cpp",
+    "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/android_far_hook_test.cpp"
+  ],
+  "cwb_aslr_source_repair": {
+    "source_mapping": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/cwb-automation-merge/source-zip-sync-mapping.json",
+    "merge_verification": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/mtp-failure-20261123-113843/cwb-automation-merge/verification-result.json",
+    "production_files": 4,
+    "total_source_files": 9,
+    "current_rom_contracts_regenerated": true,
+    "host_tests_per_runtime": 7,
+    "full_rom_completed": false,
+    "hdr_tuning_included": false
+  }
+}

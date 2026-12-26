@@ -1,0 +1,8 @@
+{
+  "system_ext": {
+    "persist.sys.power_mode_support": "true"
+  },
+  "vendor": {
+    "vendor.chre.preloaded_nanoapps.path": "/apex/vendor.oplus.chre.continuity/etc/chre/qcom/sm8750,/vendor/lib/rfsa/adsp"
+  }
+}

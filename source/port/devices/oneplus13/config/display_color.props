@@ -1,0 +1,3 @@
+# Xiaomi UI color-picker capabilities; mode23 handled by the OP13 PCC bridge.
+ro.vendor.colorpick_adjust=true
+ro.vendor.all_modes.colorpick_adjust=true

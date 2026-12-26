@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "payload_zip": "../sources/dolby/payload.zip",
+  "manager_apk": "../sources/dolby/LunarisDolby.apk",
+  "manager_original_windows": "E:\\MIO\\OnePlus13-ColorOS16-plantHyperOS4\\my_preload\\system_ext\\priv-app\\LunarisDolby\\LunarisDolby.apk",
+  "manager_package": "org.lunaris.dolby",
+  "manager_version": "AlphaDroid-port-3.1.3-20260818",
+  "upstream": "https://github.com/Maga-King/DolbyBuiltinPatcher",
+  "commit": "d571f82b175c98646b55e2eee347dc6f919f6932",
+  "payload_commit": "92ac0f96c01cd5775631124b4fe11bed1df22616",
+  "payload_original_windows": "C:\\Users\\a1510\\DolbyBuiltinPatcher\\assets\\payload.zip"
+}

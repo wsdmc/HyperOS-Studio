@@ -1,0 +1,3 @@
+# Capability selection for the tested ColorOS 17 display ABI.
+DISPLAYFEATURE_CAPABILITY_PROFILE=op13-coloros17-v06
+DISPLAYFEATURE_APOLLO_PANEL_XML=display_apollo_list_AA569_P_3_A0019_dsc_cmd_mode_panel.xml

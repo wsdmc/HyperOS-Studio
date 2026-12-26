@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "artifact": "current donor DEX; no device access",
+  "originals": {
+    "aod": {
+      "apk": "product/priv-app/MIUIAod/MIUIAod.apk",
+      "version_code": 22452301
+    },
+    "systemui": {
+      "apk": "system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk",
+      "version_code": 202602260
+    }
+  },
+  "stock_probe": [
+    0,
+    0
+  ],
+  "stock_check_expected_failure": [
+    1,
+    1
+  ],
+  "apply": [
+    0,
+    0
+  ],
+  "full_apktool_no_apk_build": [
+    0,
+    0
+  ],
+  "new_dex_fresh_decode_check": [
+    0,
+    0
+  ],
+  "behavior": {
+    "exit": 0,
+    "assertions": 41,
+    "method": "full helper from rebuilt dex; isolated pixel method from rebuilt and stock dex; Enjarify 1.0.3/JVM with Android stand-ins"
+  },
+  "state_and_drift": {
+    "exit": 0,
+    "assertions": 22
+  },
+  "device_access": false,
+  "device_visual_acceptance": "unknown",
+  "apk_signature_scope": "not part of clock feature"
+}

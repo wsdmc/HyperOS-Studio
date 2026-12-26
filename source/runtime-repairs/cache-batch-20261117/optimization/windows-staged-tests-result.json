@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "checks": [
+    "contexts_literal_regex_boundaries_backslashes_duplicates_empty",
+    "fsconfig_literal_regex_boundaries_backslashes_duplicates_empty",
+    "160_randomized_original_filter_equivalence_cases",
+    "exact_written_bytes_CRLF_comments_duplicates_mode_owner_and_idempotence",
+    "empty_plan_metadata_untouched",
+    "10_path_traversal_partition_filename_and_unknown_layout_rejections",
+    "plan_identity_duplicate_scope_count_and_carrier_rejections",
+    "present_and_dangling_cache_leaf_blocks_metadata_commit",
+    "symlink_cache_parent_rejected_after_deletions",
+    "already_deleted_known_boot_link_row_commits_without_following",
+    "hardlinked_metadata_rejected",
+    "symlink_metadata_outside_project_rejected",
+    "concurrent_metadata_change_rejected_before_any_write",
+    "retained_malformed_contexts_rejected_before_any_write",
+    "removed_malformed_contexts_matches_original_full_preflight"
+  ],
+  "check_groups": 15,
+  "elapsed_seconds": 21.763411,
+  "metadata_reference": "/root/op13-windows-cache-build-20261117/view/root/oneplus13-hyperos4-work/port/tools/partition_metadata.py",
+  "candidate_source": "/root/op13-windows-cache-build-20261117/view/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/cache_batch_metadata.py",
+  "fixtures_cleaned": true,
+  "ROM_IMG_or_APK_read": false,
+  "product_modified": false
+}

@@ -1,0 +1,5 @@
+# Current-ROM wallet native delta; common/fix_vendor_avc owns policy compilation.
+require	project	system/system/etc/cos-wallet-native.json
+require	project	system/system/priv-app/FinShellWallet/FinShellWallet.apk
+require	project	system_ext/priv-app/EidService/EidService.apk
+policy_generator	vendor_policy	generate_policy.py

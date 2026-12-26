@@ -1,0 +1,33 @@
+{
+  "review": "MtpService/current_libmtp_no_OnePlus15_literal; runtime_identity_property_flow_proven",
+  "scope": "stage read only and current Xiaomi source; no carrier write/hash/full decompile/device",
+  "stage": "/root/oneplus13-hyperos4-work/project",
+  "code": {
+    "MtpService.getDeviceName": "19 DEX code units; SystemProperties.get(ro.product.marketname,null); nonnull nonempty returns property; otherwise Build.MODEL",
+    "MtpService.startServer": "231 DEX code units; Build.MANUFACTURER v9; getDeviceName result v10; version literal 1.0 v11; MtpServer constructor invoke-range v4..v11",
+    "instruction_boundaries_validated": true
+  },
+  "scanned": {
+    "MtpService.apk": 1121134,
+    "classes.dex_string_count": 6591,
+    "lib64/libmtp.so": 316864,
+    "lib/libmtp.so": 195576,
+    "lib64/libmedia_jni.so": 592144
+  },
+  "literals": [
+    "OnePlus 15",
+    "OnePlus15",
+    "ONEPLUS 15"
+  ],
+  "literal_matches": 0,
+  "APK_member_scope": "DEX string table plus ASCII/UTF16 scan of nonDEX ZIP members <=3MB",
+  "producer_issue": {
+    "path": "OP15_port.sh:10",
+    "instruction": "export DEVICE_DISPLAY_NAME='OnePlus 15'",
+    "consumer": "common/fix_device_identity/apply.sh:22",
+    "effect": "overrides odm marketname; current MTP directly reads global marketname instead, so alone this does not prove wrong MTP runtime name",
+    "root_fix": "clear inherited DEVICE_DISPLAY_NAME in oneplus13 entry"
+  },
+  "stage_prepatch_props_snapshot": "Stage still being assembled; odm/build.prop manufacturer OnePlus, global marketname/model absent in directly read files. Do not treat prepatch snapshot as final identity or device runtime",
+  "limit": "No phone/windows USB cache inspection; cannot attribute previous observed explorer name to current final image. No all-app decompile or arbitrary native control flow inference."
+}

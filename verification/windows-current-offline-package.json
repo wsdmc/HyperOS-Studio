@@ -1,0 +1,53 @@
+{
+    "completed_at":  "2026-12-11T09:37:09.0175243Z",
+    "action":  "Package",
+    "vendor_crates":  440,
+    "runtime_build_id":  "op13-rust-runtime-20261211-zstd-guest-26",
+    "offline":  true,
+    "output":  "E:\\MIO\\HyperOS-Studio-work\\win-pkg-guest26",
+    "commands":  [
+                     {
+                         "executable":  "E:\\MIO\\HyperOS-Studio-work\\studio-src\\offline-build\\rust-toolchain\\bin\\rustc.exe",
+                         "arguments":  [
+                                           "--version",
+                                           "--verbose"
+                                       ],
+                         "exit_code":  0,
+                         "waited_for_process":  false
+                     },
+                     {
+                         "executable":  "E:\\MIO\\HyperOS-Studio-work\\studio-src\\offline-build\\rust-toolchain\\bin\\cargo.exe",
+                         "arguments":  [
+                                           "--version"
+                                       ],
+                         "exit_code":  0,
+                         "waited_for_process":  false
+                     },
+                     {
+                         "executable":  "E:\\MIO\\HyperOS-Studio-work\\studio-src\\offline-build\\rust-toolchain\\bin\\cargo.exe",
+                         "arguments":  [
+                                           "build",
+                                           "--release",
+                                           "--locked",
+                                           "--offline",
+                                           "--target",
+                                           "x86_64-pc-windows-gnu"
+                                       ],
+                         "exit_code":  0,
+                         "waited_for_process":  false
+                     },
+                     {
+                         "executable":  "E:\\MIO\\HyperOS-Studio-work\\win-pkg-guest26\\cargo-target\\x86_64-pc-windows-gnu\\release\\op13-desktop.exe",
+                         "arguments":  [
+                                           "package",
+                                           "--source",
+                                           "E:\\MIO\\HyperOS-Studio-work\\studio-src\\runtime\\op13-rust-runtime-20261117-zstd-guest-10",
+                                           "--output",
+                                           "E:\\MIO\\HyperOS-Studio-work\\win-pkg-guest26\\HyperOS Studio rebuilt.exe"
+                                       ],
+                         "exit_code":  0,
+                         "waited_for_process":  true
+                     }
+                 ],
+    "byte_identical_rebuild_claimed":  false
+}

@@ -1,0 +1,923 @@
+{
+  "schema": 3,
+  "release": "0.3.0",
+  "profile": "security",
+  "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\device-source-20261107\\MIUISecurityCenter.apk",
+  "original": {
+    "package": "com.miui.securitycenter",
+    "versionName": "13.6.6-260928.0.1",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null,
+    "dex_entries": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex"
+    ],
+    "bytes": 71955073
+  },
+  "patched_manifest": {
+    "package": "com.miui.securitycenter",
+    "versionName": "13.6.6-260928.0.1",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null
+  },
+  "results": [
+    {
+      "profile": "security",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "ai_cloud_enabled",
+          "identity": "Lcom/miui/electricrisk/AiGuardUtils;->isAiGuardEnabled(Landroid/content/Context;)Z",
+          "file": "smali_classes2/com/miui/electricrisk/AiGuardUtils.smali",
+          "action": "false"
+        },
+        {
+          "rule": "ai_cloud_setter",
+          "identity": "Lcom/miui/electricrisk/AiGuardUtils;->setAiGuardEnable(Landroid/content/Context;Z)V",
+          "file": "smali_classes2/com/miui/electricrisk/AiGuardUtils.smali",
+          "action": "void"
+        },
+        {
+          "rule": "ai_cloud_restore",
+          "identity": "Lcom/miui/electricrisk/l;->a(Landroid/content/Context;Lorg/json/JSONObject;)V",
+          "file": "smali_classes2/com/miui/electricrisk/l.smali",
+          "action": "remove-cloud-invoke"
+        },
+        {
+          "rule": "ai_cache_init",
+          "identity": "Lcom/miui/securitycenter/service/CacheService;->H()V",
+          "file": "smali_classes3/com/miui/securitycenter/service/CacheService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "ai_scene_init",
+          "identity": "Lcom/miui/electricrisk/AiGuardSceneService;->E()V",
+          "file": "smali_classes2/com/miui/electricrisk/AiGuardSceneService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "ai_ui_start",
+          "identity": "Lcom/miui/electricrisk/ElectricProtectPhoneFragment;->N0()V",
+          "file": "smali_classes2/com/miui/electricrisk/ElectricProtectPhoneFragment.smali",
+          "action": "void"
+        }
+      ],
+      "files": [
+        "smali_classes2/com/miui/electricrisk/AiGuardSceneService.smali",
+        "smali_classes2/com/miui/electricrisk/AiGuardUtils.smali",
+        "smali_classes2/com/miui/electricrisk/ElectricProtectPhoneFragment.smali",
+        "smali_classes2/com/miui/electricrisk/l.smali",
+        "smali_classes3/com/miui/securitycenter/service/CacheService.smali"
+      ],
+      "changed_entries": [
+        "classes2.dex",
+        "classes3.dex"
+      ],
+      "notes": [
+        "Cloud getter is false; cloud setter does not mutate saved agreement or RECORD_AUDIO permissions. Restore loses only the AI setter invoke, keeping local protection restoration. Cache/UI cloud startup and dedicated scene monitor init are stopped. Service lifecycle, local ForFraud getter, screen protection, AppOps, emergency paths and XSOF remain unchanged."
+      ]
+    },
+    {
+      "profile": "onetrack",
+      "status": "already-patched-verified",
+      "files": [
+        "smali_classes4/com/xiaomi/onetrack/OneTrack.smali"
+      ],
+      "changed_entries": [
+        "classes4.dex"
+      ],
+      "changes": [
+        {
+          "rule": "onetrack_disable_api",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "disable-telemetry-gate"
+        },
+        {
+          "rule": "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_track(Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackEventFromH5(Ljava/lang/String;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V",
+          "file": "smali_classes4/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        }
+      ],
+      "notes": [
+        "Only isDisable and declared public void track*/adTrack are changed in these three packages. Local ad usage APIs, login/profile APIs, other SDKs and existing native/shared-service queues are not certified covered."
+      ]
+    },
+    {
+      "profile": "xsof",
+      "status": "already-patched-verified",
+      "files": [
+        "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+        "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService.smali",
+        "smali_classes4/com/xiaomi/security/xsof/frauddetection/provider/FraudDetectionProvider.smali",
+        "smali_classes4/com/xiaomi/security/xsof/frauddetection/service/MiFraudDetectionService.smali",
+        "smali_classes4/go/k.smali",
+        "smali_classes4/io/d$a.smali",
+        "smali_classes4/io/e.smali"
+      ],
+      "changed_entries": [
+        "classes4.dex"
+      ],
+      "changes": [
+        {
+          "rule": "xsof_api_risk_app",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->V4(Ljava/lang/String;Lcom/xiaomi/security/xsof/IMiSafetyDetectCallback;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+          "action": "callback-unavailable-1013"
+        },
+        {
+          "rule": "xsof_api_fraud_detection_current",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->c2(Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/security/xsof/IMiSafetyDetectCallback;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+          "action": "callback-unavailable-1013"
+        },
+        {
+          "rule": "xsof_api_simulated_touch",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->e3(Ljava/lang/String;JLcom/xiaomi/security/xsof/IMiSafetyDetectCallback;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+          "action": "callback-unavailable-1013"
+        },
+        {
+          "rule": "xsof_api_fraud_detection_duration",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->f7(Ljava/lang/String;Ljava/lang/String;[I[ILcom/xiaomi/security/xsof/IMiSafetyDetectCallback;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+          "action": "callback-unavailable-1013"
+        },
+        {
+          "rule": "xsof_api_device_trust",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->h4(Ljava/lang/String;Ljava/lang/String;ILcom/xiaomi/security/xsof/IMiSafetyDetectCallback;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+          "action": "callback-unavailable-1013"
+        },
+        {
+          "rule": "xsof_api_fraud_detection_score",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->m6(Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/security/xsof/IMiSafetyDetectCallback;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+          "action": "callback-unavailable-1013"
+        },
+        {
+          "rule": "xsof_api_fraud_detection_past",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->p6(Ljava/lang/String;Ljava/lang/String;[ILcom/xiaomi/security/xsof/IMiSafetyDetectCallback;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl.smali",
+          "action": "callback-unavailable-1013"
+        },
+        {
+          "rule": "xsof_safety_create",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService;->onCreate()V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_safety_destroy",
+          "identity": "Lcom/xiaomi/security/xsof/MiSafetyDetectService;->onDestroy()V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/MiSafetyDetectService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_fraud_create",
+          "identity": "Lcom/xiaomi/security/xsof/frauddetection/service/MiFraudDetectionService;->onCreate()V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/frauddetection/service/MiFraudDetectionService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_fraud_destroy",
+          "identity": "Lcom/xiaomi/security/xsof/frauddetection/service/MiFraudDetectionService;->onDestroy()V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/frauddetection/service/MiFraudDetectionService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_call_forward_collection",
+          "identity": "Lcom/xiaomi/security/xsof/frauddetection/service/MiFraudDetectionService;->i(Landroid/content/Context;)V",
+          "file": "smali_classes4/com/xiaomi/security/xsof/frauddetection/service/MiFraudDetectionService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_provider_insert",
+          "identity": "Lcom/xiaomi/security/xsof/frauddetection/provider/FraudDetectionProvider;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;",
+          "file": "smali_classes4/com/xiaomi/security/xsof/frauddetection/provider/FraudDetectionProvider.smali",
+          "action": "null"
+        },
+        {
+          "rule": "xsof_insert_airplane_mode",
+          "identity": "Lgo/k;->Y0(Lfo/a;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_insert_call_forwarding",
+          "identity": "Lgo/k;->c1(Lfo/d;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_insert_fraud_phone",
+          "identity": "Lgo/k;->j1(Lfo/m;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_insert_fraud_url",
+          "identity": "Lgo/k;->l1(Lfo/f;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_insert_install_app",
+          "identity": "Lgo/k;->a1(Lfo/b;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_insert_screen_share",
+          "identity": "Lgo/k;->f1(Lfo/j;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_insert_screenshot",
+          "identity": "Lgo/k;->h1(Lfo/k;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_insert_voip_record",
+          "identity": "Lgo/k;->n1(Lfo/n;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_update_screen_share",
+          "identity": "Lgo/k;->c2(Lfo/j;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_update_fraud_phone",
+          "identity": "Lgo/k;->e2(Ljava/lang/String;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_update_voip_record",
+          "identity": "Lgo/k;->g2(Lfo/n;I)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_preserve_old_records",
+          "identity": "Lgo/k;->q1(Ljava/lang/String;Ljava/lang/String;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_601",
+          "identity": "Lgo/k;->X0(Lfo/a;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_301",
+          "identity": "Lgo/k;->Z0(Lfo/b;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_501",
+          "identity": "Lgo/k;->b1(Lfo/d;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_202",
+          "identity": "Lgo/k;->b2(Lfo/j;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_401",
+          "identity": "Lgo/k;->d1(Lfo/f;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_702",
+          "identity": "Lgo/k;->d2(Ljava/lang/String;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_201",
+          "identity": "Lgo/k;->e1(Lfo/j;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_802",
+          "identity": "Lgo/k;->f2(Lfo/n;Lfo/p;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_101",
+          "identity": "Lgo/k;->g1(Lfo/k;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_701",
+          "identity": "Lgo/k;->i1(Lfo/m;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_901",
+          "identity": "Lgo/k;->k1(Lfo/b;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_stop_event_enqueue_801",
+          "identity": "Lgo/k;->m1(Lfo/n;)V",
+          "file": "smali_classes4/go/k.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_network_timestamp",
+          "identity": "Lio/e;->b(Landroid/content/Context;)V",
+          "file": "smali_classes4/io/e.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_network_register",
+          "identity": "Lio/e;->c(Landroid/content/Context;)V",
+          "file": "smali_classes4/io/e.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_network_unregister",
+          "identity": "Lio/e;->d(Landroid/content/Context;)V",
+          "file": "smali_classes4/io/e.smali",
+          "action": "void"
+        },
+        {
+          "rule": "xsof_call_forward_state",
+          "identity": "Lio/d$a;->m(Landroid/content/Context;I)V",
+          "file": "smali_classes4/io/d$a.smali",
+          "action": "void"
+        }
+      ],
+      "notes": [
+        "All seven declared Binder APIs complete via the existing safe callback with null result / 1013 (native TrustService-unavailable code), before telemetry, parsing, authorization, queuing or TrustService invocation.",
+        "Both service lifecycle pairs retain only their Android Service superclass call; onBind remains available. This profile is intended for a fresh process after APK replacement/reboot, not hot patching an already running service.",
+        "XSOF Provider insert returns null; its existing empty query/update/delete remain unchanged. Inherited bulkInsert/applyBatch dispatch through the disabled insert/update/delete.",
+        "Eight event insert sinks, three update sinks, twelve write queue APIs and old-record pruning are disabled. Existing tables, read APIs and existing data are retained.",
+        "Only XSOF-specific listener registration, network-off timestamp and call-forward status recording are stopped. Global AppOps, ordinary screenshot/sharing/calls/install, emergency assistance and NFC implementations are not edited."
+      ]
+    },
+    {
+      "profile": "security-scan-scheduling",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "cleaning-schedule",
+          "identity": "Lcom/miui/antivirus/service/VirusScanJobService;->h(Landroid/content/Context;)V",
+          "file": "smali_classes2/com/miui/antivirus/service/VirusScanJobService.smali",
+          "action": "cancel antivirus job 210601; never schedule"
+        },
+        {
+          "rule": "one-time-schedule",
+          "identity": "Lcom/miui/antivirus/service/VirusScanJobService;->i(Landroid/content/Context;Ljava/util/List;)V",
+          "file": "smali_classes2/com/miui/antivirus/service/VirusScanJobService.smali",
+          "action": "cancel antivirus job 210600; never schedule"
+        },
+        {
+          "rule": "idle-schedule",
+          "identity": "Lcom/miui/antivirus/service/VirusScanJobService;->u(Landroid/content/Context;)V",
+          "file": "smali_classes2/com/miui/antivirus/service/VirusScanJobService.smali",
+          "action": "cancel antivirus job 210620; never schedule"
+        },
+        {
+          "rule": "periodic-schedule",
+          "identity": "Lcom/miui/antivirus/service/VirusScanJobService;->v(Landroid/content/Context;)V",
+          "file": "smali_classes2/com/miui/antivirus/service/VirusScanJobService.smali",
+          "action": "cancel antivirus job 210610; never schedule"
+        },
+        {
+          "rule": "virus-update-schedule",
+          "identity": "Lcom/miui/antivirus/service/VirusAutoUpdateJobService;->d(Landroid/content/Context;)V",
+          "file": "smali_classes2/com/miui/antivirus/service/VirusAutoUpdateJobService.smali",
+          "action": "cancel antivirus job 99; never schedule"
+        },
+        {
+          "rule": "scan-job-start",
+          "identity": "Lcom/miui/antivirus/service/VirusScanJobService;->onStartJob(Landroid/app/job/JobParameters;)Z",
+          "file": "smali_classes2/com/miui/antivirus/service/VirusScanJobService.smali",
+          "action": "false"
+        },
+        {
+          "rule": "update-job-start",
+          "identity": "Lcom/miui/antivirus/service/VirusAutoUpdateJobService;->onStartJob(Landroid/app/job/JobParameters;)Z",
+          "file": "smali_classes2/com/miui/antivirus/service/VirusAutoUpdateJobService.smali",
+          "action": "false"
+        },
+        {
+          "rule": "engine-update-failed",
+          "identity": "Lu4/j$a;->run()V",
+          "file": "smali_classes2/u4/j$a.smali",
+          "action": "asynchronous failed item then failed completion; no provider binding"
+        },
+        {
+          "rule": "systemcheck-virus-cancel",
+          "identity": "Lcom/miui/securityscan/scanner/m;->q(ZLqj/e;ZLjava/util/Map;Ljava/lang/String;Lzj/j;I)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/m.smali",
+          "action": "existing start/cancel contract; no app enumeration, scan, or completion state"
+        },
+        {
+          "rule": "home-no-new-virus-result",
+          "identity": "Lcom/miui/securityscan/scanner/k$p;->f(I)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k$p.smali",
+          "action": "finish queue/continue other checks; no virus score or classification update; foreground notice"
+        },
+        {
+          "rule": "virus-main-unavailable",
+          "identity": "Lcom/miui/antivirus/activity/MainActivity;->onCreate(Landroid/os/Bundle;)V",
+          "file": "smali_classes2/com/miui/antivirus/activity/MainActivity.smali",
+          "action": "explicit no-scan UI; null saved state prevents restoring an active scan fragment; back/settings remain"
+        },
+        {
+          "rule": "virus-main-stop-reentry",
+          "identity": "Lcom/miui/antivirus/activity/MainActivity;->onNewIntent(Landroid/content/Intent;)V",
+          "file": "smali_classes2/com/miui/antivirus/activity/MainActivity.smali",
+          "action": "retain lifecycle and intent; no scan fragment or result-page creation"
+        },
+        {
+          "rule": "pay-virus-unavailable",
+          "identity": "Lu4/k;->k([Ljava/lang/String;Lu4/k$d;)V",
+          "file": "smali_classes2/u4/k.smali",
+          "action": "existing unavailable subcheck completion; other payment checks remain"
+        },
+        {
+          "rule": "pay-no-false-safe",
+          "identity": "Lcom/miui/antivirus/service/GuardService;->F()V",
+          "file": "smali_classes2/com/miui/antivirus/service/GuardService.smali",
+          "action": "suppress unscanned safe status 2/4; preserve risk status 3 and warnings"
+        },
+        {
+          "rule": "osbot-virus-disabled",
+          "identity": "Lcom/miui/securitycenter/osbot/handler/SecurityScanHandler;->scanFull(Landroid/content/Context;)Lcom/miui/securitycenter/osbot/appfunctions/AppResult;",
+          "file": "smali_classes3/com/miui/securitycenter/osbot/handler/SecurityScanHandler.smali",
+          "action": "explicit AppResult.error before collecting apps"
+        }
+      ],
+      "files": [
+        "smali_classes2/com/miui/antivirus/activity/MainActivity.smali",
+        "smali_classes2/com/miui/antivirus/service/GuardService.smali",
+        "smali_classes2/com/miui/antivirus/service/VirusAutoUpdateJobService.smali",
+        "smali_classes2/com/miui/antivirus/service/VirusScanJobService.smali",
+        "smali_classes2/u4/j$a.smali",
+        "smali_classes2/u4/k.smali",
+        "smali_classes3/com/miui/securitycenter/osbot/handler/SecurityScanHandler.smali",
+        "smali_classes3/com/miui/securityscan/scanner/k$p.smali",
+        "smali_classes3/com/miui/securityscan/scanner/m.smali"
+      ],
+      "changed_entries": [
+        "classes2.dex",
+        "classes3.dex"
+      ],
+      "notes": [
+        "Antivirus jobs 99, 210600, 210601, 210610, 210620 are canceled at scheduling entries; existing deliveries return false synchronously. Job 99's antivirus/URL/rule work is never launched.",
+        "Manual engine updates keep their asynchronous worker context and emit failed item 2 (empty engine) then finished 2, without provider bind or success timestamp.",
+        "Homepage antivirus uses existing start/cancel callback; its downstream continuation closes queues without new virus score/classification, and shows a foreground exclusion notice. Other checks remain. Dedicated virus UI states no scan was performed and restores no scan fragment. OSBot returns an error.",
+        "Payment virus subcheck ends through its existing unavailable path. No safe status 2 or 4 is emitted; genuine risk status 3 and warning dialogs, root/WiFi checks, IME and AppOps protection remain.",
+        "No resource, manifest, XSOF, signing or platform permission changes. Installer error callbacks close their flow but its original upper layer may treat missing results as no virus object; no installer UI guarantee is claimed here."
+      ]
+    },
+    {
+      "profile": "security-app-category",
+      "status": "already-patched-verified",
+      "files": [
+        "smali_classes2/y3/k.smali",
+        "smali_classes3/com/miui/permcenter/privacyblur/ThumbnailBlurUtils.smali"
+      ],
+      "changed_entries": [
+        "classes2.dex",
+        "classes3.dex"
+      ],
+      "changes": [
+        {
+          "rule": "category_v2_batch_before_enumeration",
+          "identity": "Ly3/k;->d(Landroid/content/Context;)Ljava/util/Map;",
+          "file": "smali_classes2/y3/k.smali",
+          "action": "empty-category-map-no-request"
+        },
+        {
+          "rule": "category_v2_request_and_single_fallback",
+          "identity": "Ly3/k;->e(Landroid/content/Context;Ljava/util/List;I)Ljava/util/Map;",
+          "file": "smali_classes2/y3/k.smali",
+          "action": "empty-category-map-no-request"
+        },
+        {
+          "rule": "category_preserve_db_on_invalidation",
+          "identity": "Ly3/k;->m(Landroid/content/Context;)V",
+          "file": "smali_classes2/y3/k.smali",
+          "action": "reload-local-snapshot-before-single-guarded-config-refresh"
+        },
+        {
+          "rule": "thumbnail_local_cached_protection_without_upload",
+          "identity": "Lcom/miui/permcenter/privacyblur/ThumbnailBlurUtils;->a(ZLandroid/content/Context;)V",
+          "file": "smali_classes3/com/miui/permcenter/privacyblur/ThumbnailBlurUtils.smali",
+          "action": "apply-original-known-cache-categories-and-user-opt-outs-without-inventory"
+        }
+      ],
+      "notes": [
+        "V2 batch returns an empty Map before enumerating installed apps; the dedicated request also returns an empty Map for its single-package fallback.",
+        "Original async refresh keeps the previous snapshot on empty results and releases its AtomicBoolean; single-package lookup returns existing unknown=-1 before writing a new classification.",
+        "Downloaded PeepProtectionV2 configuration import, assets/DB classification, original nonempty-result import and automatic reclassification remain. Invalidation publishes an assets-plus-DB snapshot before one guarded refresh instead of deleting the DB.",
+        "Thumbnail refresh applies only its original cached JSON categories 1/6, honoring the original user opt-out list and alias mapping. No inventory, POST, upload-success time, fake category or blanket enable is introduced.",
+        "Completely unknown apps remain unknown/other without cloud lookup; manual choices and existing rendering remain. Existing nonempty downloaded config imports retain their original replacement semantics, so this does not freeze all historical classifications.",
+        "Four methods are changed; shared HTTP and /user/ra helpers are not redundantly patched. This is static fresh-process behavior, not a device/UI proof."
+      ]
+    },
+    {
+      "profile": "security-risk-app",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "risk-no-inventory",
+          "identity": "Lcom/miui/permcenter/detection/task/RiskAppTask;->c()Ljava/util/List;",
+          "file": "smali_classes3/com/miui/permcenter/detection/task/RiskAppTask.smali",
+          "action": "unavailable result before app inventory, payload, and POST"
+        },
+        {
+          "rule": "risk-unavailable-callback",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity$m;->b(Ljava/util/List;)V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity$m.smali",
+          "action": "complete risk row explicitly unavailable; no safe result or fake risk card"
+        },
+        {
+          "rule": "risk-reset-every-run",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity;->B1()V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity.smali",
+          "action": "reset three progress rows, old result icons/text and local failure state before tasks"
+        },
+        {
+          "rule": "risk-wait-all-local-rows",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity;->k1()V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity.smali",
+          "action": "wait rows zero, one, two; preserve true completion flag and all local result assembly"
+        },
+        {
+          "rule": "risk-local-failure-completes",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity$g;->a(Ljava/util/HashMap;)V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity$g.smali",
+          "action": "null permission source is explicit failure; finish this dependent row without fabricating zero"
+        },
+        {
+          "rule": "risk-final-unavailable-summary",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity;->F1()V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity.smali",
+          "action": "persistent unperformed cloud scope, cancellation/failure and true local findings; incomplete icon"
+        },
+        {
+          "rule": "risk-rerender-keeps-unavailable",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity;->r1(I)V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity.smali",
+          "action": "retain unavailable scope after local findings are handled"
+        },
+        {
+          "rule": "risk-stop-all-tasks",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity;->C1(Z)V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity.smali",
+          "action": "cancel pending local input-method task on stop/destroy; prevent stale rerun callbacks"
+        },
+        {
+          "rule": "risk-destroy-all-tasks",
+          "identity": "Lcom/miui/permcenter/detection/PrivacyRiskDetectionActivity;->onDestroy()V",
+          "file": "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity.smali",
+          "action": "cancel pending local input-method task on stop/destroy; prevent stale rerun callbacks"
+        }
+      ],
+      "files": [
+        "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity$g.smali",
+        "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity$m.smali",
+        "smali_classes3/com/miui/permcenter/detection/PrivacyRiskDetectionActivity.smali",
+        "smali_classes3/com/miui/permcenter/detection/task/RiskAppTask.smali"
+      ],
+      "changed_entries": [
+        "classes3.dex"
+      ],
+      "notes": [
+        "RiskAppTask completes with unavailable null only together with its explicit unavailable callback; no app inventory, JSON payload or /user/ra POST is executed.",
+        "No risk card or clean result is fabricated. Other permission/blur/input-method checks and real local findings remain; every run waits all three terminal rows.",
+        "The existing null permission-map failure now terminates that dependent row as incomplete; its downstream permission subtask cannot produce a fabricated zero result.",
+        "Every result render and local finding removal retains cloud-not-performed scope and the existing incomplete icon. Pending chained tasks are cancelled on stop/destroy.",
+        "Only these new method bodies are changed. The shared /user/cat and HTTP helpers, local AppOps implementation, ordinary app actions and existing databases remain untouched.",
+        "Host semantic/replay checks and any assembly verification are separate from Android runtime/UI validation; no device or network observation is claimed."
+      ]
+    },
+    {
+      "profile": "security-risky-engine",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "engine-stop-cloud-scheduler",
+          "identity": "Lki/b;->b(Landroid/content/Context;Ljava/lang/String;)V",
+          "file": "smali_classes3/ki/b.smali",
+          "action": "void"
+        },
+        {
+          "rule": "engine-stop-foreground-listener",
+          "identity": "Lki/a;->b()V",
+          "file": "smali_classes3/ki/a.smali",
+          "action": "void"
+        }
+      ],
+      "files": [
+        "smali_classes3/ki/a.smali",
+        "smali_classes3/ki/b.smali"
+      ],
+      "changed_entries": [
+        "classes3.dex"
+      ],
+      "notes": [
+        "Stops SecurityCenter's own /risk/scan and /risk/issueGrade before task creation, installed-package metadata collection, cloud transport, and result database/framework writes.",
+        "Dedicated foreground listener registration is stopped; shared foreground monitor, ordinary package receiver work, permissions/AppOps, and existing risk database/framework block lists are retained.",
+        "Both cloud workers originally have empty post-result hooks; the scheduler is void with no caller completion object. No empty/clean/success result is fabricated and no result waiter is left pending.",
+        "The complete decoded direct-call and task-construction graph is checked, including repeat application. Runtime reflection/native invocation and already-running old processes are not certified by this host-only profile."
+      ]
+    },
+    {
+      "profile": "security-payment-sign",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "payment-sign-no-collection-or-dispatch",
+          "identity": "Lu4/k;->j(Ljava/lang/Object;Lu4/k$d;)V",
+          "file": "smali_classes2/u4/k.smali",
+          "action": "skip SIGN inventory and task; finish its CN slot without assessing safety"
+        }
+      ],
+      "files": [
+        "smali_classes2/u4/k.smali"
+      ],
+      "changed_entries": [
+        "classes2.dex"
+      ],
+      "notes": [
+        "One payment orchestrator method changes: no application/signature enumeration, path-array construction or SIGN AsyncTask launch. The private collector and HTTP worker have no remaining reviewed entry caller; shared networking is preserved.",
+        "The second apkinfos reader belongs to the dedicated antivirus screen, already cut by the verified no-assessment onCreate with null saved state. It is preserved and witnessed; any additional endpoint reader fails review.",
+        "CN WIFI, root and the previously disabled virus subcheck remain. SIGN contributes exactly one completion-only count after a static no-assessment notice; it emits no risk, item or safe result. The original three-count handler and bounded 25-second fallback remain.",
+        "Requires and verifies the existing scan-scheduling virus no-work callback and payment positive-risk-only UI. No-risk completion emits no safe status 2/4; existing real root/risk warnings and platform AppOps/IME protection remain. This patch does not display a new failure banner.",
+        "No existing data, manifest, resources, signing materials or device state are changed. Static/host checks cannot prove Android rendering, concurrent callbacks or device network behavior."
+      ]
+    },
+    {
+      "profile": "security-local-completion",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "main-handler-optimize-request",
+          "identity": "Lcom/miui/securityscan/scanner/k;->w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "serialize-optimize-start"
+        },
+        {
+          "rule": "main-handler-predict-request",
+          "identity": "Lcom/miui/securityscan/scanner/k;->v(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "serialize-predict-start"
+        },
+        {
+          "rule": "main-handler-cancel-request",
+          "identity": "Lcom/miui/securityscan/scanner/k;->m()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "cancel-prior-pending-starts-once"
+        },
+        {
+          "rule": "owned-predict-config-launch",
+          "identity": "Lcom/miui/securityscan/scanner/k;->x(ZLcom/miui/securityscan/scanner/k$n;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "round-bound-config-launch"
+        },
+        {
+          "rule": "local-null-and-runtime-failure-terminal",
+          "identity": "Lcom/miui/securityscan/scanner/m$a;->run()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/m$a.smali",
+          "action": "explicit-local-unavailable-completion"
+        },
+        {
+          "rule": "cached-check-exclusion-notice",
+          "identity": "Lcom/miui/securityscan/MainFragment$e0;->c()V",
+          "file": "smali_classes3/com/miui/securityscan/MainFragment$e0.smali",
+          "action": "retain-cancel-and-disclose-exclusion"
+        },
+        {
+          "rule": "home-local-status-no-whole-device-safe",
+          "identity": "Lfk/t;->c(Landroid/content/Context;)Ljava/lang/String;",
+          "file": "smali_classes3/fk/t.smali",
+          "action": "preserve-real-risk-text-and-disclose-scan-scope"
+        },
+        {
+          "rule": "round-poller-cancel-and-new-queue",
+          "identity": "Lcom/miui/securityscan/scanner/k;->privacyLocalBegin()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "owned-optimize-start",
+          "identity": "Lcom/miui/securityscan/scanner/k;->privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "owned-predict-start",
+          "identity": "Lcom/miui/securityscan/scanner/k;->privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "owned-cancel-now",
+          "identity": "Lcom/miui/securityscan/scanner/k;->privacyLocalCancelNow()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "owned-local-worker-launch",
+          "identity": "Lcom/miui/securityscan/scanner/k;->privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/k.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionDispatch.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionDispatch.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->run()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionDispatch.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionDispatch.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->a(IILjava/lang/Object;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->b(Ljava/util/List;I)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->c()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->d()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->run()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->current()Z",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->failed()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->deliver(ILjava/util/List;IILjava/lang/Object;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;-><init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionProgress.smali",
+          "action": "generated-local-completion"
+        },
+        {
+          "rule": "generated-completion-helper",
+          "identity": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;->run()V",
+          "file": "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionProgress.smali",
+          "action": "generated-local-completion"
+        }
+      ],
+      "files": [
+        "smali_classes3/com/miui/securityscan/MainFragment$e0.smali",
+        "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionDispatch.smali",
+        "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionProgress.smali",
+        "smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali",
+        "smali_classes3/com/miui/securityscan/scanner/k.smali",
+        "smali_classes3/com/miui/securityscan/scanner/m$a.smali",
+        "smali_classes3/fk/t.smali"
+      ],
+      "changed_entries": [
+        "classes3.dex"
+      ],
+      "notes": [
+        "Real system configuration publication and CONFIG FINISH precede inline optimization continuation. No virus result or safe assessment is manufactured; original manual/memory/cache work remains.",
+        "w/v/m retain synchronous behavior on the manager Handler; background void requests post to that Handler. Only m request removes already-queued tagged starts, once. Its Stop runnable invokes same-owner cancelNow without removing later requests.",
+        "Each start creates a fresh queue container and per-invocation terminal callback. Old results, progress and errors are discarded before publication. Main Handler serialization avoids holding manager locks across UI interruption callbacks.",
+        "Original worker null lists and RuntimeException, including executor dispatch failure after callback construction, report interruption. Errors do not start optimization. OSBot retains its original bounded 25-second fallback; old queue consumers still have their original 10-second fallback. Handler enqueue refusal is logged without reporting success. No universal immediate completion or cancellation of background work is claimed.",
+        "Cached cancellation preserves J1 and adds no-scan disclosure. Previously blanket-safe score text becomes local-check scope; existing positive-risk and lower-score strings remain with the exclusion notice. Existing data and scores are not erased.",
+        "All new helper methods and same-class bridges are recorded as changes; full generated/modified class text is replay-checked. Host DEX checks are not ART or runtime verification."
+      ]
+    }
+  ],
+  "changed_entries": [
+    "classes2.dex",
+    "classes3.dex",
+    "classes4.dex"
+  ],
+  "version_mode": "max",
+  "new_signature": false,
+  "semantic_locator": "full decoded multidex strings+prototype+calls+branch assertions; reject ambiguous/missing",
+  "runtime_verified": false
+}

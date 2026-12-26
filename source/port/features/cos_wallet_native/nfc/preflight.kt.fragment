@@ -1,0 +1,21 @@
+    /** Check the complete Java routing/RF contract before any controller write. */
+    private fun preflight(service: Any, loader: ClassLoader) {
+        val intType=Int::class.javaPrimitiveType!!
+        val boolType=Boolean::class.javaPrimitiveType!!
+        val host=Reflect.getObjectField(service,"mDeviceHost")
+        Reflect.requireMethod(service,"sendMessage",intType,Any::class.java)
+        Reflect.requireMethod(service,"setTechnologyABFRoute",intType,intType)
+        Reflect.requireMethod(service,"commitRouting",boolType)
+        Reflect.requireMethod(service,"applyRouting",boolType)
+        Reflect.requireMethod(service,"sendRFConfig",ByteArray::class.java,ByteArray::class.java)
+        Reflect.requireMethod(host,"setIsoDepProtocolRoute",intType)
+        Reflect.requireMethod(host,"setTechnologyABFRoute",intType,intType)
+        Reflect.requireMethod(host,"commitRouting")
+        Reflect.requireMethod(host,"disableDiscovery")
+        Reflect.requireMethod(host,"sendRawVendorCmd",intType,intType,intType,ByteArray::class.java)
+        val manager=Reflect.getObjectField(service,"mCardEmulationManager")
+        val aidCache=Reflect.getObjectField(manager,"mAidCache")
+        Reflect.requireMethod(aidCache,"updateRoutingLocked",boolType,boolType)
+        val rf=Reflect.callStaticMethod(Reflect.findClass("com.android.nfc.rftools.RFConfigUtils",loader),"getInstance")!!
+        Reflect.requireMethod(rf,"getRegisterInfo",ByteArray::class.java)
+    }

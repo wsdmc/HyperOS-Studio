@@ -1,0 +1,29 @@
+{
+  "review": "offline_pass_runtime_pending",
+  "source": "/mnt/e/MIO/OnePlus13-ColorOS17/odm/bin/hw/vendor.oplus.hardware.charger-V12-service",
+  "candidate": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/merge-review-20261108/diagnostics/repairs-20261108/thermal-power/charger/artifacts-ubuntu-review-fixed/vendor.oplus.hardware.charger-V12-service",
+  "compiler": "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang",
+  "fresh_ndk_payload_compilation": true,
+  "carrier_output_written": false,
+  "owner_suite_rerun": false,
+  "device_used": false,
+  "checks": {
+    "candidate_restores_exact_current_original_input": true,
+    "embedded_record_matches_sidecar": true,
+    "candidate_input_regular_distinct_inodes": true,
+    "input_size_matches_candidate_record": true,
+    "changed_original_bytes_confined_to_declared_hooks_loads_payload": true,
+    "current_source_semantic_locator_matches_record": true,
+    "current_source_ndk_regeneration_matches_entire_new_candidate": true,
+    "reopened_candidate_reports_already_applied": true,
+    "owner_two_apply_rounds_final_bytes_equal_new_candidate": true,
+    "state_eight_byte_aligned_inside_final_rw_zero_fill": true
+  },
+  "input_bytes": 886768,
+  "candidate_bytes": 901139,
+  "payload_bytes": 584,
+  "supported_loader_layout": "static preflight of disjoint 4K/16K LOAD page mappings and zero-fill; actual Android loader execution not observed",
+  "qemu_boundary": "owner static GNU/Linux AArch64 harness exercises hooks with replacement C and continuation functions; not the Android bionic HAL or full candidate PT_LOAD layout",
+  "public_apply_boundary": "owner isolated project ran module apply twice; init_port_env/NDK/file replacement wrappers are stubs, not production integration",
+  "device_status": "pending; no device outcome inferred from host/QEMU/build"
+}

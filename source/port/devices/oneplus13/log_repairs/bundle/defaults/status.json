@@ -1,0 +1,175 @@
+{
+  "task": "defaults",
+  "state": "offline_validated",
+  "entry": "module/apply.sh",
+  "module_ready_for_isolated_runner": true,
+  "full_project_apply_ready": true,
+  "default_actions": [
+    "remove com.miui.daemon by actual manifest",
+    "remove qseelogd collector and dedicated configuration",
+    "merge selected exact log properties as S",
+    "install logging-only OS3-derived boot-completed RC with explicit system metadata"
+  ],
+  "root_cause_confidence": {
+    "qseelogd": "high based on coordinator runtime evidence",
+    "daemon_current_absence": "Installed package absent; prior parsed inventory has no match; two empty files now explicitly out of scope, no package identity inferred"
+  },
+  "validation": {
+    "debian_edge_tests": "17/17 exit0 including source versus final runtime-label isolation",
+    "metadata_profiles": [
+      "config exit0/0",
+      "DNA_config exit0/0"
+    ],
+    "current_candidate": "exit0/0 and byte-idempotent",
+    "source_checks": "AST bash-n ShellCheck whitespace passed",
+    "rc_parameter_review": "third argument semantic replacement; comments and unrelated arguments preserved; actual profile integration exit0/0",
+    "runtime_context_mapping": "Only actual final-partition removals clean final runtime labels; source deletions cannot erase surviving final files; both metadata profiles tested twice",
+    "empty_apk_scope_tests": "3/3 targeted Debian tests exit0; no full rescan or original package build"
+  },
+  "manifest_inventory": {
+    "original": {
+      "parsed": 396,
+      "invalid": 2,
+      "target_matches": 0
+    },
+    "current": {
+      "parsed": 413,
+      "invalid": 2,
+      "target_matches": 0
+    },
+    "note": "Historical pre-exception audit kept unchanged; not rerun"
+  },
+  "blockers": [],
+  "device_tested": false,
+  "image_built": false,
+  "production_modified": false,
+  "handoff": "HANDOFF.md",
+  "full_project_apply_verified_after_exception": false,
+  "full_project_apply_ready_scope": "Current source is ready for coordinator integration; validation only in temporary fixtures, no production apply performed by this agent.",
+  "user_approved_empty_apk_exception": {
+    "required_size": 0,
+    "action": "record out_of_scope and preserve",
+    "nonempty": "parse current manifest normally",
+    "paths": [
+      "system/system/priv-app/SystemHelper/SystemHelper.apk",
+      "mi_ext/system/priv-app/SystemHelper/SystemHelper.apk",
+      "product/app/messaging/messaging.apk",
+      "mi_ext/product/app/messaging/messaging.apk"
+    ]
+  },
+  "historical_candidate": "/root/op13-log-repairs-20261108/defaults/candidate",
+  "historical_candidate_available": false,
+  "candidate": null,
+  "ubuntu_resume": {
+    "distribution": "Ubuntu-26.04",
+    "module_syntax": "AST and bash-n exit0",
+    "source_text_tests": "8/8 exit0",
+    "portable_source_entry": "new minimal fixture exit0/0; existing aapt2; empty scope records and byte-idempotence",
+    "export_aapt2_version": "Android Asset Packaging Tool (aapt) 2.20-eng.202611",
+    "public_port": "restored by coordinator at /root/oneplus13-hyperos4-work/port",
+    "missing_public_dependencies": [],
+    "default_toolchain_branch_verified": true,
+    "current_rom_consumed": false,
+    "full_rescan": false,
+    "apk_built": false,
+    "evidence": [
+      "evidence/ubuntu-dependencies.json",
+      "evidence/ubuntu-export-dependencies.json",
+      "evidence/ubuntu-entry-smoke.json",
+      "evidence/ubuntu-default-entry-smoke.json"
+    ],
+    "unfinished_subagents": 0,
+    "default_toolchain_smoke": "new minimal fixture, no DEFAULTS_AAPT2 override, actual module first/second exit0/0",
+    "tool_ready_evidence": "../coordinator/session-control/ubuntu-tools-ready.json"
+  },
+  "previous_state_before_silent_rc": "offline_validated_ubuntu_default_entry_verified",
+  "silent_rc": {
+    "date": "2026-11-09",
+    "property_count": 533,
+    "target": "system/system/etc/init/bt_trash_log_disable.rc",
+    "triggers": 7,
+    "all_tags_trigger": "property:sys.boot_completed=1",
+    "other_triggers": "Bluetooth lookup properties and original OS3 snoop disabling only",
+    "metadata": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644",
+      "context": "u:object_r:system_file:s0"
+    },
+    "legacy_W_E_F_replaced": 74,
+    "unrelated_function_props_modified": false,
+    "phone_modified": false,
+    "production_modified": false,
+    "validation": [
+      {
+        "argv": [
+          "wsl.exe",
+          "--system",
+          "-u",
+          "root",
+          "--exec",
+          "nsenter",
+          "-t",
+          "2",
+          "-m",
+          "-u",
+          "-i",
+          "-n",
+          "-p",
+          "--",
+          "/bin/bash",
+          "-n",
+          "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/devices/oneplus13/log_repairs/bundle/defaults/module/apply.sh"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "wsl.exe",
+          "--system",
+          "-u",
+          "root",
+          "--exec",
+          "nsenter",
+          "-t",
+          "2",
+          "-m",
+          "-u",
+          "-i",
+          "-n",
+          "-p",
+          "--",
+          "/usr/bin/shellcheck",
+          "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/devices/oneplus13/log_repairs/bundle/defaults/module/apply.sh"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "Python AST",
+        "exit_code": 0
+      },
+      {
+        "name": "changed source whitespace",
+        "exit_code": 0
+      },
+      {
+        "name": "git status",
+        "exit_code": 128,
+        "detail": "No .git in exported workspace; git diff --check unavailable, not claimed."
+      },
+      {
+        "name": "test_log_tags.py in existing Ubuntu nsenter, /mnt/e sources",
+        "exit_code": 0,
+        "tests": 11,
+        "skipped": 0,
+        "duration_seconds": 5.913,
+        "description": "Both metadata profiles; full defaults entry twice; literal prop/RC conflict normalization, unrelated audio prop retained, generated RC metadata merge and strict logging-only validation."
+      }
+    ],
+    "runtime_effect_verified": false
+  }
+}

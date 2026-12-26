@@ -1,0 +1,4 @@
+# 已合并原包独立域的账号/支付/密码服务；禁止回落到 allocator 域。
+/vendor/bin/fidoca	u:object_r:hal_mfidoca_default_exec:s0
+/vendor/bin/mlipayd	u:object_r:hal_mlipay_default_exec:s0
+/vendor/bin/vendor\.xiaomi\.hardware\.mikeybag-service	u:object_r:hal_mikeybag_default_exec:s0

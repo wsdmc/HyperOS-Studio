@@ -1,0 +1,231 @@
+{
+  "schema": 3,
+  "release": "0.3.0",
+  "profile": "analytics",
+  "source": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/hyperos-antifraud-audit-20261106/implementation/build-final/analytics/session/original.archive",
+  "original": {
+    "package": "com.miui.analytics",
+    "versionName": "@7f010000",
+    "versionCode": 2026082100,
+    "versionCodeMajor": null,
+    "dex_entries": [
+      "classes.dex"
+    ],
+    "bytes": 1074479
+  },
+  "patched_manifest": {
+    "package": "com.miui.analytics",
+    "versionName": "@7f010000",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null
+  },
+  "results": [
+    {
+      "profile": "analytics",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "inventory_event",
+          "identity": "La/b/a/e/h0/m;->d()Lorg/json/JSONObject;",
+          "file": "smali/a/b/a/e/h0/m.smali",
+          "action": "null"
+        },
+        {
+          "rule": "inventory_ctor_event",
+          "identity": "La/b/a/e/h0/m;-><init>()V",
+          "file": "smali/a/b/a/e/h0/m.smali",
+          "action": "constructor"
+        },
+        {
+          "rule": "inventory_message",
+          "identity": "La/b/a/f/f/f;->d()Lorg/json/JSONObject;",
+          "file": "smali/a/b/a/f/f/f.smali",
+          "action": "null"
+        },
+        {
+          "rule": "inventory_ctor_message",
+          "identity": "La/b/a/f/f/f;-><init>()V",
+          "file": "smali/a/b/a/f/f/f.smali",
+          "action": "constructor"
+        },
+        {
+          "rule": "usage_event",
+          "identity": "La/b/a/e/h0/y;->g(JJZ)Lorg/json/JSONObject;",
+          "file": "smali/a/b/a/e/h0/y.smali",
+          "action": "null"
+        },
+        {
+          "rule": "usage_ctor_event",
+          "identity": "La/b/a/e/h0/y;-><init>(JJZ)V",
+          "file": "smali/a/b/a/e/h0/y.smali",
+          "action": "constructor"
+        },
+        {
+          "rule": "usage_message",
+          "identity": "La/b/a/f/f/m;->f(JJ)Lorg/json/JSONObject;",
+          "file": "smali/a/b/a/f/f/m.smali",
+          "action": "null"
+        },
+        {
+          "rule": "usage_ctor_message",
+          "identity": "La/b/a/f/f/m;-><init>(JJ)V",
+          "file": "smali/a/b/a/f/f/m.smali",
+          "action": "constructor"
+        },
+        {
+          "rule": "publish_inventory",
+          "identity": "La/b/a/f/b;->n()V",
+          "file": "smali/a/b/a/f/b.smali",
+          "action": "void"
+        },
+        {
+          "rule": "publish_usage",
+          "identity": "La/b/a/f/b;->r(JJ)V",
+          "file": "smali/a/b/a/f/b.smali",
+          "action": "void"
+        },
+        {
+          "rule": "publish_appstat",
+          "identity": "La/b/a/f/b;->k(Landroid/content/Intent;)V",
+          "file": "smali/a/b/a/f/b.smali",
+          "action": "void"
+        },
+        {
+          "rule": "event_runner_inventory",
+          "identity": "La/b/a/e/g$d;->run()V",
+          "file": "smali/a/b/a/e/g$d.smali",
+          "action": "void"
+        },
+        {
+          "rule": "event_enqueue_inventory",
+          "identity": "La/b/a/e/g;->f(Z)V",
+          "file": "smali/a/b/a/e/g.smali",
+          "action": "void"
+        },
+        {
+          "rule": "event_runner_usage",
+          "identity": "La/b/a/e/g$b;->run()V",
+          "file": "smali/a/b/a/e/g$b.smali",
+          "action": "void"
+        },
+        {
+          "rule": "event_enqueue_usage",
+          "identity": "La/b/a/e/g;->h(Z)V",
+          "file": "smali/a/b/a/e/g.smali",
+          "action": "void"
+        },
+        {
+          "rule": "event_runner_appstat",
+          "identity": "La/b/a/e/g$c;->run()V",
+          "file": "smali/a/b/a/e/g$c.smali",
+          "action": "void"
+        },
+        {
+          "rule": "event_enqueue_appstat",
+          "identity": "La/b/a/e/g;->b(Landroid/content/Intent;)V",
+          "file": "smali/a/b/a/e/g.smali",
+          "action": "void"
+        },
+        {
+          "rule": "package_watch",
+          "identity": "Lcom/miui/analytics/AnalyticsApp;->registerApkReceiver()V",
+          "file": "smali/com/miui/analytics/AnalyticsApp.smali",
+          "action": "void"
+        },
+        {
+          "rule": "appstat_ctor_event",
+          "identity": "La/b/a/e/h0/d;-><init>(Landroid/content/Intent;)V",
+          "file": "smali/a/b/a/e/h0/d.smali",
+          "action": "constructor"
+        },
+        {
+          "rule": "appstat_collect_event",
+          "identity": "La/b/a/e/h0/d;->i(Landroid/content/Intent;)Lorg/json/JSONObject;",
+          "file": "smali/a/b/a/e/h0/d.smali",
+          "action": "null"
+        },
+        {
+          "rule": "appstat_ctor_message",
+          "identity": "La/b/a/f/f/a;-><init>(Landroid/content/Intent;)V",
+          "file": "smali/a/b/a/f/f/a.smali",
+          "action": "constructor"
+        },
+        {
+          "rule": "appstat_collect_message",
+          "identity": "La/b/a/f/f/a;->i(Landroid/content/Intent;)Lorg/json/JSONObject;",
+          "file": "smali/a/b/a/f/f/a.smali",
+          "action": "null"
+        },
+        {
+          "rule": "event_queue",
+          "identity": "La/b/a/e/f0/f;->r()La/b/a/e/f0/x;",
+          "file": "smali/a/b/a/e/f0/f.smali",
+          "action": "filter-three-event-names-in-upload-query"
+        },
+        {
+          "rule": "message_queue",
+          "identity": "La/b/a/f/d/a;->o(I)La/b/a/f/e/a;",
+          "file": "smali/a/b/a/f/d/a.smali",
+          "action": "filter-three-event-names-in-upload-query"
+        },
+        {
+          "rule": "message_compat_queue",
+          "identity": "La/b/a/f/d/a;->p()La/b/a/e/f0/x;",
+          "file": "smali/a/b/a/f/d/a.smali",
+          "action": "filter-three-event-names-in-upload-query"
+        }
+      ],
+      "files": [
+        "smali/a/b/a/e/f0/f.smali",
+        "smali/a/b/a/e/g$b.smali",
+        "smali/a/b/a/e/g$c.smali",
+        "smali/a/b/a/e/g$d.smali",
+        "smali/a/b/a/e/g.smali",
+        "smali/a/b/a/e/h0/d.smali",
+        "smali/a/b/a/e/h0/m.smali",
+        "smali/a/b/a/e/h0/y.smali",
+        "smali/a/b/a/f/b.smali",
+        "smali/a/b/a/f/d/a.smali",
+        "smali/a/b/a/f/f/a.smali",
+        "smali/a/b/a/f/f/f.smali",
+        "smali/a/b/a/f/f/m.smali",
+        "smali/com/miui/analytics/AnalyticsApp.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "notes": [
+        "Only installed-app, usage and appstat event creation/collection/enqueue/publish is disabled. Three upload batch SELECTs exclude exactly those event_name values, retaining NULL and other event names. Existing rows are retained. Generic SDK and other event kinds remain."
+      ]
+    },
+    {
+      "profile": "analytics-direct-queue",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "direct-event-upload-queue",
+          "identity": "La/b/a/e/f0/z;->l(I)La/b/a/e/f0/z$b;",
+          "file": "smali/a/b/a/e/f0/z.smali",
+          "action": "filter-three-event-names-in-direct-upload-query"
+        }
+      ],
+      "files": [
+        "smali/a/b/a/e/f0/z.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "notes": [
+        "Only the direct OneTrack events SELECT excludes onetrack_installed_app, onetrack_usage and onetrack_app_stat. Existing rows, NULL and other event names are retained. Existing empty-batch, upload, callback and retry code is unchanged. Reviewed on local Analytics 6.31; no 6.33 runtime claim."
+      ]
+    }
+  ],
+  "changed_entries": [
+    "classes.dex",
+    "AndroidManifest.xml"
+  ],
+  "version_mode": "max",
+  "new_signature": false,
+  "semantic_locator": "full decoded multidex strings+prototype+calls+branch assertions; reject ambiguous/missing",
+  "runtime_verified": false
+}

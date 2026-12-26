@@ -1,0 +1,22 @@
+# FinShellWallet 5.50.9 native preparation
+
+Input is the current ColorOS17 `my_stock/del-app/FinShellWallet/FinShellWallet.apk`, versionCode 550098. The approved old reference is 5.44.9 / 544093. No old wallet APK DEX is used. The user-approved upstream LSP oplus-fwk.jar is reused unchanged as a separately installed JAR appended to the wallet app classloader. Source behavior: COS-WALLET-FIX commit `2c2d5bb9acb1847d30bc98f401e8e4707acaa829`, HookEntry and WalletCapabilityCompat (MIT; upstream LICENSE applies to derived behavior). APK and its libraries retain their original third-party licensing.
+
+`build.py` creates a fresh APK candidate, uses unchanged `tools/apk_patcher.sh` decode/finalize, and compiles only the new Java compatibility helper with existing native_smali.build_helpers. Build fields and SystemProperties reads are rewritten inside this APK only. The real Xiaomi system identity remains untouched. Software model and OTA come from the current C17 donor; CPLC, certificates, TEE, serial and IMEI logic are not synthesized.
+
+Semantic rules resolve the OnePlus base64 constant and caller, lifecycle vendor dialog, NFC string keys/caller graph, tuning adapter cached-operation strings, empty unfreeze selector, feature helper, property wrapper and transit header keys. New obfuscated names are discovered through these anchors. Required matches are unique; duplicate definitions, missing anchors, modified owned branch layouts and unknown selectors reject before writes. Android API callsite rewrites enumerate unique class/method definitions and preserve all original operands with exactly typed static wrappers. Stable exported Android callbacks are found under their owning lifecycle interface/app class and validated prototypes.
+
+The card tuning gate is enabled while SET_CONFIG remains false to retain the app's explicit NFC broadcast fallback. The original empty unfreeze implementation is selected directly; this selector remains as previously prepared. Other Oplus framework references can resolve through the unchanged LSP JAR appended by the wallet attach helper. eID package selection changes only local package-info flags for com.oplus.eid/com.rongcard.eid. Real service, HAL and SecureElement checks are separate integration requirements. Default payment and multise fallbacks activate only after the NFC module has enabled its wallet mode. Transit headers are rewritten only for `nfc/transit/`; all other requests keep stock map values. A marked manual shortcut preserves wallet pages over keyguard for 60 seconds without unlocking/authenticating.
+
+The APK declares the dangerous `oplus.permission.OPLUS_COMPONENT_SAFE` permission previously owned by the LSP module. Integrator must reject any conflicting existing owner. Runtime grant and background AppOp are managed by the system-side companion module.
+
+Run preparation once with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 build.py --port "$PORT" --source "$CURRENT_C17/my_stock/del-app/FinShellWallet/FinShellWallet.apk" --donor "$CURRENT_C17" --output "$FRESH_OUTPUT"
+PYTHONDONTWRITEBYTECODE=1 python3 verify.py --build "$FRESH_OUTPUT" --out "$FRESH_VERIFY"
+```
+
+Reuse the resulting FinShellWallet.apk and the native libraries contained in **that same new APK**. Do not reuse old FinShell lib directories. `android:extractNativeLibs=true`; the ROM installer may materialize its `lib/arm64-v8a` ZIP entries to the app's `lib/arm64` directory with metadata. The prepared manifest adds `android:usesNonSdkApi="true"` for the system-installed app, retaining existing optional OMAPI, HTTP, window and Soter declarations. WalletCompat appends `/system/framework/cos-wallet/oplus-fwk.jar` using `BaseDexClassLoader.addDexPath` at attach, as in the LSP implementation. Five same-name classes in FinShell must win over the JAR: the JAR lacks fields used by the newer wallet, so ordinary parent-first shared-library loading is unsuitable. The one-time `add_framework.py` update changes the manifest and WalletCompat helper; it is never invoked by the per-ROM builder.
+
+Validation reports live beside the artifact. Original Signing Block and META-INF bytes are retained; this does not claim cryptographic verification of modified APK content under the original digest. It relies on the existing port's accepted signature environment. No device, login, card provisioning or payment action was performed, and hardware/transaction success remains unverified.

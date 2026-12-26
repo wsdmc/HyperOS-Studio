@@ -1,0 +1,24 @@
+# Oplus AVC provider target ABI correction - 2026-11-09
+
+The r10 compile failure comes from nine rules emitted by `common/fix_oplus_avc/config/selinux_policy.cil.in`, whose original statements hardcoded `202504`. The exact failed Bluetooth Binder rule was absent from the bundled reference policies and present in this provider and its hardcoded shell/test contracts. The provider manifest registers this fragment for the unified `common/fix_vendor_avc` writer. Current ColorOS17 reference public policy declares the matching three domain attributes with `202404`.
+
+The assigned provider correction is complete: `system_app` (five Binder calls), `shell` (perf Binder call and zygote getopt), and `vendor_init` (radio/config property set) now use the existing `${API_VERSION}` language. The current vendor marker determines that version. The module checks all three corresponding attributes in current `plat_pub_versioned.cil` before contexts changes. All original targets, classes, and permissions remain.
+
+Changed files: `common/fix_oplus_avc/apply.sh`, `config/selinux_policy.cil.in`, `test_contract.py`, `README.md`. Six contract tests passed, including actual shared template/merge/repeat checks for both 202404 and 202504 and native Bash execution of the preflight for complete, individually missing, and wrong-ABI attributes. Git Bash syntax and Python AST/UTF-8/LF/whitespace checks passed. Windows export has no `.git` and no native ShellCheck; parent owns Linux ShellCheck after synchronization.
+
+This provider fix alone is insufficient for the existing r10 tree: the shared merger retains old unified managed bodies before adding new fragments. Parent implemented the exact provider-shape migration helper and integration in `common/fix_vendor_avc`; those files were independently reviewed without reviewer mutation. Matching nine rules are remapped within their managed block before final Maga compile, preserving all permissions and leaving unrelated rules untouched. Broad target suffix rewriting or deleting valid access rules is not justified by this provider defect. Follow-up evidence is recorded below.
+
+No WSL command, build, project/ROM edit, source-reference edit, APK/image/device operation, backup, or snapshot was performed.
+
+
+## Follow-up: managed migration independently reviewed
+
+Verdict: **PASS for the current three-public-symbol, nine-rule provider scope**. The reviewer read `migrate_policy.py`, `test_migrate_policy.py`, and the new `common/fix_vendor_avc/apply.sh` integration without editing them. Seven migration tests independently passed in Windows `python -B`. An additional pure-memory check of old managed block -> migration -> shared merge -> repeat passed: the obsolete matching source symbol was replaced with its current ABI form, all target/class/permission tokens were retained, the unknown old rule outside the block and `platform_app_36` stayed intact, and header/footer text survived. No tests were rerun for this report update.
+
+The helper derives complete rule token shapes from the trusted template, changes only its API placeholder positions, validates existing marker structure and required declarations, and acts only inside the current unified managed block. A matching obsolete rule outside that block fails; unknown shapes remain for the compiler. It deletes neither complete access rules nor the whole managed body. The current three-symbol restriction comes from the nine template rules rather than an additional hardcoded helper allowlist. Shared tokenization does not ignore inline comments inside expressions; such forms may remain unmatched for compiler validation, while the actual nine current source lines have no such comments.
+
+The active-bundle guard runs before fragment generation. Normal policy reads the effective source into the reconcile candidate; debug reads and writes its reconcile copy. `effective_vendor_policy` then switches to the migrated normal candidate, and both generation and repeat-verification loops use migrated normal/debug views. Final installation still consumes the fully generated policy files after existing validation.
+
+The reviewer read `review/oplus-avc-abi-source-checks.json`: Linux ShellCheck for both scripts, six provider contract functions, and seven migration tests each returned exit 0. Recorded pure-memory checks of actual normal and debug input each remapped nine rules, returned unchanged on repeat, and recorded `project_written: false`. These are parent-run command results, not independently repeated Linux commands.
+
+At this report update the parent reported that the actual repair passed upstream and Maga `00-current-native`, then entered `01-xiaomi-release`. Remaining reference stages and final ROM build are not claimed complete here; that runtime progress was parent-reported rather than independently reread from logs.

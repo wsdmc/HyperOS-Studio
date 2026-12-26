@@ -1,0 +1,43 @@
+{
+  "record": "/root/oneplus13-hyperos4-work/audit-records/policy-r10-repair-20261109",
+  "steps": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+        "upstream-policy",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--port",
+        "/root/oneplus13-hyperos4-work/port",
+        "--record-dir",
+        "/root/oneplus13-hyperos4-work/audit-records/policy-r10-repair-20261109/runtime"
+      ],
+      "exit_code": 0,
+      "seconds": 219.89
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/policy_merge.py",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--record",
+        "/root/oneplus13-hyperos4-work/audit-records/policy-r10-repair-20261109/policy",
+        "--runtime-record",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r10/runtime",
+        "--native-policy",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r10/selected-native-policy.cil",
+        "--include-reference-sources"
+      ],
+      "exit_code": 0,
+      "seconds": 408.01
+    }
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-11-09T10:51:33.976559+08:00",
+  "full_pipeline_still_required": true,
+  "phone_operations": false
+}

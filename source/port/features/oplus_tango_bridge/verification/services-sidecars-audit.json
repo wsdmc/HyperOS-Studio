@@ -1,0 +1,34 @@
+[
+  {
+    "case": "changed-full-sidecars",
+    "passed": true,
+    "planned_removals": 65,
+    "unrelated_and_profiles_preserved": true,
+    "production_unchanged": true
+  },
+  {
+    "case": "already-patched-orphan-sidecars",
+    "passed": true,
+    "planned_removals": 33,
+    "unrelated_and_profiles_preserved": true,
+    "production_unchanged": true
+  },
+  {
+    "case": "rollback-original-preserve",
+    "passed": true,
+    "planned_removals": 0,
+    "unrelated_and_profiles_preserved": true,
+    "production_unchanged": true
+  },
+  {
+    "case": "rollback-removed-sidecars",
+    "passed": true,
+    "planned_removals": 65,
+    "unrelated_and_profiles_preserved": true,
+    "production_unchanged": true
+  },
+  {
+    "case": "sidecar-symlink-reject",
+    "passed": true
+  }
+]

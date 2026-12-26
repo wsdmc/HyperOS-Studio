@@ -1,0 +1,3 @@
+/system/op13-compat/millet_core\.ko u:object_r:op13_millet_file:s0
+/system/op13-compat/load_millet\.sh u:object_r:op13_millet_file:s0
+/system/etc/init/init\.op13_millet\.rc u:object_r:system_file:s0

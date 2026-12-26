@@ -1,0 +1,294 @@
+{
+  "status": "passed",
+  "ok": true,
+  "tests": 31,
+  "checks": [
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:upstream-policy', status='running')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:upstream-policy', status='cancelled')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:upstream-policy', status='failed')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:upstream-policy', status='succeeded')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:policy', status='running')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:policy', status='cancelled')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:policy', status='failed')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay (__main__.MigrationTests.test_all_started_policy_statuses_reject_before_replay) (stage='patch:policy', status='succeeded')",
+      "passed": true
+    },
+    {
+      "name": "test_all_started_policy_statuses_reject_before_replay",
+      "passed": true
+    },
+    {
+      "name": "test_any_pack_or_image_progress_rejects (__main__.MigrationTests.test_any_pack_or_image_progress_rejects) (variant='pack-stage')",
+      "passed": true
+    },
+    {
+      "name": "test_any_pack_or_image_progress_rejects (__main__.MigrationTests.test_any_pack_or_image_progress_rejects) (variant='packed')",
+      "passed": true
+    },
+    {
+      "name": "test_any_pack_or_image_progress_rejects (__main__.MigrationTests.test_any_pack_or_image_progress_rejects) (variant='guest-transfer')",
+      "passed": true
+    },
+    {
+      "name": "test_any_pack_or_image_progress_rejects (__main__.MigrationTests.test_any_pack_or_image_progress_rejects) (variant='host-transfer')",
+      "passed": true
+    },
+    {
+      "name": "test_any_pack_or_image_progress_rejects (__main__.MigrationTests.test_any_pack_or_image_progress_rejects) (variant='cleanup')",
+      "passed": true
+    },
+    {
+      "name": "test_any_pack_or_image_progress_rejects (__main__.MigrationTests.test_any_pack_or_image_progress_rejects) (variant='partial-image')",
+      "passed": true
+    },
+    {
+      "name": "test_any_pack_or_image_progress_rejects",
+      "passed": true
+    },
+    {
+      "name": "test_cancelled_stage_preserves_pending_and_retries",
+      "passed": true
+    },
+    {
+      "name": "test_changed_completion_metadata_or_attempt_is_rejected (__main__.MigrationTests.test_changed_completion_metadata_or_attempt_is_rejected) (owner='dolby_migration', field='attempt')",
+      "passed": true
+    },
+    {
+      "name": "test_changed_completion_metadata_or_attempt_is_rejected (__main__.MigrationTests.test_changed_completion_metadata_or_attempt_is_rejected) (owner='dolby_migration', field='changed_count')",
+      "passed": true
+    },
+    {
+      "name": "test_changed_completion_metadata_or_attempt_is_rejected (__main__.MigrationTests.test_changed_completion_metadata_or_attempt_is_rejected) (owner='dolby_migration', field='runtime_build_id')",
+      "passed": true
+    },
+    {
+      "name": "test_changed_completion_metadata_or_attempt_is_rejected (__main__.MigrationTests.test_changed_completion_metadata_or_attempt_is_rejected) (owner='stage', field='runtime_build_id')",
+      "passed": true
+    },
+    {
+      "name": "test_changed_completion_metadata_or_attempt_is_rejected (__main__.MigrationTests.test_changed_completion_metadata_or_attempt_is_rejected) (owner='stage', field='code_version')",
+      "passed": true
+    },
+    {
+      "name": "test_changed_completion_metadata_or_attempt_is_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_code_and_payload_must_match_new_config_metadata",
+      "passed": true
+    },
+    {
+      "name": "test_completed_cleanup_retains_report_and_same_revision_resume",
+      "passed": true
+    },
+    {
+      "name": "test_completed_row_and_marker_are_saved_in_one_state",
+      "passed": true
+    },
+    {
+      "name": "test_completed_same_revision_resume_does_not_replay_after_policy_and_pack",
+      "passed": true
+    },
+    {
+      "name": "test_crash_after_report_before_state_commit_replays",
+      "passed": true
+    },
+    {
+      "name": "test_delivered_runtime_file_runs_new_job_and_resumes_without_replay",
+      "passed": true
+    },
+    {
+      "name": "test_failed_command_retries_with_fresh_attempt",
+      "passed": true
+    },
+    {
+      "name": "test_failed_stage_after_completed_save_retries_before_policy",
+      "passed": true
+    },
+    {
+      "name": "test_guest08_adopts_completed_guest07_stage_without_relabeling",
+      "passed": true
+    },
+    {
+      "name": "test_guest08_keeps_completed_guest07_attempt_two_and_retries_only_failed_usb",
+      "passed": true
+    },
+    {
+      "name": "test_guest08_retries_pending_guest07_dolby_with_current_execution_identity",
+      "passed": true
+    },
+    {
+      "name": "test_metadata_only_completed_revision_is_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_missing_runtime_file_preserves_original_guest07_baseline",
+      "passed": true
+    },
+    {
+      "name": "test_new_job_runs_dolby_once_and_validates_its_normal_report",
+      "passed": true
+    },
+    {
+      "name": "test_pending_checks_actual_current_state_again_before_replay",
+      "passed": true
+    },
+    {
+      "name": "test_pending_preserves_thirteen_stages_privacy_and_single_input",
+      "passed": true
+    },
+    {
+      "name": "test_pending_survives_repeated_initialize_without_host_version_field",
+      "passed": true
+    },
+    {
+      "name": "test_positive_output_change_keeps_unrelated_stages_and_policy_unstarted",
+      "passed": true
+    },
+    {
+      "name": "test_replay_only_dolby_and_unstarted_policy_without_import",
+      "passed": true
+    },
+    {
+      "name": "test_sample_adapter_and_missing_production_config_do_not_activate",
+      "passed": true
+    },
+    {
+      "name": "test_stale_report_from_previous_attempt_cannot_confirm_new_command",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_completed_marker_or_stage_runtime_is_rejected (__main__.MigrationTests.test_unknown_completed_marker_or_stage_runtime_is_rejected) (owners=('dolby_migration',))",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_completed_marker_or_stage_runtime_is_rejected (__main__.MigrationTests.test_unknown_completed_marker_or_stage_runtime_is_rejected) (owners=('stage',))",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_completed_marker_or_stage_runtime_is_rejected (__main__.MigrationTests.test_unknown_completed_marker_or_stage_runtime_is_rejected) (owners=('dolby_migration', 'stage'))",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_completed_marker_or_stage_runtime_is_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_pending_marker_runtime_is_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_preserved_migration_is_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_runtime_file_is_rejected_instead_of_falling_back (__main__.MigrationTests.test_unknown_runtime_file_is_rejected_instead_of_falling_back) (value='op13-rust-runtime-20261116-zstd-guest-09\\n')",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_runtime_file_is_rejected_instead_of_falling_back (__main__.MigrationTests.test_unknown_runtime_file_is_rejected_instead_of_falling_back) (value='')",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_runtime_file_is_rejected_instead_of_falling_back (__main__.MigrationTests.test_unknown_runtime_file_is_rejected_instead_of_falling_back) (value='op13-rust-runtime-20261116-zstd-guest-07 \\n')",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_runtime_file_is_rejected_instead_of_falling_back (__main__.MigrationTests.test_unknown_runtime_file_is_rejected_instead_of_falling_back) (value='op13-rust-runtime-20261116-zstd-guest-07\\n\\n')",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_runtime_file_is_rejected_instead_of_falling_back",
+      "passed": true
+    },
+    {
+      "name": "test_valid_current_stage_can_reconstruct_marker_without_replay",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='missing')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='check-only')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='old-commit')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='other-project')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='old-source-commit')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='other-payload')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='other-manager')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='bool-count')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='count-mismatch')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='non-bool-change')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='duplicate-path')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes (__main__.MigrationTests.test_wrong_or_missing_actual_report_never_completes) (variant='escape-path')",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_or_missing_actual_report_never_completes",
+      "passed": true
+    }
+  ],
+  "from": "op13-rust-runtime-20261116-zstd-guest-06",
+  "to": "op13-rust-runtime-20261116-zstd-guest-07",
+  "revision": "d571f82b175c98646b55e2eee347dc6f919f6932",
+  "code_version": "1.0.7",
+  "payload_commit": "92ac0f96c01cd5775631124b4fe11bed1df22616",
+  "guest_source": "/root/hyperos-studio-work/win-release-work/candidate/opt/op13",
+  "production_rom_written": false,
+  "work_disk_touched": false,
+  "images_written": false,
+  "hashes_calculated": false,
+  "mounts_or_cargo_used": false
+}

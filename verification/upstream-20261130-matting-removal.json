@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "removal of local Taiyi matting/depth segmentation from clean-stage OnePlus 13 port; the independent clock overlap is retained",
+  "verified_at": "2026-11-30T15:26:26+08:00",
+  "baseline_comparison": {
+    "roots": [
+      "/opt/hyperos-studio/runtime/root/root/oneplus13-hyperos4-work/port",
+      "/root/op13-windows-delivery-guest19-20261128/candidate/root/oneplus13-hyperos4-work/port"
+    ],
+    "scope": [
+      "devices/oneplus13/native_ui",
+      "devices/oneplus13/README.md"
+    ],
+    "file_count": 64,
+    "bytewise_equal": true
+  },
+  "patch": {
+    "changed": 10,
+    "deleted": 38,
+    "changed_file_sha256": {
+      "devices/oneplus13/README.md": "9d29ce7996b41206cc14b4f2f2f6f1fa55e6cf5c184a298c1304f6c48e33999c",
+      "devices/oneplus13/native_ui/README.md": "3f65a1b654fa288a601030bcb994d9f798f199580713d7e2f3be729a6b3b4a49",
+      "devices/oneplus13/native_ui/apply.sh": "23c8deaf032499f6e0a12517fb42d9560412a84519f92eb45a43a704e819c673",
+      "devices/oneplus13/native_ui/apply_current.py": "fdc6cab0670a82d9b41ca29cb6f3a93354f7d5960832477f7a74f2d769ddbf2b",
+      "devices/oneplus13/native_ui/carrier/README.md": "4de2baf055e724965502112e62be02011158d3b0291b3d8952535aeb36ed8752",
+      "devices/oneplus13/native_ui/carrier/apkio.py": "fb3b33290736bc62fc879f9049d16ecaf7f2df425d1cf85e07fcc63f9a15ea05",
+      "devices/oneplus13/native_ui/carrier/driver.py": "42e99ad477f9c9dc1c808e256c296cd460c68173dd65a5dce6cc2d27380fb9d9",
+      "devices/oneplus13/native_ui/rom-transaction/README.md": "bdde02586d5748fe64f1c7927f34a6472b561486f61a4e931a188543263c085b",
+      "devices/oneplus13/native_ui/rom-transaction/check_stage.py": "72d7e2adf8663027a2f24e99f3d58012a7e28213d983ee62882740e40513973a",
+      "devices/oneplus13/native_ui/rom-transaction/stage.py": "ce40069812f366f468e9c447f3b6169abed8c7383457ecefe968295f8c765d60"
+    },
+    "manifest_sha256": "f1754dfe00a85034b6e4a77d9bc7e66f9b1f34d4ee88678b591768836cfcf6fc",
+    "untouched_bytewise": [
+      "devices/oneplus13/native_ui/clock",
+      "devices/oneplus13/native_ui/settings-client",
+      "devices/oneplus13/native_ui/commit.sh"
+    ]
+  },
+  "checks": {
+    "python_ast": true,
+    "bash_syntax_checked_files": 3,
+    "shellcheck": [
+      "devices/oneplus13/native_ui/apply.sh"
+    ],
+    "targets": {
+      "aod": {
+        "source_sha256": "eae2b82953e6413c33315a0445577f0b2700204e7cf6d1dce8733e0866403674",
+        "unsigned_candidate_sha256": "ca6a4a689f62dbf5303f7091a9fbffe21c71dbe30eb3e9e795af5f30c1a3ee9e",
+        "modified_payload_members": [
+          "AndroidManifest.xml",
+          "classes2.dex"
+        ],
+        "unchanged_dex_members": [
+          "classes.dex",
+          "classes3.dex"
+        ],
+        "added_class_definitions": [
+          "Lcom/miui/keyguard/editor/utils/Op13ClockOverlap;"
+        ],
+        "other_original_classes_verified_in_rebuilt_dex": 11014,
+        "version": {
+          "versionCode": 2147483647,
+          "versionName": "DEV-2452.3.0.1-09162123",
+          "package": "com.miui.aod"
+        },
+        "official_source_signature_v3": true,
+        "candidate_signed": false
+      },
+      "systemui": {
+        "source_sha256": "067556deaa7ad2791debcef6a13903a8f6aa76b79a29a9c3a7aea9107ec5672b",
+        "unsigned_candidate_sha256": "a2aa7fa6716eddf441296ba0bcaf37aa5e36d2b3a5ab86503bde681a1d363569",
+        "modified_payload_members": [
+          "AndroidManifest.xml",
+          "classes3.dex"
+        ],
+        "unchanged_dex_members": [
+          "classes.dex",
+          "classes2.dex"
+        ],
+        "added_class_definitions": [],
+        "other_original_classes_verified_in_rebuilt_dex": 12209,
+        "version": {
+          "versionCode": 2147483647,
+          "versionName": "17.03.260226.r",
+          "package": "com.android.systemui"
+        },
+        "official_source_signature_v3": true,
+        "candidate_signed": false
+      }
+    },
+    "retired_aod_class_references_and_members_absent": true,
+    "unsigned_stage": {
+      "status": "review_only",
+      "operations": null,
+      "external_members_present": false,
+      "ready_tree_exists": false
+    },
+    "negative_cases": {
+      "reject-old": {
+        "error": "AOD still contains the retired local segmentation patch; start from a clean ROM stage",
+        "ready_created": false
+      },
+      "reject-files": {
+        "error": "Retired segmentation resources remain; start from a clean ROM stage",
+        "ready_created": false
+      },
+      "reject-donor": {
+        "error": "python3 failed (1): Native UI carrier: ZIP membership differs from contract",
+        "ready_created": false
+      }
+    }
+  },
+  "evidence": {
+    "carrier-candidate.json": "80bd5fb029787e82410356ebdfb170463341cddba3266f7ec987a325410942a9",
+    "reject-external-directory.json": "aa79f28ce21457ae43970285ec7245be865b00789d28d5950a673fc73cf990a5",
+    "reject-previous-aod.json": "f8bda8b3ff671d0cc83e9721300734dbd7f4fc9fbcd26b2ccc3a98db6c7d6d61",
+    "reject-signed-donor-carrier.json": "fe6b17d897c06e4aa7664ad3417f2f20754a182bbca5d03ebbc569f48206545e",
+    "reject-signed-donor.json": "81397d0265e4439efd569aca89158eaa45c8dc42e09cfb87cde007e8c23ebf76",
+    "stage-review.json": "b1b9ed90d3fe3b4000d439718623d68b90381a287adaf2921353ecc7c7d08d47"
+  },
+  "limits": {
+    "device_test": false,
+    "full_rom_build": false,
+    "matching_oem_signed_candidate_supplied": false,
+    "rom_or_source_baselines_written": false,
+    "applies_to_clean_stage": true
+  }
+}

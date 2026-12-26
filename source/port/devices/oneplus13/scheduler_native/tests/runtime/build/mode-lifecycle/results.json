@@ -1,0 +1,14 @@
+[
+  {
+    "failed_apply": false,
+    "state_restore": true,
+    "shutdown_bounded": true,
+    "duplicate_writer_rejected": true
+  },
+  {
+    "failed_apply": true,
+    "state_restore": true,
+    "shutdown_bounded": true,
+    "duplicate_writer_rejected": true
+  }
+]

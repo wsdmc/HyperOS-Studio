@@ -1,0 +1,10 @@
+{
+  "status": "cleanup_prepared_after_actual_full_success",
+  "target": "E:\\MIO\\HyperOS-Studio-validation-20261119\\inputs",
+  "original_owner_job_id": "op13-1795067445-731cb00e3fca",
+  "windows_verified_job_id": "op13-1795080315-675d05dc1063",
+  "allocated_bytes_from_export": 30391619976,
+  "source_program_and_rom_sources_retained": true,
+  "full_rom_acceptance": "verification/windows-full-rom-acceptance.json",
+  "requires_final_software_delivery_first": true
+}

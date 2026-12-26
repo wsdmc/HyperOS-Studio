@@ -1,0 +1,40 @@
+.text
+.p2align 2
+.global capability_hook
+capability_hook:
+    bti c
+    /* Original entry PACIASP has already signed the caller's LR. Undo it
+     * before entering the compiler-generated C prologue. */
+    autiasp
+    b capability_exists
+.global original_exists
+original_exists:
+    paciasp
+    @EXISTS_REPLAY@
+    b @EXISTS_CONTINUE@
+.global selector_hook
+selector_hook:
+    bti c
+    stp x29, x30, [sp, #-64]!
+    mov x29, sp
+    stp x0, x1, [sp, #16]
+    stp x2, x8, [sp, #32]
+    /* Only the existing single-path optional node may bypass selection. */
+    cbnz x2, 1f
+    mov x0, x1
+    bl cached_target
+    cbz w0, 1f
+    ldp x0, x1, [sp, #16]
+    ldp x2, x8, [sp, #32]
+    ldp x29, x30, [sp], #64
+    mov x0, xzr
+    adr x9, @DELETER@
+    stp x0, x9, [x8]
+    autiasp
+    ret
+1:
+    ldp x0, x1, [sp, #16]
+    ldp x2, x8, [sp, #32]
+    ldp x29, x30, [sp], #64
+    @SELECTOR_REPLAY@
+    b @SELECTOR_CONTINUE@

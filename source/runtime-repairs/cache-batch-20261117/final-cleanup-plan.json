@@ -1,0 +1,26 @@
+﻿[
+    {
+        "recursive":  false,
+        "path":  "E:\\HyperOS Studio Windows cache optimized 20261117.exe"
+    },
+    {
+        "recursive":  true,
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-cache-batch\\qemu"
+    },
+    {
+        "recursive":  false,
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-cache-batch\\initrd.gz"
+    },
+    {
+        "recursive":  false,
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-cache-batch\\rootfs.squashfs"
+    },
+    {
+        "recursive":  false,
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-cache-batch\\vmlinuz"
+    },
+    {
+        "recursive":  true,
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\validation\\windows-cache-final-20261117\\cache"
+    }
+]

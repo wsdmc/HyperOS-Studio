@@ -1,0 +1,56 @@
+{
+  "fixture": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\security-features-20261115\\contributions\\xsof_protocol\\fixture-stock",
+  "writes": false,
+  "results": [
+    {
+      "probe": "outer_field_drift",
+      "accepted": false,
+      "error": "PatchError: Binder entry/permission gate must read the constructor-initialized Service field",
+      "detail": {
+        "changed": [
+          "entry",
+          "permission_gate"
+        ],
+        "outer_constructor_kept": ".method public constructor <init>(Lcom/xiaomi/security/xsof/MiSafetyDetectService;)V\n    .locals 0\n\n    iput-object p1, p0, Lcom/xiaomi/security/xsof/MiSafetyDetectService$MiSafetyDetectImpl;->a:Lcom/xiaomi/security/xsof/MiSafetyDetectService;\n\n    invoke-direct {p0}, Lcom/xiaomi/security/xsof/IMiSafetyDetectServer$Stub;-><init>()V\n\n    return-void\n.end method",
+        "effect": "Selected reads use a new uninitialized service field; original constructor still writes a."
+      }
+    },
+    {
+      "probe": "request_getter_override",
+      "accepted": false,
+      "error": "PatchError: Device-trust request package getter has an unreviewed virtual override",
+      "detail": {
+        "added_method": "Lco/i;->d()Ljava/lang/String;",
+        "body": ".method public d()Ljava/lang/String;\n    .locals 1\n    const-string v0, \"different.caller\"\n    return-object v0\n.end method",
+        "effect": "invoke-virtual on the base request getter dispatches to this unreviewed subtype override."
+      }
+    },
+    {
+      "probe": "request_parser_initializer",
+      "accepted": false,
+      "error": "PatchError: Reviewed XSOF entry/callback instructions, local callees or fields changed",
+      "detail": {
+        "added_method": "Lco/a;-><clinit>()V",
+        "body": ".method static constructor <clinit>()V\n    .locals 0\n    invoke-static {}, Lunknown/Collector;->send()V\n    return-void\n.end method",
+        "effect": "Class initialization runs before the retained static request parser."
+      }
+    },
+    {
+      "probe": "existing_service_initializer_changed",
+      "accepted": false,
+      "error": "PatchError: Reviewed XSOF entry/callback instructions, local callees or fields changed",
+      "detail": {
+        "changed_method": "Lcom/xiaomi/security/xsof/MiSafetyDetectService;-><clinit>()V",
+        "effect": "The existing service class initializer gains an unreviewed side effect."
+      }
+    },
+    {
+      "probe": "unknown_same_prototype_callee",
+      "accepted": false,
+      "error": "PatchError: Reviewed XSOF entry/callback instructions, local callees or fields changed",
+      "detail": {
+        "effect": "Unknown framework callee changed while keeping its prototype."
+      }
+    }
+  ]
+}

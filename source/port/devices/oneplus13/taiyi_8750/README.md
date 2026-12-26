@@ -1,0 +1,4 @@
+# OnePlus 13 HyperOS 4 Taiyi SM8750 & Lockscreen Depth Cutout Integration
+
+1. **`install_rom.py`**: Replaces donor SM8975/QNN-v85 `/product/ai/taiyi` assets with the verified OnePlus 13 (SM8750 / QNN v2.36.0 v79) 37-file Taiyi bundle for lockscreen depth matting, OCR, video segmentation, and NLU, while dynamically preserving higher config `version` numbers from future Xiaomi OTAs (`max(bundled_version, donor_version)`) and retaining any newly added pure-CPU donor configs.
+2. **`patch_clock_dynamic.py`**: OTA-resilient DexKit-style semantic patcher removing lockscreen depth clock-overlap restrictions in `MIUIAod.apk` (`ClockEditor`) and `MiuiSystemUI.apk` (`ClockRuntime`), setting `MIUIAod.apk` `android:versionCode = 2147483647` surgically in binary `AndroidManifest.xml` (while keeping `MiuiSystemUI.apk`'s stock platform `versionCode` unchanged) and preserving original APK Signing Block v2/v3 metadata.

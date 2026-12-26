@@ -1,0 +1,69 @@
+[
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.2.10",
+    "file": "kotlin-compiler-embeddable-2.2.10.jar",
+    "bytes": 56259401,
+    "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.2.10/kotlin-compiler-embeddable-2.2.10.jar",
+    "license_files": [
+      "licenses/Kotlin-LICENSE.txt",
+      "licenses/Kotlin-NOTICE.txt"
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
+    "file": "kotlin-stdlib-2.2.10.jar",
+    "bytes": 1750374,
+    "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.jar",
+    "license_files": [
+      "licenses/Kotlin-LICENSE.txt",
+      "licenses/Kotlin-NOTICE.txt"
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-script-runtime:2.2.10",
+    "file": "kotlin-script-runtime-2.2.10.jar",
+    "bytes": 44759,
+    "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.2.10/kotlin-script-runtime-2.2.10.jar",
+    "license_files": [
+      "licenses/Kotlin-LICENSE.txt",
+      "licenses/Kotlin-NOTICE.txt"
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-daemon-embeddable:2.2.10",
+    "file": "kotlin-daemon-embeddable-2.2.10.jar",
+    "bytes": 345724,
+    "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.2.10/kotlin-daemon-embeddable-2.2.10.jar",
+    "license_files": [
+      "licenses/Kotlin-LICENSE.txt",
+      "licenses/Kotlin-NOTICE.txt"
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains:annotations:13.0",
+    "file": "annotations-13.0.jar",
+    "bytes": 17536,
+    "source": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar",
+    "license_files": [
+      "licenses/Annotations-LICENSE.txt"
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+    "file": "kotlinx-coroutines-core-jvm-1.8.0.jar",
+    "bytes": 1548360,
+    "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar",
+    "license_files": [
+      "licenses/Coroutines-LICENSE.txt"
+    ]
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-reflect:1.6.10",
+    "file": "kotlin-reflect-1.6.10.jar",
+    "bytes": 3038560,
+    "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar",
+    "license_files": [
+      "licenses/Kotlin-Reflect-1.6.10-LICENSE.txt"
+    ]
+  }
+]

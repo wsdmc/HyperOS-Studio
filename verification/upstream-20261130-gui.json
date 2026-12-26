@@ -1,0 +1,19 @@
+{
+  "gui_suite": {
+    "passed": 12,
+    "failed": 0,
+    "platform": "linux",
+    "renderer": "egui headless shapes",
+    "production_transport_in_this_test": false
+  },
+  "sizes": [
+    "1320x740",
+    "1120x680",
+    "820x650",
+    "880x493",
+    "700x500",
+    "560x360"
+  ],
+  "both_baseline_patches_applied_and_compared": true,
+  "readonly_rom_inputs": true
+}

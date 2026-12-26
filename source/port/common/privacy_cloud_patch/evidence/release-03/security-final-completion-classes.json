@@ -1,0 +1,1005 @@
+{
+  "status": "passed",
+  "changed_methods": 28,
+  "changed_classes": 7,
+  "errors": [],
+  "checks": [
+    {
+      "class": "Lcom/miui/securityscan/MainFragment$e0;",
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\session\\decoded\\smali_classes3\\com\\miui\\securityscan\\MainFragment$e0.smali",
+      "compiled": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\dex-check\\disassembled\\classes3.dex\\com\\miui\\securityscan\\MainFragment$e0.smali",
+      "entry": "classes3.dex",
+      "field_count": 5,
+      "field_initializer_count": 0,
+      "field_initializer_absence_required": true,
+      "method_count": 5,
+      "differences": [],
+      "missing_recorded_methods": [],
+      "expected": {
+        "owner": "Lcom/miui/securityscan/MainFragment$e0;",
+        "access": [],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Lqj/e;"
+        ],
+        "fields": {
+          "a:Ljava/lang/ref/WeakReference;": [
+            "private"
+          ],
+          "b:Z": [],
+          "c:J": [
+            "private"
+          ],
+          "d:I": [
+            "private"
+          ],
+          "e:Ljava/util/ArrayList;": [
+            "final",
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/MainFragment;JI)V": [
+            "constructor",
+            "public"
+          ],
+          "a(IILjava/lang/Object;)V": [
+            "public"
+          ],
+          "b(Ljava/util/List;I)V": [
+            "public"
+          ],
+          "c()V": [
+            "public"
+          ],
+          "d()V": [
+            "public"
+          ]
+        }
+      },
+      "actual": {
+        "owner": "Lcom/miui/securityscan/MainFragment$e0;",
+        "access": [],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Lqj/e;"
+        ],
+        "fields": {
+          "a:Ljava/lang/ref/WeakReference;": [
+            "private"
+          ],
+          "b:Z": [],
+          "c:J": [
+            "private"
+          ],
+          "d:I": [
+            "private"
+          ],
+          "e:Ljava/util/ArrayList;": [
+            "final",
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/MainFragment;JI)V": [
+            "constructor",
+            "public"
+          ],
+          "a(IILjava/lang/Object;)V": [
+            "public"
+          ],
+          "b(Ljava/util/List;I)V": [
+            "public"
+          ],
+          "c()V": [
+            "public"
+          ],
+          "d()V": [
+            "public"
+          ]
+        }
+      }
+    },
+    {
+      "class": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;",
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\session\\decoded\\smali_classes3\\com\\miui\\securityscan\\scanner\\PrivacyLocalCompletionDispatch.smali",
+      "compiled": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\dex-check\\disassembled\\classes3.dex\\com\\miui\\securityscan\\scanner\\PrivacyLocalCompletionDispatch.smali",
+      "entry": "classes3.dex",
+      "field_count": 6,
+      "field_initializer_count": 0,
+      "field_initializer_absence_required": true,
+      "method_count": 4,
+      "differences": [],
+      "missing_recorded_methods": [],
+      "expected": {
+        "owner": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;",
+        "access": [
+          "final",
+          "public"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "manager:Lcom/miui/securityscan/scanner/k;": [
+            "final",
+            "private"
+          ],
+          "kind:I": [
+            "final",
+            "private"
+          ],
+          "optimizer:Lcom/miui/securityscan/scanner/k$l;": [
+            "final",
+            "private"
+          ],
+          "manual:Lqj/i;": [
+            "final",
+            "private"
+          ],
+          "observer:Lqj/c;": [
+            "final",
+            "private"
+          ],
+          "error:Lcom/miui/securityscan/scanner/k$n;": [
+            "final",
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "constructor"
+          ],
+          "enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V": [
+            "static"
+          ],
+          "run()V": [
+            "public"
+          ],
+          "scope(Ljava/lang/String;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ]
+        }
+      },
+      "actual": {
+        "owner": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;",
+        "access": [
+          "final",
+          "public"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "error:Lcom/miui/securityscan/scanner/k$n;": [
+            "final",
+            "private"
+          ],
+          "kind:I": [
+            "final",
+            "private"
+          ],
+          "manager:Lcom/miui/securityscan/scanner/k;": [
+            "final",
+            "private"
+          ],
+          "manual:Lqj/i;": [
+            "final",
+            "private"
+          ],
+          "observer:Lqj/c;": [
+            "final",
+            "private"
+          ],
+          "optimizer:Lcom/miui/securityscan/scanner/k$l;": [
+            "final",
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "constructor"
+          ],
+          "enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V": [
+            "static"
+          ],
+          "scope(Ljava/lang/String;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ],
+          "run()V": [
+            "public"
+          ]
+        }
+      }
+    },
+    {
+      "class": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;",
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\session\\decoded\\smali_classes3\\com\\miui\\securityscan\\scanner\\PrivacyLocalCompletionProgress.smali",
+      "compiled": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\dex-check\\disassembled\\classes3.dex\\com\\miui\\securityscan\\scanner\\PrivacyLocalCompletionProgress.smali",
+      "entry": "classes3.dex",
+      "field_count": 6,
+      "field_initializer_count": 0,
+      "field_initializer_absence_required": true,
+      "method_count": 2,
+      "differences": [],
+      "missing_recorded_methods": [],
+      "expected": {
+        "owner": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;",
+        "access": [
+          "final"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "callback:Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;": [
+            "final",
+            "private"
+          ],
+          "kind:I": [
+            "final",
+            "private"
+          ],
+          "list:Ljava/util/List;": [
+            "final",
+            "private"
+          ],
+          "first:I": [
+            "final",
+            "private"
+          ],
+          "second:I": [
+            "final",
+            "private"
+          ],
+          "value:Ljava/lang/Object;": [
+            "final",
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V": [
+            "constructor"
+          ],
+          "run()V": [
+            "public"
+          ]
+        }
+      },
+      "actual": {
+        "owner": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;",
+        "access": [
+          "final"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "callback:Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;": [
+            "final",
+            "private"
+          ],
+          "first:I": [
+            "final",
+            "private"
+          ],
+          "kind:I": [
+            "final",
+            "private"
+          ],
+          "list:Ljava/util/List;": [
+            "final",
+            "private"
+          ],
+          "second:I": [
+            "final",
+            "private"
+          ],
+          "value:Ljava/lang/Object;": [
+            "final",
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V": [
+            "constructor"
+          ],
+          "run()V": [
+            "public"
+          ]
+        }
+      }
+    },
+    {
+      "class": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;",
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\session\\decoded\\smali_classes3\\com\\miui\\securityscan\\scanner\\PrivacyLocalCompletionWorker.smali",
+      "compiled": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\dex-check\\disassembled\\classes3.dex\\com\\miui\\securityscan\\scanner\\PrivacyLocalCompletionWorker.smali",
+      "entry": "classes3.dex",
+      "field_count": 7,
+      "field_initializer_count": 0,
+      "field_initializer_absence_required": true,
+      "method_count": 10,
+      "differences": [],
+      "missing_recorded_methods": [],
+      "expected": {
+        "owner": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;",
+        "access": [
+          "final"
+        ],
+        "super": "Lcom/miui/securityscan/scanner/k$c;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "owner:Lcom/miui/securityscan/scanner/k;": [
+            "final",
+            "private"
+          ],
+          "generation:Lcom/miui/securityscan/scanner/g;": [
+            "final",
+            "private"
+          ],
+          "predict:Z": [
+            "final",
+            "private"
+          ],
+          "error:Lcom/miui/securityscan/scanner/k$n;": [
+            "final",
+            "private"
+          ],
+          "next:Lcom/miui/securityscan/scanner/k$p;": [
+            "final",
+            "private"
+          ],
+          "finished:Z": [
+            "private"
+          ],
+          "task:Ljava/lang/Runnable;": []
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V": [
+            "constructor"
+          ],
+          "post(ILjava/util/List;IILjava/lang/Object;)V": [
+            "private"
+          ],
+          "a(IILjava/lang/Object;)V": [
+            "public"
+          ],
+          "b(Ljava/util/List;I)V": [
+            "public"
+          ],
+          "c()V": [
+            "public"
+          ],
+          "d()V": [
+            "public"
+          ],
+          "run()V": [
+            "public"
+          ],
+          "current()Z": [
+            "private"
+          ],
+          "failed()V": [
+            "private"
+          ],
+          "deliver(ILjava/util/List;IILjava/lang/Object;)V": []
+        }
+      },
+      "actual": {
+        "owner": "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;",
+        "access": [
+          "final"
+        ],
+        "super": "Lcom/miui/securityscan/scanner/k$c;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "error:Lcom/miui/securityscan/scanner/k$n;": [
+            "final",
+            "private"
+          ],
+          "finished:Z": [
+            "private"
+          ],
+          "generation:Lcom/miui/securityscan/scanner/g;": [
+            "final",
+            "private"
+          ],
+          "next:Lcom/miui/securityscan/scanner/k$p;": [
+            "final",
+            "private"
+          ],
+          "owner:Lcom/miui/securityscan/scanner/k;": [
+            "final",
+            "private"
+          ],
+          "predict:Z": [
+            "final",
+            "private"
+          ],
+          "task:Ljava/lang/Runnable;": []
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V": [
+            "constructor"
+          ],
+          "current()Z": [
+            "private"
+          ],
+          "failed()V": [
+            "private"
+          ],
+          "post(ILjava/util/List;IILjava/lang/Object;)V": [
+            "private"
+          ],
+          "a(IILjava/lang/Object;)V": [
+            "public"
+          ],
+          "b(Ljava/util/List;I)V": [
+            "public"
+          ],
+          "c()V": [
+            "public"
+          ],
+          "d()V": [
+            "public"
+          ],
+          "deliver(ILjava/util/List;IILjava/lang/Object;)V": [],
+          "run()V": [
+            "public"
+          ]
+        }
+      }
+    },
+    {
+      "class": "Lcom/miui/securityscan/scanner/k;",
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\session\\decoded\\smali_classes3\\com\\miui\\securityscan\\scanner\\k.smali",
+      "compiled": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\dex-check\\disassembled\\classes3.dex\\com\\miui\\securityscan\\scanner\\k.smali",
+      "entry": "classes3.dex",
+      "field_count": 19,
+      "field_initializer_count": 0,
+      "field_initializer_absence_required": true,
+      "method_count": 35,
+      "differences": [],
+      "missing_recorded_methods": [],
+      "expected": {
+        "owner": "Lcom/miui/securityscan/scanner/k;",
+        "access": [
+          "public"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [],
+        "fields": {
+          "s:Lcom/miui/securityscan/scanner/k;": [
+            "private",
+            "static"
+          ],
+          "a:Z": [
+            "private",
+            "volatile"
+          ],
+          "b:Landroid/content/Context;": [
+            "private"
+          ],
+          "c:Lcom/miui/securityscan/scanner/m;": [
+            "private"
+          ],
+          "d:Lcom/miui/securityscan/scanner/CacheCheckManager;": [
+            "private"
+          ],
+          "e:Lcom/miui/securityscan/scanner/d;": [
+            "private"
+          ],
+          "f:Lcom/miui/securityscan/scanner/c;": [
+            "private"
+          ],
+          "g:Lcom/miui/securityscan/scanner/ScoreManager;": [
+            "private"
+          ],
+          "h:Ly6/a;": [
+            "private"
+          ],
+          "i:Lg7/a;": [
+            "private"
+          ],
+          "j:Lyj/i;": [
+            "private"
+          ],
+          "k:Landroid/os/Handler;": [
+            "private"
+          ],
+          "l:Lcom/miui/securityscan/scanner/b;": [
+            "private"
+          ],
+          "m:Lcom/miui/securityscan/scanner/g;": [
+            "private"
+          ],
+          "n:Ljava/util/Queue;": [
+            "private"
+          ],
+          "o:Ljava/util/Queue;": [
+            "private"
+          ],
+          "p:Lcom/miui/securityscan/scanner/k$k;": [
+            "private"
+          ],
+          "q:Lcom/miui/securityscan/scanner/k$k;": [
+            "private"
+          ],
+          "r:Ljava/lang/Object;": [
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Landroid/content/Context;)V": [
+            "constructor",
+            "private"
+          ],
+          "A(ZLqj/i;)V": [
+            "private"
+          ],
+          "B(ZLqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "private"
+          ],
+          "C(ZLqj/c;Lcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$l;)V": [
+            "private"
+          ],
+          "a(Lcom/miui/securityscan/scanner/k;)Ly6/a;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "b(Lcom/miui/securityscan/scanner/k;)Lg7/a;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "c(Lcom/miui/securityscan/scanner/k;)Z": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "d(Lcom/miui/securityscan/scanner/k;)Landroid/content/Context;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "e(Lcom/miui/securityscan/scanner/k;)Landroid/os/Handler;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "f(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/g;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "g(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/b;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "h(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/ScoreManager;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "i(Lcom/miui/securityscan/scanner/k;)V": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "j(Lcom/miui/securityscan/scanner/k;Lqj/c;Ljava/util/List;)V": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "k(Lcom/miui/securityscan/scanner/k;Lqj/c;Ljava/util/List;Lcom/miui/securityscan/scanner/k$l;)V": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "n(Landroid/content/Context;)Lcom/miui/securityscan/scanner/k;": [
+            "declared-synchronized",
+            "public",
+            "static"
+          ],
+          "s()V": [
+            "private"
+          ],
+          "t(Lqj/c;Ljava/util/List;)V": [
+            "private"
+          ],
+          "u(Lqj/c;Ljava/util/List;Lcom/miui/securityscan/scanner/k$l;)V": [
+            "private"
+          ],
+          "x(ZLcom/miui/securityscan/scanner/k$n;)V": [
+            "private"
+          ],
+          "y(Lcom/miui/securityscan/scanner/k$n;)V": [
+            "private"
+          ],
+          "l()Z": [
+            "public"
+          ],
+          "m()V": [
+            "public"
+          ],
+          "o()Lyj/g;": [
+            "public"
+          ],
+          "p()Lyj/j;": [
+            "public"
+          ],
+          "q(Lyj/j;Lcom/miui/securityscan/scanner/k$m;)V": [
+            "public"
+          ],
+          "r(Lyj/g;Lcom/miui/securityscan/scanner/k$m;)V": [
+            "public"
+          ],
+          "v(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "public"
+          ],
+          "w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "public"
+          ],
+          "z(Lqj/i;)V": [
+            "public"
+          ],
+          "privacyLocalBegin()V": [],
+          "privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [],
+          "privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V": [],
+          "privacyLocalCancelNow()V": [],
+          "privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V": []
+        }
+      },
+      "actual": {
+        "owner": "Lcom/miui/securityscan/scanner/k;",
+        "access": [
+          "public"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [],
+        "fields": {
+          "s:Lcom/miui/securityscan/scanner/k;": [
+            "private",
+            "static"
+          ],
+          "a:Z": [
+            "private",
+            "volatile"
+          ],
+          "b:Landroid/content/Context;": [
+            "private"
+          ],
+          "c:Lcom/miui/securityscan/scanner/m;": [
+            "private"
+          ],
+          "d:Lcom/miui/securityscan/scanner/CacheCheckManager;": [
+            "private"
+          ],
+          "e:Lcom/miui/securityscan/scanner/d;": [
+            "private"
+          ],
+          "f:Lcom/miui/securityscan/scanner/c;": [
+            "private"
+          ],
+          "g:Lcom/miui/securityscan/scanner/ScoreManager;": [
+            "private"
+          ],
+          "h:Ly6/a;": [
+            "private"
+          ],
+          "i:Lg7/a;": [
+            "private"
+          ],
+          "j:Lyj/i;": [
+            "private"
+          ],
+          "k:Landroid/os/Handler;": [
+            "private"
+          ],
+          "l:Lcom/miui/securityscan/scanner/b;": [
+            "private"
+          ],
+          "m:Lcom/miui/securityscan/scanner/g;": [
+            "private"
+          ],
+          "n:Ljava/util/Queue;": [
+            "private"
+          ],
+          "o:Ljava/util/Queue;": [
+            "private"
+          ],
+          "p:Lcom/miui/securityscan/scanner/k$k;": [
+            "private"
+          ],
+          "q:Lcom/miui/securityscan/scanner/k$k;": [
+            "private"
+          ],
+          "r:Ljava/lang/Object;": [
+            "private"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Landroid/content/Context;)V": [
+            "constructor",
+            "private"
+          ],
+          "A(ZLqj/i;)V": [
+            "private"
+          ],
+          "B(ZLqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "private"
+          ],
+          "C(ZLqj/c;Lcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$l;)V": [
+            "private"
+          ],
+          "a(Lcom/miui/securityscan/scanner/k;)Ly6/a;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "b(Lcom/miui/securityscan/scanner/k;)Lg7/a;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "c(Lcom/miui/securityscan/scanner/k;)Z": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "d(Lcom/miui/securityscan/scanner/k;)Landroid/content/Context;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "e(Lcom/miui/securityscan/scanner/k;)Landroid/os/Handler;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "f(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/g;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "g(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/b;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "h(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/ScoreManager;": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "i(Lcom/miui/securityscan/scanner/k;)V": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "j(Lcom/miui/securityscan/scanner/k;Lqj/c;Ljava/util/List;)V": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "k(Lcom/miui/securityscan/scanner/k;Lqj/c;Ljava/util/List;Lcom/miui/securityscan/scanner/k$l;)V": [
+            "bridge",
+            "static",
+            "synthetic"
+          ],
+          "n(Landroid/content/Context;)Lcom/miui/securityscan/scanner/k;": [
+            "declared-synchronized",
+            "public",
+            "static"
+          ],
+          "s()V": [
+            "private"
+          ],
+          "t(Lqj/c;Ljava/util/List;)V": [
+            "private"
+          ],
+          "u(Lqj/c;Ljava/util/List;Lcom/miui/securityscan/scanner/k$l;)V": [
+            "private"
+          ],
+          "x(ZLcom/miui/securityscan/scanner/k$n;)V": [
+            "private"
+          ],
+          "y(Lcom/miui/securityscan/scanner/k$n;)V": [
+            "private"
+          ],
+          "l()Z": [
+            "public"
+          ],
+          "m()V": [
+            "public"
+          ],
+          "o()Lyj/g;": [
+            "public"
+          ],
+          "p()Lyj/j;": [
+            "public"
+          ],
+          "privacyLocalBegin()V": [],
+          "privacyLocalCancelNow()V": [],
+          "privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V": [],
+          "privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [],
+          "privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V": [],
+          "q(Lyj/j;Lcom/miui/securityscan/scanner/k$m;)V": [
+            "public"
+          ],
+          "r(Lyj/g;Lcom/miui/securityscan/scanner/k$m;)V": [
+            "public"
+          ],
+          "v(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "public"
+          ],
+          "w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": [
+            "public"
+          ],
+          "z(Lqj/i;)V": [
+            "public"
+          ]
+        }
+      }
+    },
+    {
+      "class": "Lcom/miui/securityscan/scanner/m$a;",
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\session\\decoded\\smali_classes3\\com\\miui\\securityscan\\scanner\\m$a.smali",
+      "compiled": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\dex-check\\disassembled\\classes3.dex\\com\\miui\\securityscan\\scanner\\m$a.smali",
+      "entry": "classes3.dex",
+      "field_count": 2,
+      "field_initializer_count": 0,
+      "field_initializer_absence_required": true,
+      "method_count": 2,
+      "differences": [],
+      "missing_recorded_methods": [],
+      "expected": {
+        "owner": "Lcom/miui/securityscan/scanner/m$a;",
+        "access": [],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "a:Lqj/e;": [
+            "final",
+            "synthetic"
+          ],
+          "b:Lcom/miui/securityscan/scanner/m;": [
+            "final",
+            "synthetic"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/m;Lqj/e;)V": [
+            "constructor"
+          ],
+          "run()V": [
+            "public"
+          ]
+        }
+      },
+      "actual": {
+        "owner": "Lcom/miui/securityscan/scanner/m$a;",
+        "access": [],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [
+          "Ljava/lang/Runnable;"
+        ],
+        "fields": {
+          "a:Lqj/e;": [
+            "final",
+            "synthetic"
+          ],
+          "b:Lcom/miui/securityscan/scanner/m;": [
+            "final",
+            "synthetic"
+          ]
+        },
+        "field_initializers": {},
+        "methods": {
+          "<init>(Lcom/miui/securityscan/scanner/m;Lqj/e;)V": [
+            "constructor"
+          ],
+          "run()V": [
+            "public"
+          ]
+        }
+      }
+    },
+    {
+      "class": "Lfk/t;",
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\session\\decoded\\smali_classes3\\fk\\t.smali",
+      "compiled": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\security\\dex-check\\disassembled\\classes3.dex\\fk\\t.smali",
+      "entry": "classes3.dex",
+      "field_count": 0,
+      "field_initializer_count": 0,
+      "field_initializer_absence_required": true,
+      "method_count": 3,
+      "differences": [],
+      "missing_recorded_methods": [],
+      "expected": {
+        "owner": "Lfk/t;",
+        "access": [
+          "abstract",
+          "public"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [],
+        "fields": {},
+        "field_initializers": {},
+        "methods": {
+          "a(Landroid/content/Context;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ],
+          "b(Landroid/content/Context;Lyj/g;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ],
+          "c(Landroid/content/Context;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ]
+        }
+      },
+      "actual": {
+        "owner": "Lfk/t;",
+        "access": [
+          "abstract",
+          "public"
+        ],
+        "super": "Ljava/lang/Object;",
+        "interfaces": [],
+        "fields": {},
+        "field_initializers": {},
+        "methods": {
+          "a(Landroid/content/Context;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ],
+          "b(Landroid/content/Context;Lyj/g;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ],
+          "c(Landroid/content/Context;)Ljava/lang/String;": [
+            "public",
+            "static"
+          ]
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Compares compiled class, superclass, interfaces, field identities/types/access, textual encoded initializers and every method declaration in changed classes.",
+    "Method-body equality is checked separately by verify_dex.py.",
+    "Textual initializer spelling differences reject conservatively; no semantic normalization is attempted.",
+    "Does not validate annotations, external class resolution, complete type flow or runtime lifecycle."
+  ],
+  "art_verifier_executed": false,
+  "runtime_verified": false,
+  "digest_performed": false
+}

@@ -1,0 +1,11 @@
+﻿/offline-build/
+/runtime/
+/licenses/
+/source/port/**/assets/
+/source/port/**/prebuilt/
+/source/port/**/sources/
+/source/port/host_tools/*.jar
+/source/port/host_tools/**/*.jar
+/source/port/host_tools/**/*.so
+/source/port/features/cos_wallet_native/nfc/toolchain/*.jar
+/source/ui-assets/models-cunet/

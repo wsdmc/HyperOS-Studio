@@ -1,0 +1,13 @@
+service op13_millet_loader /system/bin/sh /system/op13-compat/load_millet.sh
+    class late_start
+    user root
+    group root
+    capabilities SYS_MODULE
+    seclabel u:r:op13_millet_loader:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    setprop sys.millet.bridge.ready 0
+    setprop sys.millet.monitor 1
+    start op13_millet_loader

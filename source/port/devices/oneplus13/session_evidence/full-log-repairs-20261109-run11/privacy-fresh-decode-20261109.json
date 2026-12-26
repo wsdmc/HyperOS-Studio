@@ -1,0 +1,193 @@
+{
+  "date": "2026-11-09",
+  "status": "passed-all-six-migration-sidebar-fresh-registry-and-persistent-repeat",
+  "scope": "common/privacy_cloud_patch implementation plus parent-owned actual offline coexistence evidence",
+  "recipe": 5,
+  "failure": "ai_cloud_enabled: expected exactly 1 candidate, found 0",
+  "cause": "privacy-modified input changed by downstream sidebar patch; fresh decode lost per-session semantic evidence",
+  "profiles": [
+    "guard",
+    "security",
+    "analytics",
+    "systemhelper",
+    "msa",
+    "installer"
+  ],
+  "files": [
+    "fresh_evidence.py",
+    "test_fresh_evidence.py",
+    "patch_decoded.py",
+    "build_project.py",
+    "build_one.sh",
+    "README.md"
+  ],
+  "followup_files": [
+    "test_framework_integration.py",
+    "patch_analytics_queue.py"
+  ],
+  "evidence_owner": "Lorg/oneplus13/port/privacy/VerifiedMethodEvidenceV1;",
+  "max_fragment_characters": 24000,
+  "new_zip_entries": false,
+  "code_restore_to_current_input": false,
+  "historical_dex_used": false,
+  "runtime_verified": false,
+  "validation": {
+    "actual_security_decoded_replay": {
+      "status": "passed",
+      "stages": 9,
+      "methods": 115,
+      "decoded_writes": false,
+      "apk_build": false
+    },
+    "windows_unit_tests": {
+      "status": "passed",
+      "tests": 10,
+      "command": "python -B common/privacy_cloud_patch/test_fresh_evidence.py",
+      "initial_tests": 9
+    },
+    "windows_ast": {
+      "status": "passed",
+      "sources": 4
+    },
+    "all_six_actual_decoded_replay": {
+      "status": "passed",
+      "methods": {
+        "guard": 46,
+        "security": 115,
+        "installer": 13,
+        "analytics": 26,
+        "systemhelper": 28,
+        "msa": 22
+      },
+      "decoded_writes": false
+    },
+    "linux_unit_tests": {
+      "status": "passed",
+      "tests": 10,
+      "initial_tests": 9
+    },
+    "existing_tests": {
+      "registry_integration": "10/10 passed",
+      "analytics_filter": "12/12 passed",
+      "guard_replay": "11/11 passed after completing selected fixture with four Failure subtype methods",
+      "framework_integration": "final recipe assertion updated; six mock cases and AST passed; real heavy default not run"
+    },
+    "windows_linux_sync": "passed-six-initial-files-and-two-followup-files",
+    "actual_all_six_build": {
+      "status": "passed-parent-owned-build-and-publication",
+      "exit_code": 0,
+      "seconds": 322.9,
+      "recipe": 5,
+      "run": "/root/oneplus13-hyperos4-work/.project-privacy-cloud-record/run-20261109-093331-1895-1794188011549524114"
+    },
+    "actual_build_first_attempt": "Guard/Security/SystemHelper built; Analytics stopped before any project publication on escaped SQL literal",
+    "analytics_followup": {
+      "status": "passed-current-failed-decoded-replay-and-isolated-actual-candidate-build",
+      "stages": 2,
+      "methods": 26,
+      "new_suite_tests": 10,
+      "existing_filter_tests": 12,
+      "apk_build": true,
+      "exit_code": 0,
+      "project_written": false,
+      "result": "E:\\MIO\\OnePlus13-HyperOS4-work\\research\\log-repairs-final-integration-20261108\\privacy-analytics-fixed-result.json",
+      "log": "E:\\MIO\\OnePlus13-HyperOS4-work\\research\\log-repairs-final-integration-20261108\\privacy-analytics-fixed.log",
+      "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-analytics-fixed-20261109-093323",
+      "first_patch_entries": [
+        "classes.dex"
+      ],
+      "second_in_session_patch_entries": [],
+      "finalization_contract": "static-contract-passed",
+      "original_signing_block_preserved": true,
+      "test_boundary": "Exact source assertion block accepts escaped SQL value and rejects AND-to-OR change; not a full independent SQL parser or device test",
+      "correction_scope": "Decode actual Smali string value; require exactly one unchanged whitelist SQL expression; invalid escapes fail"
+    },
+    "shell_validation": "passed-all-sh-bash-n-and-build-one-shellcheck",
+    "actual_coexistence": {
+      "status": "passed",
+      "result": "E:/MIO/OnePlus13-HyperOS4-work/research/log-repairs-final-integration-20261108/privacy-coexistence-validation-result.json",
+      "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052",
+      "completed_at": "2026-11-09T09:45:53.555835+08:00",
+      "steps": [
+        {
+          "step": 1,
+          "exit_code": 0,
+          "seconds": 1.66,
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-1.log"
+        },
+        {
+          "step": 2,
+          "exit_code": 0,
+          "seconds": 6.25,
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-2.log"
+        },
+        {
+          "step": 3,
+          "exit_code": 0,
+          "seconds": 291.57,
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-3.log"
+        },
+        {
+          "step": 4,
+          "exit_code": 0,
+          "seconds": 1.7,
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-4.log"
+        }
+      ],
+      "sidebar_preserved": true,
+      "sidebar_state": "already_patched",
+      "sidebar_publish_required": false,
+      "driver_invocation_errors_resolved_without_module_changes": true,
+      "phone_operations": false,
+      "image_operations": false
+    },
+    "fresh_registry_actual_results": {
+      "recipe": 5,
+      "status": "all-candidates-prepared-project-not-written",
+      "profiles": 6,
+      "profile_status": "candidate-built",
+      "method_evidence_source": "current-apk",
+      "current_methods_verified": true,
+      "method_evidence_changed": false,
+      "changed_entries": [],
+      "stage_status": "already-patched-fresh-method-verified",
+      "stage_counts": {
+        "guard": 4,
+        "security": 9,
+        "systemhelper": 1,
+        "analytics": 2,
+        "msa": 2,
+        "installer": 1
+      },
+      "static_contract": "passed-all-six",
+      "original_signing_block_preserved": true,
+      "implementation_agent_read_actual_reports": true
+    },
+    "persistent_registry_repeat": {
+      "status": "passed-all-six-unchanged",
+      "recipe": 5,
+      "profile_status": "already-patched-exact-artifact-match",
+      "forced_fresh_decode": false
+    }
+  },
+  "pending": [
+    "parent-owned full r9 integration final result and later image work",
+    "runtime/device verification"
+  ],
+  "prohibitions_observed": [
+    "no-phone",
+    "no-network",
+    "no-IMG-readback-or-mount",
+    "no-MD5-SHA",
+    "no-backups",
+    "no-WSL-shutdown",
+    "no-project-publication"
+  ],
+  "wsl": "ordinary launch waited; checks completed via system nsenter into Ubuntu PID 2 namespaces; no restart attempted",
+  "project_publication": {
+    "implementation_agent": false,
+    "parent_agent": true,
+    "migration_run": "/root/oneplus13-hyperos4-work/.project-privacy-cloud-record/run-20261109-093331-1895-1794188011549524114"
+  },
+  "prohibitions_scope": "Implementation agent; authorized parent-owned project publication is recorded separately"
+}

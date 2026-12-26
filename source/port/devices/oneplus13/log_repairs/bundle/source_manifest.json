@@ -1,0 +1,1129 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-11-08T13:55:15.691730+00:00",
+  "state": "integrated_source_selective_withdrawal",
+  "modules": [
+    "defaults",
+    "mimd-capability",
+    "sla-capability",
+    "sidebar-lifecycle",
+    "native-rendering-logs",
+    "systemui-clock-logs",
+    "mishare-interconnect",
+    "mxbluetooth-lifecycle"
+  ],
+  "policy_resources": [
+    "logd-bluetooth-prop"
+  ],
+  "entrypoint": "../apply.sh",
+  "files": [
+    {
+      "path": "README.md",
+      "groups": [
+        "delivery"
+      ],
+      "bytes": 2731,
+      "mode": "0o644",
+      "copy": "independent_regular_file",
+      "source_mtime_ns": 1794151042070530100
+    },
+    {
+      "path": "coordinator/audio-apex/HANDOFF.md",
+      "groups": [
+        "review:audio-apex"
+      ],
+      "bytes": 11828,
+      "mode": "0o644",
+      "source_mtime_ns": 1794132003180266700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-apex/apex_common.py",
+      "groups": [
+        "audio-apex"
+      ],
+      "bytes": 3051,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131691883581900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-apex/build_current.py",
+      "groups": [
+        "audio-apex"
+      ],
+      "bytes": 12479,
+      "mode": "0o644",
+      "source_mtime_ns": 1794184280533528500,
+      "copy": "independent_regular_file",
+      "integration_revision": "20261109-current-stock-existing-key-transition"
+    },
+    {
+      "path": "coordinator/audio-apex/check_key.py",
+      "groups": [
+        "audio-apex"
+      ],
+      "bytes": 4333,
+      "mode": "0o644",
+      "source_mtime_ns": 1794184204111580900,
+      "copy": "independent_regular_file",
+      "integration_revision": "20261109-current-stock-existing-key-transition"
+    },
+    {
+      "path": "coordinator/audio-apex/module/apply.sh",
+      "groups": [
+        "audio-apex"
+      ],
+      "bytes": 2261,
+      "mode": "0o755",
+      "source_mtime_ns": 1794184204128684200,
+      "copy": "independent_regular_file",
+      "integration_revision": "20261109-current-stock-existing-key-transition"
+    },
+    {
+      "path": "coordinator/audio-apex/module/lifecycle.py",
+      "groups": [
+        "audio-apex"
+      ],
+      "bytes": 8263,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131798544927600,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-apex/status.json",
+      "groups": [
+        "status:audio-apex"
+      ],
+      "bytes": 2158,
+      "mode": "0o644",
+      "source_mtime_ns": 1794132003181259500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-hal/HANDOFF.md",
+      "groups": [
+        "review:audio-hal"
+      ],
+      "bytes": 7561,
+      "mode": "0o644",
+      "source_mtime_ns": 1794129543532354700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-hal/module/apply.sh",
+      "groups": [
+        "audio-hal"
+      ],
+      "bytes": 2805,
+      "mode": "0o755",
+      "source_mtime_ns": 1794128591901875700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-hal/module/patch_hal.py",
+      "groups": [
+        "audio-hal"
+      ],
+      "bytes": 30963,
+      "mode": "0o644",
+      "source_mtime_ns": 1794129424507918000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-hal/status.json",
+      "groups": [
+        "status:audio-hal"
+      ],
+      "bytes": 1794,
+      "mode": "0o644",
+      "source_mtime_ns": 1794129543532868700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/audio-jni/module/patch_jni_logs.py",
+      "groups": [
+        "audio-apex"
+      ],
+      "bytes": 36002,
+      "mode": "0o644",
+      "source_mtime_ns": 1794130018678728100,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/constraints.json",
+      "groups": [
+        "runner"
+      ],
+      "bytes": 309,
+      "mode": "0o644",
+      "source_mtime_ns": 1794121442328679600,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/charger-review/final-candidate-review.json",
+      "groups": [
+        "review:charger-max-w-power"
+      ],
+      "bytes": 1897,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142756246171800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/mimd-review/V2_PASS.md",
+      "groups": [
+        "review:mimd-capability"
+      ],
+      "bytes": 3116,
+      "mode": "0o644",
+      "source_mtime_ns": 1794145576765546400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/mishare-review/HANDOFF.md",
+      "groups": [
+        "review:mishare-interconnect",
+        "review:mxbluetooth-lifecycle"
+      ],
+      "bytes": 5844,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143138803072800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/powerkeeper-review/HANDOFF.md",
+      "groups": [
+        "review:touchfeature-powerkeeper"
+      ],
+      "bytes": 6238,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142837567123500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/sidebar-review/FOLLOWUP.md",
+      "groups": [
+        "review:sidebar-lifecycle"
+      ],
+      "bytes": 2959,
+      "mode": "0o644",
+      "source_mtime_ns": 1794132177738693400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/sla-logging-review/CORRECTION_REVIEW.md",
+      "groups": [
+        "review:sla-capability"
+      ],
+      "bytes": 6319,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142535070637900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/systemui-review/FINAL_REVIEW.md",
+      "groups": [
+        "review:systemui-clock-logs"
+      ],
+      "bytes": 6363,
+      "mode": "0o644",
+      "source_mtime_ns": 1794136716401276500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/evidence/ui-native-review/FINAL_REVIEW.md",
+      "groups": [
+        "review:native-rendering-logs"
+      ],
+      "bytes": 5179,
+      "mode": "0o644",
+      "source_mtime_ns": 1794133344326130900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/integration-ubuntu/MIMD_SLA_HANDOFF.md",
+      "groups": [
+        "review:mimd-capability",
+        "review:sla-capability"
+      ],
+      "bytes": 4590,
+      "mode": "0o644",
+      "source_mtime_ns": 1794146076284125800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/invoke_modules.sh",
+      "groups": [
+        "runner"
+      ],
+      "bytes": 1598,
+      "mode": "0o755",
+      "source_mtime_ns": 1794126607414590000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/miui_services_cache.py",
+      "groups": [
+        "final-integration:apk-order"
+      ],
+      "mode": "0o644",
+      "copy": "independent_regular_file",
+      "bytes": 4802,
+      "source_mtime_ns": 1794150901581314300
+    },
+    {
+      "path": "coordinator/miui_services_cache.sh",
+      "groups": [
+        "final-integration:apk-order"
+      ],
+      "mode": "0o644",
+      "copy": "independent_regular_file",
+      "bytes": 1580,
+      "source_mtime_ns": 1794150787782896100
+    },
+    {
+      "path": "coordinator/policy/delivery/README.md",
+      "groups": [
+        "policy"
+      ],
+      "bytes": 2111,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131740602591400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/policy/delivery/config/selinux_bundle.tsv",
+      "groups": [
+        "policy"
+      ],
+      "bytes": 84,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131740599597500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/policy/delivery/logd-bluetooth-prop.cil",
+      "groups": [
+        "policy"
+      ],
+      "bytes": 127,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131102586050400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/policy/delivery/sepolicy.rule",
+      "groups": [
+        "policy"
+      ],
+      "bytes": 133,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131102585052400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/run_heavy.sh",
+      "groups": [
+        "runner"
+      ],
+      "bytes": 1274,
+      "mode": "0o755",
+      "source_mtime_ns": 1794143771976044700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/sla/module/apply.sh",
+      "groups": [
+        "sla-capability"
+      ],
+      "bytes": 1536,
+      "mode": "0o755",
+      "source_mtime_ns": 1794150787783906300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/sla/module/patch_jar.sh",
+      "groups": [
+        "sla-capability"
+      ],
+      "bytes": 1123,
+      "mode": "0o755",
+      "source_mtime_ns": 1794129384369073400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/sla/module/sla_capability.py",
+      "groups": [
+        "sla-capability"
+      ],
+      "bytes": 13023,
+      "mode": "0o644",
+      "source_mtime_ns": 1794150683700085100,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/sla/module/sla_logging.py",
+      "groups": [
+        "sla-capability"
+      ],
+      "bytes": 17423,
+      "mode": "0o644",
+      "source_mtime_ns": 1794141626043471000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "coordinator/sla/status.json",
+      "groups": [
+        "status:sla-capability"
+      ],
+      "bytes": 4490,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143619452110200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "defaults/HANDOFF.md",
+      "groups": [
+        "review:defaults"
+      ],
+      "bytes": 14547,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142026842643000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "defaults/README.md",
+      "bytes": 26,
+      "groups": [
+        "defaults"
+      ],
+      "mode": "0o644",
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "defaults/module/apply.sh",
+      "groups": [
+        "defaults"
+      ],
+      "bytes": 3078,
+      "mode": "0o755",
+      "source_mtime_ns": 1794141982268708700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "defaults/module/bt_trash_log_disable.rc",
+      "bytes": 1993,
+      "groups": [
+        "defaults"
+      ],
+      "mode": "0o644",
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "defaults/module/log-tags-provenance.json",
+      "bytes": 2346
+    },
+    {
+      "path": "defaults/module/log-tags.prop",
+      "bytes": 205
+    },
+    {
+      "path": "defaults/module/prepare.py",
+      "groups": [
+        "defaults"
+      ],
+      "bytes": 39411,
+      "mode": "0o644",
+      "source_mtime_ns": 1794130656218382200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "defaults/status.json",
+      "groups": [
+        "status:defaults"
+      ],
+      "bytes": 6237,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142027221047400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "external_dependencies.json",
+      "groups": [
+        "delivery"
+      ],
+      "bytes": 5049,
+      "mode": "0o644",
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/HANDOFF.md",
+      "groups": [
+        "review:mishare-interconnect",
+        "review:mxbluetooth-lifecycle"
+      ],
+      "bytes": 6647,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143143475408400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/module/apply.sh",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 2286,
+      "mode": "0o755",
+      "source_mtime_ns": 1794142040627718000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/module/build.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 8095,
+      "mode": "0o644",
+      "source_mtime_ns": 1794136986538799200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/module/publish.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 14969,
+      "mode": "0o644",
+      "source_mtime_ns": 1794184995992057400,
+      "copy": "independent_regular_file",
+      "integration_revision": "20261109-filesystem-root-sentinel"
+    },
+    {
+      "path": "interconnect/module/version_code.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 10262,
+      "mode": "0o644",
+      "source_mtime_ns": 1794137464833391700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/module/apply.sh",
+      "groups": [
+        "mxbluetooth-lifecycle"
+      ],
+      "bytes": 2051,
+      "mode": "0o755",
+      "source_mtime_ns": 1794137778307670600,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/module/build.py",
+      "groups": [
+        "mxbluetooth-lifecycle"
+      ],
+      "bytes": 7432,
+      "mode": "0o644",
+      "source_mtime_ns": 1794137021502787200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/module/java/org/op13/repairs/MxBindingOwnership.java",
+      "groups": [
+        "mxbluetooth-lifecycle"
+      ],
+      "bytes": 5767,
+      "mode": "0o644",
+      "source_mtime_ns": 1794136136605150000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/module/patch.py",
+      "groups": [
+        "mxbluetooth-lifecycle"
+      ],
+      "bytes": 20066,
+      "mode": "0o644",
+      "source_mtime_ns": 1794136552316959800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/module/templates/headset.smali",
+      "groups": [
+        "mxbluetooth-lifecycle"
+      ],
+      "bytes": 2383,
+      "mode": "0o644",
+      "source_mtime_ns": 1794135766314064500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/module/templates/nearby.smali",
+      "groups": [
+        "mxbluetooth-lifecycle"
+      ],
+      "bytes": 1792,
+      "mode": "0o644",
+      "source_mtime_ns": 1794135766314842000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/module/templates/owner.txt",
+      "groups": [
+        "mxbluetooth-lifecycle"
+      ],
+      "bytes": 69,
+      "mode": "0o644",
+      "source_mtime_ns": 1794136440288976100,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/mxbluetooth/status.json",
+      "groups": [
+        "status:mxbluetooth-lifecycle"
+      ],
+      "bytes": 7583,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142490708326900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/nfc_lyra/module/getter_flow.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 16718,
+      "mode": "0o644",
+      "source_mtime_ns": 1794137658033513200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/nfc_lyra/module/logger_contract.json",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 33774,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142766943208200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/nfc_lyra/module/logger_flow.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 12029,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142748766719900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/nfc_lyra/module/patch.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 12024,
+      "mode": "0o644",
+      "source_mtime_ns": 1794141757033317500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/nfc_lyra/module/wrapper_contract.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 5523,
+      "mode": "0o644",
+      "source_mtime_ns": 1794137452762907500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/nfc_lyra/module/wrapper_flow.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 6396,
+      "mode": "0o644",
+      "source_mtime_ns": 1794141757031812300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/status.json",
+      "groups": [
+        "status:mishare-interconnect"
+      ],
+      "bytes": 4642,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143143441191200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "interconnect/tapdata/module/patch.py",
+      "groups": [
+        "mishare-interconnect"
+      ],
+      "bytes": 37629,
+      "mode": "0o644",
+      "source_mtime_ns": 1794141452781674000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "repair_modules.json",
+      "groups": [
+        "runner"
+      ],
+      "bytes": 12413,
+      "mode": "0o644",
+      "source_mtime_ns": 1794146095647759800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "run_repairs.py",
+      "groups": [
+        "runner"
+      ],
+      "bytes": 14297,
+      "mode": "0o755",
+      "source_mtime_ns": 1794143988283965300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/charger/module/apply.sh",
+      "groups": [
+        "charger-max-w-power"
+      ],
+      "bytes": 1204,
+      "mode": "0o755",
+      "source_mtime_ns": 1794136457225815800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/charger/module/backoff.c",
+      "groups": [
+        "charger-max-w-power"
+      ],
+      "bytes": 1721,
+      "mode": "0o644",
+      "source_mtime_ns": 1794141738890534100,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/charger/module/build_candidate.sh",
+      "groups": [
+        "charger-max-w-power"
+      ],
+      "bytes": 656,
+      "mode": "0o755",
+      "source_mtime_ns": 1794135879416317800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/charger/module/hooks.S.in",
+      "groups": [
+        "charger-max-w-power"
+      ],
+      "bytes": 914,
+      "mode": "0o644",
+      "source_mtime_ns": 1794136190478746300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/charger/module/patch.py",
+      "groups": [
+        "charger-max-w-power"
+      ],
+      "bytes": 29540,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142015871907600,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/charger/status.json",
+      "groups": [
+        "status:charger-max-w-power"
+      ],
+      "bytes": 2911,
+      "mode": "0o644",
+      "source_mtime_ns": 1794142391719243800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/freeze/module/apply.sh",
+      "groups": [
+        "mimd-capability"
+      ],
+      "bytes": 1543,
+      "mode": "0o755",
+      "source_mtime_ns": 1794150787783906300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/freeze/module/mimd_node.py",
+      "groups": [
+        "mimd-capability"
+      ],
+      "bytes": 34574,
+      "mode": "0o644",
+      "source_mtime_ns": 1794150901579306400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/freeze/module/patch_jar.sh",
+      "groups": [
+        "mimd-capability"
+      ],
+      "bytes": 2262,
+      "mode": "0o755",
+      "source_mtime_ns": 1794135323578696900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "thermal-power/freeze/status.json",
+      "groups": [
+        "status:mimd-capability"
+      ],
+      "bytes": 4560,
+      "mode": "0o644",
+      "source_mtime_ns": 1794145656060682000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/native-rendering/module/apply.sh",
+      "groups": [
+        "native-rendering-logs"
+      ],
+      "bytes": 1836,
+      "mode": "0o755",
+      "source_mtime_ns": 1794129644683777000,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/native-rendering/module/patch_wallpaper_logs.py",
+      "groups": [
+        "native-rendering-logs"
+      ],
+      "bytes": 22568,
+      "mode": "0o644",
+      "source_mtime_ns": 1794132889886527400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/native-rendering/status.json",
+      "groups": [
+        "status:native-rendering-logs"
+      ],
+      "bytes": 5005,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143946821470800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/sidebar/module/apply.sh",
+      "groups": [
+        "sidebar-lifecycle"
+      ],
+      "bytes": 3101,
+      "mode": "0o755",
+      "source_mtime_ns": 1794131046940614100,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/sidebar/module/build.py",
+      "groups": [
+        "sidebar-lifecycle"
+      ],
+      "bytes": 4942,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131203174083200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/sidebar/module/framework_api.py",
+      "groups": [
+        "sidebar-lifecycle"
+      ],
+      "bytes": 3545,
+      "mode": "0o644",
+      "source_mtime_ns": 1794129565134602800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/sidebar/module/patch.py",
+      "groups": [
+        "sidebar-lifecycle"
+      ],
+      "bytes": 11194,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131737417307300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/sidebar/module/preflight.py",
+      "groups": [
+        "sidebar-lifecycle"
+      ],
+      "bytes": 2478,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131046940614100,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/sidebar/module/publication.py",
+      "groups": [
+        "sidebar-lifecycle"
+      ],
+      "bytes": 827,
+      "mode": "0o644",
+      "source_mtime_ns": 1794131046939614100,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/sidebar/status.json",
+      "groups": [
+        "status:sidebar-lifecycle"
+      ],
+      "bytes": 3713,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143984046308600,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/apply.sh",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 6028,
+      "mode": "0o755",
+      "source_mtime_ns": 1794136599317027800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/apply_systemui.sh",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 334,
+      "mode": "0o755",
+      "source_mtime_ns": 1794136599318021300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/build_archive.py",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 6625,
+      "mode": "0o644",
+      "source_mtime_ns": 1794133518783483400,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/build_archive.sh",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 267,
+      "mode": "0o755",
+      "source_mtime_ns": 1794133423149871500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/patch_ui_logs.py",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 18526,
+      "mode": "0o644",
+      "source_mtime_ns": 1794135733668091300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/preflight.py",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 3011,
+      "mode": "0o644",
+      "source_mtime_ns": 1794136456294011200,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/run_session.sh",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 1618,
+      "mode": "0o755",
+      "source_mtime_ns": 1794133542959760300,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/module/smali_contracts.py",
+      "groups": [
+        "systemui-clock-logs"
+      ],
+      "bytes": 19787,
+      "mode": "0o644",
+      "source_mtime_ns": 1794135264129177700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "ui-logs/systemui-wallpaper/status.json",
+      "groups": [
+        "status:systemui-clock-logs"
+      ],
+      "bytes": 4244,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143845271452800,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "vendor-interfaces/perf-interfaces/module/build_touch.sh",
+      "groups": [
+        "touchfeature-powerkeeper"
+      ],
+      "bytes": 2386,
+      "mode": "0o755",
+      "source_mtime_ns": 1794136324921424600,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "vendor-interfaces/perf-interfaces/module/reopen_touch.sh",
+      "groups": [
+        "touchfeature-powerkeeper"
+      ],
+      "bytes": 757,
+      "mode": "0o755",
+      "source_mtime_ns": 1794137293576771900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "vendor-interfaces/perf-interfaces/module/touch_hidl.py",
+      "groups": [
+        "touchfeature-powerkeeper"
+      ],
+      "bytes": 25292,
+      "mode": "0o644",
+      "source_mtime_ns": 1794150683702395700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "vendor-interfaces/perf-interfaces/module/touch_preflight.py",
+      "groups": [
+        "touchfeature-powerkeeper"
+      ],
+      "bytes": 7344,
+      "mode": "0o644",
+      "source_mtime_ns": 1794137558086650900,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "vendor-interfaces/perf-interfaces/module/touchfeature-apply.sh",
+      "groups": [
+        "touchfeature-powerkeeper"
+      ],
+      "bytes": 5251,
+      "mode": "0o755",
+      "source_mtime_ns": 1794141898123911700,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "vendor-interfaces/perf-interfaces/module/verify_touch.py",
+      "groups": [
+        "touchfeature-powerkeeper"
+      ],
+      "bytes": 5809,
+      "mode": "0o644",
+      "source_mtime_ns": 1794137419918305500,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "vendor-interfaces/perf-interfaces/status.json",
+      "groups": [
+        "status:touchfeature-powerkeeper"
+      ],
+      "bytes": 3685,
+      "mode": "0o644",
+      "source_mtime_ns": 1794143665338347800,
+      "copy": "independent_regular_file"
+    }
+  ],
+  "external_dependencies": "external_dependencies.json",
+  "artifacts_included": false,
+  "private_keys_included": false,
+  "hashes_computed": false,
+  "apk_build_repeated": false,
+  "runtime_validation": "pending_per_module",
+  "composition_status": "see coordinator final report; packaging does not imply success",
+  "parent_entrypoint": "devices/oneplus13/entry.py",
+  "adaptations": [
+    "portable stable FD9 shared lock",
+    "persistent charger build report",
+    "device composition adapter",
+    "dynamic current boot experiment/cache helpers"
+  ],
+  "parent_files": [
+    {
+      "path": "README.md",
+      "bytes": 4429,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "apply.sh",
+      "bytes": 7284,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "boot_cache.py",
+      "bytes": 20445,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "boot_cache.sh",
+      "bytes": 2334,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "boot_experiments.py",
+      "bytes": 11213,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "check_adapter.py",
+      "bytes": 11152,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "config/selinux_bundle.tsv",
+      "bytes": 105,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "policy/generate.py",
+      "bytes": 2567,
+      "copy": "independent_regular_file"
+    },
+    {
+      "path": "preflight.py",
+      "bytes": 9476,
+      "copy": "independent_regular_file"
+    }
+  ],
+  "final_integration_revision": "apk-order-strict-targets-and-miui-services-cache-20261108",
+  "withdrawn_modules": [
+    "audio-hal",
+    "audio-apex",
+    "charger-max-w-power",
+    "touchfeature-powerkeeper"
+  ],
+  "withdrawal_note": "Eight regular modules plus framework UI remain active. Four regular code modules and the TouchFeature framework experiment are withdrawn. Source/evidence retained; production/device restores are recorded separately.",
+  "withdrawn_experiments": [
+    "touchfeature-framework"
+  ],
+  "active_experiments": [
+    "framework-ui-logs"
+  ],
+  "log_tags_source_revision": "global-s-20261109-r4"
+}

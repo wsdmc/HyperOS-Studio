@@ -1,0 +1,67 @@
+{
+  "state": "already_applied_or_target_method_missing",
+  "selected": [
+    {
+      "experiment": "framework-ui-logs",
+      "jar": "/system/framework/framework.jar",
+      "source": "/root/oneplus13-hyperos4-work/project/system/system/framework/framework.jar",
+      "module": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/ui-logs/systemui-wallpaper/module"
+    },
+    {
+      "experiment": "touchfeature-framework",
+      "jar": "/system_ext/framework/miui-framework.jar",
+      "source": "/root/oneplus13-hyperos4-work/project/system_ext/framework/miui-framework.jar",
+      "module": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/vendor-interfaces/perf-interfaces/module"
+    }
+  ],
+  "skipped": [],
+  "commands": [
+    {
+      "label": "framework-ui-logs-build",
+      "argv": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/ui-logs/systemui-wallpaper/module/build_archive.sh",
+        "/root/oneplus13-hyperos4-work/port",
+        "framework",
+        "/root/oneplus13-hyperos4-work/project/system/system/framework/framework.jar",
+        "/tmp/op13-boot-experiments.fx87quk9/framework-ui-logs/framework.jar",
+        "/tmp/op13-boot-experiments.fx87quk9/framework-ui-logs/session",
+        "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11/experiments/framework-ui-logs/build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "touchfeature-framework-build",
+      "argv": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/vendor-interfaces/perf-interfaces/module/build_touch.sh",
+        "/root/oneplus13-hyperos4-work/port",
+        "/root/oneplus13-hyperos4-work/project/system_ext/framework/miui-framework.jar",
+        "jar",
+        "/tmp/op13-boot-experiments.fx87quk9/touchfeature-framework/miui-framework.jar",
+        "/tmp/op13-boot-experiments.fx87quk9/touchfeature-framework/build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "touchfeature-framework-reopen",
+      "argv": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/vendor-interfaces/perf-interfaces/module/reopen_touch.sh",
+        "/root/oneplus13-hyperos4-work/port",
+        "/root/oneplus13-hyperos4-work/project/system_ext/framework/miui-framework.jar",
+        "/tmp/op13-boot-experiments.fx87quk9/touchfeature-framework/miui-framework.jar",
+        "jar",
+        "/tmp/op13-boot-experiments.fx87quk9/touchfeature-framework/reopen",
+        "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11/experiments/touchfeature-framework/verify.json",
+        "/tmp/op13-boot-experiments.fx87quk9/touchfeature-framework/build/session.alGzYW/record/touch-hidl.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "published": [],
+  "device_tested": false,
+  "cache_policy": "partial_fragments_conservative_actual_framework_cache",
+  "source_bytes_attributes_identities_unchanged_before_publish": true,
+  "runtime_acceptance": "requires fresh boot/zygote and actual ART regeneration; no data cache operations"
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "upstream": "https://github.com/Maga-King/COS-WALLET-FIX",
+  "upstream_commit": "2c2d5bb9acb1847d30bc98f401e8e4707acaa829",
+  "prepared_root": "sources/prepared",
+  "donor_root": "/mnt/e/MIO/OnePlus13-ColorOS17",
+  "prepared_apps": [
+    {
+      "source": "my_preload/system/app/HeytapHTMS",
+      "target": "system/system/priv-app/HeytapHTMS",
+      "reuse": "user_approved_prepared"
+    },
+    {
+      "source": "my_preload/system/app/TasWallet",
+      "target": "system/system/priv-app/TasWallet",
+      "reuse": "user_approved_prepared"
+    },
+    {
+      "source": "my_preload/system/app/UPTsmService",
+      "target": "system/system/priv-app/UPTsmService",
+      "reuse": "user_approved_prepared"
+    },
+    {
+      "source": "my_preload/system_ext/app/EidService",
+      "target": "system_ext/priv-app/EidService",
+      "reuse": "user_approved_prepared"
+    },
+    {
+      "source": "my_stock/priv-app/KeKeUserCenterAccount",
+      "target": "system/system/priv-app/KeKeUserCenterAccount",
+      "reuse": "c17_account_once_prepared"
+    }
+  ],
+  "new_wallet_source": "/mnt/e/MIO/OnePlus13-ColorOS17/my_stock/del-app/FinShellWallet/FinShellWallet.apk",
+  "reusable_wallet_apk": "sources/FinShellWallet/FinShellWallet.apk",
+  "new_wallet_version": "5.50.9",
+  "new_wallet_version_code": 550098,
+  "wallet_target": "system/system/priv-app/FinShellWallet/FinShellWallet.apk",
+  "apk_reuse_exceptions": [
+    "com.heytap.htms",
+    "com.heytap.tas",
+    "com.unionpay.tsmservice",
+    "com.oplus.eid",
+    "com.finshell.wallet",
+    "com.oplus.account"
+  ],
+  "aapt2": "devices/oneplus13/camera_c17/tools/aapt2",
+  "prepared_original_root": "/mnt/e/MIO/OnePlus13-ColorOS16-plantHyperOS4",
+  "current_rom_code": "XMNfcNci, SecureElement, MITSMClient, Settings, MiuiSystemUI, services.jar, framework.jar, miui-services.jar: extract and patch each run",
+  "reusable_framework": {
+    "source": "sources/lsp/oplus-fwk.jar",
+    "target": "system/system/framework/cos-wallet/oplus-fwk.jar",
+    "loading": "append_to_wallet_classloader"
+  },
+  "reusable_account": {
+    "package": "com.oplus.account",
+    "version_name": "CN_10.00.114_74460cb",
+    "version_code": 1000114,
+    "source": "sources/prepared/my_stock/priv-app/KeKeUserCenterAccount/KeKeUserCenterAccount.apk",
+    "target": "system/system/priv-app/KeKeUserCenterAccount/KeKeUserCenterAccount.apk",
+    "permission": "com.oplus.permission.safe.ACCOUNTS",
+    "protection_level": 18,
+    "runtime_verified": false
+  }
+}

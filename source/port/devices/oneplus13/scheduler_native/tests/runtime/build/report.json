@@ -1,0 +1,256 @@
+[
+  {
+    "name": "core-host-build",
+    "command": [
+      "clang++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/generated",
+      "-pthread",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src/bridge.cpp",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/core_test.cpp",
+      "-ldl",
+      "-o",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/core-test"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "cpu_ordinal-host-build",
+    "command": [
+      "clang++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/generated",
+      "-pthread",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src/bridge.cpp",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/cpu_ordinal_test.cpp",
+      "-ldl",
+      "-o",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/cpu_ordinal-test"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "qcom-fixture-build",
+    "command": [
+      "clang++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/generated",
+      "-pthread",
+      "-shared",
+      "-fPIC",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/qcom_fixture.cpp",
+      "-o",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/libqcom-fixture.so"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "core-host-test",
+    "command": [
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/core-test",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/libqcom-fixture.so"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "ordinal-host-test",
+    "command": [
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/cpu_ordinal-test"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "mode-lifecycle",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/mode_lifecycle_test.py",
+      "--cxx",
+      "clang++"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "scheduler-uniperf-r1-android-build",
+    "command": [
+      "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/generated",
+      "-pthread",
+      "-O2",
+      "-fPIE",
+      "-pie",
+      "-static-libstdc++",
+      "-Wl,--build-id=none",
+      "-Wl,-z,max-page-size=16384",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src/bridge.cpp",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src/service.cpp",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/generated/vendor/xiaomi/hardware/uniperf/IUniperf.cpp",
+      "-lbinder_ndk",
+      "-llog",
+      "-ldl",
+      "-o",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/prebuilt/vendor/bin/scheduler-uniperf-r1"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "scheduler-uniperf-r1-elf",
+    "command": [
+      "readelf",
+      "-h",
+      "-l",
+      "-d",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/prebuilt/vendor/bin/scheduler-uniperf-r1"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "scheduler-moded-android-build",
+    "command": [
+      "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/generated",
+      "-pthread",
+      "-O2",
+      "-fPIE",
+      "-pie",
+      "-static-libstdc++",
+      "-Wl,--build-id=none",
+      "-Wl,-z,max-page-size=16384",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src/moded.cpp",
+      "-llog",
+      "-ldl",
+      "-o",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/prebuilt/system_ext/bin/scheduler-moded"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "scheduler-moded-elf",
+    "command": [
+      "readelf",
+      "-h",
+      "-l",
+      "-d",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/prebuilt/system_ext/bin/scheduler-moded"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "op13-qesd-start-android-build",
+    "command": [
+      "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src",
+      "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/generated",
+      "-pthread",
+      "-O2",
+      "-fPIE",
+      "-pie",
+      "-static-libstdc++",
+      "-Wl,--build-id=none",
+      "-Wl,-z,max-page-size=16384",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/src/qesd_start.cpp",
+      "-lbinder_ndk",
+      "-llog",
+      "-ldl",
+      "-o",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/prebuilt/system_ext/bin/op13-qesd-start"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "op13-qesd-start-elf",
+    "command": [
+      "readelf",
+      "-h",
+      "-l",
+      "-d",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/prebuilt/system_ext/bin/op13-qesd-start"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "observer-javac",
+    "command": [
+      "javac",
+      "-encoding",
+      "UTF-8",
+      "--release",
+      "8",
+      "-cp",
+      "/mnt/c/Users/a1510/AppData/Local/Android/Sdk/platforms/android-35/android.jar",
+      "-d",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/java",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/java/ModeObserver.java"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "observer-d8",
+    "command": [
+      "java",
+      "-cp",
+      "/mnt/c/Users/a1510/AppData/Local/Android/Sdk/build-tools/35.0.0/lib/d8.jar",
+      "com.android.tools.r8.D8",
+      "--lib",
+      "/mnt/c/Users/a1510/AppData/Local/Android/Sdk/platforms/android-35/android.jar",
+      "--min-api",
+      "33",
+      "--output",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/java",
+      "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/devices/oneplus13/scheduler_native/tests/runtime/build/java/classes.jar"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "scheduler-uniperf-r1-liblog-rebuild",
+    "exit": 0,
+    "reason": "Startup diagnostics moved from stderr to Android logd after initial full build; same compiler/link flags and sources except runtime_log wrapper."
+  },
+  {
+    "name": "package-cache-build",
+    "exit": 0,
+    "log": "package-cache-build.log"
+  },
+  {
+    "name": "package-cache-test",
+    "exit": 0,
+    "log": "package-cache-test.log"
+  },
+  {
+    "name": "qesd-cache-android-build",
+    "exit": 0,
+    "log": "qesd-cache-android-build.log"
+  }
+]

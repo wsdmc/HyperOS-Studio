@@ -1,0 +1,184 @@
+{
+  "status": "partition_images_built",
+  "project": "/root/oneplus13-hyperos4-work/project",
+  "pipeline_record": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11",
+  "source_base": "E:/MIO/OnePlus13-ColorOS17",
+  "source_donor": "E:/MIO/XiaoMi-Release",
+  "full_apply_exit_code": 1,
+  "phases": [
+    "base",
+    "display",
+    "services",
+    "runtime",
+    "native",
+    "voice",
+    "display-stack",
+    "scheduler",
+    "camera",
+    "xiaomi-camera",
+    "dolby",
+    "wallet",
+    "privacy",
+    "native-runtime",
+    "log-repairs",
+    "upstream-policy",
+    "policy"
+  ],
+  "execution_kind": "resumed_pipeline",
+  "original_apply_exit_code": 1,
+  "pipeline_completion_exit_code": 0,
+  "continuation_record": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/continuation/result.json",
+  "final_review": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/log-repairs-final-integration-20261108/full-run-review.json",
+  "final_review_exit_code": 0,
+  "native_runtime_record": "/tmp/op13-native-runtime-rzhh16on/output",
+  "native_runtime": {
+    "status": "prepared",
+    "selected": [
+      "millet",
+      "board"
+    ],
+    "skipped": [],
+    "kernel": {
+      "kind": "explicit_current_release",
+      "release": "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k",
+      "limit": "Caller selected previously verified kernel; no runtime retest or complete stock CRC proof"
+    },
+    "protocol": "31",
+    "target_partition": "system",
+    "board_kcfi_type_ids": {
+      "board_sensor_temp_show": "0xdf43c25c",
+      "board_sensor_charge_temp_show": "0xdf43c25c",
+      "init_module": "0x36b1c5a6",
+      "cleanup_module": "0xa540670c"
+    },
+    "runtime_validation": "Previously verified original normal insmod on recorded 6.6.118 kernel; new ROM boot not tested",
+    "policy": "Full CIL including proc/sysfs genfscon; early native then registry bundle, original Maga and Xiaomi secilc"
+  },
+  "log_repairs_experiments": [
+    "framework-ui-logs",
+    "touchfeature-framework"
+  ],
+  "policy_record": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/policy-installed.json",
+  "tools": {
+    "mkfs_erofs": "mkfs.erofs (erofs-utils) 1.9\navailable compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd"
+  },
+  "phone_operations": false,
+  "device_boot_verified": false,
+  "image_readback_or_digest": false,
+  "new_backups": false,
+  "vhdx_compaction": false,
+  "completed_at": "2026-11-09T11:36:00+0800",
+  "build_workers": 12,
+  "images": {
+    "system": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/system.img",
+      "bytes": 1195933696,
+      "exit_code": 0,
+      "build_seconds": 31.79,
+      "log": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/logs/pack/system-mkfs.log",
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "61a7d863-ba7e-5418-89e5-06f88134b8e9",
+        "--workers=12",
+        "--mount-point=/system",
+        "--file-contexts=/root/oneplus13-hyperos4-work/project/config/system_file_contexts",
+        "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/system.img.building",
+        "/root/oneplus13-hyperos4-work/project/system"
+      ]
+    },
+    "system_ext": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/system_ext.img",
+      "bytes": 1522278400,
+      "exit_code": 0,
+      "build_seconds": 41.42,
+      "log": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/logs/pack/system_ext-mkfs.log",
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "55b05148-6029-5dfc-9667-1a85cb0eca48",
+        "--workers=12",
+        "--mount-point=/system_ext",
+        "--file-contexts=/root/oneplus13-hyperos4-work/project/config/system_ext_file_contexts",
+        "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/system_ext.img.building",
+        "/root/oneplus13-hyperos4-work/project/system_ext"
+      ]
+    },
+    "product": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/product.img",
+      "bytes": 5948448768,
+      "exit_code": 0,
+      "build_seconds": 166.64,
+      "log": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/logs/pack/product-mkfs.log",
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "6f158978-d2bc-57ae-b5fa-f2152e53d094",
+        "--workers=12",
+        "--mount-point=/product",
+        "--file-contexts=/root/oneplus13-hyperos4-work/project/config/product_file_contexts",
+        "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/product.img.building",
+        "/root/oneplus13-hyperos4-work/project/product"
+      ]
+    },
+    "vendor": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/vendor.img",
+      "bytes": 662126592,
+      "exit_code": 0,
+      "build_seconds": 9.84,
+      "log": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/logs/pack/vendor-mkfs.log",
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "b5bb3dd0-7b3f-5a3f-969a-5c9dca74d764",
+        "--workers=12",
+        "--mount-point=/vendor",
+        "--file-contexts=/root/oneplus13-hyperos4-work/project/config/vendor_file_contexts",
+        "-C",
+        "16384",
+        "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/vendor.img.building",
+        "/root/oneplus13-hyperos4-work/project/vendor"
+      ]
+    },
+    "odm": {
+      "image": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/odm.img",
+      "bytes": 2588827648,
+      "exit_code": 0,
+      "build_seconds": 49.77,
+      "log": "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/logs/pack/odm-mkfs.log",
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "2f2ea3d1-c76b-5f2c-b99b-45ba6421cc21",
+        "--workers=12",
+        "--mount-point=/odm",
+        "--file-contexts=/root/oneplus13-hyperos4-work/project/config/odm_file_contexts",
+        "-C",
+        "16384",
+        "/mnt/e/MIO/out/OnePlus13_HyperOS4_20261109_full_log_repairs/images/odm.img.building",
+        "/root/oneplus13-hyperos4-work/project/odm"
+      ]
+    }
+  },
+  "pack_exit_code": 0
+}

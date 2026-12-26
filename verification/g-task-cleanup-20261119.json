@@ -1,0 +1,111 @@
+{
+    "schema":  1,
+    "status":  "blocked",
+    "recorded_at":  "2026-11-19T10:58:37.8922113Z",
+    "authorization":  "User requested G task temporary cleanup; exact four inactive reextractable caches and two old failed diagnose temporaries approved by root",
+    "active_host_or_qemu":  0,
+    "entries":  [
+                    {
+                        "path":  "G:\\HyperOS-Studio-validation-20261119\\cache\\op13-rust-runtime-20261119-zstd-guest-14",
+                        "kind":  "reextractable-runtime-cache",
+                        "owner":  "op13-rust-desktop",
+                        "runtime_build_id":  "op13-rust-runtime-20261119-zstd-guest-14",
+                        "marker_schema":  1,
+                        "payload_files":  235,
+                        "ordinary_files":  237,
+                        "bytes":  2504960586,
+                        "no_reparse_points":  true,
+                        "removed":  false,
+                        "exists":  true
+                    },
+                    {
+                        "path":  "G:\\HyperOS-Studio-validation-20261119\\cache\\op13-rust-runtime-20261119-zstd-guest-15",
+                        "kind":  "reextractable-runtime-cache",
+                        "owner":  "op13-rust-desktop",
+                        "runtime_build_id":  "op13-rust-runtime-20261119-zstd-guest-15",
+                        "marker_schema":  1,
+                        "payload_files":  235,
+                        "ordinary_files":  237,
+                        "bytes":  2504961999,
+                        "no_reparse_points":  true,
+                        "removed":  false,
+                        "exists":  true
+                    },
+                    {
+                        "path":  "G:\\HyperOS-Studio-validation-20261119\\cache\\op13-rust-runtime-20261119-zstd-guest-16",
+                        "kind":  "reextractable-runtime-cache",
+                        "owner":  "op13-rust-desktop",
+                        "runtime_build_id":  "op13-rust-runtime-20261119-zstd-guest-16",
+                        "marker_schema":  1,
+                        "payload_files":  235,
+                        "ordinary_files":  237,
+                        "bytes":  2504967031,
+                        "no_reparse_points":  true,
+                        "removed":  false,
+                        "exists":  true
+                    },
+                    {
+                        "path":  "G:\\HyperOS-Studio-validation-20261119\\cache-final-delivery\\op13-rust-runtime-20261119-zstd-guest-16",
+                        "kind":  "reextractable-runtime-cache",
+                        "owner":  "op13-rust-desktop",
+                        "runtime_build_id":  "op13-rust-runtime-20261119-zstd-guest-16",
+                        "marker_schema":  1,
+                        "payload_files":  235,
+                        "ordinary_files":  237,
+                        "bytes":  2504981027,
+                        "no_reparse_points":  true,
+                        "removed":  false,
+                        "exists":  true
+                    },
+                    {
+                        "path":  "G:\\HyperOS-Studio-validation-20261119\\diagnose\\runtime\\work.qcow2",
+                        "kind":  "old-failed-diagnose-temporary",
+                        "owner":  "op13-rust-desktop",
+                        "job_id":  "op13-1795070966-4ef600169792",
+                        "runtime_build_id":  "op13-rust-runtime-20261119-zstd-guest-14",
+                        "bytes":  3604480,
+                        "removed":  false,
+                        "exists":  true
+                    },
+                    {
+                        "path":  "G:\\HyperOS-Studio-validation-20261119\\diagnose\\runtime\\.op13-owned.json",
+                        "kind":  "old-failed-diagnose-temporary",
+                        "owner":  "op13-rust-desktop",
+                        "job_id":  "op13-1795070966-4ef600169792",
+                        "runtime_build_id":  "op13-rust-runtime-20261119-zstd-guest-14",
+                        "bytes":  147,
+                        "removed":  false,
+                        "exists":  true
+                    }
+                ],
+    "file_logical_bytes_retained":  10023475270,
+    "file_logical_bytes_released":  0,
+    "removed":  false,
+    "old_diagnose_job_preserved":  true,
+    "history_jobs_logs_records_preserved":  true,
+    "final_exe_source_archives_inputs_tools_backups_preserved":  true,
+    "blocked_windows_img_untouched":  true,
+    "space_snapshot":  [
+                           {
+                               "free_bytes":  28086784000,
+                               "drive":  "E",
+                               "used_bytes":  484023365632
+                           },
+                           {
+                               "free_bytes":  131999727616,
+                               "drive":  "G",
+                               "used_bytes":  380060172288
+                           }
+                       ],
+    "deletion_attempt":  {
+                             "exit_code":  null,
+                             "action":  "Remove-Item -LiteralPath four exact cache directories, two old failed diagnosis temporary files and then empty diagnosis runtime",
+                             "tool":  "exec_command",
+                             "result":  "automatic approval review rejected CreateProcess before execution",
+                             "retry_or_alternate_shell_used":  false,
+                             "shell":  "native PowerShell",
+                             "executed":  false,
+                             "reason":  "blocked by policy"
+                         },
+    "read_only_validation_exit_code":  0
+}

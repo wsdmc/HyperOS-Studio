@@ -1,0 +1,12 @@
+{
+  "zip_changed": [],
+  "source_output_distinct_inode": true,
+  "reopened_carrier_distinct_inode": true,
+  "reopened": [
+    {
+      "target": "smali/miui/util/ITouchFeature.smali",
+      "state": "already_applied"
+    }
+  ],
+  "state": "already_applied_verified"
+}

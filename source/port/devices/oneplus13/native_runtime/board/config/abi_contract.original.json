@@ -1,0 +1,29 @@
+{
+  "candidate_vermagic": "6.6.142-4k-g72d9552a905a-dirty SMP preempt mod_unload modversions aarch64",
+  "versions": {
+    "__root_device_register": "0xde80d506",
+    "kset_find_obj": "0x1286fe48",
+    "strcmp": "0xe2d5255a",
+    "kobject_put": "0xe5ae00d",
+    "root_device_unregister": "0x97cbc84e",
+    "_printk": "0x92997ed8",
+    "device_create_with_groups": "0xab6dc572",
+    "device_unregister": "0x7707a9dc",
+    "sysfs_emit": "0xe783e261",
+    "module_layout": "0x4e276f37"
+  },
+  "kcfi_callback_type_ids": {
+    "board_sensor_temp_show": "0xdf43c25c",
+    "board_sensor_charge_temp_show": "0xdf43c25c",
+    "init_module": "0x36b1c5a6",
+    "cleanup_module": "0xa540670c"
+  },
+  "crc_evidence_complete": false,
+  "normal_runtime_load_verified": true,
+  "runtime_load_evidence": "../millet/runtime/board30-insmod.json",
+  "runtime_load_mode": "ordinary insmod; actual kernel resolved imports and enforced versions",
+  "consumed_layouts_match": true,
+  "observed_live_kernel": "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k",
+  "target_kernel_family": "android15-6.6",
+  "limit": "Observed current kernel ABI only. Kernel/module changes require new evidence; load and sysfs runtime checks remain separate."
+}

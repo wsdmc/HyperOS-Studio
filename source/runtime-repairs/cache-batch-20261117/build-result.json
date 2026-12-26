@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "runtime_build_id": "op13-rust-runtime-20261117-zstd-guest-10",
+  "runtime": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/runtime-candidate-cache-final",
+  "root_bytes": 2026131456,
+  "build_seconds": 116.58,
+  "cache_tests_passed": true,
+  "frozen_source_changed": false,
+  "rom_img_read": false,
+  "external_G_accessed": false
+}

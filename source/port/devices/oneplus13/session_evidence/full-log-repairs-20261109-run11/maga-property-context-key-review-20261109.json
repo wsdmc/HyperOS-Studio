@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-09",
+  "status": "read-only-source-review-no-name-only-property-deduplication-in-maga-host",
+  "scope": "Current Windows exported policy_tools Java sources and policy_merge.py call chain; no source mutation, Java compilation, WSL or device commands",
+  "policy_merge_call_chain": {
+    "source_copy_line": 118,
+    "host_java_compile_line": 127,
+    "worker_invocation_line": 154,
+    "write_scope": "all",
+    "ordered_stages": "00 current native, bundled references, runtime delta according to selected sources"
+  },
+  "implementation": {
+    "property_key": "property name + | + explicit third match field; omitted third field means prefix",
+    "source": "policy_tools/src/dev/rompolicy/merge/Engine.java:268-272",
+    "target_existing_index": "Engine.java:296-311 calls contextKey; existing same-key unequal lines produce CONTEXT_TARGET_CONFLICT and abort for properties",
+    "source_merge": "Engine.java:318-336 calls contextKey; identical key retains existing winner unless platform destination overrides device owner according to original priority",
+    "prefix_guard": "Engine.java:330-333 skips duplicate implicit/explicit prefix; explicit exact is excluded from prefix guard",
+    "platform_priority": "ContextPriority.java:30,44 uses Engine.contextKey; therefore same property name with exact and prefix does not conflict",
+    "cache_merge": "Engine.java:342-360 uses contextKey for original cache and appended formal rows; exact and prefix remain separate keys"
+  },
+  "current_issue_assessment": "Fixing common/fix_vendor_avc name-only metadata deduplication is sufficient to prevent the same exact/prefix loss recurring through this Java key implementation. No Maga merge change is justified for this specific defect.",
+  "retained_original_risks": [
+    "Same name and same match kind with different label/type is a real conflict. Platform/device conflicts follow original platform priority; internal-side target conflicts abort.",
+    "Legacy omitted-match prefix and explicit prefix are the same key, but full normalized lines differ; if both remain in target, the property-conflict detector can abort. Keep a single chosen spelling for each prefix key.",
+    "Source same-key conflict normally retains existing target entry and records CONTEXT_CONFLICT; it does not guarantee source labels replace target labels.",
+    "Undefined type source rows can be SKIPPED, and derivative cache rows with undefined labels can be removed; neither behavior is a name-only exact/prefix collapse.",
+    "This review reads exported Java source. Running policy_merge compiles source into a temporary host each time; Linux synchronization/current runtime evidence remains parent-owned."
+  ],
+  "bundled_references": "Xiaomi/C16/DNA vendor property contexts contain legacy two-column idle_fps and .threshold prefix spellings, explaining why retained exact current rows must stay distinct.",
+  "build_performed": false,
+  "wsl_commands": false,
+  "source_mutated": false,
+  "project_mutated": false,
+  "device_operations": false,
+  "property_context_fix_followup": {
+    "date": "2026-11-09",
+    "verdict": "PASS-current-registered-two-column-bundle-scope",
+    "original_maga_verdict_unchanged": true,
+    "files_read": [
+      "common/fix_vendor_avc/apply.sh",
+      "common/fix_vendor_avc/patch_vendor_avc_policy.py",
+      "common/fix_vendor_avc/test_patch_vendor_avc_policy.py"
+    ],
+    "selector_preservation": "Python lines 407-428 distinguish name+selector; exact relabeling retains same-name legacy prefix",
+    "value_type_preservation": "Python lines 443-455 retain matching selector suffix; independently checked exact bool and exact int",
+    "bundle_merge": "Python lines 459-495 use existing shared context_key and merge_contexts; prevalidate target conflict and override only equal name+selector",
+    "shell_dispatch": "apply.sh:256-271 routes vendor_property_contexts and precompiled_property_contexts to new helper; idempotence uses same dispatch",
+    "strict_check": "Python lines 624-641 recompute required contexts and compare without writing; missing or wrong exact label still fails",
+    "pre_install_check": "apply.sh:694-702 checks both generated property outputs before source install begins at 704",
+    "post_install_check": "apply.sh:745-759 retain both vendor and ODM property checks",
+    "independently_executed_pure_memory_tests": [
+      "test_property_selectors_and_value_types_survive",
+      "test_specific_split_policy_label_is_preserved",
+      "test_property_bundle_preserves_prefix_and_exact_selectors",
+      "test_property_bundle_overrides_only_the_matching_selector",
+      "test_property_bundle_invalid_or_conflicting_selectors_fail"
+    ],
+    "independent_test_result": "5/5 PASS; both managed exact rows additionally checked for retained bool/int suffix and strict-check difference when removed or mislabeled",
+    "full_20_tests_shellcheck": "Implementer/parent reported pass; not independently rerun in this review",
+    "actual_upstream_policy_run": "Parent-owned runtime evidence; no completion claimed by this read-only reviewer",
+    "scope_limit": "Existing shell validation accepts only two-column fragments, and its applied-fragment verifier counts name alone; arbitrary typed fragments or future same-name prefix plus exact require selector-aware shell validation. Current unrelated registered fragments fit reviewed scope.",
+    "temporary_test_files_created": false,
+    "cli_subprocess_tests_performed": false,
+    "build_performed": false,
+    "wsl_commands": false,
+    "source_mutated": false,
+    "project_mutated": false,
+    "device_operations": false,
+    "writes": "Only these two assigned review report files were updated."
+  }
+}

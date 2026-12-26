@@ -1,0 +1,4 @@
+; Existing original vibrator domain reads packaged waveform files.
+; Runtime binder callback directions already follow the original vibrator HAL.
+(allow hal_vibrator_default vendor_configs_file (file (read open getattr map)))
+(allow hal_vibrator_default vendor_configs_file (dir (search getattr)))

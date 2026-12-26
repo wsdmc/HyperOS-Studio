@@ -1,0 +1,243 @@
+{
+  "version": 2,
+  "profile": "security-game-features",
+  "normalization": "R8-invariant and resource-ID-invariant semantic contract covering all 10 targets, all direct capability/consent/service witnesses, critical field declarations, and caller/lifecycle/Joyose topology.",
+  "contract": {
+    "methods": {
+      "car_eligibility": {
+        "owner": "Lreviewed/C0;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_car_eligibility(Landroid/content/Context;)Z\n.locals 2\nsget-boolean v0, Lapp/C0;->f0:Z\nconst/4 v1, 0x0\nif-eqz v0, :label_6\nreturn v1\n:label_6\nconst-string v0, \"sensor\"\ninvoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;\nmove-result-object p0\ncheck-cast p0, Landroid/hardware/SensorManager;\nconst v0, 0x1fa28a7\ninvoke-virtual {p0, v0}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;\nmove-result-object p0\nif-nez p0, :label_15\nreturn v1\n:label_15\ninvoke-static {}, Lreviewed/C0;->role_witness_car_cloud()Z\nmove-result p0\nif-nez p0, :label_19\nreturn v1\n:label_19\nconst/4 p0, 0x1\nreturn p0\n.end method"
+      },
+      "gun_device": {
+        "owner": "Lreviewed/C1;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_gun_device()Z\n.locals 3\ninvoke-static {}, Lreviewed/C6;->role_witness_callee_gun_device_0()Z\nmove-result v0\nconst/4 v1, 0x0\nif-eqz v0, :label_13\nconst-string v0, \"miui.util.FeatureParser\"\nconst-string v2, \"support_game_gunsight\"\ninvoke-static {v0, v2, v1}, Lreviewed/C1;->role_witness_callee_gun_device_1(Ljava/lang/String;Ljava/lang/String;Z)Z\nmove-result v0\nif-eqz v0, :label_13\nconst/4 v0, 0x1\nreturn v0\n:label_13\nreturn v1\n.end method"
+      },
+      "gun_eligibility": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_gun_eligibility(Ljava/lang/String;)Z\n.locals 1\ninvoke-static {}, Lreviewed/C1;->role_gun_device()Z\nmove-result v0\nif-eqz v0, :label_15\ninvoke-static {p1}, Lreviewed/C9;->role_witness_callee_gun_eligibility_2(Ljava/lang/String;)Z\nmove-result p1\nif-eqz p1, :label_15\ninvoke-static {}, Lreviewed/C7;->role_witness_callee_gun_eligibility_0()Lreviewed/C7;\nmove-result-object p1\ninvoke-static {p1}, Lreviewed/C8;->role_witness_callee_gun_eligibility_1(Landroid/content/Context;)Z\nmove-result p1\nif-nez p1, :label_15\nconst/4 p1, 0x1\nreturn p1\n:label_15\nconst/4 p1, 0x0\nreturn p1\n.end method"
+      },
+      "hdr_menu": {
+        "owner": "Lreviewed/C3;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_hdr_menu()Z\n.locals 3\nconst/4 v0, 0x0\n:label_3\nconst-string v1, \"support_displayfeature_gamemode_HDR\"\ninvoke-static {v1, v0}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z\nmove-result v0\n:label_6\n.catchall {:label_3 .. :label_6} :label_8\nreturn v0\n:label_8\nconst-string v1, \"DisplayFeatureGameModeU\"\nconst-string v2, \"isSupportGameModeHDR: FeatureParser error!!!!\"\ninvoke-static {v1, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\nreturn v0\n.end method"
+      },
+      "hdr_performance": {
+        "owner": "Lreviewed/C4;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method private final role_hdr_performance(Z)Z\n.locals 3\nconst/4 v0, 0x0\n:label_3\nconst-string v1, \"support_displayfeature_gamemode_HDR\"\ninvoke-static {v1, v0}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z\nmove-result v1\nif-nez v1, :label_8\nreturn v0\n:label_8\niget-boolean v1, p0, Lreviewed/C4;->field_hdr_performance_mode:Z\nif-eqz v1, :label_11\nreturn p1\n:label_11\ninvoke-static {}, Lreviewed/C1;->role_witness_callee_hdr_performance_0()Z\nmove-result p1\n:label_13\n.catchall {:label_3 .. :label_13} :label_15\nreturn p1\n:label_15\nmove-exception p1\ninvoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;\nmove-result-object p1\nnew-instance v1, Ljava/lang/StringBuilder;\ninvoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v2, \"isSupportGameModeHDR: FeatureParser error! \"\ninvoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object p1\nconst-string v1, \"DisplayEnhanceHelper\"\ninvoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\nreturn v0\n.end method"
+      },
+      "hdr_runtime": {
+        "owner": "Lreviewed/C3;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_hdr_runtime()Z\n.locals 3\nconst/4 v0, 0x0\n:label_3\nconst-string v1, \"support_displayfeature_gamemode_HDR\"\ninvoke-static {v1, v0}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z\nmove-result v1\nif-nez v1, :label_8\nreturn v0\n:label_8\ninvoke-static {}, Lreviewed/C10;->role_witness_callee_hdr_runtime_2()Lreviewed/C10;\nmove-result-object v1\ninvoke-virtual {v1}, Lreviewed/C10;->role_witness_callee_hdr_runtime_1()Z\nmove-result v1\nif-eqz v1, :label_18\ninvoke-static {}, Lreviewed/C10;->role_witness_callee_hdr_runtime_2()Lreviewed/C10;\nmove-result-object v1\ninvoke-virtual {v1}, Lreviewed/C10;->role_witness_callee_hdr_runtime_0()Z\nmove-result v0\nreturn v0\n:label_18\ninvoke-static {}, Lreviewed/C1;->role_witness_callee_hdr_performance_0()Z\nmove-result v0\n:label_20\n.catchall {:label_3 .. :label_20} :label_22\nreturn v0\n:label_22\nconst-string v1, \"DisplayFeatureGameModeU\"\nconst-string v2, \"isSupportGameModeHDR: FeatureParser error!!!!\"\ninvoke-static {v1, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\nreturn v0\n.end method"
+      },
+      "motion_eligibility": {
+        "owner": "Lreviewed/C5;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_motion_eligibility(Landroid/content/Context;)Z\n.locals 3\nsget-boolean v0, Lapp/C0;->f0:Z\nconst/4 v1, 0x0\nif-eqz v0, :label_6\nreturn v1\n:label_6\ninvoke-static {}, Lreviewed/C11;->role_witness_callee_motion_eligibility_2()Z\nmove-result v0\nif-eqz v0, :label_13\ninvoke-static {}, Lreviewed/C5;->role_witness_callee_motion_eligibility_0()Z\nmove-result v0\nif-nez v0, :label_20\nreturn v1\n:label_13\ninvoke-static {}, Lreviewed/C5;->role_witness_callee_motion_eligibility_1()Z\nmove-result v0\nif-nez v0, :label_20\ninvoke-static {}, Lreviewed/C5;->role_witness_callee_motion_eligibility_0()Z\nmove-result v0\nif-nez v0, :label_20\nreturn v1\n:label_20\nconst-string v0, \"sensor\"\ninvoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;\nmove-result-object p0\ncheck-cast p0, Landroid/hardware/SensorManager;\nconst/16 v0, 0xa\ninvoke-virtual {p0, v0}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;\nmove-result-object v0\nconst/4 v2, 0x4\ninvoke-virtual {p0, v2}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;\nmove-result-object p0\nif-eqz v0, :label_35\nif-nez p0, :label_33\ngoto :label_35\n:label_33\nconst/4 p0, 0x1\nreturn p0\n:label_35\nreturn v1\n.end method"
+      },
+      "speed_boot": {
+        "owner": "Lreviewed/C1;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_speed_boot(Z)V\n.locals 1\nconst/4 p0, 0x0\ninvoke-static {p0}, Ljava/lang/String;->valueOf(Z)Ljava/lang/String;\nmove-result-object p0\nconst-string v0, \"debug.game.video.boot\"\ninvoke-static {v0, p0}, Lreviewed/C12;->role_witness_callee_speed_boot_0(Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "speed_support": {
+        "owner": "Lreviewed/C1;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_speed_support()Z\n.locals 2\nconst-string v0, \"debug.game.video.support\"\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lreviewed/C12;->role_witness_callee_speed_support_0(Ljava/lang/String;Z)Z\nmove-result v0\nreturn v0\n.end method"
+      },
+      "speed_switch": {
+        "owner": "Lreviewed/C1;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_speed_switch(Z)V\n.locals 1\nconst/4 p0, 0x0\ninvoke-static {p0}, Ljava/lang/String;->valueOf(Z)Ljava/lang/String;\nmove-result-object p0\nconst-string v0, \"debug.game.video.speed\"\ninvoke-static {v0, p0}, Lreviewed/C12;->role_witness_callee_speed_boot_0(Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "witness:callee:gun_device:0": {
+        "owner": "Lreviewed/C6;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static final role_witness_callee_gun_device_0()Z\n.locals 1\ninvoke-static {}, Lreviewed/C6;->m0()I\nmove-result v0\nif-nez v0, :label_7\nconst/4 v0, 0x1\nreturn v0\n:label_7\nconst/4 v0, 0x0\nreturn v0\n.end method"
+      },
+      "witness:callee:gun_device:1": {
+        "owner": "Lreviewed/C1;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_callee_gun_device_1(Ljava/lang/String;Ljava/lang/String;Z)Z\n.locals 3\nconst-class v0, Ljava/lang/String;\nsget-object v1, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;\nfilled-new-array {v0, v1}, [Ljava/lang/Class;\nmove-result-object v0\n:label_6\ninvoke-static {p0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;\nmove-result-object p0\nconst-string v2, \"getBoolean\"\ninvoke-static {p2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;\nmove-result-object p2\nfilled-new-array {p1, p2}, [Ljava/lang/Object;\nmove-result-object p1\ninvoke-static {p0, v1, v2, v0, p1}, Lreviewed/C13;->role_witness_property_helper_write_0(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;\nmove-result-object p0\ncheck-cast p0, Ljava/lang/Boolean;\ninvoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z\nmove-result p0\n:label_18\n.catch Ljava/lang/Exception; {:label_6 .. :label_18} :label_20\nreturn p0\n:label_20\nmove-exception p0\nconst-string p1, \"GameBoosterFeatureUtils\"\ninvoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;\nmove-result-object p0\ninvoke-static {p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\nconst/4 p0, 0x0\nreturn p0\n.end method"
+      },
+      "witness:callee:gun_eligibility:0": {
+        "owner": "Lreviewed/C7;",
+        "super": "Lapp/Super;",
+        "code": ".method public static role_witness_callee_gun_eligibility_0()Lreviewed/C7;\n.locals 1\nsget-object v0, Lreviewed/C7;->f0:Lreviewed/C7;\nreturn-object v0\n.end method"
+      },
+      "witness:callee:gun_eligibility:1": {
+        "owner": "Lreviewed/C8;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_callee_gun_eligibility_1(Landroid/content/Context;)Z\n.locals 1\ninvoke-static {}, Lreviewed/C8;->m0()Z\nmove-result v0\nif-nez v0, :label_7\nconst/4 p0, 0x0\nreturn p0\n:label_7\ninvoke-static {}, Lreviewed/C11;->m1()Z\nmove-result v0\nif-eqz v0, :label_13\ninvoke-static {}, Lreviewed/C11;->m2()Z\nmove-result p0\nreturn p0\n:label_13\ninvoke-static {p0}, Lreviewed/C8;->m3(Landroid/content/Context;)Z\nmove-result p0\nreturn p0\n.end method"
+      },
+      "witness:callee:gun_eligibility:2": {
+        "owner": "Lreviewed/C9;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_callee_gun_eligibility_2(Ljava/lang/String;)Z\n.locals 2\nsget-object v0, Lreviewed/C9;->f0:Ljava/util/List;\ninvoke-interface {v0}, Ljava/util/List;->isEmpty()Z\nmove-result v1\nif-eqz v1, :label_9\ninvoke-static {}, Lreviewed/C9;->m1()Ljava/util/ArrayList;\nmove-result-object v1\ninvoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z\n:label_9\ninvoke-interface {v0}, Ljava/util/List;->isEmpty()Z\nmove-result v1\nif-nez v1, :label_15\ninvoke-interface {v0, p0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z\nmove-result p0\nreturn p0\n:label_15\nsget-object v0, Lreviewed/C9;->f2:Ljava/util/List;\ninvoke-interface {v0, p0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z\nmove-result p0\nreturn p0\n.end method"
+      },
+      "witness:callee:hdr_performance:0": {
+        "owner": "Lreviewed/C1;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_callee_hdr_performance_0()Z\n.locals 3\nconst-string v0, \"ro.vendor.pq.disp_game_HDR_support\"\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lreviewed/C12;->role_witness_callee_speed_support_0(Ljava/lang/String;Z)Z\nmove-result v0\nnew-instance v1, Ljava/lang/StringBuilder;\ninvoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v2, \"isSupportMTK: \"\ninvoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;\ninvoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object v1\nconst-string v2, \"GameBoosterFeatureUtils\"\ninvoke-static {v2, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\nreturn v0\n.end method"
+      },
+      "witness:callee:hdr_runtime:0": {
+        "owner": "Lreviewed/C10;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_callee_hdr_runtime_0()Z\n.locals 1\niget-boolean v0, p0, Lreviewed/C10;->field_hdr_engine_support:Z\nreturn v0\n.end method"
+      },
+      "witness:callee:hdr_runtime:1": {
+        "owner": "Lreviewed/C10;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_callee_hdr_runtime_1()Z\n.locals 1\nsget-boolean v0, Lreviewed/C10;->field_hdr_engine_mode:Z\nreturn v0\n.end method"
+      },
+      "witness:callee:hdr_runtime:2": {
+        "owner": "Lreviewed/C10;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_callee_hdr_runtime_2()Lreviewed/C10;\n.locals 1\ninvoke-static {}, Lapp/C0;->m0()Lreviewed/C10;\nmove-result-object v0\nreturn-object v0\n.end method"
+      },
+      "witness:callee:motion_eligibility:0": {
+        "owner": "Lreviewed/C5;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method private static role_witness_callee_motion_eligibility_0()Z\n.locals 2\nconst-string v0, \"support_travel_comfort_solution\"\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z\nmove-result v0\nreturn v0\n.end method"
+      },
+      "witness:callee:motion_eligibility:1": {
+        "owner": "Lreviewed/C5;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method private static role_witness_callee_motion_eligibility_1()Z\n.locals 2\nsget-object v0, Lreviewed/C5;->f0:Ljava/util/List;\nmonitor-enter v0\n:label_4\ninvoke-interface {v0}, Ljava/util/List;->isEmpty()Z\nmove-result v1\nif-eqz v1, :label_13\ninvoke-static {}, Lreviewed/C5;->m1()Ljava/util/List;\nmove-result-object v1\ninvoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z\ngoto :label_13\n:label_11\nmove-exception v1\ngoto :label_28\n:label_13\ninvoke-interface {v0}, Ljava/util/List;->isEmpty()Z\nmove-result v1\nif-nez v1, :label_21\nsget-object v1, Landroid/os/Build;->DEVICE:Ljava/lang/String;\ninvoke-interface {v0, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z\nmove-result v1\nmonitor-exit v0\nreturn v1\n:label_21\nmonitor-exit v0\n:label_22\n.catchall {:label_4 .. :label_22} :label_11\nsget-object v0, Lreviewed/C5;->f2:Ljava/util/List;\nsget-object v1, Landroid/os/Build;->DEVICE:Ljava/lang/String;\ninvoke-interface {v0, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z\nmove-result v0\nreturn v0\n:label_28\nmonitor-exit v0\n:label_29\n.catchall {:label_28 .. :label_29} :label_11\nthrow v1\n.end method"
+      },
+      "witness:callee:motion_eligibility:2": {
+        "owner": "Lreviewed/C11;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static final role_witness_callee_motion_eligibility_2()Z\n.locals 2\nsget-object v0, Lreviewed/C11;->f0:Lreviewed/C11;\ninvoke-direct {v0}, Lreviewed/C11;->m1()Ljava/lang/String;\nmove-result-object v0\nconst-string v1, \"mediatek\"\ninvoke-static {v1, v0}, Lapp/C0;->m2(Ljava/lang/Object;Ljava/lang/Object;)Z\nmove-result v0\nreturn v0\n.end method"
+      },
+      "witness:callee:speed_boot:0": {
+        "owner": "Lreviewed/C12;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_callee_speed_boot_0(Ljava/lang/String;Ljava/lang/String;)V\n.locals 3\nconst-class v0, Ljava/lang/String;\n:label_3\nconst-string v1, \"android.os.SystemProperties\"\ninvoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;\nmove-result-object v1\nconst-string v2, \"set\"\nfilled-new-array {v0, v0}, [Ljava/lang/Class;\nmove-result-object v0\nfilled-new-array {p0, p1}, [Ljava/lang/Object;\nmove-result-object p0\nconst/4 p1, 0x0\ninvoke-static {v1, p1, v2, v0, p0}, Lreviewed/C13;->role_witness_property_helper_write_0(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;\n:label_13\n.catch Ljava/lang/Exception; {:label_3 .. :label_13} :label_15\nreturn-void\n:label_15\nmove-exception p0\nconst-string p1, \"SystemPropertiesUtils\"\nconst-string v0, \"SystemPropertiesUtils getInt: \"\ninvoke-static {p1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\nreturn-void\n.end method"
+      },
+      "witness:callee:speed_support:0": {
+        "owner": "Lreviewed/C12;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_callee_speed_support_0(Ljava/lang/String;Z)Z\n.locals 4\n:label_2\nconst-string v0, \"android.os.SystemProperties\"\ninvoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;\nmove-result-object v0\nsget-object v1, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;\nconst-string v2, \"getBoolean\"\nconst-class v3, Ljava/lang/String;\nfilled-new-array {v3, v1}, [Ljava/lang/Class;\nmove-result-object v3\ninvoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;\nmove-result-object p1\nfilled-new-array {p0, p1}, [Ljava/lang/Object;\nmove-result-object p0\ninvoke-static {v0, v1, v2, v3, p0}, Lreviewed/C13;->role_witness_property_helper_write_0(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;\nmove-result-object p0\ncheck-cast p0, Ljava/lang/Boolean;\ninvoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z\nmove-result p0\n:label_19\n.catch Ljava/lang/Exception; {:label_2 .. :label_19} :label_21\nreturn p0\n:label_21\nmove-exception p0\nconst-string p1, \"SystemPropertiesUtils\"\nconst-string v0, \"SystemPropertiesUtils getInt: \"\ninvoke-static {p1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\nconst/4 p0, 0x0\nreturn p0\n.end method"
+      },
+      "witness:car_cloud": {
+        "owner": "Lreviewed/C0;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_car_cloud()Z\n.locals 2\nconst-string v0, \"key_cloud_support_car_accident_detect\"\nconst/4 v1, 0x1\ninvoke-static {v0, v1}, Lapp/C0;->m0(Ljava/lang/String;Z)Z\nmove-result v0\nreturn v0\n.end method"
+      },
+      "witness:car_user_controls:0": {
+        "owner": "Lreviewed/C0;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_car_user_controls_0()Z\n.locals 2\nconst-string v0, \"key_warnning_car_accident_enable\"\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lapp/C0;->m0(Ljava/lang/String;Z)Z\nmove-result v0\nreturn v0\n.end method"
+      },
+      "witness:car_user_controls:1": {
+        "owner": "Lreviewed/C0;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_car_user_controls_1()Z\n.locals 2\nconst-string v0, \"key_warnning_car_accident_is_agree_to_privacy\"\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lapp/C0;->m0(Ljava/lang/String;Z)Z\nmove-result v0\nreturn v0\n.end method"
+      },
+      "witness:car_user_controls:2": {
+        "owner": "Lreviewed/C0;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_car_user_controls_2(Z)V\n.locals 1\nconst-string v0, \"key_warnning_car_accident_enable\"\ninvoke-static {v0, p0}, Lapp/C0;->m0(Ljava/lang/String;Z)V\nreturn-void\n.end method"
+      },
+      "witness:car_user_controls:3": {
+        "owner": "Lreviewed/C0;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_car_user_controls_3(Z)V\n.locals 1\nconst-string v0, \"key_warnning_car_accident_is_agree_to_privacy\"\ninvoke-static {v0, p0}, Lapp/C0;->m0(Ljava/lang/String;Z)V\nreturn-void\n.end method"
+      },
+      "witness:gun_runtime:0": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method private role_witness_gun_runtime_0()V\n.locals 5\n:label_2\ninvoke-virtual {p0}, Lreviewed/C2;->role_witness_gun_runtime_callee_0_0()Lapp/C0;\nmove-result-object v0\nif-eqz v0, :label_33\niget-object v1, p0, Lreviewed/C2;->f0:Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;\nif-eqz v1, :label_33\nsget-boolean v1, Lapp/C1;->f1:Z\nif-eqz v1, :label_23\nconst-string v1, \"CollimatorUtils\"\nnew-instance v2, Ljava/lang/StringBuilder;\ninvoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v3, \"update gunconfig:\"\ninvoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0}, Lapp/C0;->m2()Ljava/lang/String;\nmove-result-object v3\ninvoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object v2\ninvoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\ngoto :label_23\n:label_21\nmove-exception v0\ngoto :label_34\n:label_23\niget-object v1, p0, Lreviewed/C2;->f0:Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;\ninvoke-virtual {v0}, Lapp/C0;->m3()I\nmove-result v2\ninvoke-virtual {v0}, Lapp/C0;->m4()I\nmove-result v3\ninvoke-virtual {v0}, Lapp/C0;->m5()I\nmove-result v0\nconst/4 v4, 0x0\ninvoke-interface {v1, v2, v3, v0, v4}, Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->updateGunSightConfig(IIII)V\n:label_32\n.catchall {:label_2 .. :label_32} :label_21\n:label_33\nreturn-void\n:label_34\ninvoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V\nreturn-void\n.end method"
+      },
+      "witness:gun_runtime:1": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_gun_runtime_1()V\n.locals 3\nconst-string v0, \"CollimatorUtils\"\n:label_3\nconst-string v1, \"startGunService\"\ninvoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\niget-object v1, p0, Lreviewed/C2;->f0:Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;\nif-eqz v1, :label_13\ninvoke-interface {v1}, Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->startGunSight()V\ninvoke-direct {p0}, Lreviewed/C2;->role_witness_gun_runtime_callee_1_0()V\n:label_9\n.catchall {:label_3 .. :label_9} :label_11\nreturn-void\n:label_11\nmove-exception v1\ngoto :label_14\n:label_13\nreturn-void\n:label_14\nconst-string v2, \"startGunSight error\"\ninvoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\nreturn-void\n.end method"
+      },
+      "witness:gun_runtime:2": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_gun_runtime_2()V\n.locals 3\nconst-string v0, \"CollimatorUtils\"\n:label_3\nconst-string v1, \"stopGunService\"\ninvoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\niget-object v1, p0, Lreviewed/C2;->f0:Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;\nif-eqz v1, :label_12\ninvoke-interface {v1}, Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->stopGunSight()V\n:label_8\n.catchall {:label_3 .. :label_8} :label_10\nreturn-void\n:label_10\nmove-exception v1\ngoto :label_13\n:label_12\nreturn-void\n:label_13\nconst-string v2, \"stopGunSight error\"\ninvoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\nreturn-void\n.end method"
+      },
+      "witness:gun_runtime:3": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_gun_runtime_3()V\n.locals 3\nconst-string v0, \"CollimatorUtils\"\n:label_3\nnew-instance v1, Ljava/lang/StringBuilder;\ninvoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v2, \"setBinder \"\ninvoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\niget-object v2, p0, Lreviewed/C2;->f0:Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;\nif-eqz v2, :label_11\nconst/4 v2, 0x1\ngoto :label_12\n:label_11\nconst/4 v2, 0x0\n:label_12\ninvoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;\ninvoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object v1\ninvoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\niget-object v1, p0, Lreviewed/C2;->f0:Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;\nif-eqz v1, :label_24\niget-object v2, p0, Lreviewed/C2;->f1:Landroid/os/IBinder;\ninvoke-interface {v1, v2}, Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->setBinder(Landroid/os/IBinder;)V\n:label_20\n.catchall {:label_3 .. :label_20} :label_22\nreturn-void\n:label_22\nmove-exception v1\ngoto :label_25\n:label_24\nreturn-void\n:label_25\nconst-string v2, \"setBinder error\"\ninvoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\nreturn-void\n.end method"
+      },
+      "witness:gun_runtime_callee:0:0": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_gun_runtime_callee_0_0()Lapp/C0;\n.locals 3\nconst-string v0, \"gb_game_collimator_config\"\nconst-string v1, \"\"\ninvoke-static {v0, v1}, Lapp/C1;->m0(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v0\ninvoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\nmove-result v1\nif-eqz v1, :label_12\ninvoke-direct {p0}, Lreviewed/C2;->m1()Lapp/C0;\nmove-result-object v0\nreturn-object v0\n:label_12\nconst-string v1, \"#\"\ninvoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;\nmove-result-object v0\narray-length v1, v0\nconst/4 v2, 0x3\nif-eq v1, v2, :label_21\ninvoke-direct {p0}, Lreviewed/C2;->m1()Lapp/C0;\nmove-result-object v0\nreturn-object v0\n:label_21\nnew-instance v1, Lapp/C0;\ninvoke-direct {v1}, Lapp/C0;-><init>()V\nconst/4 v2, 0x0\naget-object v2, v0, v2\ninvoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I\nmove-result v2\ninvoke-virtual {v1, v2}, Lapp/C0;->m2(I)V\nconst/4 v2, 0x1\naget-object v2, v0, v2\ninvoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I\nmove-result v2\ninvoke-virtual {v1, v2}, Lapp/C0;->m3(I)V\nconst/4 v2, 0x2\naget-object v0, v0, v2\ninvoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I\nmove-result v0\ninvoke-virtual {v1, v0}, Lapp/C0;->m4(I)V\nreturn-object v1\n.end method"
+      },
+      "witness:gun_runtime_callee:1:0": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method private role_witness_gun_runtime_callee_1_0()V\n.locals 3\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nconst-string v1, \"key_currentbooster_pkg_uid\"\nconst/4 v2, 0x0\ninvoke-static {v1, v2}, Lapp/C0;->m0(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v1\nconst-string v2, \",\"\ninvoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;\nmove-result-object v1\nif-eqz v1, :label_18\narray-length v2, v1\nif-lez v2, :label_18\nconst/4 v2, 0x0\naget-object v1, v1, v2\nconst-string v2, \"entertainment_pkg\"\ninvoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n:label_18\nconst-string v1, \"gamebox_sungiht\"\ninvoke-static {v1, v0}, Lapp/C1;->m1(Ljava/lang/String;Ljava/util/Map;)V\nreturn-void\n.end method"
+      },
+      "witness:gun_state": {
+        "owner": "Lreviewed/C2;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_gun_state()Z\n.locals 2\nconst-string v0, \"gb_game_collimator_status\"\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lapp/C0;->m0(Ljava/lang/String;Z)Z\nmove-result v0\nreturn v0\n.end method"
+      },
+      "witness:motion_publication": {
+        "owner": "Lreviewed/C5;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static role_witness_motion_publication(Landroid/content/Context;)V\n.locals 5\ninvoke-static {p0}, Lreviewed/C5;->role_motion_eligibility(Landroid/content/Context;)Z\nmove-result v0\ninvoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\nmove-result-object v1\nconst-string v2, \"car_sickness_is_support\"\ninvoke-static {v1, v2, v0}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z\nconst-string v1, \"com.miui.carsickness.ui.CarSicknessReliefSettingsActivity\"\nif-nez v0, :label_14\ninvoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\nmove-result-object p0\ninvoke-static {p0, v1}, Lapp/C0;->m0(Ljava/lang/String;Ljava/lang/String;)Z\nreturn-void\n:label_14\ninvoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;\nmove-result-object v0\ninvoke-static {v0, v1}, Lapp/C0;->m1(Ljava/lang/String;Ljava/lang/String;)Z\ninvoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\nmove-result-object v0\nconst-string v1, \"settings_car_sickness_mode\"\ninvoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;\nmove-result-object v1\nnew-instance v2, Lapp/C1;\nnew-instance v3, Landroid/os/Handler;\ninvoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;\nmove-result-object v4\ninvoke-direct {v3, v4}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V\ninvoke-direct {v2, p0, v3}, Lapp/C1;-><init>(Landroid/content/Context;Landroid/os/Handler;)V\nconst/4 p0, 0x0\ninvoke-virtual {v0, v1, p0, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V\nreturn-void\n.end method"
+      },
+      "witness:property_helper:write:0": {
+        "owner": "Lreviewed/C13;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public static varargs role_witness_property_helper_write_0(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;\n.locals 0\ninvoke-virtual {p0, p2, p3}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;\nmove-result-object p0\nconst/4 p1, 0x1\ninvoke-virtual {p0, p1}, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V\nconst/4 p1, 0x0\ninvoke-virtual {p0, p1, p4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;\nmove-result-object p0\nreturn-object p0\n.end method"
+      },
+      "witness:speed_dispatcher": {
+        "owner": "Lreviewed/C14;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method private role_witness_speed_dispatcher(Z)V\n.locals 2\ninvoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;\nmove-result-object v0\nfilled-new-array {v0}, [Ljava/lang/Object;\nmove-result-object v0\nconst-string v1, \"setStartSpeedLaunchWhenSupport(speed: %s)\"\ninvoke-static {v1, v0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;\nmove-result-object v0\nconst-string v1, \"GameBoosterService\"\ninvoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\ninvoke-static {}, Lreviewed/C1;->role_speed_support()Z\nmove-result v0\nif-nez v0, :label_15\nreturn-void\n:label_15\ninvoke-static {p1}, Lreviewed/C1;->role_speed_boot(Z)V\nreturn-void\n.end method"
+      },
+      "witness:speed_reset_runnable:0": {
+        "owner": "Lreviewed/C15;",
+        "super": "Ljava/lang/Object;",
+        "code": ".method public role_witness_speed_reset_runnable_0()V\n.locals 2\niget-object v0, p0, Lreviewed/C15;->f0:Ljava/lang/ref/WeakReference;\ninvoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;\nmove-result-object v0\ncheck-cast v0, Lreviewed/C14;\nif-nez v0, :label_8\nreturn-void\n:label_8\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lreviewed/C14;->m1(Lreviewed/C14;Z)V\nreturn-void\n.end method"
+      }
+    },
+    "critical_fields": {
+      "hdr_engine_mode": ".field private static final field_hdr_engine_mode:Z",
+      "hdr_engine_support": ".field private volatile field_hdr_engine_support:Z",
+      "hdr_performance_mode": ".field private field_hdr_performance_mode:Z"
+    },
+    "group_invariants": {
+      "targets_with_callers": [
+        "car_eligibility",
+        "gun_device",
+        "gun_eligibility",
+        "hdr_menu",
+        "hdr_performance",
+        "hdr_runtime",
+        "motion_eligibility",
+        "speed_boot",
+        "speed_support",
+        "speed_switch"
+      ],
+      "speed_lifecycle_min_callers": true,
+      "speed_reset_runnable_present": false,
+      "gun_joyose_calls": [
+        "Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->setBinder(Landroid/os/IBinder;)V",
+        "Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->startGunSight()V",
+        "Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->stopGunSight()V",
+        "Lcom/xiaomi/joyose/securitycenter/IGunSightInterface;->updateGunSightConfig(IIII)V"
+      ],
+      "hdr_engine_mode_vendor_props": [
+        "ro.vendor.display.hyperos.miDualDPU_support",
+        "ro.vendor.display.iris_x7.support",
+        "ro.vendor.gpp.frc.support"
+      ],
+      "hdr_engine_support_joyose_backed": true,
+      "hdr_performance_mode_joyose_backed": false
+    }
+  }
+}

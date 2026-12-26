@@ -1,0 +1,25 @@
+diff --git a/composeApp/build.gradle.kts b/composeApp/build.gradle.kts
+index 1435e91..6f5f1fb 100644
+--- a/composeApp/build.gradle.kts
++++ b/composeApp/build.gradle.kts
+@@ -38,16 +38,12 @@ android {
+     compileSdk = 37
+ 
+     defaultConfig {
+-        // 必须与系统安装器一致：这是替换 /system_ext/priv-app/PackageInstaller 的前提
+-        applicationId = "com.android.packageinstaller"
++        // HyperOS 将 APK 打开请求路由到此包名；安装到 system/priv-app/PackageInstaller。
++        applicationId = "com.miui.packageinstaller"
+         minSdk = 34
+         targetSdk = 37
+-        // 高于系统自带 17.7.4 (17700004)，模块覆盖 / 覆盖安装时才能生效
+-        // 版本规则：从 3.7.0 起，**每次改动 versionName 只加 patch（3.7.0 → 3.7.1 → …）**；
+-        // versionCode 每次迭代 **+1000000**（37000001 → 38000001 → …），
+-        // 且必须 ≥ 系统预装的 17700004，否则 PMS 会拒绝覆盖安装
+-        // （System app cannot be downgraded to older than its preloaded version）。
+-        versionCode = 80000001
++        // ROM 内置版本按用户要求使用最大 versionCode，版本名称沿用上游。
++        versionCode = 2147483647
+         versionName = "3.7.43"
+     }
+ 

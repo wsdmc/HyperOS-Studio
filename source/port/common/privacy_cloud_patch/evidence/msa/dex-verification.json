@@ -1,0 +1,993 @@
+{
+  "status": "targeted-dex-static-passed",
+  "apk": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\candidate.apk",
+  "states": [
+    "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\session\\decoded\\.privacy-msa-state.json",
+    "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\session\\decoded\\.privacy-onetrack-state.json"
+  ],
+  "method_count": 22,
+  "exact_method_comparisons": 22,
+  "runtime_verified": false,
+  "art_verifier_executed": false,
+  "digest_performed": false,
+  "limits": [
+    "Only recorded changed methods and witnesses are inspected.",
+    "No complete register type-flow, class resolution, monitor or runtime lifecycle proof.",
+    "Original APK signing validity and installation are outside this verifier."
+  ],
+  "methods": [
+    {
+      "identity": "Lcom/miui/f/f;->a(Ljava/lang/String;Ljava/util/HashMap;Lcom/miui/c/g/d;)V",
+      "rules": [
+        "splash_dispatch"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 4,
+      "outgoing_words": 3,
+      "instruction_count": 3,
+      "code_bytes": 12,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/16",
+          "length": 4,
+          "text": "v0, -10",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v1, v4, v0, Lcom/miui/f/f;->a(Lcom/miui/c/g/d; I)V",
+          "registers": [
+            1,
+            4,
+            0
+          ],
+          "references": [
+            "Lcom/miui/f/f;->a(Lcom/miui/c/g/d; I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 10,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\f\\f.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/app/splashad/SplashViewManager;->c(Ljava/lang/String;Lcom/miui/bean/SplashRequestConfig;)V",
+      "rules": [
+        "splash_view_completion"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 3,
+      "outgoing_words": 4,
+      "instruction_count": 7,
+      "code_bytes": 26,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "iput-object",
+          "length": 4,
+          "text": "v0, v2, Lcom/miui/app/splashad/SplashViewManager;->k Ljava/util/concurrent/Future;",
+          "registers": [
+            0,
+            2
+          ],
+          "references": [
+            "Lcom/miui/app/splashad/SplashViewManager;->k Ljava/util/concurrent/Future;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "iput-object",
+          "length": 4,
+          "text": "v4, v2, Lcom/miui/app/splashad/SplashViewManager;->m Lcom/miui/bean/SplashRequestConfig;",
+          "registers": [
+            4,
+            2
+          ],
+          "references": [
+            "Lcom/miui/app/splashad/SplashViewManager;->m Lcom/miui/bean/SplashRequestConfig;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 10,
+          "name": "const/16",
+          "length": 4,
+          "text": "v0, -10",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 14,
+          "name": "const/16",
+          "length": 4,
+          "text": "v1, -21",
+          "registers": [
+            1
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 18,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v2, v3, v0, v1, Lcom/miui/app/splashad/SplashViewManager;->a(Ljava/lang/String; I I)V",
+          "registers": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "references": [
+            "Lcom/miui/app/splashad/SplashViewManager;->a(Ljava/lang/String; I I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 24,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\app\\splashad\\SplashViewManager.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/f/f;->b()V",
+      "rules": [
+        "splash_precache"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\f\\f.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/app/splashad/p0;->j()V",
+      "rules": [
+        "splash_predict"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\app\\splashad\\p0.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/f/d;->b(Landroid/content/Context;Ljava/lang/String;Lcom/miui/bean/DesktopFolderInfo;)Lcom/miui/bean/internalPreinstall/DesktopRecommendAdResponse;",
+      "rules": [
+        "desktop_recommendation"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 4,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\f\\d.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/app/a/a;->a(Ljava/lang/String;Lcom/miui/zeus/auth/aidl/ICheckListener;)V",
+      "rules": [
+        "device_identify"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 3,
+      "outgoing_words": 3,
+      "instruction_count": 7,
+      "code_bytes": 22,
+      "try_blocks": [
+        {
+          "start": 4,
+          "end": 16,
+          "handlers": [
+            {
+              "type": "Ljava/lang/Exception;",
+              "target": 18
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "if-eqz",
+          "length": 4,
+          "text": "v4, +00ah",
+          "registers": [
+            4
+          ],
+          "references": [],
+          "branch": 20
+        },
+        {
+          "offset": 4,
+          "name": "const-string",
+          "length": 4,
+          "text": "v0, \"privacy collection disabled\"",
+          "registers": [
+            0
+          ],
+          "references": [
+            "privacy collection disabled"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 8,
+          "name": "const/4",
+          "length": 2,
+          "text": "v1, 1",
+          "registers": [
+            1
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 10,
+          "name": "invoke-interface",
+          "length": 6,
+          "text": "v4, v0, v1, Lcom/miui/zeus/auth/aidl/ICheckListener;->onFailure(Ljava/lang/String; I)V",
+          "registers": [
+            4,
+            0,
+            1
+          ],
+          "references": [
+            "Lcom/miui/zeus/auth/aidl/ICheckListener;->onFailure(Ljava/lang/String; I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 16,
+          "name": "goto",
+          "length": 2,
+          "text": "+2h",
+          "registers": [],
+          "references": [],
+          "branch": 20
+        },
+        {
+          "offset": 18,
+          "name": "move-exception",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 20,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\app\\a\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/cache/b;->a(Landroid/content/Context;)Lcom/miui/bean/NewCNCloudControlAdResponse;",
+      "rules": [
+        "desktop_remote_config"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\cache\\b.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/f/c;->a(Lcom/miui/c/g/c;)V",
+      "rules": [
+        "push_config"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 2,
+      "outgoing_words": 2,
+      "instruction_count": 4,
+      "code_bytes": 14,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "iput-object",
+          "length": 4,
+          "text": "v2, v1, Lcom/miui/f/c;->b Lcom/miui/c/g/c;",
+          "registers": [
+            2,
+            1
+          ],
+          "references": [
+            "Lcom/miui/f/c;->b Lcom/miui/c/g/c;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, -1",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v1, v0, Lcom/miui/f/c;->a(I)V",
+          "registers": [
+            1,
+            0
+          ],
+          "references": [
+            "Lcom/miui/f/c;->a(I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 12,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\f\\c.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/f/c;->a(Ljava/lang/String;Lcom/miui/c/g/c;)V",
+      "rules": [
+        "install_reminder"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 4,
+      "incoming_words": 3,
+      "outgoing_words": 2,
+      "instruction_count": 4,
+      "code_bytes": 14,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "iput-object",
+          "length": 4,
+          "text": "v3, v1, Lcom/miui/f/c;->b Lcom/miui/c/g/c;",
+          "registers": [
+            3,
+            1
+          ],
+          "references": [
+            "Lcom/miui/f/c;->b Lcom/miui/c/g/c;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, -1",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v1, v0, Lcom/miui/f/c;->a(I)V",
+          "registers": [
+            1,
+            0
+          ],
+          "references": [
+            "Lcom/miui/f/c;->a(I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 12,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\f\\c.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/f/c;->a(ZLcom/miui/c/g/c;)V",
+      "rules": [
+        "push_ads"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 4,
+      "incoming_words": 3,
+      "outgoing_words": 2,
+      "instruction_count": 4,
+      "code_bytes": 14,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "iput-object",
+          "length": 4,
+          "text": "v3, v1, Lcom/miui/f/c;->b Lcom/miui/c/g/c;",
+          "registers": [
+            3,
+            1
+          ],
+          "references": [
+            "Lcom/miui/f/c;->b Lcom/miui/c/g/c;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, -1",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v1, v0, Lcom/miui/f/c;->a(I)V",
+          "registers": [
+            1,
+            0
+          ],
+          "references": [
+            "Lcom/miui/f/c;->a(I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 12,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\f\\c.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/f/c;->b(Lcom/miui/c/g/c;)V",
+      "rules": [
+        "retention_reminder"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 2,
+      "outgoing_words": 2,
+      "instruction_count": 4,
+      "code_bytes": 14,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "iput-object",
+          "length": 4,
+          "text": "v2, v1, Lcom/miui/f/c;->b Lcom/miui/c/g/c;",
+          "registers": [
+            2,
+            1
+          ],
+          "references": [
+            "Lcom/miui/f/c;->b Lcom/miui/c/g/c;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, -1",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v1, v0, Lcom/miui/f/c;->a(I)V",
+          "registers": [
+            1,
+            0
+          ],
+          "references": [
+            "Lcom/miui/f/c;->a(I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 12,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\f\\c.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/e/i;->a(Lcom/miui/track/SplashConfigTracker$RefreshOpportunity;)V",
+      "rules": [
+        "splash_config"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 2,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\e\\i.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/e/i;->a(Landroid/content/Context;Ljava/lang/String;)V",
+      "rules": [
+        "splash_config_new_package"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\e\\i.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/changephone/a;->a(Landroid/content/Context;Ljava/util/List;)V",
+      "rules": [
+        "mover_ad_dispatch"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\miui\\changephone\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+      "rules": [
+        "onetrack_disable_api"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 0,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 1",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+      "rules": [
+        "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+      "rules": [
+        "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 4,
+      "incoming_words": 4,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+      "rules": [
+        "onetrack_track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 4,
+      "incoming_words": 4,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+      "rules": [
+        "onetrack_track(Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+      "rules": [
+        "onetrack_trackEventFromH5(Ljava/lang/String;)V"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 2,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+      "rules": [
+        "onetrack_trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 4,
+      "incoming_words": 4,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V",
+      "rules": [
+        "onetrack_trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 2,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\msa\\dex-check\\disassembled\\classes.dex\\com\\xiaomi\\onetrack\\OneTrack.smali",
+      "errors": []
+    }
+  ]
+}

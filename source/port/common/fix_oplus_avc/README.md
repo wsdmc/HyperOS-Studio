@@ -1,0 +1,56 @@
+# 修复 Oplus AVC 与 mdm_feature 属性标签
+
+## 改动分区
+
+| 分区 | 改动 |
+| --- | --- |
+| `odm` | 合并 `/odm/etc/selinux/odm_property_contexts` 的三个精确 `exported_default_prop` 条目，补齐对应 metadata，并写入 `/dev/block/sdf2` 的 reserve file contexts。 |
+| `vendor` | 写入 `/dev/block/sdf2` 的 reserve file context；Oplus 最小 AVC 规则由 `common/fix_vendor_avc` 从本模块 bundle 统一合并。 |
+
+## mdm_feature 属性标签
+
+底包 `/odm/bin/hw/mdm_feature` 在 early-init 阶段读取：
+
+```text
+ro.build.version.svn.c
+ro.build.version.svn
+ro.build.version.ota
+```
+
+当前移植系统实际加载的 `odm_property_contexts` 缺少这三个条目，属性落到 `default_prop`，因此 Enforcing 下出现 `Access denied finding property`。原包的 `precompiled_property_contexts` 已给出精确的 `exported_default_prop` 标签；补丁只恢复这三个标签，不给 `mdm_feature` 增加 `default_prop` 宽权限，也不修改属性值。
+
+该日志链主要影响 IMEISV/SVN、单双卡 feature map 等早期配置，不能单独证明 raw IMEI 或 SN 页面为空。当前设备实测 Settings 在 Enforcing 下仍可显示 IMEI，因此 raw IMEI/SN 若继续缺失，还需要依据对应 UI/Telephony 调用的 AVC 或返回值继续定位。
+
+目标 `odm_property_contexts` 不存在时模块创建最小文件，并同步写入 ODM metadata；已存在时保留其它条目（例如 ADFR）后按路径幂等合并。
+
+## Oplus reserve AVC
+
+一加 15 的 `oplusreserve1` 实际指向 `/dev/block/sdf2`。本模块将该节点映射为 `oppo_block_device`，并提供由 Enforcing AVC 取证得出的 ueventd、reserve（含 `secrecy.cfg`/日志文件 relabelfrom）、gameopt、HAL 与守护进程最小规则。规则不包含 `rild` allow、`permissive`、`dontaudit` 或通配类型；CIL 仍由 `common/fix_vendor_avc` 统一合并到最终策略。
+
+这是当前 Oplus 底包布局的明确前提。更换机型或分区布局前，必须重新核对实际 reserve 块设备和 AVC，不能直接复用该节点规则。
+
+同一份一加 15 Enforcing DSU `dmesg.log` 还记录了 `system_app` 到蓝牙、bootctl、contexthub、gatekeeper、GNSS HAL 的 Binder 调用，`shell` 到 perf HAL 的调用，以及多个 app domain 对 zygote USAP socket 的 `getopt`。模块按日志中的单一 source/target/class/permission 增加对应 allow；不包含 `crash_dump -> init` 的 `ptrace`，因为目标平台明确以 `neverallow` 禁止该组合。日志中的 property setter 会先在 `coloros_display` bundle 恢复专用标签，再由本模块只给记录到的 setter 域授权，避免对 `vendor_default_prop` 放宽。
+
+The recorded public domains used the `202504` evidence ABI. The nine bundle rules for `system_app`, `shell`, and `vendor_init` now use `${API_VERSION}`. `common/fix_vendor_avc` expands them from the target vendor's `plat_sepolicy_vers.txt`, so a `202404` target uses `*_202404`. Before updating contexts, this module requires all three matching attributes in the current `plat_pub_versioned.cil`. Rule targets, classes, and permissions remain identical to the recorded AVCs.
+
+For a previously patched tree, `migrate_policy.py` matches only these complete provider rule shapes inside the current unified managed block. It updates their public ABI symbols in the temporary normal/debug policy views before the usual bundle merge, records every before/after rule, and verifies the current public declarations. Other rules remain unchanged; a matching old rule outside the owned block is rejected. This prevents an old ABI rule from surviving alongside the new template on repeated runs. The original Maga parser and final compiler remain unchanged.
+
+## 执行
+
+```bash
+bash port_main.sh common/fix_oplus_avc
+```
+
+一加 15 组合入口已在 `features/fix_oplus_ltpo` 之后调用本模块，确保 LTPO 先生成的 ODM property contexts 不会被覆盖。
+
+## 验证边界
+
+静态检查可以确认 active `odm_property_contexts` 的精确条目和 metadata；early-init 服务已经在当前启动完成，不能用热重载证明本次修复已被 `mdm_feature` 消费。需要下一次未污染 DSU 冷启动后检查：
+
+```text
+getprop -Z ro.build.version.svn.c
+getprop -Z ro.build.version.svn
+getprop -Z ro.build.version.ota
+```
+
+并确认 `mdm_feature` 不再输出对应拒绝。模块不执行重启。

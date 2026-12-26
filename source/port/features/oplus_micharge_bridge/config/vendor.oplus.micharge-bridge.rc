@@ -1,0 +1,5 @@
+service oplus-micharge-bridge /odm/bin/hw/vendor.oplus.micharge-bridge
+    interface aidl vendor.xiaomi.hardware.micharge.IMiCharge/default
+    class hal
+    user system
+    group system

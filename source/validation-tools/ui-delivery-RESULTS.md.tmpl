@@ -1,0 +1,29 @@
+# HyperOS Studio 交付结果
+
+本轮交付宿主为 `{{HOST}}`，内嵌运行组件继续使用 `op13-rust-runtime-20261116-zstd-guest-08`。{{APP_RESULT}}
+
+本轮全景跟随以保存的裁切为基准，使用独立 overscan 预留移动余量，裁切处于边缘时仍可双向移动；数值 0 关闭跟随。外观首屏提供“全景跟随”和“光照范围”两条全宽滑杆及独立数值输入，轨道随主题色显示。光照范围为 1–150 逻辑像素，默认半强度半径 110，同时调节玻璃面散射和动态亮边，保留真实点光位置与圆角轮廓；“恢复光照默认”恢复范围、高度、强度及粗糙度。
+
+鼠标离窗后，光源中心冻结在最后位置，仅 alpha 渐隐，最终动态光照强度为 0；重新移入时立即跟随。目录选择按钮采用固定 40 逻辑像素宽度与固定行布局，避免裁切；输入区滚动条使用 AlwaysVisible 并占据独立空间，紧凑布局压缩空白。预览使用完整玻璃材质和自身裁剪区域，显示全景跟随，拖动裁切时暂停跟随。八套主题、16 个独立明暗媒体与裁切槽、每套主题独立恢复默认及标志超分资产继续保留。当前构建与实际界面验证范围见以下版本化证据。{{GUI_RESULT}}
+
+{{PORTABLE_RESULT}}
+
+{{HISTORICAL_UI_RESULT}}
+
+标志完成实际 waifu2x CUnet 纯 2 倍超分和 8 路旋转/镜像 TTA，原 27 帧各 100 ms、2.7 秒循环及 GIF 合成/透明信息保留，没有插帧或动画跨帧混合。20 种尺寸嵌入七页 PNG atlas，所有页边长不超过 2048。常规标志为 80 逻辑像素，紧凑布局为 64；按实际显示缩放选取已生成尺寸。资产 CPU 检查与实际 GUI 验收分别引用 [标志超分报告]({{LOGO_REPORT_LINK}}) 和 `{{EVIDENCE_PREFIX}}/`；资产生成报告中原有的 GPU pending 说明保留，后续实际界面证据另行记录。
+
+图片、Windows 原生视频、裁切、图片/视频 MPKG、主题恢复与媒体重启的完整验收采用历史 final08 证据；本轮未重新执行这些媒体验收。更早的 OpenGL 降级证据也保留其原版本来源。MPKG 仅支持普通图片/视频，视频编码依赖 Windows。{{MEDIA_RESULT}} GUI 的系统 DPI 与应用缩放以每份实际 framebuffer metadata 为准，不能把应用 100/125/150% 缩放当作实际切换三个系统 DPI。release 测试中的可选真实视频 fixture 可能早返回，测试计数本身不能代替视频播放验收。
+
+完整真实 ROM 二十阶段、最终 normal/debug 策略、五个 EROFS IMG、完整传输 ACK 及清理成功由历史 `final05/guest08` 完成，最终宿主退出 0。本轮没有重跑 ROM；下面是已保留的历史产物信息，没有再次读取镜像。输入仅导入一次 30,185,876,087 B / 40,206 entries。杜比 `1.0.7`、代码 `d571f82b175c98646b55e2eee347dc6f919f6932`、固定载荷 `92ac0f96c01cd5775631124b4fe11bed1df22616` 的实际安装由 guest07 attempt 2 完成，历史执行来源继续保留。
+
+- [system.img](E:/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/validation/rom-full-20261115-230656/output/out/images/system.img) — 1,208,336,384 B
+- [system_ext.img](E:/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/validation/rom-full-20261115-230656/output/out/images/system_ext.img) — 1,524,023,296 B
+- [product.img](E:/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/validation/rom-full-20261115-230656/output/out/images/product.img) — 5,938,180,096 B
+- [vendor.img](E:/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/validation/rom-full-20261115-230656/output/out/images/vendor.img) — 662,372,352 B
+- [odm.img](E:/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/validation/rom-full-20261115-230656/output/out/images/odm.img) — 2,589,298,688 B
+
+历史作业输出峰值 62.592 GiB；另加当时一个 EXE 与共享缓存的预算 67.280 GiB。guest 峰值 49.247 GiB 描述同一 host 工作盘内的文件系统用量，不能重复相加。完整数据见 [空间记录](evidence/reports/rom-space-RESULTS.md)，阶段与策略见 [真实 ROM 验收](evidence/reports/rom-full-RESULTS.md)。这些测量属于历史 final05 ROM 作业，不是本轮 {{HOST}} GUI 的空间测量。
+
+使用见 [README.md](README.md)，源码与重建见 [source/REBUILD.md](source/REBUILD.md)，许可及对应源码缺口见 [THIRD_PARTY.md](THIRD_PARTY.md)。当前 UI 源与精选证据同步清单见 [ui-delivery-sync-result.json](evidence/reports/ui-delivery-sync-result.json)。
+
+真机启动、硬件功能和手机 SELinux 运行状态未验证。本轮仅更新 UI，没有操作手机、修改原输入、覆盖用户旧 IMG、生成 super/刷写脚本、读取交付 IMG 或计算摘要。本轮没有新的关机授权，未安排关机；旧文档、脚本及记录中的关机安排属于历史会话。

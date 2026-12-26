@@ -1,0 +1,78 @@
+{
+    "status":  "final_source_independently_reviewed",
+    "safe_artifacts":  [
+                           "artifacts-safe/framework.jar",
+                           "artifacts-safe/MiuiSystemUI.apk"
+                       ],
+    "build_exit_codes":  {
+                             "framework":  0,
+                             "systemui":  0
+                         },
+    "input_bytes_unchanged":  true,
+    "input_inode_unchanged":  true,
+    "input_attributes_unchanged":  true,
+    "reopened_real_session_idempotent":  true,
+    "safety_tests":  15,
+    "smali_tests":  11,
+    "apply_fixture_tests":  15,
+    "static_checks_exit":  0,
+    "production_writes_in_new_builds":  false,
+    "phone_tested":  false,
+    "apply_production_executed":  false,
+    "apply_status":  "independent interface review and two pre-loss public CLI runs passed; fresh current DSU SystemUI built and verified on Ubuntu",
+    "old_candidates_invalid":  true,
+    "incident_record":  "INCIDENT.md",
+    "guard_tests":  {
+                        "helper_field":  37,
+                        "argument_control_flow":  87,
+                        "existing_semantic":  11
+                    },
+    "guard_static_checks":  {
+                                "ast":  5,
+                                "whitespace":  5
+                            },
+    "candidate_rebuilt_for_guards":  false,
+    "guard_input":  "evidence/guard-current-input",
+    "required_module_dependency":  "module/smali_contracts.py",
+    "independent_review":  "../../coordinator/evidence/systemui-review/FINAL_REVIEW.md",
+    "independent_checks":  {
+                               "main":  29,
+                               "final_delta":  4
+                           },
+    "registration_ready":  false,
+    "apply_record_output":  "OP13_RUNTIME_RECORD_DIR must be new, parent existing; created exclusively after all preflights",
+    "apply_record_evidence":  "evidence/apply-systemui-selection-fixture.json",
+    "boot_cleanup_callback":  "ui_log_boot_artifact_cleanup PHASE PROJECT RECORD",
+    "boot_cleanup_phases":  {
+                                "preflight":  "after input/meta/tmp/output validation; before creating output or building",
+                                "cleanup":  "framework changed only; after all builds and before first publish"
+                            },
+    "systemui_registration":  "registration.json",
+    "systemui_entry":  "module/apply_systemui.sh",
+    "systemui_registration_ready":  true,
+    "systemui_registered_by_coordinator":  true,
+    "systemui_public_integration_status":  "passed_pre_loss_isolated_cli",
+    "independent_interface_review":  "../../coordinator/evidence/systemui-review/SYSTEMUI_SELECTION_REVIEW.md",
+    "framework_registration_ready":  false,
+    "framework_publication_hold":  "210 boot artifacts; no existing verified cleanup pipeline",
+    "ubuntu_fresh":  {
+                         "distribution":  "Ubuntu-26.04",
+                         "state":  "fresh_current_dsu_build_and_contract_passed",
+                         "evidence":  "evidence/ubuntu-resume/fresh-verification.json",
+                         "candidate":  "evidence/ubuntu-resume/MiuiSystemUI.apk",
+                         "source_manifest":  "../../coordinator/current-inputs-ubuntu-20261108/manifest.json",
+                         "build_exit":  0,
+                         "signing_block_preserved":  true,
+                         "wallet_preserved":  true,
+                         "reopened_idempotent":  true,
+                         "device_tested":  false
+                     },
+    "framework_lifecycle_proposal":  {
+                                         "document":  "BOOT_LIFECYCLE.md",
+                                         "independent_review":  "evidence/boot-lifecycle/review/REVIEW.md",
+                                         "checks":  17,
+                                         "state":  "proposal_reviewed_real_cleanup_and_regeneration_unverified",
+                                         "recorded_closure":  210,
+                                         "registration_ready":  false
+                                     }
+}

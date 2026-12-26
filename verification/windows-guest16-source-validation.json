@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "runtime_build_id": "op13-rust-runtime-20261119-zstd-guest-16",
+  "groups": {
+    "cache_diagnostic_identity": 10,
+    "dolby_migration": 31,
+    "actual_worker_identity": 4,
+    "recoverable_camera_constraints": 9
+  },
+  "all_exit_codes": 0,
+  "production_runtime_execution": false,
+  "existing_resume_compatibility_preserved": true,
+  "images_read_or_hashed": false
+}

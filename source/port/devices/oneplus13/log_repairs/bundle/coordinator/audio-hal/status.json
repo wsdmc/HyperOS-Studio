@@ -1,0 +1,30 @@
+{
+  "task": "audio-hal-local-latency-info",
+  "status": "offline_validated",
+  "date": "2026-11-08",
+  "root_cause_confidence": "high",
+  "entry": "module/apply.sh",
+  "record_env": "OP13_AUDIO_HAL_RECORD_DIR",
+  "python_api": "patch_bytes(data) -> (candidate_bytes, report_dict)",
+  "target_partition": "vendor",
+  "target_relative": "vendor/lib64/libbluetooth_audio_session_aidl_qti.so",
+  "current_input": "/root/oneplus13-hyperos4-work/project/vendor/lib64/libbluetooth_audio_session_aidl_qti.so",
+  "candidate": "/root/op13-log-repairs-20261108/coordinator/audio-hal/candidate/vendor/lib64/libbluetooth_audio_session_aidl_qti.so",
+  "candidate_report": "evidence/candidate-report.json",
+  "tests": {
+    "compatibility": {"passed": 23, "evidence": "evidence/unit-results.json"},
+    "actual_instruction_emulation": {"passed": 16, "evidence": "evidence/emulation-results.json"},
+    "real_tools_integration_invocations": {"passed": 9, "evidence": "evidence/integration-results.json"},
+    "bash_n": "passed",
+    "shellcheck": "passed",
+    "python_ast": "8 files passed",
+    "git_diff_check": "not_applicable_no_git_metadata_exit_129"
+  },
+  "mutation": "single semantic BL ShouldLog -> MOV W0,WZR; current input transformed at execution",
+  "metadata": "mode/uid/gid/xattrs preserved; contexts/fsconfig unchanged",
+  "version_boundary": "unknown or ambiguous symbols/control flow/instructions reject; tested address/file/string moves do not guarantee all future versions",
+  "device_validation": "not_performed",
+  "production_write": false,
+  "pending": ["coordinator integration", "coordinator device playback/logd comparison"],
+  "notes": ["Windows DrvFS candidate export failed mode preservation; authoritative candidate remains on Linux", "No ADB, hashes, snapshots or IMG work"]
+}

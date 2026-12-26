@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "original_vs_patched_create_plan_exact_equality",
+    "known_boot_vdex_leaf_link_selected_without_following",
+    "original_shell_remove_API_then_batch_exact_metadata",
+    "unselected_cache_carrier_and_other_partition_metadata_preserved",
+    "full_preflight_unknown_ISA_and_outside_cache_symlink_rejected"
+  ],
+  "fixtures_cleaned": true,
+  "source_port_read_only": "/root/op13-rust-runtime-build/root/root/oneplus13-hyperos4-work/port",
+  "installed_port_tested": "/root/op13-windows-cache-build-20261117/view/root/oneplus13-hyperos4-work/port",
+  "candidate_source": "/root/op13-windows-cache-build-20261117/view/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/cache_batch_metadata.py",
+  "real_ROM_or_IMG_read": false,
+  "product_modified": false
+}

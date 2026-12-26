@@ -1,0 +1,154 @@
+{
+  "name": "op13-coloros17-v06",
+  "runtime_identity": {
+    "boot_project": "23821",
+    "board_platform": "sun",
+    "panel_feature_version": 1,
+    "panel_version": "A0019",
+    "panel_manufacturer": "P_3"
+  },
+  "sensor_abi": {
+    "raw_handle": 1701,
+    "alias_handle": 67237,
+    "raw_type": 33171070,
+    "aidl_stride": 96,
+    "converted_stride": 104,
+    "timestamp_offset": 0,
+    "handle_offset": 8,
+    "type_offset": 12,
+    "tag_offset": 16,
+    "payload_offset": 24,
+    "raw_tag": 10,
+    "alias_tag": 4
+  },
+  "model_contract": {
+    "CommonConfig": {
+      "VersionCode": "20240923",
+      "Project": "23821",
+      "Platform": "SM8750",
+      "LCDManufacture": {
+        "ManufactureId": 1
+      },
+      "SensorModule": {
+        "SensorModuleId": 3
+      },
+      "ApolloBrightnessSupported": false,
+      "ApolloBrightnessMax": 4674,
+      "NormalModeBrightnessMax": 3515,
+      "BrightnessMax": 4094,
+      "CWBSupported": true,
+      "ScreenshotThreadSupported": true,
+      "ScreenShotRect": {
+        "LeftTopX": 1010,
+        "LeftTopY": 148,
+        "RightBottomX": 1048,
+        "RightBottomY": 190
+      },
+      "ScreenResolution": {
+        "Width": 1440,
+        "Height": 3168
+      },
+      "EventBrightnessSupported": true,
+      "ScreenPanel": {
+        "ScreenPanelID": 0,
+        "ScreenPanelDescription": "Main"
+      },
+      "TriggerScreenShotDelay": 2000,
+      "ValidEventPeriod": 90,
+      "SamplePeriodMillis": 200,
+      "SmoothQueueSupported": false,
+      "LowLightAccuracy": 1,
+      "FusionRGBSupported": true,
+      "FixInvalidBLeakEnabled": false,
+      "RawLuxTriggerCompensateSupported": false,
+      "ScreenOffCalLuxSupported": true,
+      "ActiveScreenshotThresholdSupported": true,
+      "FODForceSFScreenShotSupported": true,
+      "FODLinearityParasSegmentSupported": true,
+      "FODCWBWithMaxBrightnessSupported": false,
+      "SupportScreenshotAlgorithm_V2_1": true,
+      "SupportCWBScreenshotWeighted": true,
+      "MaxBrightnessForFOD": 3515,
+      "ScreenshotMatchImproveSupported": true,
+      "SamplePeriodFor60": 8333333,
+      "CWBScreenshotCalDelay": -5146450,
+      "CWBScreenshotCalDelay90": 5550000,
+      "CWBScreenshotCalDelay60": -830000,
+      "CWBScreenshotPeriod": 250,
+      "CWBScreenshotMatchRatioThreshold": 0.6,
+      "SFScreenshotCalDelay": -5146450,
+      "SFScreenshotCalDelay90": 5550000,
+      "SFScreenshotCalDelay60": -830000,
+      "SFScreenshotPeriod": 250,
+      "SFScreenshotMatchRatioThreshold": 0.6,
+      "ChannelCountPolicySupported": true
+    },
+    "IRThreshold_V2_1": [
+      {
+        "Level": 0,
+        "IR_Ratio_Min": 0.0,
+        "IR_Ratio_Max": 0.065
+      },
+      {
+        "Level": 1,
+        "IR_Ratio_Min": 0.065,
+        "IR_Ratio_Max": 0.3
+      },
+      {
+        "Level": 2,
+        "IR_Ratio_Min": 0.3,
+        "IR_Ratio_Max": 1000.0
+      }
+    ],
+    "IRBrightness_V2_1": [
+      {
+        "Level": 0,
+        "BrightnessMin": 0,
+        "BrightnessMax": 1193
+      },
+      {
+        "Level": 1,
+        "BrightnessMin": 1193,
+        "BrightnessMax": 3515
+      },
+      {
+        "Level": 2,
+        "BrightnessMin": 3515,
+        "BrightnessMax": 4095
+      }
+    ],
+    "ChannelCountThreshold": [
+      {
+        "Level": 0,
+        "RMax": -1,
+        "GMax": -1,
+        "BMax": -1,
+        "CMax": 2400
+      }
+    ],
+    "CZeroThreshold": [
+      {
+        "Level": 0,
+        "CZeroMin": 0
+      },
+      {
+        "Level": 1,
+        "CZeroMin": 2400
+      }
+    ],
+    "CCTLowLuxLimit": 30,
+    "CCTHighLuxLimit": 1500,
+    "CCTSegmentType": 4,
+    "CCTPureColorRGBDeltaMax": 2,
+    "CCTPureWhiteRGBMin": 215,
+    "CCTPureBlackRGBMin": 32,
+    "CCTPureBlackRGBMax": 38,
+    "CWBPureColorNoinfluence": 1
+  },
+  "stc_libraries": [
+    "libsnapdragoncolor-qdcm.so",
+    "libPanelChaplin.so",
+    "libdisplaycolorfeature.so",
+    "libclstc_color_feature.so"
+  ]
+}

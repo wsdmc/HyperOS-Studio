@@ -1,0 +1,221 @@
+{
+  "version": 2,
+  "profile": "xsof-local-callback-success",
+  "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\hyperprivacy-0.9.8-audit\\nonime-integration\\decoded\\security",
+  "contract": {
+    "methods": {
+      "binder_stub_constructor": {
+        "owner": "Lreviewed/binder_stub_constructor;",
+        "super": "Landroid/os/Binder;",
+        "code": ".method public constructor <init>()V\n.locals 1\ninvoke-direct {p0}, Landroid/os/Binder;-><init>()V\nconst-string v0, \"com.xiaomi.security.xsof.IMiSafetyDetectServer\"\ninvoke-virtual {p0, p0, v0}, Landroid/os/Binder;->attachInterface(Landroid/os/IInterface;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "callback": {
+        "owner": "Lreviewed/callback;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public abstract method_callback(Ljava/lang/String;I)V\n.end method"
+      },
+      "caller_package_bridge": {
+        "owner": "Lreviewed/caller_package_bridge;",
+        "super": "Landroid/app/Service;",
+        "code": ".method static bridge synthetic method_caller_package_bridge(Lreviewed/caller_package_bridge;I)Ljava/lang/String;\n.locals 0\ninvoke-direct {p0, p1}, Lreviewed/caller_package_bridge;->method_caller_package_resolver(I)Ljava/lang/String;\nmove-result-object p0\nreturn-object p0\n.end method"
+      },
+      "caller_package_resolver": {
+        "owner": "Lreviewed/caller_package_bridge;",
+        "super": "Landroid/app/Service;",
+        "code": ".method private method_caller_package_resolver(I)Ljava/lang/String;\n.locals 2\ninvoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;\nmove-result-object v0\nconst-string v1, \"security\"\ninvoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;\nmove-result-object v0\ncheck-cast v0, Lmiui/security/SecurityManager;\ninvoke-virtual {v0, p1}, Lmiui/security/SecurityManager;->getPackageNameByPid(I)Ljava/lang/String;\nmove-result-object p1\nreturn-object p1\n.end method"
+      },
+      "class_initializer_Lreviewed/caller_package_bridge;": {
+        "owner": "Lreviewed/caller_package_bridge;",
+        "super": "Landroid/app/Service;",
+        "code": ".method static constructor method_class_initializer_Lreviewed/caller_package_bridge;()V\n.locals 1\nnew-instance v0, Ljava/util/LinkedList;\ninvoke-direct {v0}, Ljava/util/LinkedList;-><init>()V\nsput-object v0, Lreviewed/caller_package_bridge;->field_0:Ljava/util/Queue;\nreturn-void\n.end method"
+      },
+      "debug_flag_initializer": {
+        "owner": "Lreviewed/debug_flag_initializer;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method static constructor method_debug_flag_initializer()V\n.locals 2\nconst-string v0, \"persist.security.sec_debug\"\nconst/4 v1, 0x0\ninvoke-static {v0, v1}, Lreviewed/property_boolean_reader;->method_property_boolean_reader(Ljava/lang/String;Z)Z\nmove-result v0\nsput-boolean v0, Lreviewed/debug_flag_initializer;->field_0:Z\nreturn-void\n.end method"
+      },
+      "entry": {
+        "owner": "Lreviewed/entry;",
+        "super": "Lreviewed/binder_stub_constructor;",
+        "code": ".method public method_entry(Ljava/lang/String;Ljava/lang/String;ILreviewed/callback;)V\n.locals 5\ninvoke-static {}, Landroid/os/Binder;->getCallingPid()I\nmove-result v0\niget-object v1, p0, Lreviewed/entry;->field_0:Lreviewed/caller_package_bridge;\ninvoke-static {v1, v0}, Lreviewed/caller_package_bridge;->method_caller_package_bridge(Lreviewed/caller_package_bridge;I)Ljava/lang/String;\nmove-result-object v1\nconst-string v2, \"xsof_device_trust\"\ninvoke-static {v2, v1}, Lreviewed/entry_telemetry;->method_entry_telemetry(Ljava/lang/String;Ljava/lang/String;)V\ninvoke-direct {p0, v0, v1}, Lreviewed/entry;->method_permission_gate(ILjava/lang/String;)Z\nmove-result v0\nconst/4 v2, 0x0\nif-nez v0, :label_16\nconst/16 p1, 0x3f9\ninvoke-direct {p0, p4, v2, p1}, Lreviewed/entry;->method_safe_callback(Lreviewed/callback;Ljava/lang/String;I)V\nreturn-void\n:label_16\nnew-instance v0, Ljava/lang/StringBuilder;\ninvoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v3, \"Call API 001 from package : \"\ninvoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object v0\nconst-string v3, \"Mi-SDS\"\ninvoke-static {v3, v0}, Lreviewed/entry_log;->method_entry_log(Ljava/lang/String;Ljava/lang/String;)V\nconst/16 v0, 0xa\ninvoke-static {p1, v0}, Lreviewed/request_base_constructor;->method_request_parser(Ljava/lang/String;I)Lreviewed/request_base_constructor;\nmove-result-object p1\ninstance-of v3, p1, Lreviewed/mode_setter;\nconst/16 v4, 0x3ee\nif-nez v3, :label_33\ninvoke-direct {p0, p4, v2, v4}, Lreviewed/entry;->method_safe_callback(Lreviewed/callback;Ljava/lang/String;I)V\nreturn-void\n:label_33\ninvoke-virtual {p1}, Lreviewed/request_base_constructor;->method_request_package()Ljava/lang/String;\nmove-result-object v3\ninvoke-static {v1, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z\nmove-result v1\nif-nez v1, :label_40\ninvoke-direct {p0, p4, v2, v4}, Lreviewed/entry;->method_safe_callback(Lreviewed/callback;Ljava/lang/String;I)V\nreturn-void\n:label_40\niget-object v1, p0, Lreviewed/entry;->field_0:Lreviewed/caller_package_bridge;\ninvoke-static {v1}, Lreviewed/caller_package_bridge;->method_handler_bridge(Lreviewed/caller_package_bridge;)Lreviewed/related_1;\nmove-result-object v1\nif-eqz v1, :label_46\nconst/4 v2, 0x1\ninvoke-virtual {v1, v2}, Landroid/os/Handler;->sendEmptyMessage(I)Z\n:label_46\ncheck-cast p1, Lreviewed/mode_setter;\ninvoke-virtual {p1, p2}, Lreviewed/mode_setter;->method_nonce_setter(Ljava/lang/String;)V\ninvoke-virtual {p1, p3}, Lreviewed/mode_setter;->method_mode_setter(I)V\nnew-instance p2, Lreviewed/task_constructor;\ninvoke-direct {p2, v0, p1, p4}, Lreviewed/task_constructor;-><init>(ILreviewed/request_base_constructor;Lreviewed/callback;)V\niget-object p1, p0, Lreviewed/entry;->field_0:Lreviewed/caller_package_bridge;\ninvoke-static {p1, p2}, Lreviewed/caller_package_bridge;->method_queue_bridge(Lreviewed/caller_package_bridge;Lreviewed/task_constructor;)V\nreturn-void\n.end method"
+      },
+      "entry_log": {
+        "owner": "Lreviewed/entry_log;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public static method_entry_log(Ljava/lang/String;Ljava/lang/String;)V\n.locals 1\nsget-boolean v0, Lreviewed/debug_flag_initializer;->field_0:Z\nif-eqz v0, :label_5\ninvoke-static {p0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n:label_5\nreturn-void\n.end method"
+      },
+      "entry_telemetry": {
+        "owner": "Lreviewed/entry_telemetry;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public static method_entry_telemetry(Ljava/lang/String;Ljava/lang/String;)V\n.locals 3\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\nsget-object v1, Lreviewed/entry_telemetry;->field_0:Ljava/util/Map;\ninvoke-interface {v1, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;\nmove-result-object v1\nconst-string v2, \"tip\"\ninvoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\nconst-string v1, \"package\"\ninvoke-interface {v0, v1, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\ninvoke-static {p0, v0}, Lcom/miui/analytics/AnalyticsUtil;->trackXSOFEvents(Ljava/lang/String;Ljava/util/Map;)V\nnew-instance v0, Ljava/lang/StringBuilder;\ninvoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v1, \"trackXSOFQuery: \"\ninvoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\nconst-string p0, \", packageName: \"\ninvoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object p0\nconst-string p1, \"XSOFTrackUtils\"\ninvoke-static {p1, p0}, Lreviewed/entry_log;->method_entry_log(Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "fraud_request_base_constructor": {
+        "owner": "Lreviewed/fraud_request_base;",
+        "super": "Lreviewed/mode_setter;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 1\nconst-string v0, \"appKey\"\ninvoke-static {p1, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"appId\"\ninvoke-static {p2, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"packageName\"\ninvoke-static {p3, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/mode_setter;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "handler_bridge": {
+        "owner": "Lreviewed/caller_package_bridge;",
+        "super": "Landroid/app/Service;",
+        "code": ".method static bridge synthetic method_handler_bridge(Lreviewed/caller_package_bridge;)Lreviewed/related_1;\n.locals 0\niget-object p0, p0, Lreviewed/caller_package_bridge;->field_1:Lreviewed/related_1;\nreturn-object p0\n.end method"
+      },
+      "impl_constructor": {
+        "owner": "Lreviewed/entry;",
+        "super": "Lreviewed/binder_stub_constructor;",
+        "code": ".method public constructor <init>(Lreviewed/caller_package_bridge;)V\n.locals 0\niput-object p1, p0, Lreviewed/entry;->field_0:Lreviewed/caller_package_bridge;\ninvoke-direct {p0}, Lreviewed/binder_stub_constructor;-><init>()V\nreturn-void\n.end method"
+      },
+      "mode_setter": {
+        "owner": "Lreviewed/mode_setter;",
+        "super": "Lreviewed/request_base_constructor;",
+        "code": ".method public method_mode_setter(I)V\n.locals 0\niput p1, p0, Lreviewed/mode_setter;->field_0:I\nreturn-void\n.end method"
+      },
+      "nonce_setter": {
+        "owner": "Lreviewed/mode_setter;",
+        "super": "Lreviewed/request_base_constructor;",
+        "code": ".method public method_nonce_setter(Ljava/lang/String;)V\n.locals 0\niput-object p1, p0, Lreviewed/mode_setter;->field_1:Ljava/lang/String;\nreturn-void\n.end method"
+      },
+      "permission_declaration_reader": {
+        "owner": "Lreviewed/permission_declaration_reader;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public static method_permission_declaration_reader(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z\n.locals 2\nconst/4 v0, 0x0\n:label_3\ninvoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\nmove-result v1\nif-eqz v1, :label_7\nreturn v0\n:label_7\ninvoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;\nmove-result-object p0\nconst/16 v1, 0x1000\ninvoke-virtual {p0, p1, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;\nmove-result-object p0\nif-nez p0, :label_14\nreturn v0\n:label_14\niget-object p0, p0, Landroid/content/pm/PackageInfo;->requestedPermissions:[Ljava/lang/String;\nif-nez p0, :label_17\nreturn v0\n:label_17\ninvoke-static {p0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;\nmove-result-object p0\ninvoke-interface {p0, p2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z\nmove-result p0\n:label_21\n.catch Ljava/lang/Exception; {:label_3 .. :label_21} :label_23\nreturn p0\n:label_23\nreturn v0\n.end method"
+      },
+      "permission_gate": {
+        "owner": "Lreviewed/entry;",
+        "super": "Lreviewed/binder_stub_constructor;",
+        "code": ".method private method_permission_gate(ILjava/lang/String;)Z\n.locals 2\niget-object v0, p0, Lreviewed/entry;->field_0:Lreviewed/caller_package_bridge;\ninvoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;\nmove-result-object v0\niget-object v1, p0, Lreviewed/entry;->field_0:Lreviewed/caller_package_bridge;\ninvoke-static {v1, p1}, Lreviewed/caller_package_bridge;->method_caller_package_bridge(Lreviewed/caller_package_bridge;I)Ljava/lang/String;\nmove-result-object p1\nconst-string v1, \"com.xiaomi.security.permission.ACCESS_XSOF\"\ninvoke-static {v0, p1, v1}, Lreviewed/permission_declaration_reader;->method_permission_declaration_reader(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z\nmove-result p1\nif-nez p1, :label_23\nnew-instance p1, Ljava/lang/StringBuilder;\ninvoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v0, \"Missing Declare permission, from calling package \"\ninvoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object p1\nconst-string p2, \"Mi-SDS\"\ninvoke-static {p2, p1}, Lreviewed/entry_log;->method_entry_log(Ljava/lang/String;Ljava/lang/String;)V\nconst/4 p1, 0x0\nreturn p1\n:label_23\nconst/4 p1, 0x1\nreturn p1\n.end method"
+      },
+      "property_boolean_reader": {
+        "owner": "Lreviewed/property_boolean_reader;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public static method_property_boolean_reader(Ljava/lang/String;Z)Z\n.locals 4\n:label_2\nconst-string v0, \"android.os.SystemProperties\"\ninvoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;\nmove-result-object v0\nsget-object v1, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;\nconst-string v2, \"getBoolean\"\nconst-class v3, Ljava/lang/String;\nfilled-new-array {v3, v1}, [Ljava/lang/Class;\nmove-result-object v3\ninvoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;\nmove-result-object p1\nfilled-new-array {p0, p1}, [Lreviewed/related_2;\nmove-result-object p0\ninvoke-static {v0, v1, v2, v3, p0}, Lreviewed/property_reflection;->method_property_reflection(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Lreviewed/related_2;)Lreviewed/related_2;\nmove-result-object p0\ncheck-cast p0, Ljava/lang/Boolean;\ninvoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z\nmove-result p0\n:label_19\n.catch Ljava/lang/Exception; {:label_2 .. :label_19} :label_21\nreturn p0\n:label_21\nmove-exception p0\nconst-string p1, \"SystemPropertiesUtils\"\nconst-string v0, \"SystemPropertiesUtils getInt: \"\ninvoke-static {p1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\nconst/4 p0, 0x0\nreturn p0\n.end method"
+      },
+      "property_initializer": {
+        "owner": "Lreviewed/property_boolean_reader;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method static constructor method_property_initializer()V\n.locals 4\nconst-string v0, \"ro.boot.hwlevel\"\nconst-string v1, \"MP\"\ninvoke-static {v0, v1}, Lreviewed/property_boolean_reader;->method_property_string_reader(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v0\ninvoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z\nmove-result v0\nsput-boolean v0, Lreviewed/property_boolean_reader;->field_0:Z\nconst-string v0, \"ro.build.tags\"\nconst-string v1, \"release-keys\"\ninvoke-static {v0, v1}, Lreviewed/property_boolean_reader;->method_property_string_reader(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v0\nconst-string v1, \"test-keys\"\ninvoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z\nmove-result v0\nsput-boolean v0, Lreviewed/property_boolean_reader;->field_1:Z\nconst-string v0, \"ro.build.type\"\nconst-string v1, \"user\"\ninvoke-static {v0, v1}, Lreviewed/property_boolean_reader;->method_property_string_reader(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v2\nconst-string v3, \"userdebug\"\ninvoke-static {v2, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z\nmove-result v2\nsput-boolean v2, Lreviewed/property_boolean_reader;->field_2:Z\ninvoke-static {v0, v1}, Lreviewed/property_boolean_reader;->method_property_string_reader(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v0\nconst-string v1, \"eng\"\ninvoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z\nmove-result v0\nsput-boolean v0, Lreviewed/property_boolean_reader;->field_3:Z\nreturn-void\n.end method"
+      },
+      "property_reflection": {
+        "owner": "Lreviewed/property_reflection;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public static varargs method_property_reflection(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Lreviewed/related_2;)Lreviewed/related_2;\n.locals 0\ninvoke-virtual {p0, p2, p3}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;\nmove-result-object p0\nconst/4 p1, 0x1\ninvoke-virtual {p0, p1}, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V\nconst/4 p1, 0x0\ninvoke-virtual {p0, p1, p4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;\nmove-result-object p0\nreturn-object p0\n.end method"
+      },
+      "property_string_reader": {
+        "owner": "Lreviewed/property_boolean_reader;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public static method_property_string_reader(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n.locals 4\nconst-class v0, Ljava/lang/String;\n:label_3\nconst-string v1, \"android.os.SystemProperties\"\ninvoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;\nmove-result-object v1\nconst-string v2, \"get\"\nfilled-new-array {v0, v0}, [Ljava/lang/Class;\nmove-result-object v3\nfilled-new-array {p0, p1}, [Lreviewed/related_2;\nmove-result-object p0\ninvoke-static {v1, v0, v2, v3, p0}, Lreviewed/property_reflection;->method_property_reflection(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Lreviewed/related_2;)Lreviewed/related_2;\nmove-result-object p0\ncheck-cast p0, Ljava/lang/String;\n:label_14\n.catch Ljava/lang/Exception; {:label_3 .. :label_14} :label_16\nreturn-object p0\n:label_16\nmove-exception p0\nconst-string p1, \"SystemPropertiesUtils\"\nconst-string v0, \"SystemPropertiesUtils getString: \"\ninvoke-static {p1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\nconst-string p0, \"\"\nreturn-object p0\n.end method"
+      },
+      "queue_bridge": {
+        "owner": "Lreviewed/caller_package_bridge;",
+        "super": "Landroid/app/Service;",
+        "code": ".method static bridge synthetic method_queue_bridge(Lreviewed/caller_package_bridge;Lreviewed/task_constructor;)V\n.locals 0\ninvoke-direct {p0, p1}, Lreviewed/caller_package_bridge;->method_queue_target(Lreviewed/task_constructor;)V\nreturn-void\n.end method"
+      },
+      "request_base_constructor": {
+        "owner": "Lreviewed/request_base_constructor;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 0\ninvoke-direct {p0}, Ljava/lang/Object;-><init>()V\niput-object p1, p0, Lreviewed/request_base_constructor;->field_0:Ljava/lang/String;\niput-object p2, p0, Lreviewed/request_base_constructor;->field_1:Ljava/lang/String;\niput-object p3, p0, Lreviewed/request_base_constructor;->field_2:Ljava/lang/String;\nreturn-void\n.end method"
+      },
+      "request_constructor_0": {
+        "owner": "Lreviewed/request_constructor_0;",
+        "super": "Lreviewed/fraud_request_base;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 1\nconst-string v0, \"appKey\"\ninvoke-static {p1, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"appId\"\ninvoke-static {p2, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"packageName\"\ninvoke-static {p3, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/fraud_request_base;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "request_constructor_1": {
+        "owner": "Lreviewed/request_constructor_1;",
+        "super": "Lreviewed/fraud_request_base;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 1\nconst-string v0, \"appKey\"\ninvoke-static {p1, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"appId\"\ninvoke-static {p2, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"packageName\"\ninvoke-static {p3, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/fraud_request_base;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "request_constructor_2": {
+        "owner": "Lreviewed/request_constructor_2;",
+        "super": "Lreviewed/fraud_request_base;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 1\nconst-string v0, \"key\"\ninvoke-static {p1, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"id\"\ninvoke-static {p2, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"pkg\"\ninvoke-static {p3, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/fraud_request_base;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\niput-object p1, p0, Lreviewed/request_constructor_2;->field_0:Ljava/lang/String;\niput-object p2, p0, Lreviewed/request_constructor_2;->field_1:Ljava/lang/String;\niput-object p3, p0, Lreviewed/request_constructor_2;->field_2:Ljava/lang/String;\nreturn-void\n.end method"
+      },
+      "request_constructor_3": {
+        "owner": "Lreviewed/request_constructor_3;",
+        "super": "Lreviewed/fraud_request_base;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 1\nconst-string v0, \"appKey\"\ninvoke-static {p1, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"appId\"\ninvoke-static {p2, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\nconst-string v0, \"packageName\"\ninvoke-static {p3, v0}, Lreviewed/kotlin_intrinsics;->method_check_not_null_parameter(Lreviewed/related_2;Ljava/lang/String;)V\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/fraud_request_base;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "request_constructor_4": {
+        "owner": "Lreviewed/request_constructor_4;",
+        "super": "Lreviewed/request_base_constructor;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 0\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/request_base_constructor;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "request_constructor_5": {
+        "owner": "Lreviewed/request_constructor_5;",
+        "super": "Lreviewed/request_base_constructor;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 0\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/request_base_constructor;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "request_constructor_6": {
+        "owner": "Lreviewed/mode_setter;",
+        "super": "Lreviewed/request_base_constructor;",
+        "code": ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n.locals 0\ninvoke-direct {p0, p1, p2, p3}, Lreviewed/request_base_constructor;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-void\n.end method"
+      },
+      "request_package": {
+        "owner": "Lreviewed/request_base_constructor;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public method_request_package()Ljava/lang/String;\n.locals 1\niget-object v0, p0, Lreviewed/request_base_constructor;->field_2:Ljava/lang/String;\nreturn-object v0\n.end method"
+      },
+      "request_parser": {
+        "owner": "Lreviewed/request_base_constructor;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public static method_request_parser(Ljava/lang/String;I)Lreviewed/request_base_constructor;\n.locals 4\ninvoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\nmove-result v0\nconst/4 v1, 0x0\nif-eqz v0, :label_7\nreturn-object v1\n:label_7\nnew-instance v0, Lorg/json/JSONObject;\ninvoke-direct {v0, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V\nconst-string p0, \"PACKAGE_NAME\"\ninvoke-virtual {v0, p0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;\nmove-result-object p0\nconst-string v2, \"APP_ID\"\ninvoke-virtual {v0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v2\nconst-string v3, \"APP_KEY\"\ninvoke-virtual {v0, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v0\ninvoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\nmove-result v3\nif-nez v3, :label_52\ninvoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\nmove-result v3\nif-nez v3, :label_52\ninvoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\nmove-result v3\nif-eqz v3, :label_28\ngoto :label_52\n:label_28\npacked-switch p1, :label_54\nreturn-object v1\n:label_30\nnew-instance p1, Lreviewed/request_constructor_0;\ninvoke-direct {p1, v0, v2, p0}, Lreviewed/request_constructor_0;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-object p1\n:label_33\nnew-instance p1, Lreviewed/request_constructor_1;\ninvoke-direct {p1, v0, v2, p0}, Lreviewed/request_constructor_1;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-object p1\n:label_36\nnew-instance p1, Lreviewed/request_constructor_2;\ninvoke-direct {p1, v0, v2, p0}, Lreviewed/request_constructor_2;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-object p1\n:label_39\nnew-instance p1, Lreviewed/request_constructor_3;\ninvoke-direct {p1, v0, v2, p0}, Lreviewed/request_constructor_3;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-object p1\n:label_42\nnew-instance p1, Lreviewed/request_constructor_4;\ninvoke-direct {p1, v0, v2, p0}, Lreviewed/request_constructor_4;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-object p1\n:label_45\nnew-instance p1, Lreviewed/request_constructor_5;\ninvoke-direct {p1, v0, v2, p0}, Lreviewed/request_constructor_5;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\nreturn-object p1\n:label_48\nnew-instance p1, Lreviewed/mode_setter;\ninvoke-direct {p1, v0, v2, p0}, Lreviewed/mode_setter;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n:label_50\n.catch Ljava/lang/Exception; {:label_7 .. :label_50} :label_52\nreturn-object p1\n:label_52\nreturn-object v1\nnop\n:label_54\n.packed-switch 0xa\n:label_48\n:label_45\n:label_42\n:label_39\n:label_36\n:label_33\n:label_30\n.end packed-switch\n.end method"
+      },
+      "safe_callback": {
+        "owner": "Lreviewed/entry;",
+        "super": "Lreviewed/binder_stub_constructor;",
+        "code": ".method private method_safe_callback(Lreviewed/callback;Ljava/lang/String;I)V\n.locals 0\nif-nez p1, :label_4\nreturn-void\n:label_4\ninvoke-interface {p1, p2, p3}, Lreviewed/callback;->method_callback(Ljava/lang/String;I)V\n:label_5\n.catch Ljava/lang/Exception; {:label_4 .. :label_5} :label_6\n:label_6\nreturn-void\n.end method"
+      },
+      "service_bind": {
+        "owner": "Lreviewed/caller_package_bridge;",
+        "super": "Landroid/app/Service;",
+        "code": ".method public method_service_bind(Landroid/content/Intent;)Lreviewed/related_0;\n.locals 2\nnew-instance v0, Ljava/lang/StringBuilder;\ninvoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\nconst-string v1, \"onBind: \"\ninvoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;\ninvoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\nmove-result-object p1\nconst-string v0, \"Mi-SDS\"\ninvoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\nnew-instance p1, Lreviewed/entry;\ninvoke-direct {p1, p0}, Lreviewed/entry;-><init>(Lreviewed/caller_package_bridge;)V\nreturn-object p1\n.end method"
+      },
+      "service_constructor": {
+        "owner": "Lreviewed/caller_package_bridge;",
+        "super": "Landroid/app/Service;",
+        "code": ".method public constructor <init>()V\n.locals 1\ninvoke-direct {p0}, Landroid/app/Service;-><init>()V\nnew-instance v0, Ljava/util/HashMap;\ninvoke-direct {v0}, Ljava/util/HashMap;-><init>()V\niput-object v0, p0, Lreviewed/caller_package_bridge;->field_2:Ljava/util/Map;\nreturn-void\n.end method"
+      },
+      "task_constructor": {
+        "owner": "Lreviewed/task_constructor;",
+        "super": "Lreviewed/related_2;",
+        "code": ".method public constructor <init>(ILreviewed/request_base_constructor;Lreviewed/callback;)V\n.locals 0\ninvoke-direct {p0}, Ljava/lang/Object;-><init>()V\niput p1, p0, Lreviewed/task_constructor;->field_0:I\niput-object p2, p0, Lreviewed/task_constructor;->field_1:Lreviewed/request_base_constructor;\niput-object p3, p0, Lreviewed/task_constructor;->field_2:Lreviewed/callback;\nconst/4 p1, 0x0\n:label_7\ninvoke-interface {p3}, Landroid/os/IInterface;->asBinder()Landroid/os/IBinder;\nmove-result-object p2\niput-object p2, p0, Lreviewed/task_constructor;->field_3:Lreviewed/related_0;\nif-eqz p2, :label_13\ninvoke-interface {p2, p0, p1}, Landroid/os/IBinder;->linkToDeath(Landroid/os/IBinder$DeathRecipient;I)V\n:label_12\n.catch Ljava/lang/Exception; {:label_7 .. :label_12} :label_13\n:label_13\niput-boolean p1, p0, Lreviewed/task_constructor;->field_4:Z\nreturn-void\n.end method"
+      }
+    },
+    "fields": {
+      "Lreviewed/caller_package_bridge;->field_0:Ljava/util/Queue;": ".field private static final field_0:Ljava/util/Queue;",
+      "Lreviewed/caller_package_bridge;->field_1:Lreviewed/related_1;": ".field private volatile field_1:Lreviewed/related_1;",
+      "Lreviewed/caller_package_bridge;->field_2:Ljava/util/Map;": ".field private final field_2:Ljava/util/Map;",
+      "Lreviewed/debug_flag_initializer;->field_0:Z": ".field public static field_0:Z",
+      "Lreviewed/entry;->field_0:Lreviewed/caller_package_bridge;": ".field final synthetic field_0:Lreviewed/caller_package_bridge;",
+      "Lreviewed/entry_telemetry;->field_0:Ljava/util/Map;": ".field private static final field_0:Ljava/util/Map;",
+      "Lreviewed/mode_setter;->field_0:I": ".field private field_0:I",
+      "Lreviewed/mode_setter;->field_1:Ljava/lang/String;": ".field private field_1:Ljava/lang/String;",
+      "Lreviewed/property_boolean_reader;->field_0:Z": ".field private static final field_0:Z",
+      "Lreviewed/property_boolean_reader;->field_1:Z": ".field private static final field_1:Z",
+      "Lreviewed/property_boolean_reader;->field_2:Z": ".field private static final field_2:Z",
+      "Lreviewed/property_boolean_reader;->field_3:Z": ".field private static final field_3:Z",
+      "Lreviewed/request_base_constructor;->field_0:Ljava/lang/String;": ".field private field_0:Ljava/lang/String;",
+      "Lreviewed/request_base_constructor;->field_1:Ljava/lang/String;": ".field private field_1:Ljava/lang/String;",
+      "Lreviewed/request_base_constructor;->field_2:Ljava/lang/String;": ".field private field_2:Ljava/lang/String;",
+      "Lreviewed/request_constructor_2;->field_0:Ljava/lang/String;": ".field private final field_0:Ljava/lang/String;",
+      "Lreviewed/request_constructor_2;->field_1:Ljava/lang/String;": ".field private final field_1:Ljava/lang/String;",
+      "Lreviewed/request_constructor_2;->field_2:Ljava/lang/String;": ".field private final field_2:Ljava/lang/String;",
+      "Lreviewed/task_constructor;->field_0:I": ".field public field_0:I",
+      "Lreviewed/task_constructor;->field_1:Lreviewed/request_base_constructor;": ".field private final field_1:Lreviewed/request_base_constructor;",
+      "Lreviewed/task_constructor;->field_2:Lreviewed/callback;": ".field private field_2:Lreviewed/callback;",
+      "Lreviewed/task_constructor;->field_3:Lreviewed/related_0;": ".field private field_3:Lreviewed/related_0;",
+      "Lreviewed/task_constructor;->field_4:Z": ".field private field_4:Z"
+    },
+    "initializers": {
+      "Lreviewed/binder_stub_constructor;": null,
+      "Lreviewed/caller_package_bridge;": "Lreviewed/caller_package_bridge;->method_class_initializer_Lreviewed/caller_package_bridge;()V",
+      "Lreviewed/debug_flag_initializer;": "Lreviewed/debug_flag_initializer;->method_debug_flag_initializer()V",
+      "Lreviewed/entry;": null,
+      "Lreviewed/entry_log;": null,
+      "Lreviewed/mode_setter;": null,
+      "Lreviewed/permission_declaration_reader;": null,
+      "Lreviewed/property_boolean_reader;": "Lreviewed/property_boolean_reader;->method_property_initializer()V",
+      "Lreviewed/property_reflection;": null,
+      "Lreviewed/request_base_constructor;": null
+    }
+  }
+}

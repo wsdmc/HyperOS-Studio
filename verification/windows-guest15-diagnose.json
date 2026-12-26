@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "command": [
+    "G:\\自动做包\\HyperOS Studio Windows repaired 20261119.exe",
+    "diagnose",
+    "--out",
+    "G:\\HyperOS-Studio-validation-20261119\\diagnose-guest15",
+    "--cache",
+    "G:\\HyperOS-Studio-validation-20261119\\cache",
+    "--cpus",
+    "4",
+    "--memory-mb",
+    "4096"
+  ],
+  "started_at": "2026-11-19T08:46:29.267456+00:00",
+  "stdout": "verification\\windows-guest15-diagnose.stdout.log",
+  "stderr": "verification\\windows-guest15-diagnose.stderr.log",
+  "pid": 3640,
+  "exit_code": 0,
+  "finished_at": "2026-11-19T08:46:51.612447+00:00",
+  "seconds": 22.343
+}

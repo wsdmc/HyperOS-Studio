@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/tiny-http/tiny-http",
+  "version": "0.12.0",
+  "commit": "212b1c45852fef2093dc1374875a9393c55eb4b9",
+  "source": "Cargo registry source and its .cargo_vcs_info.json",
+  "license": "MIT OR Apache-2.0",
+  "changes": [
+    "Opt-in socket read/write idle deadlines; original constructors unchanged",
+    "Bound incomplete body discard buffer to 8192 bytes"
+  ]
+}

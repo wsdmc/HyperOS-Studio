@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "profiles": {
+    "guard": {
+      "package": "com.miui.guardprovider",
+      "paths": [
+        "product/app/MIUIGuardProvider/MIUIGuardProvider.apk"
+      ],
+      "device_paths": [
+        "/product/app/MIUIGuardProvider/MIUIGuardProvider.apk",
+        "/system/product/app/MIUIGuardProvider/MIUIGuardProvider.apk"
+      ],
+      "mode": "apply-retained"
+    },
+    "security": {
+      "package": "com.miui.securitycenter",
+      "paths": [
+        "product/priv-app/MIUISecurityCenter/MIUISecurityCenter.apk"
+      ],
+      "device_paths": [
+        "/product/priv-app/MIUISecurityCenter/MIUISecurityCenter.apk",
+        "/system/product/priv-app/MIUISecurityCenter/MIUISecurityCenter.apk"
+      ],
+      "mode": "apply-retained"
+    },
+    "analytics": {
+      "package": "com.miui.analytics",
+      "paths": [
+        "product/app/AnalyticsCore/AnalyticsCore.apk"
+      ],
+      "device_paths": [
+        "/product/app/AnalyticsCore/AnalyticsCore.apk",
+        "/system/product/app/AnalyticsCore/AnalyticsCore.apk"
+      ],
+      "mode": "apply-retained"
+    },
+    "systemhelper": {
+      "package": "com.mobiletools.systemhelper",
+      "paths": [
+        "system/system/priv-app/com.mobiletools.systemhelper/com.mobiletools.systemhelper.apk",
+        "mi_ext/system/priv-app/com.mobiletools.systemhelper/com.mobiletools.systemhelper.apk",
+        "system/priv-app/com.mobiletools.systemhelper/com.mobiletools.systemhelper.apk"
+      ],
+      "device_paths": [
+        "/mi_ext/system/priv-app/com.mobiletools.systemhelper/com.mobiletools.systemhelper.apk",
+        "/system/priv-app/com.mobiletools.systemhelper/com.mobiletools.systemhelper.apk",
+        "/system/mi_ext/system/priv-app/com.mobiletools.systemhelper/com.mobiletools.systemhelper.apk"
+      ],
+      "mode": "apply-retained"
+    },
+    "msa": {
+      "package": "com.miui.systemAdSolution",
+      "paths": [
+        "product/app/MSA/MSA.apk"
+      ],
+      "device_paths": [
+        "/product/app/MSA/MSA.apk",
+        "/system/product/app/MSA/MSA.apk"
+      ],
+      "mode": "apply-retained"
+    },
+    "installer": {
+      "package": "com.miui.packageinstaller",
+      "paths": [
+        "product/priv-app/MIUIPackageInstaller/MIUIPackageInstaller.apk"
+      ],
+      "device_paths": [
+        "/product/priv-app/MIUIPackageInstaller/MIUIPackageInstaller.apk",
+        "/system/product/priv-app/MIUIPackageInstaller/MIUIPackageInstaller.apk"
+      ],
+      "mode": "apply-retained"
+    },
+    "trust": {
+      "package": "com.xiaomi.trustservice",
+      "paths": [
+        "product/app/MiTrustService/MiTrustService.apk"
+      ],
+      "device_paths": [
+        "/product/app/MiTrustService/MiTrustService.apk",
+        "/system/product/app/MiTrustService/MiTrustService.apk"
+      ],
+      "mode": "apply-retained"
+    },
+    "misight": {
+      "package": "com.miui.misightservice",
+      "paths": [
+        "product/app/MiSightServiceCn/MiSightServiceCn.apk",
+        "system_ext/app/MiSightService/MiSightService.apk"
+      ],
+      "device_paths": [
+        "/product/app/MiSightServiceCn/MiSightServiceCn.apk",
+        "/system/product/app/MiSightServiceCn/MiSightServiceCn.apk",
+        "/system_ext/app/MiSightService/MiSightService.apk",
+        "/system/system_ext/app/MiSightService/MiSightService.apk"
+      ],
+      "mode": "withdraw-only"
+    },
+    "market": {
+      "package": "com.xiaomi.market",
+      "paths": [
+        "product/app/MIUISuperMarket/MIUISuperMarket.apk"
+      ],
+      "device_paths": [
+        "/product/app/MIUISuperMarket/MIUISuperMarket.apk",
+        "/system/product/app/MIUISuperMarket/MIUISuperMarket.apk"
+      ],
+      "mode": "withdraw-only"
+    },
+    "aicr": {
+      "package": "com.xiaomi.aicr",
+      "paths": [
+        "product/priv-app/MIUIAICR/MIUIAICR.apk"
+      ],
+      "device_paths": [
+        "/product/priv-app/MIUIAICR/MIUIAICR.apk",
+        "/system/product/priv-app/MIUIAICR/MIUIAICR.apk"
+      ],
+      "mode": "withdraw-only"
+    },
+    "wmsvc": {
+      "package": "com.miui.wmsvc",
+      "paths": [
+        "product/app/WMService/WMService.apk"
+      ],
+      "device_paths": [
+        "/product/app/WMService/WMService.apk",
+        "/system/product/app/WMService/WMService.apk"
+      ],
+      "mode": "withdraw-only"
+    },
+    "hypercomm": {
+      "package": "com.xiaomi.hypercomm",
+      "paths": [
+        "system_ext/priv-app/HyperComm/HyperComm.apk"
+      ],
+      "device_paths": [
+        "/system_ext/priv-app/HyperComm/HyperComm.apk",
+        "/system/system_ext/priv-app/HyperComm/HyperComm.apk"
+      ],
+      "mode": "withdraw-only"
+    },
+    "registration": {
+      "package": "com.xiaomi.registration",
+      "paths": [
+        "product/priv-app/AutoRegistration/AutoRegistration.apk"
+      ],
+      "device_paths": [
+        "/product/priv-app/AutoRegistration/AutoRegistration.apk",
+        "/system/product/priv-app/AutoRegistration/AutoRegistration.apk"
+      ],
+      "mode": "withdraw-only"
+    }
+  },
+  "scope_policy": "hyper098-withdrawal-analytics-retained-v1"
+}

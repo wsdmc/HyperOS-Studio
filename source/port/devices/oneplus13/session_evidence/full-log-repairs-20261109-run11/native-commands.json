@@ -1,0 +1,579 @@
+[
+  {
+    "label": "decode-Settings",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/Settings/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/Settings/Settings.apk",
+      "apk"
+    ],
+    "exit_code": 0,
+    "seconds": 8.03,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-Settings.log"
+  },
+  {
+    "label": "replay-fix_boot_refresh_rate",
+    "command": [
+      "/usr/bin/python3",
+      "-c",
+      "import os\nimport re\nimport stat\nimport sys\nimport tempfile\nfrom pathlib import Path\n\n\nsmali_path = Path(sys.argv[1])\nmode = sys.argv[2]\nif mode not in {\"check\", \"patch\"}:\n    raise SystemExit(f\"\u4e0d\u652f\u6301\u7684 ScreenResolutionManager \u64cd\u4f5c\uff1a{mode}\")\n\ntry:\n    original_text = smali_path.read_text(encoding=\"utf-8\")\nexcept (OSError, UnicodeError) as error:\n    raise SystemExit(f\"\u8bfb\u53d6 ScreenResolutionManager Smali \u5931\u8d25\uff1a{smali_path}\uff1a{error}\")\n\nmethod_pattern = re.compile(\n    r\"(?ms)^\\.method[^\\n]*\\bcalculateHeightFromWidth\\(I\\)I[ \\t]*\\n.*?^\\.end method[ \\t]*$\"\n)\nmatches = list(method_pattern.finditer(original_text))\nif len(matches) != 1:\n    raise SystemExit(\n        \"calculateHeightFromWidth(I)I \u6570\u91cf\u5e94\u4e3a 1\uff0c\"\n        f\"\u5b9e\u9645\u4e3a {len(matches)}\uff1a{smali_path}\"\n    )\n\n\ndef canonical_instructions(block):\n    raw_lines = []\n    label_map = {}\n    for raw_line in block.splitlines():\n        line = raw_line.split(\"#\", 1)[0].strip()\n        raw_lines.append(line)\n        if line.startswith(\":\") and line not in label_map:\n            label_map[line] = f\":label_{len(label_map)}\"\n\n    instructions = []\n    for line in raw_lines:\n        if not line:\n            continue\n        if line.startswith(\":\"):\n            instructions.append(label_map[line])\n            continue\n        if line.startswith(\".locals\") or line.startswith(\".registers\"):\n            instructions.append(re.sub(r\"\\s+\", \"\", line))\n            continue\n        if line.startswith(\".\"):\n            continue\n        line = re.sub(\n            r\":[A-Za-z0-9_.$-]+\",\n            lambda match: label_map.get(match.group(0), match.group(0)),\n            line,\n        )\n        instructions.append(re.sub(r\"\\s+\", \"\", line))\n    return instructions\n\n\noriginal_method = \"\"\".method private calculateHeightFromWidth(I)I\n    .locals 2\n    iget-object p0, p0, Lcom/android/settings/display/ScreenResolutionManager;->mDisplay:Landroid/view/Display;\n    invoke-virtual {p0}, Landroid/view/Display;->getMode()Landroid/view/Display$Mode;\n    move-result-object p0\n    invoke-virtual {p0}, Landroid/view/Display$Mode;->getPhysicalHeight()I\n    move-result v0\n    int-to-float v0, v0\n    const/high16 v1, 0x3f800000\n    mul-float/2addr v0, v1\n    invoke-virtual {p0}, Landroid/view/Display$Mode;->getPhysicalWidth()I\n    move-result p0\n    int-to-float p0, p0\n    div-float/2addr v0, p0\n    int-to-float p0, p1\n    mul-float/2addr v0, p0\n    invoke-static {v0}, Ljava/lang/Math;->round(F)I\n    move-result p0\n    return p0\n.end method\"\"\"\n\npatched_method = \"\"\".method private calculateHeightFromWidth(I)I\n    .locals 5\n\n    iget-object v0, p0, Lcom/android/settings/display/ScreenResolutionManager;->mDisplay:Landroid/view/Display;\n\n    invoke-virtual {v0}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;\n\n    move-result-object v0\n\n    array-length v1, v0\n\n    const/4 v2, 0x0\n\n    :resolution_mode_loop\n    if-ge v2, v1, :resolution_mode_fallback\n\n    aget-object v3, v0, v2\n\n    invoke-virtual {v3}, Landroid/view/Display$Mode;->getPhysicalWidth()I\n\n    move-result v4\n\n    if-ne v4, p1, :resolution_mode_next\n\n    invoke-virtual {v3}, Landroid/view/Display$Mode;->getPhysicalHeight()I\n\n    move-result p0\n\n    return p0\n\n    :resolution_mode_next\n    add-int/lit8 v2, v2, 0x1\n\n    goto :resolution_mode_loop\n\n    :resolution_mode_fallback\n    iget-object p0, p0, Lcom/android/settings/display/ScreenResolutionManager;->mDisplay:Landroid/view/Display;\n\n    invoke-virtual {p0}, Landroid/view/Display;->getMode()Landroid/view/Display$Mode;\n\n    move-result-object p0\n\n    invoke-virtual {p0}, Landroid/view/Display$Mode;->getPhysicalHeight()I\n\n    move-result v0\n\n    int-to-float v0, v0\n\n    invoke-virtual {p0}, Landroid/view/Display$Mode;->getPhysicalWidth()I\n\n    move-result p0\n\n    int-to-float p0, p0\n\n    div-float/2addr v0, p0\n\n    int-to-float p0, p1\n\n    mul-float/2addr v0, p0\n\n    invoke-static {v0}, Ljava/lang/Math;->round(F)I\n\n    move-result p0\n\n    return p0\n.end method\"\"\"\n\nmethod_match = matches[0]\ncurrent_instructions = canonical_instructions(method_match.group(0))\nif current_instructions == canonical_instructions(original_method):\n    state = \"original\"\nelif current_instructions == canonical_instructions(patched_method):\n    state = \"patched\"\nelse:\n    state = \"unknown\"\n\nif mode == \"check\":\n    print(state)\n    raise SystemExit(0)\n\nif state == \"patched\":\n    print(\"patched 0\")\n    raise SystemExit(0)\nif state != \"original\":\n    raise SystemExit(\n        \"calculateHeightFromWidth(I)I \u6307\u4ee4\u7ed3\u6784\u4e0e\u5f53\u524d\u652f\u6301\u7248\u672c\u4e0d\u4e00\u81f4\uff0c\u62d2\u7edd\u76f2\u76ee\u4fee\u6539\uff1a\"\n        f\"{smali_path}\"\n    )\n\npatched_text = (\n    original_text[: method_match.start()]\n    + patched_method\n    + original_text[method_match.end() :]\n)\n\ntry:\n    file_mode = stat.S_IMODE(smali_path.stat().st_mode)\n    fd, temporary_name = tempfile.mkstemp(\n        prefix=f\".{smali_path.name}.\",\n        suffix=\".patch\",\n        dir=smali_path.parent,\n    )\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as output:\n            output.write(patched_text)\n        os.chmod(temporary_name, file_mode)\n        os.replace(temporary_name, smali_path)\n    except BaseException:\n        try:\n            os.unlink(temporary_name)\n        except FileNotFoundError:\n            pass\n        raise\nexcept OSError as error:\n    raise SystemExit(f\"\u5199\u5165 ScreenResolutionManager Smali \u5931\u8d25\uff1a{smali_path}\uff1a{error}\")\n\nprint(\"patched 1\")",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/Settings/session/decoded/smali_classes3/com/android/settings/display/ScreenResolutionManager.smali",
+      "patch"
+    ],
+    "exit_code": 0,
+    "seconds": 0.03,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/replay-fix_boot_refresh_rate.log"
+  },
+  {
+    "label": "decode-SystemUI",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SystemUI/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SystemUI/MiuiSystemUI.apk",
+      "apk"
+    ],
+    "exit_code": 0,
+    "seconds": 7.12,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-SystemUI.log"
+  },
+  {
+    "label": "decode-miui-services",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-services/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-services/miui-services.jar",
+      "jar"
+    ],
+    "exit_code": 0,
+    "seconds": 3.06,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-miui-services.log"
+  },
+  {
+    "label": "replay-runtime-jar",
+    "command": [
+      "/usr/bin/python3",
+      "/root/oneplus13-hyperos4-work/port/devices/oneplus13/runtime_repairs/patch_runtime_jar.py",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-services/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/patch-miui-services",
+      "/root/oneplus13-hyperos4-work/port/devices/oneplus13/runtime_repairs"
+    ],
+    "exit_code": 0,
+    "seconds": 0.21,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/replay-runtime-jar.log"
+  },
+  {
+    "label": "decode-miui-framework",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-framework/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-framework/miui-framework.jar",
+      "jar"
+    ],
+    "exit_code": 0,
+    "seconds": 1.84,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-miui-framework.log"
+  },
+  {
+    "label": "decode-services",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/services/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/services/services.jar",
+      "jar"
+    ],
+    "exit_code": 0,
+    "seconds": 6.47,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-services.log"
+  },
+  {
+    "label": "decode-CloudBackup",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/CloudBackup/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/CloudBackup/MIUICloudBackup.apk",
+      "apk"
+    ],
+    "exit_code": 0,
+    "seconds": 2.59,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-CloudBackup.log"
+  },
+  {
+    "label": "decode-resources-CloudBackup",
+    "command": [
+      "java",
+      "-jar",
+      "/root/oneplus13-hyperos4-work/port/host_tools/apktool_3.0.3.jar",
+      "d",
+      "-f",
+      "-s",
+      "-o",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/CloudBackup/resources",
+      "/root/oneplus13-hyperos4-work/project/product/priv-app/MIUICloudBackup/MIUICloudBackup.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 1.85,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-resources-CloudBackup.log"
+  },
+  {
+    "label": "decode-IFAA",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/IFAA/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/IFAA/IFAAService.apk",
+      "apk"
+    ],
+    "exit_code": 0,
+    "seconds": 0.2,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-IFAA.log"
+  },
+  {
+    "label": "decode-resources-IFAA",
+    "command": [
+      "java",
+      "-jar",
+      "/root/oneplus13-hyperos4-work/port/host_tools/apktool_3.0.3.jar",
+      "d",
+      "-f",
+      "-s",
+      "-o",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/IFAA/resources",
+      "/root/oneplus13-hyperos4-work/project/product/app/IFAAService/IFAAService.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 1.01,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-resources-IFAA.log"
+  },
+  {
+    "label": "decode-FindDevice",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/FindDevice/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/FindDevice/MIUIFindDeviceCN.apk",
+      "apk"
+    ],
+    "exit_code": 0,
+    "seconds": 6.19,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-FindDevice.log"
+  },
+  {
+    "label": "decode-SecurityCore",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/apk_patcher.sh\"\napk_patcher_open \"$2\" \"$3\" \"$4\"\n",
+      "open",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SecurityCore/session",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SecurityCore/SecurityCoreAdd.apk",
+      "apk"
+    ],
+    "exit_code": 0,
+    "seconds": 2.67,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/decode-SecurityCore.log"
+  },
+  {
+    "label": "finalize-Settings",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/Settings/session"
+    ],
+    "exit_code": 0,
+    "seconds": 19.2,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-Settings.log"
+  },
+  {
+    "label": "finalize-SystemUI",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SystemUI/session"
+    ],
+    "exit_code": 0,
+    "seconds": 15.45,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-SystemUI.log"
+  },
+  {
+    "label": "finalize-miui-services",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-services/session"
+    ],
+    "exit_code": 0,
+    "seconds": 10.2,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-miui-services.log"
+  },
+  {
+    "label": "finalize-miui-framework",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-framework/session"
+    ],
+    "exit_code": 0,
+    "seconds": 6.3,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-miui-framework.log"
+  },
+  {
+    "label": "finalize-services",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/services/session"
+    ],
+    "exit_code": 0,
+    "seconds": 14.08,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-services.log"
+  },
+  {
+    "label": "finalize-CloudBackup",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/CloudBackup/session"
+    ],
+    "exit_code": 0,
+    "seconds": 7.99,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-CloudBackup.log"
+  },
+  {
+    "label": "finalize-IFAA",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/IFAA/session"
+    ],
+    "exit_code": 0,
+    "seconds": 0.57,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-IFAA.log"
+  },
+  {
+    "label": "finalize-FindDevice",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/FindDevice/session"
+    ],
+    "exit_code": 0,
+    "seconds": 14.63,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-FindDevice.log"
+  },
+  {
+    "label": "finalize-SecurityCore",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+      "finalize",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SecurityCore/session"
+    ],
+    "exit_code": 0,
+    "seconds": 6.24,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/finalize-SecurityCore.log"
+  },
+  {
+    "label": "resolve-device-features",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nprintf \"%s\\n\" \"$PORT_SOURCE_DEVICE_FEATURE_FILE\" > \"$3\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/device-feature.path"
+    ],
+    "exit_code": 0,
+    "seconds": 0.07,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/resolve-device-features.log"
+  },
+  {
+    "label": "install-Settings",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/Settings/Settings.apk",
+      "/root/oneplus13-hyperos4-work/project/system_ext/priv-app/Settings/Settings.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 0.19,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-Settings.log"
+  },
+  {
+    "label": "install-SystemUI",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SystemUI/MiuiSystemUI.apk",
+      "/root/oneplus13-hyperos4-work/project/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 0.12,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-SystemUI.log"
+  },
+  {
+    "label": "install-miui-services",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-services/miui-services.jar",
+      "/root/oneplus13-hyperos4-work/project/system_ext/framework/miui-services.jar"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-miui-services.log"
+  },
+  {
+    "label": "install-miui-framework",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/miui-framework/miui-framework.jar",
+      "/root/oneplus13-hyperos4-work/project/system_ext/framework/miui-framework.jar"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-miui-framework.log"
+  },
+  {
+    "label": "install-services",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/services/services.jar",
+      "/root/oneplus13-hyperos4-work/project/system/system/framework/services.jar"
+    ],
+    "exit_code": 0,
+    "seconds": 0.12,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-services.log"
+  },
+  {
+    "label": "install-CloudBackup",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/CloudBackup/MIUICloudBackup.apk",
+      "/root/oneplus13-hyperos4-work/project/product/priv-app/MIUICloudBackup/MIUICloudBackup.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-CloudBackup.log"
+  },
+  {
+    "label": "install-IFAA",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/IFAA/IFAAService.apk",
+      "/root/oneplus13-hyperos4-work/project/product/app/IFAAService/IFAAService.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 0.08,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-IFAA.log"
+  },
+  {
+    "label": "install-FindDevice",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/FindDevice/MIUIFindDeviceCN.apk",
+      "/root/oneplus13-hyperos4-work/project/product/priv-app/MIUIFindDeviceCN/MIUIFindDeviceCN.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-FindDevice.log"
+  },
+  {
+    "label": "install-SecurityCore",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/carriers/SecurityCore/SecurityCoreAdd.apk",
+      "/root/oneplus13-hyperos4-work/project/product/app/SecurityCoreAdd/SecurityCoreAdd.apk"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-SecurityCore.log"
+  },
+  {
+    "label": "install-cloud-permissions",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/tmp/native-xml-0ivuiid5/cloud-permissions.xml",
+      "/root/oneplus13-hyperos4-work/project/product/etc/permissions/privapp-permissions-product.xml"
+    ],
+    "exit_code": 0,
+    "seconds": 0.07,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-cloud-permissions.log"
+  },
+  {
+    "label": "install-device-features-madrid",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\nsource \"$1/tools/tools.sh\"\ninit_port_env \"$2\"\nreplace_file_if_different \"$3\" \"$4\"\n",
+      "native",
+      "/root/oneplus13-hyperos4-work/port",
+      "/root/oneplus13-hyperos4-work/project",
+      "/tmp/native-xml-0ivuiid5/device_features/madrid.xml",
+      "/root/oneplus13-hyperos4-work/project/product/etc/device_features/madrid.xml"
+    ],
+    "exit_code": 0,
+    "seconds": 0.07,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-device-features-madrid.log"
+  },
+  {
+    "label": "install-keylayouts",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/features/fix_oplus_double_tap_wake/native_policy/install_keylayouts.sh",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/wake-build"
+    ],
+    "exit_code": 0,
+    "seconds": 0.3,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-keylayouts.log"
+  },
+  {
+    "label": "install-tristate-actions",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/features/fix_oplus_double_tap_wake/native_policy/tristate/install_rom.sh",
+      "/root/oneplus13-hyperos4-work/project",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/tristate-rom"
+    ],
+    "exit_code": 0,
+    "seconds": 0.31,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-tristate-actions.log"
+  },
+  {
+    "label": "install-fixko",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/features/fix_oplus_ltpo/native/apply_native.sh",
+      "/root/oneplus13-hyperos4-work/project"
+    ],
+    "exit_code": 0,
+    "seconds": 0.32,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-fixko.log"
+  },
+  {
+    "label": "install-oplus_micharge_bridge",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/port_main.sh",
+      "--project-dir",
+      "/root/oneplus13-hyperos4-work/project",
+      "features/oplus_micharge_bridge"
+    ],
+    "exit_code": 0,
+    "seconds": 0.44,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-oplus_micharge_bridge.log"
+  },
+  {
+    "label": "install-oplus_mi_haptics",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/port_main.sh",
+      "--project-dir",
+      "/root/oneplus13-hyperos4-work/project",
+      "features/oplus_mi_haptics"
+    ],
+    "exit_code": 0,
+    "seconds": 1.33,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-oplus_mi_haptics.log"
+  },
+  {
+    "label": "install-display-corners",
+    "command": [
+      "bash",
+      "/root/oneplus13-hyperos4-work/port/port_main.sh",
+      "--project-dir",
+      "/root/oneplus13-hyperos4-work/project",
+      "features/oplus_display_corners_native"
+    ],
+    "exit_code": 0,
+    "seconds": 5.72,
+    "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/native/install-display-corners.log"
+  }
+]

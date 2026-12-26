@@ -1,0 +1,36 @@
+on post-fs-data
+    # Before PackageManager starts: remove only this package's stale parse cache.
+    exec u:r:op13_scheduler_mode:s0 system system -- /system_ext/bin/op13-qesd-start --invalidate-securitycenter-cache
+    mkdir /data/vendor/op13_scheduler 0700 root root
+    restorecon_recursive /data/vendor/op13_scheduler
+    write /data/vendor/op13_scheduler/daemon.lock ""
+    chmod 0600 /data/vendor/op13_scheduler/daemon.lock
+    restorecon_recursive /data/vendor/op13_scheduler
+    mkdir /data/system/op13_scheduler 0700 root root
+    restorecon_recursive /data/system/op13_scheduler
+    write /data/system/op13_scheduler/requested-mode -1
+    write /data/system/op13_scheduler/effective-mode -1
+    chmod 0600 /data/system/op13_scheduler/requested-mode
+    chmod 0600 /data/system/op13_scheduler/effective-mode
+    restorecon_recursive /data/system/op13_scheduler
+
+on property:sys.boot_completed=1
+    start op13-scheduler-mode
+    start op13-uniperf
+    start op13-qesd-start
+
+service op13-scheduler-mode /system_ext/bin/scheduler-moded --state-dir /data/system/op13_scheduler --observer-jar /system_ext/framework/op13-scheduler-observer.jar
+    class late_start
+    user root
+    group root
+    seclabel u:r:op13_scheduler_mode:s0
+    disabled
+    oneshot
+
+service op13-qesd-start /system_ext/bin/op13-qesd-start
+    class late_start
+    user root
+    group root
+    seclabel u:r:op13_scheduler_mode:s0
+    disabled
+    oneshot

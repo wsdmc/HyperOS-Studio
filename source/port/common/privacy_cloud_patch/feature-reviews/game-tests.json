@@ -1,0 +1,13 @@
+{
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "elapsed_seconds": 7.547,
+  "target_count": 10,
+  "witness_count": 95,
+  "source": "105 actual stock smali methods, selected class declarations; no full-tree copy",
+  "runtime_verified": false,
+  "execution": "Bounded selected-smali interpreter with modeled calls; Apktool 3.0.3 assembly/fresh decode",
+  "failure_details": []
+}

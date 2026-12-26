@@ -1,0 +1,646 @@
+{
+  "schema": 3,
+  "release": "0.3.0",
+  "profile": "guard",
+  "source": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/hyperos-antifraud-audit-20261106/implementation/device-source-20261107/MIUIGuardProvider.apk",
+  "original": {
+    "package": "com.miui.guardprovider",
+    "versionName": "3.1.4-20260902.0",
+    "versionCode": 330,
+    "versionCodeMajor": null,
+    "dex_entries": [
+      "classes.dex"
+    ],
+    "bytes": 14483252
+  },
+  "patched_manifest": {
+    "package": "com.miui.guardprovider",
+    "versionName": "3.1.4-20260902.0",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null
+  },
+  "results": [
+    {
+      "profile": "guard",
+      "changed": false,
+      "already_patched": true,
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "files": [
+        "smali/com/miui/guardprovider/GuardApplication.smali",
+        "smali/com/miui/guardprovider/action/impl/CollectPackagesAction.smali",
+        "smali/com/miui/guardprovider/action/impl/PackageUploadWorker.smali",
+        "smali/com/miui/guardprovider/aiguard/AiGuardService.smali",
+        "smali/e8.smali",
+        "smali/ec2.smali",
+        "smali/ie2.smali",
+        "smali/k4.smali",
+        "smali/s82.smali"
+      ],
+      "changes": [
+        {
+          "id": "ai_command_gate",
+          "methods": [
+            "Lcom/miui/guardprovider/aiguard/AiGuardService;->onStartCommand(Landroid/content/Intent;II)I"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Only COMMAND 1/2 stopSelf and START_NOT_STICKY; command 3 and unknown commands retain original flow; lifecycles unchanged.",
+          "removed_direct_calls": []
+        },
+        {
+          "id": "feedback_cleanup_only",
+          "methods": [
+            "Le8;->run()V"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Removed both feedback submissions and payload reads; preserved original audio/video paths and independently attempted deletion.",
+          "removed_direct_calls": [
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I",
+            "Lcom/miui/guardprovider/aiguard/AlertActivity$b;->y(Ljava/nio/file/Path;Ljava/lang/String;)Ljava/lang/String;",
+            "Lcom/miui/guardprovider/aiguard/AlertActivity$b;->z(Ljava/nio/file/Path;)Ljava/lang/String;",
+            "Ljava/lang/StringBuffer;->toString()Ljava/lang/String;",
+            "Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "Ljava/nio/file/Files;->exists(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z",
+            "Llq;->execute()Ldd2;",
+            "Loj0;->a(Ljava/lang/String;)Llq;",
+            "Loj0;->b(Ljava/lang/String;)Llq;"
+          ]
+        },
+        {
+          "id": "inventory_enumerate",
+          "methods": [
+            "Lie2;->d(Lcom/miui/guardprovider/GuardApplication;)Ljava/util/ArrayList;"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Stop only cloud inventory enumeration; local package APIs elsewhere untouched.",
+          "removed_direct_calls": [
+            "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+            "Landroid/content/pm/ApplicationInfo;->loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;",
+            "Landroid/content/pm/PackageManager;->getInstalledPackages(I)Ljava/util/List;",
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "Lie2;->c(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;",
+            "Ljava/lang/CharSequence;->toString()Ljava/lang/String;",
+            "Ljava/lang/Object;-><init>()V",
+            "Ljava/lang/String;->valueOf(I)Ljava/lang/String;",
+            "Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+            "Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "Ljava/util/Iterator;->hasNext()Z",
+            "Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "Ljava/util/List;->iterator()Ljava/util/Iterator;"
+          ]
+        },
+        {
+          "id": "inventory_payload",
+          "methods": [
+            "Lie2;->a(Ljava/util/ArrayList;)Ljava/lang/String;"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "No flash inventory request construction or transport; null represents no cloud result.",
+          "removed_direct_calls": [
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "Ljava/lang/String;->valueOf(J)Ljava/lang/String;",
+            "Ljava/lang/System;->currentTimeMillis()J",
+            "Ljava/util/ArrayList;->get(I)Ljava/lang/Object;",
+            "Ljava/util/ArrayList;->size()I",
+            "Lls1;->d(Lcom/miui/guardprovider/GuardApplication;Lorg/json/JSONObject;)Ljava/lang/String;",
+            "Ln61;->A()Ljava/lang/String;",
+            "Lorg/json/JSONArray;-><init>()V",
+            "Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;",
+            "Lorg/json/JSONObject;-><init>()V",
+            "Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;"
+          ]
+        },
+        {
+          "id": "inventory_update",
+          "methods": [
+            "Lie2;->e(Landroid/content/Context;)V"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Stop all dedicated update callers; existing local cached lookup unchanged, cloud list no longer refreshes.",
+          "removed_direct_calls": [
+            "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z",
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "Lie2;->a(Ljava/util/ArrayList;)Ljava/lang/String;",
+            "Lie2;->d(Lcom/miui/guardprovider/GuardApplication;)Ljava/util/ArrayList;",
+            "Lvo1;->d(Landroid/content/Context;)Lvo1;",
+            "Lvo1;->f(Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "id": "scan_persistence_removed",
+          "methods": [
+            "Ls82;->o(Ljava/lang/Object;)Ljava/lang/Object;"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Removed only report serialization/write/rename/error block; local type flag and entire risk merge suffix preserved.",
+          "removed_direct_calls": [
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I",
+            "Lfu;-><init>(I)V",
+            "Lir0;->h(Ljava/lang/Object;)Ljava/lang/String;",
+            "Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V",
+            "Ljava/io/File;->delete()Z",
+            "Ljava/io/File;->renameTo(Ljava/io/File;)Z",
+            "Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V",
+            "Ljava/io/FileOutputStream;->close()V",
+            "Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V",
+            "Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;",
+            "Ljava/lang/StringBuilder;-><init>()V",
+            "Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;",
+            "Ljava/lang/System;->currentTimeMillis()J",
+            "Ljava/lang/invoke/VarHandle;->storeStoreFence()V",
+            "Lorg/json/JSONObject;-><init>()V",
+            "Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;",
+            "Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;",
+            "Lorg/json/JSONObject;->toString()Ljava/lang/String;",
+            "Lu83;->C(Ljava/io/FileOutputStream;Ljava/lang/String;Ljava/nio/charset/Charset;)V",
+            "Lvh3;->m(Ljava/io/Closeable;Ljava/lang/Throwable;)V",
+            "Lxr0;->N(II)Liy0;",
+            "Lzx;->Y(Ljava/lang/Iterable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lop0;I)Ljava/lang/String;"
+          ]
+        },
+        {
+          "id": "scan_flush_unit",
+          "methods": [
+            "Lec2;->b(Lk20;)Ljava/lang/Object;"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Stop reading/transmitting/deleting pending reports; return actual coroutine Unit. Existing dedicated queue files remain.",
+          "removed_direct_calls": [
+            "Laj2;->b(Ll63;)Z",
+            "Lcc2;-><init>(Lec2;Lk20;)V",
+            "Ldr1;->a(Ljava/lang/Object;)V",
+            "Lec2;->c()Ljava/util/List;",
+            "Lec2;->d(Lbc2;Lk20;)Ljava/lang/Enum;",
+            "Lfr1;->e()I",
+            "Lfu;-><init>(I)V",
+            "Lik;->j(Ljava/lang/String;)V",
+            "Ljava/io/File;->delete()Z",
+            "Ljava/lang/Boolean;->booleanValue()Z",
+            "Ljava/lang/Enum;->ordinal()I",
+            "Ljava/lang/Object;-><init>()V",
+            "Ljava/lang/RuntimeException;-><init>()V",
+            "Ljava/lang/invoke/VarHandle;->storeStoreFence()V",
+            "Ljava/util/Iterator;->hasNext()Z",
+            "Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "Ljava/util/List;->iterator()Ljava/util/Iterator;",
+            "Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->getAndDecrement(Ljava/lang/Object;)I",
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->set(Ljava/lang/Object;Ljava/lang/Object;)V",
+            "Lkk3;->y(Ljava/lang/Object;)V",
+            "Lkq2;->n(Lj20;)Lj20;",
+            "Lls;-><init>(I)V",
+            "Lms;->E()V",
+            "Lms;->G(Ljava/lang/Object;ILqp0;)V",
+            "Lms;->v()Ljava/lang/Object;",
+            "Loz0;->e()Ljava/lang/Object;",
+            "Lxr0;->p(Lj20;)Lms;"
+          ]
+        },
+        {
+          "id": "device_state_launch_removed",
+          "methods": [
+            "Lcom/miui/guardprovider/GuardApplication;->onCreate()V"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Only verified device_state Runnable construction/start removed; all remaining application initialization and shared Runnable unchanged.",
+          "removed_direct_calls": [
+            "Lg;-><init>(I)V",
+            "Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V",
+            "Ljava/lang/Thread;->start()V"
+          ]
+        },
+        {
+          "id": "remote_dispatch_skip",
+          "methods": [
+            "Lk4;->run()V"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "After signature validation skip only annotated collect_package in both loops; iterator advances normally; mixed-batch other results and failure ACKs unchanged. Suppress empty ACK only when local skip flag is set.",
+          "removed_direct_calls": []
+        },
+        {
+          "id": "sample_worker_failure",
+          "methods": [
+            "Lcom/miui/guardprovider/action/impl/PackageUploadWorker;->a()Lgj1;"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Existing sample work returns actual terminal Failure; no retry, upload, fake success or Work DB wipe.",
+          "removed_direct_calls": [
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I",
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I",
+            "Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I",
+            "Lcom/miui/guardprovider/action/impl/PackageUploadWorker;->c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lj40;)Ldd2;",
+            "Lj40;->a(Ljava/lang/String;)Ljava/lang/String;",
+            "Ljava/lang/Object;-><init>()V",
+            "Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;",
+            "Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "Ljava/lang/invoke/VarHandle;->storeStoreFence()V"
+          ]
+        },
+        {
+          "id": "sample_action_reject",
+          "methods": [
+            "Lcom/miui/guardprovider/action/impl/CollectPackagesAction;->a(Landroid/content/Context;Ljava/lang/Object;)Lq5;"
+          ],
+          "dex_entries": [
+            "classes.dex"
+          ],
+          "changed": false,
+          "already_patched": true,
+          "notes": "Direct sample-action fallback deliberately rejects locally before package reads; normal signed loop skips it, and original generic wrapper catches exceptions.",
+          "removed_direct_calls": [
+            "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+            "Landroid/content/pm/ApplicationInfo;->loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;",
+            "Landroid/content/pm/PackageInfo;->getLongVersionCode()J",
+            "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;",
+            "Landroid/content/pm/SigningInfo;->getApkContentsSigners()[Landroid/content/pm/Signature;",
+            "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;->H(Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;)Ljava/lang/String;",
+            "Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;->I(Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;)Z",
+            "Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;->J(Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;)Ljava/lang/String;",
+            "Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;->K(Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;)Ljava/lang/String;",
+            "Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;->L(Lcom/miui/guardprovider/action/impl/CollectPackagesAction$Params;)J",
+            "Lhc;->a()I",
+            "Lhc;->b()Ljava/lang/Object;",
+            "Lhc;->c()Ljava/lang/String;",
+            "Lhq3;-><init>(Ljava/lang/Class;)V",
+            "Lhq3;->g()Lyw1;",
+            "Lim2;->v(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "Lj10;-><init>(Lss1;Lus1;ZZZZJJLjava/util/Set;)V",
+            "Lj40;-><init>(Ljava/util/LinkedHashMap;)V",
+            "Lja2;->j0(Lj40;)[B",
+            "Ljava/io/File;-><init>(Ljava/lang/String;)V",
+            "Ljava/lang/CharSequence;->toString()Ljava/lang/String;",
+            "Ljava/lang/Object;-><init>()V",
+            "Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;",
+            "Ljava/lang/String;->isBlank()Z",
+            "Ljava/lang/String;->toLowerCase()Ljava/lang/String;",
+            "Ljava/lang/String;->valueOf(J)Ljava/lang/String;",
+            "Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "Ljava/lang/Throwable;->getMessage()Ljava/lang/String;",
+            "Ljava/lang/invoke/VarHandle;->storeStoreFence()V",
+            "Ljava/util/Arrays;->stream([Ljava/lang/Object;)Ljava/util/stream/Stream;",
+            "Ljava/util/LinkedHashMap;-><init>()V",
+            "Ljava/util/LinkedHashSet;-><init>()V",
+            "Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;",
+            "Ljava/util/stream/Collectors;->joining(Ljava/lang/CharSequence;)Ljava/util/stream/Collector;",
+            "Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;",
+            "Ljava/util/stream/Stream;->map(Ljava/util/function/Function;)Ljava/util/stream/Stream;",
+            "Llq;->execute()Ldd2;",
+            "Lm6;-><init>(I)V",
+            "Lpc;->H()Z",
+            "Lrc;->b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Llq;",
+            "Ls83;->a(Lyw1;)V",
+            "Ls83;->b(Landroid/content/Context;)Ls83;",
+            "Lss1;-><init>(Landroid/net/NetworkRequest;)V",
+            "Lsx;-><init>(I)V",
+            "Lw10;->x(Ljava/io/File;)Ljava/lang/String;",
+            "Lzx;->t0(Ljava/lang/Iterable;)Ljava/util/Set;"
+          ]
+        }
+      ],
+      "runtime_verified": false
+    },
+    {
+      "profile": "onetrack",
+      "status": "already-patched-verified",
+      "files": [
+        "smali/com/xiaomi/onetrack/OneTrack.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "changes": [
+        {
+          "rule": "onetrack_disable_api",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "disable-telemetry-gate"
+        },
+        {
+          "rule": "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_track(Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackEventFromH5(Ljava/lang/String;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        }
+      ],
+      "notes": [
+        "Only isDisable and declared public void track*/adTrack are changed in these three packages. Local ad usage APIs, login/profile APIs, other SDKs and existing native/shared-service queues are not certified covered."
+      ]
+    },
+    {
+      "profile": "guard-scanning",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "ng_path_scan",
+          "identity": "Lcom/miui/guardprovider/server/c;->q(Ljava/util/ArrayList;Lxv0;Landroid/os/Bundle;)Landroid/os/ICancellationSignal;",
+          "file": "smali/com/miui/guardprovider/server/c.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "ng_package_scan",
+          "identity": "Lcom/miui/guardprovider/server/c;->a(Ljava/util/List;Lxv0;Landroid/os/Bundle;)Landroid/os/ICancellationSignal;",
+          "file": "smali/com/miui/guardprovider/server/c.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "ng_database_update",
+          "identity": "Lcom/miui/guardprovider/server/c;->k(Ljw0;)Landroid/os/ICancellationSignal;",
+          "file": "smali/com/miui/guardprovider/server/c.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "legacy_paths",
+          "identity": "Lgc;->i([Ljava/lang/String;Lmw0;ZILjava/lang/String;)I",
+          "file": "smali/gc.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "legacy_scene",
+          "identity": "Lgc;->j([Ljava/lang/String;Lmw0;ZI)I",
+          "file": "smali/gc.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "legacy_full",
+          "identity": "Lgc;->h(Lmw0;Z)V",
+          "file": "smali/gc.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "legacy_database_update",
+          "identity": "Lni2;->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "file": "smali/ni2.smali",
+          "action": "update-failure-and-stop-local-database-event"
+        },
+        {
+          "rule": "provider_sync_unavailable",
+          "identity": "Lcom/miui/guardprovider/GuardProvider;->a(Ljava/lang/String;Ljava/lang/String;Z)Landroid/database/MatrixCursor;",
+          "file": "smali/com/miui/guardprovider/GuardProvider.smali",
+          "action": "null"
+        },
+        {
+          "rule": "sdk_scan_fail_completion",
+          "identity": "Lkl0;->b(Lkl0;Ljava/util/ArrayList;Lqp0;Lyo1;Ljp1;Ljava/util/function/ObjIntConsumer;Ljava/util/function/Consumer;II)V",
+          "file": "smali/kl0.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "sdk_update_fail_completion",
+          "identity": "Lkl0;->c(Lkl0;Ljava/util/function/IntConsumer;Lnp1;I)V",
+          "file": "smali/kl0.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "sdk_scan_pipeline_unavailable",
+          "identity": "Lkl0;->a(Lkl0;Ljava/util/ArrayList;Lf7;Lal0;Lbl0;Lbl0;Lcl0;ILk20;)Ljava/lang/Object;",
+          "file": "smali/kl0.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "stop_risk_scan_0",
+          "identity": "Lex;->o(Ljava/lang/Object;)Ljava/lang/Object;",
+          "file": "smali/ex.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "stop_virus_v2_feature_codeList_1",
+          "identity": "Ldn;->b(Lk20;)Ljava/lang/Object;",
+          "file": "smali/dn.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "stop_virus_blocklist_2",
+          "identity": "Lcs0;->b(Lk20;)Ljava/lang/Object;",
+          "file": "smali/cs0.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "stop_virus_allowlist_3",
+          "identity": "Lcg2;->c(Lk20;)Ljava/lang/Object;",
+          "file": "smali/cg2.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "stop_virus_allowlist_4",
+          "identity": "Ltx0;->b(Lk20;)Ljava/lang/Object;",
+          "file": "smali/tx0.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "stop_risk_text_5",
+          "identity": "Lb13;->b(Lk20;)Ljava/lang/Object;",
+          "file": "smali/b13.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "legacy_whitelist_repository",
+          "identity": "Lu63;->r()V",
+          "file": "smali/u63.smali",
+          "action": "void"
+        },
+        {
+          "rule": "legacy_whitelist_download",
+          "identity": "Lsb;->t(Landroid/content/Context;)V",
+          "file": "smali/sb.smali",
+          "action": "void"
+        },
+        {
+          "rule": "engine_update_AvlEngine",
+          "identity": "Lcom/miui/guardprovider/engine/antiy/AvlEngine;->g(Lq63;)V",
+          "file": "smali/com/miui/guardprovider/engine/antiy/AvlEngine.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "engine_update_MiEngine",
+          "identity": "Lcom/miui/guardprovider/engine/mi/MiEngine;->g(Lq63;)V",
+          "file": "smali/com/miui/guardprovider/engine/mi/MiEngine.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "engine_update_MiEngineNG",
+          "identity": "Lcom/miui/guardprovider/engine/mi/MiEngineNG;->g(Lq63;)V",
+          "file": "smali/com/miui/guardprovider/engine/mi/MiEngineNG.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "engine_update_TencentEngine",
+          "identity": "Lcom/miui/guardprovider/engine/tencent/TencentEngine;->g(Lq63;)V",
+          "file": "smali/com/miui/guardprovider/engine/tencent/TencentEngine.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "remote_scan_unavailable",
+          "identity": "Lcom/miui/guardprovider/action/impl/ScanAction;->a(Landroid/content/Context;Ljava/lang/Object;)Lq5;",
+          "file": "smali/com/miui/guardprovider/action/impl/ScanAction.smali",
+          "action": "fail-unavailable"
+        },
+        {
+          "rule": "remote_update_unavailable",
+          "identity": "Lcom/miui/guardprovider/action/impl/UpdateVirusDatabaseAction;->a(Landroid/content/Context;Ljava/lang/Object;)Lq5;",
+          "file": "smali/com/miui/guardprovider/action/impl/UpdateVirusDatabaseAction.smali",
+          "action": "fail-unavailable"
+        }
+      ],
+      "files": [
+        "smali/b13.smali",
+        "smali/cg2.smali",
+        "smali/com/miui/guardprovider/GuardProvider.smali",
+        "smali/com/miui/guardprovider/action/impl/ScanAction.smali",
+        "smali/com/miui/guardprovider/action/impl/UpdateVirusDatabaseAction.smali",
+        "smali/com/miui/guardprovider/engine/antiy/AvlEngine.smali",
+        "smali/com/miui/guardprovider/engine/mi/MiEngine.smali",
+        "smali/com/miui/guardprovider/engine/mi/MiEngineNG.smali",
+        "smali/com/miui/guardprovider/engine/tencent/TencentEngine.smali",
+        "smali/com/miui/guardprovider/server/c.smali",
+        "smali/cs0.smali",
+        "smali/dn.smali",
+        "smali/ex.smali",
+        "smali/gc.smali",
+        "smali/kl0.smali",
+        "smali/ni2.smali",
+        "smali/sb.smali",
+        "smali/tx0.smali",
+        "smali/u63.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "notes": [
+        "Guard service and permission checks retained; scans complete as unavailable, never clean.",
+        "Modern scan -2; modern update -1; legacy scan -1/null; legacy update item 2 and task -1.",
+        "Cloud /risk/scan and reviewed antivirus rule/database callers stop before payload/network work.",
+        "Legacy package-event database scan is skipped; its void Binder transaction only acknowledges receipt.",
+        "Existing databases remain on disk; no device/runtime validation is claimed.",
+        "SecurityCenter upper UI cancellation is implemented by its separate scanning extension."
+      ]
+    },
+    {
+      "profile": "guard-cache",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "guard-onetrack-stop-cached-events",
+          "identity": "Lcom/xiaomi/onetrack/api/au;->b()V",
+          "file": "smali/com/xiaomi/onetrack/api/au.smali",
+          "action": "void"
+        }
+      ],
+      "files": [
+        "smali/com/xiaomi/onetrack/api/au.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "notes": [
+        "GuardProvider-only dedicated OneTrack system-cache replay entry returns before singleton creation, app/ad-app queue scheduling, database read, Binder send, or replay deletion.",
+        "No callback or success result exists at this private void entry; no fake success, retry, data removal, global Analytics or transport modification is introduced.",
+        "Independent original SDK initialization/retention maintenance and data already handed to Analytics are outside this replay cut; this is not a guarantee that all historical SDK files are frozen."
+      ]
+    }
+  ],
+  "changed_entries": [
+    "classes.dex",
+    "AndroidManifest.xml"
+  ],
+  "version_mode": "max",
+  "new_signature": false,
+  "semantic_locator": "full decoded multidex strings+prototype+calls+branch assertions; reject ambiguous/missing",
+  "runtime_verified": false
+}

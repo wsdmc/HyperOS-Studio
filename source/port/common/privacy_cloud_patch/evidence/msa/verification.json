@@ -1,0 +1,34 @@
+{
+  "status": "static-contract-passed",
+  "candidate": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/hyperos-antifraud-audit-20261106/implementation/build-03/msa/candidate.apk",
+  "actual": {
+    "package": "com.miui.systemAdSolution",
+    "versionName": "2026.05.20.26-release",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null,
+    "dex_entries": [
+      "classes.dex"
+    ],
+    "bytes": 9283719
+  },
+  "changed_entries": [
+    "classes.dex",
+    "AndroidManifest.xml"
+  ],
+  "contract": {
+    "non_target_entries_unchanged": 1116,
+    "manifest": {
+      "package": "com.miui.systemAdSolution",
+      "versionName": "2026.05.20.26-release",
+      "versionCode": 2147483647,
+      "versionCodeMajor": null
+    },
+    "new_signature": false,
+    "original_signature_cryptographically_valid": false
+  },
+  "original_signing_block_preserved": true,
+  "runtime_verified": false,
+  "stock_signature_valid": false,
+  "pipeline": "unmodified upstream apk_patcher_open / record_entry / finalize",
+  "digest_performed": false
+}

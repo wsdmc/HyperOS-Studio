@@ -1,0 +1,2 @@
+; Equivalent existing grant for the port framework's policy bundle.
+(allow logd bluetooth_prop (file (getattr map open read)))

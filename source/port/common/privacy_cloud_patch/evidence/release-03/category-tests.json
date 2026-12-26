@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "name": "real-multidex-four-method-plan",
+      "passed": true
+    },
+    {
+      "name": "changed-category-endpoint-rejected",
+      "passed": true
+    },
+    {
+      "name": "ambiguous-category-endpoint-rejected",
+      "passed": true
+    },
+    {
+      "name": "new-v2-caller-requires-review",
+      "passed": true
+    },
+    {
+      "name": "inverted-empty-result-branch-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "inverted-source-fallback-branch-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "empty-branch-database-write-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "empty-branch-success-stamp-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "empty-branch-cache-invalidation-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "finally-sets-true-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "normal-exit-without-latch-release-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "throw-exit-without-latch-release-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "throw-releases-different-latch-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "exception-handler-skips-release-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "main-catchall-range-moved-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "error-logger-catchall-removed-rejected",
+      "passed": true,
+      "rejection": "Category refresh empty-map/finally control flow changed; review required"
+    },
+    {
+      "name": "relocated-refresh-registers-and-labels-accepted",
+      "passed": true
+    },
+    {
+      "name": "deterministic-repeated-semantic-plan",
+      "passed": true
+    }
+  ],
+  "changed_methods": [
+    "Ly3/k;->d(Landroid/content/Context;)Ljava/util/Map;",
+    "Ly3/k;->e(Landroid/content/Context;Ljava/util/List;I)Ljava/util/Map;",
+    "Ly3/k;->m(Landroid/content/Context;)V",
+    "Lcom/miui/permcenter/privacyblur/ThumbnailBlurUtils;->a(ZLandroid/content/Context;)V"
+  ],
+  "refresh_method_is_verified_but_not_patched": "Ly3/k;->a(Landroid/content/Context;)V",
+  "source_tree_modified": false,
+  "full_build_and_dex_verification_pending": true
+}

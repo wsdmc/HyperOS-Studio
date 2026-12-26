@@ -1,0 +1,447 @@
+{
+  "candidate": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\independent-astra\\completion-tests\\positive-03",
+  "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-device-021\\security\\session\\decoded",
+  "checks": [
+    "Exactly seven authorized original methods differ from actual source",
+    "Existing class metadata/fields and all other fixture methods preserved",
+    "Actual DEX record loader covers every changed and generated method with full expected body",
+    "Every recorded target/witness matches the actual candidate method",
+    "State original/changed bodies equal independently read source and candidate",
+    "No original target overlaps actual prior profile state targets",
+    "All generated/changed labels, handler entries, register names and reachable exits structurally resolve",
+    "Prior scan-scheduling full semantic replay remains unique/exact on read-only full-source candidate overlay"
+  ],
+  "problems": [],
+  "status": "passed",
+  "changed_methods": [
+    "Lcom/miui/securityscan/MainFragment$e0;->c()V",
+    "Lcom/miui/securityscan/scanner/k;->m()V",
+    "Lcom/miui/securityscan/scanner/k;->v(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k;->w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k;->x(ZLcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/m$a;->run()V",
+    "Lfk/t;->c(Landroid/content/Context;)Ljava/lang/String;"
+  ],
+  "added_methods": [
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->run()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;-><init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;->run()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->a(IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->b(Ljava/util/List;I)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->c()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->current()Z",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->d()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->deliver(ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->failed()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->run()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalBegin()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalCancelNow()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V"
+  ],
+  "record_count": 55,
+  "cfg": {
+    "Lfk/t;->c(Landroid/content/Context;)Ljava/lang/String;": {
+      "instructions": 58,
+      "returns": 6,
+      "reachable_returns": 6,
+      "handlers": 0,
+      "calls": [
+        "Landroid/content/Context;->getString(I)Ljava/lang/String;",
+        "Landroid/content/Context;->getString(I)Ljava/lang/String;",
+        "Landroid/content/Context;->getString(I)Ljava/lang/String;",
+        "Lcom/miui/securitycenter/Application;->B()Lcom/miui/securitycenter/Application;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+        "Lcom/miui/securityscan/scanner/ScoreManager;->A()Z",
+        "Lcom/miui/securityscan/scanner/ScoreManager;->C()Z",
+        "Lcom/miui/securityscan/scanner/ScoreManager;->k()Lcom/miui/securityscan/scanner/ScoreManager;",
+        "Lcom/miui/securityscan/scanner/ScoreManager;->s()I",
+        "Lcom/miui/securityscan/scanner/k;->l()Z",
+        "Lcom/miui/securityscan/scanner/k;->n(Landroid/content/Context;)Lcom/miui/securityscan/scanner/k;",
+        "Lyi/z;->s(Landroid/content/Context;)I"
+      ]
+    },
+    "Lcom/miui/securityscan/MainFragment$e0;->c()V": {
+      "instructions": 15,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;",
+        "Landroid/widget/Toast;->show()V",
+        "Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;",
+        "Lcom/miui/securityscan/MainFragment;->J1()V",
+        "Ljava/lang/ref/Reference;->get()Ljava/lang/Object;"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->x(ZLcom/miui/securityscan/scanner/k$n;)V": {
+      "instructions": 3,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->m()V": {
+      "instructions": 22,
+      "returns": 2,
+      "reachable_returns": 2,
+      "handlers": 0,
+      "calls": [
+        "Landroid/os/Handler;->getLooper()Landroid/os/Looper;",
+        "Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V",
+        "Landroid/os/Looper;->myLooper()Landroid/os/Looper;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+        "Lcom/miui/securityscan/scanner/k;->e(Lcom/miui/securityscan/scanner/k;)Landroid/os/Handler;",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalCancelNow()V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->v(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V": {
+      "instructions": 20,
+      "returns": 2,
+      "reachable_returns": 2,
+      "handlers": 0,
+      "calls": [
+        "Landroid/os/Handler;->getLooper()Landroid/os/Looper;",
+        "Landroid/os/Looper;->myLooper()Landroid/os/Looper;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+        "Lcom/miui/securityscan/scanner/k;->e(Lcom/miui/securityscan/scanner/k;)Landroid/os/Handler;",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": {
+      "instructions": 20,
+      "returns": 2,
+      "reachable_returns": 2,
+      "handlers": 0,
+      "calls": [
+        "Landroid/os/Handler;->getLooper()Landroid/os/Looper;",
+        "Landroid/os/Looper;->myLooper()Landroid/os/Looper;",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+        "Lcom/miui/securityscan/scanner/k;->e(Lcom/miui/securityscan/scanner/k;)Landroid/os/Handler;",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/m$a;->run()V": {
+      "instructions": 81,
+      "returns": 3,
+      "reachable_returns": 3,
+      "handlers": 2,
+      "calls": [
+        "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+        "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+        "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+        "Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+        "Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+        "Lcom/miui/securityscan/model/AbsModel;->getDesc()Ljava/lang/String;",
+        "Lcom/miui/securityscan/model/AbsModel;->isScanHide()Z",
+        "Lcom/miui/securityscan/model/GroupModel;->getCurModel()Lcom/miui/securityscan/model/AbsModel;",
+        "Lcom/miui/securityscan/model/GroupModel;->scan()V",
+        "Lcom/miui/securityscan/model/ModelFactory;->produceSystemGroupModel(Landroid/content/Context;)Ljava/util/List;",
+        "Lcom/miui/securityscan/scanner/m;->f(Lcom/miui/securityscan/scanner/m;)Landroid/content/Context;",
+        "Ljava/lang/StringBuilder;-><init>()V",
+        "Ljava/lang/StringBuilder;-><init>()V",
+        "Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+        "Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+        "Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+        "Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+        "Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+        "Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+        "Ljava/util/ArrayList;-><init>()V",
+        "Ljava/util/Iterator;->hasNext()Z",
+        "Ljava/util/Iterator;->next()Ljava/lang/Object;",
+        "Ljava/util/List;->add(Ljava/lang/Object;)Z",
+        "Ljava/util/List;->get(I)Ljava/lang/Object;",
+        "Ljava/util/List;->iterator()Ljava/util/Iterator;",
+        "Ljava/util/List;->size()I",
+        "Ljava/util/List;->size()I",
+        "Ljava/util/List;->size()I",
+        "Ljava/util/List;->size()I",
+        "Lqj/e;->a(IILjava/lang/Object;)V",
+        "Lqj/e;->b(Ljava/util/List;I)V",
+        "Lqj/e;->c()V",
+        "Lqj/e;->c()V",
+        "Lqj/e;->d()V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalBegin()V": {
+      "instructions": 29,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 2,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/g;-><init>()V",
+        "Ljava/lang/Thread;->interrupt()V",
+        "Ljava/lang/Thread;->interrupt()V",
+        "Ljava/lang/Thread;->isAlive()Z",
+        "Ljava/lang/Thread;->isAlive()Z"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": {
+      "instructions": 45,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/common/utils/a1;->a(Ljava/lang/String;)V",
+        "Lcom/miui/securityscan/scanner/ScoreManager;->H()V",
+        "Lcom/miui/securityscan/scanner/g;->a()V",
+        "Lcom/miui/securityscan/scanner/k$p;-><init>(Lcom/miui/securityscan/scanner/k;ZLqj/c;Lcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$l;Ljava/lang/String;)V",
+        "Lcom/miui/securityscan/scanner/k$p;->d()V",
+        "Lcom/miui/securityscan/scanner/k;->A(ZLqj/i;)V",
+        "Lcom/miui/securityscan/scanner/k;->B(ZLqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalBegin()V",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+        "Lcom/miui/securityscan/scanner/k;->y(Lcom/miui/securityscan/scanner/k$n;)V",
+        "Lfk/e;->i(Landroid/content/Context;)Z",
+        "Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;",
+        "Ljava/util/Collection;->addAll(Ljava/util/Collection;)Z",
+        "Ljava/util/Collection;->clear()V",
+        "Loj/p;->A(Landroid/content/Context;I)V",
+        "Loj/p;->k(Landroid/content/Context;)I",
+        "Lyj/g;->values()[Lyj/g;",
+        "Lyj/i;->a()V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V": {
+      "instructions": 24,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/common/utils/a1;->a(Ljava/lang/String;)V",
+        "Lcom/miui/securityscan/scanner/ScoreManager;->H()V",
+        "Lcom/miui/securityscan/scanner/b;->a()V",
+        "Lcom/miui/securityscan/scanner/k;->A(ZLqj/i;)V",
+        "Lcom/miui/securityscan/scanner/k;->B(ZLqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+        "Lcom/miui/securityscan/scanner/k;->C(ZLqj/c;Lcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$l;)V",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalBegin()V",
+        "Lcom/miui/securityscan/scanner/k;->x(ZLcom/miui/securityscan/scanner/k$n;)V",
+        "Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;",
+        "Ljava/util/Collection;->addAll(Ljava/util/Collection;)Z",
+        "Ljava/util/Collection;->clear()V",
+        "Lyj/j;->values()[Lyj/j;"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalCancelNow()V": {
+      "instructions": 34,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 2,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/g;-><init>()V",
+        "Lcom/miui/securityscan/scanner/k;->s()V",
+        "Lcom/miui/securityscan/scanner/m;->g()V",
+        "Ljava/lang/Thread;->interrupt()V",
+        "Ljava/lang/Thread;->interrupt()V",
+        "Ljava/lang/Thread;->isAlive()Z",
+        "Ljava/lang/Thread;->isAlive()Z"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V": {
+      "instructions": 16,
+      "returns": 2,
+      "reachable_returns": 2,
+      "handlers": 1,
+      "calls": [
+        "Lcom/miui/common/utils/g;->c(Ljava/lang/Runnable;Ljava/lang/String;)V",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->c()V",
+        "Lcom/miui/securityscan/scanner/m$a;-><init>(Lcom/miui/securityscan/scanner/m;Lqj/e;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Ljava/lang/Object;-><init>()V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V": {
+      "instructions": 14,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z",
+        "Landroid/os/Handler;->postAtTime(Ljava/lang/Runnable;Ljava/lang/Object;J)Z",
+        "Landroid/os/SystemClock;->uptimeMillis()J",
+        "Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->run()V": {
+      "instructions": 18,
+      "returns": 3,
+      "reachable_returns": 3,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalCancelNow()V",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+        "Lcom/miui/securityscan/scanner/k;->privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;",
+        "Ljava/lang/String;->isEmpty()Z"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;-><init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Ljava/lang/Object;-><init>()V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;->run()V": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->deliver(ILjava/util/List;IILjava/lang/Object;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V": {
+      "instructions": 9,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/k$c;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;)V",
+        "Lcom/miui/securityscan/scanner/k;->f(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/g;"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V": {
+      "instructions": 14,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;-><init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V",
+        "Lcom/miui/securityscan/scanner/k;->e(Lcom/miui/securityscan/scanner/k;)Landroid/os/Handler;"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->a(IILjava/lang/Object;)V": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->b(Ljava/util/List;I)V": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->c()V": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->d()V": {
+      "instructions": 8,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->run()V": {
+      "instructions": 6,
+      "returns": 2,
+      "reachable_returns": 2,
+      "handlers": 1,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->c()V",
+        "Ljava/lang/Runnable;->run()V"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->current()Z": {
+      "instructions": 11,
+      "returns": 2,
+      "reachable_returns": 2,
+      "handlers": 0,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/k;->f(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/g;"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->failed()V": {
+      "instructions": 17,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 0,
+      "calls": [
+        "Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;",
+        "Landroid/widget/Toast;->show()V",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->current()Z",
+        "Lcom/miui/securityscan/scanner/k$n;->e()V",
+        "Lcom/miui/securityscan/scanner/k;->d(Lcom/miui/securityscan/scanner/k;)Landroid/content/Context;"
+      ]
+    },
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->deliver(ILjava/util/List;IILjava/lang/Object;)V": {
+      "instructions": 44,
+      "returns": 1,
+      "reachable_returns": 1,
+      "handlers": 2,
+      "calls": [
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->current()Z",
+        "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->failed()V",
+        "Lcom/miui/securityscan/scanner/ScoreManager;->N(Ljava/util/List;)V",
+        "Lcom/miui/securityscan/scanner/a;-><init>(Lcom/miui/securityscan/scanner/k$o;)V",
+        "Lcom/miui/securityscan/scanner/b;->c(Lyj/j;Lcom/miui/securityscan/scanner/a;)V",
+        "Lcom/miui/securityscan/scanner/g;->c(Lyj/g;Lcom/miui/securityscan/scanner/a;)V",
+        "Lcom/miui/securityscan/scanner/k$c;->a(IILjava/lang/Object;)V",
+        "Lcom/miui/securityscan/scanner/k$c;->d()V",
+        "Lcom/miui/securityscan/scanner/k$p;->e(Lcom/miui/securityscan/scanner/k$p;I)V",
+        "Lcom/miui/securityscan/scanner/k;->f(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/g;",
+        "Lcom/miui/securityscan/scanner/k;->g(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/b;",
+        "Lcom/miui/securityscan/scanner/k;->h(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/ScoreManager;"
+      ]
+    }
+  },
+  "fixture_classes": 17,
+  "prior_profile_replay": {
+    "source_classes": 33005,
+    "source_methods": 209469,
+    "overlay_classes": 17,
+    "replayed_changes": 15,
+    "preserved_system_config_worker": "Lcom/miui/securityscan/scanner/m$a;->run()V"
+  },
+  "limits": "Independent source/state/control-flow structure only; no Android/ART, assembly, runtime scheduling, UI, networking or digests."
+}

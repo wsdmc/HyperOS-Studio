@@ -1,0 +1,7 @@
+{
+  "Kotlin-LICENSE.txt": "https://api.github.com/repos/JetBrains/kotlin/contents/license/LICENSE.txt?ref=v2.2.10",
+  "Kotlin-NOTICE.txt": "https://api.github.com/repos/JetBrains/kotlin/contents/license/NOTICE.txt?ref=v2.2.10",
+  "Kotlin-Reflect-1.6.10-LICENSE.txt": "https://api.github.com/repos/JetBrains/kotlin/contents/license/LICENSE.txt?ref=v1.6.10",
+  "Coroutines-LICENSE.txt": "https://api.github.com/repos/Kotlin/kotlinx.coroutines/contents/LICENSE.txt?ref=1.8.0",
+  "Annotations-LICENSE.txt": "https://raw.githubusercontent.com/JetBrains/java-annotations/master/LICENSE.txt"
+}

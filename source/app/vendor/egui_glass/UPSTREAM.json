@@ -1,0 +1,14 @@
+﻿{
+    "Source":  "https://github.com/heonny/egui-glass",
+    "Commit":  "b4ce51265730154bb9a1e8aac4ad99fdd6e8c545",
+    "License":  "MIT",
+    "Version":  "0.2.0",
+    "ImportedFiles":  "src/*, LICENSE, README.md",
+    "Changes": [
+        "Standalone Cargo metadata; original source unchanged at import",
+        "GPU Gaussian pyramid with Jam3 MIT kernel and framebuffer readback validation",
+        "Shared crop-aware panorama backdrop, video texture updates with registration reuse",
+        "Neutral pointer light approximation with analytical surface normals and GGX/Schlick response",
+        "Theme, refraction and material controls, explicit panel bounds, shader error preservation"
+    ]
+}

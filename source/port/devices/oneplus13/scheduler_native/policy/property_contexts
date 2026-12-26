@@ -1,0 +1,2 @@
+# persist.sys.power_mode_support already uses the platform persist.sys. -> system_prop prefix.
+# No relabel or new property type is needed. Keep the original property mapping.

@@ -1,0 +1,743 @@
+{
+  "candidate": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\independent-astra\\completion-tests\\positive-03",
+  "checks": [
+    {
+      "name": "actual publication precedes inline continuation; size=0",
+      "events": [
+        [
+          "N",
+          "main"
+        ],
+        [
+          "queue",
+          "main",
+          "Lyj/g;->c:Lyj/g;",
+          "Lcom/miui/securityscan/scanner/k$o;->b:Lcom/miui/securityscan/scanner/k$o;"
+        ],
+        [
+          "inline-next",
+          "main"
+        ],
+        [
+          "u",
+          "main",
+          0
+        ],
+        [
+          "toast",
+          "病毒扫描已停用；当前检查不包含病毒扫描。 Virus scan disabled; excluded from this check."
+        ],
+        [
+          "optimize",
+          "main",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "terminal rejects duplicate success/error/progress/start; size=0",
+      "events": []
+    },
+    {
+      "name": "actual publication precedes inline continuation; size=2",
+      "events": [
+        [
+          "N",
+          "main"
+        ],
+        [
+          "queue",
+          "main",
+          "Lyj/g;->c:Lyj/g;",
+          "Lcom/miui/securityscan/scanner/k$o;->b:Lcom/miui/securityscan/scanner/k$o;"
+        ],
+        [
+          "inline-next",
+          "main"
+        ],
+        [
+          "u",
+          "main",
+          2
+        ],
+        [
+          "toast",
+          "病毒扫描已停用；当前检查不包含病毒扫描。 Virus scan disabled; excluded from this check."
+        ],
+        [
+          "optimize",
+          "main",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "terminal rejects duplicate success/error/progress/start; size=2",
+      "events": []
+    },
+    {
+      "name": "prediction publishes CONFIG without optimization",
+      "events": [
+        [
+          "N",
+          "main"
+        ],
+        [
+          "queue",
+          "main",
+          "Lyj/j;->b:Lyj/j;",
+          "Lcom/miui/securityscan/scanner/k$o;->b:Lcom/miui/securityscan/scanner/k$o;"
+        ]
+      ]
+    },
+    {
+      "name": "stale success/error/progress/start rejected: actual-to-actual",
+      "events": []
+    },
+    {
+      "name": "stale success/error/progress/start rejected: predict-to-actual",
+      "events": []
+    },
+    {
+      "name": "stale success/error/progress/start rejected: cancel",
+      "events": []
+    },
+    {
+      "name": "null fails once without success",
+      "events": [
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "wrong code fails once without success",
+      "events": [
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "explicit failure fails once without success",
+      "events": [
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "publication runtime handled on main without continuation",
+      "events": [
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "CONFIG queue interruption handled on main without continuation",
+      "events": [
+        [
+          "N",
+          "main"
+        ],
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "progress interruption handled on main without continuation",
+      "events": [
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "progress runtime handled on main without continuation",
+      "events": [
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "normal progress uses original config queue",
+      "events": [
+        [
+          "queue",
+          "main",
+          "Lyj/g;->c:Lyj/g;",
+          "Lcom/miui/securityscan/scanner/k$o;->a:Lcom/miui/securityscan/scanner/k$o;"
+        ]
+      ]
+    },
+    {
+      "name": "executor rejection queues one failure and never reports success",
+      "events": [
+        [
+          "post",
+          "main",
+          "post",
+          true
+        ],
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "task constructor runtime queues one failure and never reports success",
+      "events": [
+        [
+          "post",
+          "main",
+          "post",
+          true
+        ],
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "actual worker run: null model factory",
+      "events": [
+        [
+          "executor",
+          "main"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "actual worker run: factory runtime",
+      "events": [
+        [
+          "executor",
+          "main"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "log",
+          "e"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "toast",
+          "本地检查未完成，未生成安全结论。 Local check incomplete; no safety assessment."
+        ],
+        [
+          "error",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "actual worker run: empty models",
+      "events": [
+        [
+          "executor",
+          "main"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "N",
+          "main"
+        ],
+        [
+          "queue",
+          "main",
+          "Lyj/g;->c:Lyj/g;",
+          "Lcom/miui/securityscan/scanner/k$o;->b:Lcom/miui/securityscan/scanner/k$o;"
+        ],
+        [
+          "inline-next",
+          "main"
+        ],
+        [
+          "u",
+          "main",
+          0
+        ],
+        [
+          "toast",
+          "病毒扫描已停用；当前检查不包含病毒扫描。 Virus scan disabled; excluded from this check."
+        ],
+        [
+          "optimize",
+          "main",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "actual worker run: one real model",
+      "events": [
+        [
+          "executor",
+          "main"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "group-scan",
+          "background"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "log",
+          "d"
+        ],
+        [
+          "queue",
+          "main",
+          "Lyj/g;->c:Lyj/g;",
+          "Lcom/miui/securityscan/scanner/k$o;->a:Lcom/miui/securityscan/scanner/k$o;"
+        ],
+        [
+          "N",
+          "main"
+        ],
+        [
+          "queue",
+          "main",
+          "Lyj/g;->c:Lyj/g;",
+          "Lcom/miui/securityscan/scanner/k$o;->b:Lcom/miui/securityscan/scanner/k$o;"
+        ],
+        [
+          "inline-next",
+          "main"
+        ],
+        [
+          "u",
+          "main",
+          1
+        ],
+        [
+          "toast",
+          "病毒扫描已停用；当前检查不包含病毒扫描。 Virus scan disabled; excluded from this check."
+        ],
+        [
+          "optimize",
+          "main",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "main request runs synchronously: optimize",
+      "events": [
+        [
+          "actual-start",
+          "main",
+          [
+            27132224,
+            27169120,
+            27175312,
+            27170368
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "main request runs synchronously: predict",
+      "events": [
+        [
+          "predict-start",
+          "main",
+          [
+            27173584,
+            27173824
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "main request runs synchronously: cancel",
+      "events": [
+        [
+          "remove-starts",
+          "main"
+        ],
+        [
+          "cancel-cleanup",
+          "Lcom/miui/securityscan/scanner/m;->g()V"
+        ],
+        [
+          "cancel-cleanup",
+          "Lcom/miui/securityscan/scanner/k;->s()V"
+        ]
+      ]
+    },
+    {
+      "name": "background start1-cancel-start2 removes once and preserves start2",
+      "events": [
+        [
+          "post",
+          "background",
+          "postAtTime",
+          true
+        ],
+        [
+          "remove-starts",
+          "background"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          true
+        ],
+        [
+          "post",
+          "background",
+          "postAtTime",
+          true
+        ],
+        [
+          "cancel-cleanup",
+          "Lcom/miui/securityscan/scanner/m;->g()V"
+        ],
+        [
+          "cancel-cleanup",
+          "Lcom/miui/securityscan/scanner/k;->s()V"
+        ],
+        [
+          "actual-start",
+          "main",
+          [
+            27170656,
+            27173344,
+            27168496,
+            27172432
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "direct main cancellation removes pending background start",
+      "events": [
+        [
+          "post",
+          "background",
+          "postAtTime",
+          true
+        ],
+        [
+          "remove-starts",
+          "main"
+        ],
+        [
+          "cancel-cleanup",
+          "Lcom/miui/securityscan/scanner/m;->g()V"
+        ],
+        [
+          "cancel-cleanup",
+          "Lcom/miui/securityscan/scanner/k;->s()V"
+        ]
+      ]
+    },
+    {
+      "name": "Handler refusal logs without background fallback",
+      "events": [
+        [
+          "post",
+          "background",
+          "postAtTime",
+          false
+        ],
+        [
+          "log",
+          "w"
+        ],
+        [
+          "post",
+          "background",
+          "post",
+          false
+        ],
+        [
+          "log",
+          "w"
+        ]
+      ]
+    },
+    {
+      "name": "status boundary cached=False, score=59",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=False, score=60",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=False, score=80",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=False, score=81",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=False, score=100",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=True, score=59",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=True, score=60",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=True, score=80",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=True, score=81",
+      "events": []
+    },
+    {
+      "name": "status boundary cached=True, score=100",
+      "events": []
+    },
+    {
+      "name": "existing danger branch preserved: (True, True)",
+      "events": []
+    },
+    {
+      "name": "existing danger branch preserved: (False, False)",
+      "events": []
+    },
+    {
+      "name": "null context status remains empty",
+      "events": []
+    },
+    {
+      "name": "cached cancellation weak reference/context (False, False)",
+      "events": []
+    },
+    {
+      "name": "cached cancellation weak reference/context (True, False)",
+      "events": [
+        [
+          "J1",
+          "main"
+        ]
+      ]
+    },
+    {
+      "name": "cached cancellation weak reference/context (True, True)",
+      "events": [
+        [
+          "J1",
+          "main"
+        ],
+        [
+          "toast",
+          "病毒扫描已停用，未执行病毒评估。 Virus scanning disabled; no virus assessment."
+        ]
+      ]
+    }
+  ],
+  "problems": [],
+  "limits": "Deterministic actual-smali control-flow execution with explicit platform/unchanged-business stubs. No Android/ART, UI rendering, real threads, DEX verification, device, network or digests. OptimizeNow/PredictNow business work is a stub that executes real Begin; ScoreManager.u returns a copy stub. Main Handler ordering is FIFO model, not real-time evidence.",
+  "executed_methods": [
+    "Lcom/miui/securityscan/MainFragment$e0;->c()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->run()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;-><init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;->run()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->a(IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->b(Ljava/util/List;I)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->c()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->current()Z",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->d()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->deliver(ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->failed()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->run()V",
+    "Lcom/miui/securityscan/scanner/ScoreManager;->N(Ljava/util/List;)V",
+    "Lcom/miui/securityscan/scanner/a;-><init>(IILjava/lang/String;)V",
+    "Lcom/miui/securityscan/scanner/a;-><init>(Lcom/miui/securityscan/scanner/k$o;)V",
+    "Lcom/miui/securityscan/scanner/k$c;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k$c;->a(IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/k$c;->d()V",
+    "Lcom/miui/securityscan/scanner/k$p;->e(Lcom/miui/securityscan/scanner/k$p;I)V",
+    "Lcom/miui/securityscan/scanner/k$p;->f(I)V",
+    "Lcom/miui/securityscan/scanner/k;->c(Lcom/miui/securityscan/scanner/k;)Z",
+    "Lcom/miui/securityscan/scanner/k;->d(Lcom/miui/securityscan/scanner/k;)Landroid/content/Context;",
+    "Lcom/miui/securityscan/scanner/k;->e(Lcom/miui/securityscan/scanner/k;)Landroid/os/Handler;",
+    "Lcom/miui/securityscan/scanner/k;->f(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/g;",
+    "Lcom/miui/securityscan/scanner/k;->g(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/b;",
+    "Lcom/miui/securityscan/scanner/k;->h(Lcom/miui/securityscan/scanner/k;)Lcom/miui/securityscan/scanner/ScoreManager;",
+    "Lcom/miui/securityscan/scanner/k;->m()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalBegin()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalCancelNow()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+    "Lcom/miui/securityscan/scanner/k;->v(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k;->w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/m$a;-><init>(Lcom/miui/securityscan/scanner/m;Lqj/e;)V",
+    "Lcom/miui/securityscan/scanner/m$a;->run()V",
+    "Lfk/t;->c(Landroid/content/Context;)Ljava/lang/String;"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,25 @@
+{
+  "completed_at": "2026-11-03T22:57:25+0800",
+  "python_ast": true,
+  "bash_syntax": true,
+  "shellcheck_warning": true,
+  "runtime_fixture_replay": true,
+  "runner_failure_finalize_relocation": true,
+  "account_private_abi_source_replay": true,
+  "account_executable_labels_and_full_module_replay": true,
+  "config_and_dna_config_final_metadata": true,
+  "maga_all_reference_stages": 6,
+  "xiaomi_final_variants": [
+    "normal",
+    "debug"
+  ],
+  "real_rom_project_modified_by_these_tests": false,
+  "image_readback": false,
+  "retired_calls": [
+    "FOD protocol",
+    "Settings haptic",
+    "linear effect mapping",
+    "LHDC"
+  ],
+  "known_rom_residual": "Old bad DEX/APEX patches may remain; see ASTRA_HANDOFF.md"
+}

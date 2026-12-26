@@ -1,0 +1,19 @@
+[package]
+name = "egui_glass"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.95"
+description = "GPU-rendered Liquid Glass surfaces for egui"
+license = "MIT"
+repository = "https://github.com/heonny/egui-glass"
+readme = "README.md"
+
+[features]
+serde = ["dep:serde", "egui/serde"]
+
+[dependencies]
+egui = { version = "0.37", features = ["bytemuck"] }
+egui-wgpu = "0.37"
+wgpu = "30"
+bytemuck = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"], optional = true }

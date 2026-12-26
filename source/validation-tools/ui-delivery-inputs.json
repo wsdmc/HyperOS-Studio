@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "host_version": "final10",
+  "runtime_build_id": "op13-rust-runtime-20261116-zstd-guest-08",
+  "minimum_release_tests": 40,
+  "host_path": "validation/host-release-final-10/op13-desktop.exe",
+  "build_log": "reports/cargo-build-final10.log",
+  "build_exit": "reports/cargo-build-final10-exit.txt",
+  "tests_log": "reports/cargo-tests-final10.log",
+  "tests_exit": "reports/cargo-tests-final10-exit.txt",
+  "package_report": "reports/package-guest08-final10-result.json",
+  "portable_report": "validation/portable-final10-中文 空格 🫧-20261116/result.json",
+  "gui": [
+    {
+      "role": "visual",
+      "label": "native-review",
+      "result": "validation/gui-final10-dark-layout/result.json",
+      "visual_reviewed": true,
+      "summary": "final10 深紫/深色 WGPU 启动截图6帧，覆盖应用100/125/150%、紧凑主界面和外观首屏。root 已查看全部6张 PNG，目录按钮和资源数值完整，两条滑杆有主题色及独立数值。未新自动点击缩放、切输入页或滚动高级/外观面板；截图位于滚动视口时不代表完整内容验收。",
+      "selected_frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "role": "packed",
+      "label": "packed-gui",
+      "result": "validation/packed-gui-final-20261116-224144/result.json",
+      "visual_reviewed": true,
+      "summary": "final10 单 EXE 在空 PATH、无外部运行时变量下启动深紫/深色 WGPU GUI 并正常退出0；root 已查看1650×925实际 framebuffer。",
+      "selected_frames": [
+        0
+      ]
+    }
+  ],
+  "required_behavior_labels": [],
+  "behavior_checks": [],
+  "logo_report": "reports/logo-superresolution-IMPLEMENTATION.md",
+  "sr_license_summary": "实际保留的条款包括 waifu2x-ncnn-vulkan 的 MIT notice、原 waifu2x 的 nagadomi MIT notice，以及 ncnn wheel 的 BSD-3-Clause 和随附组件原条款。选用的 CUnet .param/.bin 来自上述固定提交的仓库 models/models-cunet/；标志超分来源报告将其记为仓库 MIT，并同时保留原项目来源。此次未另取得 CUnet 单独的权重条款文件；具体来源与条款证据见该报告和 sources.json，不增加独立权重许可声明。RealCUGAN 仅用于比较，其包装 MIT notice 单独标为研究材料，未推定 bilibili 原模型的独立许可。",
+  "sr_notices": [
+    {
+      "source": "reports/logo-superresolution-licenses/waifu2x-ncnn-vulkan-MIT.txt",
+      "name": "waifu2x-ncnn-vulkan-MIT.txt"
+    },
+    {
+      "source": "reports/logo-superresolution-licenses/waifu2x-model-origin-MIT.txt",
+      "name": "waifu2x-model-origin-MIT.txt"
+    },
+    {
+      "source": "reports/logo-superresolution-licenses/ncnn-BSD-and-components.txt",
+      "name": "ncnn-BSD-and-components.txt"
+    },
+    {
+      "source": "reports/logo-superresolution-licenses/realcugan-wrapper-MIT-research-only.txt",
+      "name": "realcugan-wrapper-MIT-research-only.txt"
+    }
+  ],
+  "sr_models": [
+    {
+      "source": "validation/logo-superresolution-20261116/waifu2x-source/models/models-cunet/scale2.0x_model.param",
+      "name": "scale2.0x_model.param"
+    },
+    {
+      "source": "validation/logo-superresolution-20261116/waifu2x-source/models/models-cunet/scale2.0x_model.bin",
+      "name": "scale2.0x_model.bin"
+    }
+  ],
+  "history_evidence": [
+    {
+      "host_version": "final07",
+      "label": "native-review",
+      "source": "validation/gui-final07-review/result.json",
+      "equals": {
+        "/success": true
+      },
+      "summary": "历史 final07 原生 GUI 收集成功：48 帧覆盖八主题明暗、系统 125% 显示缩放、应用 100/125/150%、窗口/最大化与玻璃内外边界；记录的鼠标与点光物理坐标误差为 0。它不覆盖 final08 新光照范围及恢复按钮。"
+    },
+    {
+      "host_version": "final07",
+      "label": "portable",
+      "source": "validation/portable-final07-中文 空格 🫧-20261116/result.json",
+      "equals": {
+        "/success": true,
+        "/runtime_build_id": "op13-rust-runtime-20261116-zstd-guest-08",
+        "/package_bytes": 2545312963,
+        "/empty_path": true,
+        "/external_runtime_env": false,
+        "/cache_reused_without_resource_rewrites": true
+      },
+      "summary": "历史 final07 封包在空 PATH、中文/空格/emoji 目录下实际通过首次展开、缓存复用、WHPX/TCG、成功清理及无归属目录拒绝；不计作 final08 便携验收。"
+    },
+    {
+      "host_version": "final07",
+      "label": "packed-gui",
+      "source": "validation/packed-gui-final-20261116-183345/result.json",
+      "equals": {
+        "/success": true,
+        "/exit_code": 0
+      },
+      "summary": "历史 final07 单 EXE 的原生 GUI 启动退出 0，WGPU/Vulkan/RTX4050 framebuffer 为 1650×925；不计作 final08 最终封包验收。"
+    },
+    {
+      "host_version": "final07",
+      "label": "theme-reset-failed",
+      "source": "validation/gui-theme-reset-final07-real/result.json",
+      "equals": {
+        "/success": false
+      },
+      "summary": "历史 final07 主题恢复 harness 的实际结果为失败，11 项均未通过，不能作为恢复主题或持久化验收成功；后续修复与 final08 完整用例成功结果单独保留。"
+    },
+    {
+      "host_version": "final08",
+      "label": "interaction-review",
+      "source": "validation/gui-final08-behavior-result.json",
+      "equals": {
+        "/success": true
+      },
+      "summary": "历史 final08 的12个完整主题重置、媒体、MPKG、裁切、范围默认与重启用例；不计作 final10 范围1–150的原生输入验收。"
+    },
+    {
+      "host_version": "final08",
+      "label": "native-review",
+      "source": "validation/gui-final08-review-r2/result.json",
+      "equals": {
+        "/success": true
+      },
+      "summary": "历史 final08 全48帧 UI 验收；旧版 EXE 与重复缓存已按用户授权清理，源码、JSON、PNG、日志保留。"
+    },
+    {
+      "host_version": "final09",
+      "label": "pointer-controls-prior-build",
+      "source": "validation/gui-pointer-controls-final09-real-r2/results.json",
+      "equals": {
+        "/success": true
+      },
+      "summary": "历史 final09 在轨道改色前的全景、范围60/110/420、保存重启及四边离窗/重入完整成功；后续改轨道颜色并收窄范围1..150，光标、淡出、轮廓和全景算法保持。不是 final10 新自动输入。"
+    },
+    {
+      "host_version": "final09",
+      "label": "pointer-controls-final-failed",
+      "source": "validation/gui-pointer-controls-final09-final/results.json",
+      "equals": {
+        "/success": false
+      },
+      "summary": "final09 轨道改色后的完整首屏/半径用例通过，四边重入被真实用户鼠标移动打断；保留原始失败结果。"
+    },
+    {
+      "host_version": "final09",
+      "label": "radius-pixel-analysis",
+      "source": "reports/gui-radius-pixels-final09-gui-pointer-controls-final09-final/analysis.json",
+      "summary": "历史 final09 的60/110/420同点 PNG 线性绿色差分面积单调增加，量化和通道饱和限制已披露；不计作 final10 新范围暗色像素验收。"
+    }
+  ],
+  "extra_evidence": [
+    {
+      "source": "reports/logo-superresolution-SOURCES.json",
+      "destination": "current/sources.json"
+    },
+    {
+      "source": "validation/logo-superresolution-20261116/installed-asset-audit.json",
+      "destination": "current/installed-asset-audit.json"
+    },
+    {
+      "source": "reports/direct-glass-light-IMPLEMENTATION.md",
+      "destination": "current/direct-glass-light.md"
+    },
+    {
+      "source": "reports/theme-reset-IMPLEMENTATION.md",
+      "destination": "current/theme-reset.md"
+    },
+    {
+      "source": "validation/gui-final08-review-r2/native-logo-contact.png",
+      "destination": "current/native-logo-contact.png"
+    },
+    {
+      "source": "reports/manual-ui-final10-acceptance.json",
+      "destination": "current/manual-ui-acceptance.json"
+    },
+    {
+      "source": "reports/portable-final10.log",
+      "destination": "current/portable.log"
+    },
+    {
+      "source": "reports/glass-bounded-gpu-final10-native.log",
+      "destination": "current/glass-bounded-gpu.log"
+    },
+    {
+      "source": "reports/glass-bounded-gpu-final10-native-exit.txt",
+      "destination": "current/glass-bounded-gpu-exit.txt"
+    },
+    {
+      "source": "reports/glass-range-gpu-final09-native.log",
+      "destination": "current/glass-prior-gpu.log"
+    },
+    {
+      "source": "validation/egui-glass/src/context_gpu.rs",
+      "destination": "current/glass-framebuffer-tests.rs"
+    },
+    {
+      "source": "reports/gui-layout-review-final09.ps1",
+      "destination": "current/gui-layout-harness.ps1"
+    },
+    {
+      "source": "reports/gui-pointer-controls-final10.ps1",
+      "destination": "current/gui-pointer-harness.ps1"
+    },
+    {
+      "source": "reports/finalize-ui-final09.py",
+      "destination": "current/finalize-ui.py"
+    },
+    {
+      "source": "reports/ui-cleanup-final09-candidates.json",
+      "destination": "current/cleanup-candidates.json"
+    },
+    {
+      "source": "reports/ui-cleanup-final09-result.json",
+      "destination": "current/cleanup-result.json"
+    },
+    {
+      "source": "reports/gui-radius-pixels-final09.py",
+      "destination": "current/radius-pixel-analysis.py"
+    }
+  ],
+  "previous_host_version": "final08",
+  "light_radius": {
+    "minimum": 1,
+    "maximum": 150,
+    "default": 110
+  },
+  "four_side_reuse": {
+    "source": "validation/gui-pointer-controls-final09-real-r2/results.json",
+    "case": "four-absolute-leave-and-reenter-sides",
+    "changes_since_run": "轨道改为主题色；light_radius clamp/slider 从60..420改1..150、默认110保持；pointer 坐标、fade/reenter、shader轮廓和全景算法未改。",
+    "summary": "完整四边离窗/重入实测来自 final09 在轨道改色前的版本，中心冻结、alpha 和动态强度至0通过；final10 未新增自动鼠标操作。"
+  },
+  "manual_ui_acceptance": {
+    "source": "reports/manual-ui-final10-acceptance.json"
+  }
+}

@@ -1,0 +1,6 @@
+# Global SILENT authorized by user 2026-11-09, including INFO.
+# Exact Bluetooth properties retained for bluetooth_prop context.
+log.tag=S
+persist.log.tag=S
+log.tag.bluetooth=S
+persist.log.tag.bluetooth=S

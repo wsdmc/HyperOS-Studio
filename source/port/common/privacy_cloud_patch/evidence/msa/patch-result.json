@@ -1,0 +1,207 @@
+{
+  "schema": 3,
+  "release": "0.3.0",
+  "profile": "msa",
+  "source": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/hyperos-antifraud-audit-20261106/implementation/device-source-20261107/MSA.apk",
+  "original": {
+    "package": "com.miui.systemAdSolution",
+    "versionName": "2026.05.20.26-release",
+    "versionCode": 2026052026,
+    "versionCodeMajor": null,
+    "dex_entries": [
+      "classes.dex"
+    ],
+    "bytes": 9260997
+  },
+  "patched_manifest": {
+    "package": "com.miui.systemAdSolution",
+    "versionName": "2026.05.20.26-release",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null
+  },
+  "results": [
+    {
+      "profile": "onetrack",
+      "status": "patched",
+      "files": [
+        "smali/com/xiaomi/onetrack/OneTrack.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "changes": [
+        {
+          "rule": "onetrack_disable_api",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->isDisable()Z",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "disable-telemetry-gate"
+        },
+        {
+          "rule": "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_track(Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackEventFromH5(Ljava/lang/String;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        },
+        {
+          "rule": "onetrack_trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V",
+          "identity": "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V",
+          "file": "smali/com/xiaomi/onetrack/OneTrack.smali",
+          "action": "void"
+        }
+      ],
+      "notes": [
+        "Only isDisable and declared public void track*/adTrack are changed in these three packages. Local ad usage APIs, login/profile APIs, other SDKs and existing native/shared-service queues are not certified covered."
+      ]
+    },
+    {
+      "profile": "msa_privacy",
+      "status": "patched",
+      "files": [
+        "smali/com/miui/app/a/a.smali",
+        "smali/com/miui/app/splashad/SplashViewManager.smali",
+        "smali/com/miui/app/splashad/p0.smali",
+        "smali/com/miui/cache/b.smali",
+        "smali/com/miui/changephone/a.smali",
+        "smali/com/miui/e/i.smali",
+        "smali/com/miui/f/c.smali",
+        "smali/com/miui/f/d.smali",
+        "smali/com/miui/f/f.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "changes": [
+        {
+          "rule": "splash_dispatch",
+          "identity": "Lcom/miui/f/f;->a(Ljava/lang/String;Ljava/util/HashMap;Lcom/miui/c/g/d;)V",
+          "file": "smali/com/miui/f/f.smali",
+          "action": "native-unavailable-before-splash-clientinfo"
+        },
+        {
+          "rule": "splash_view_completion",
+          "identity": "Lcom/miui/app/splashad/SplashViewManager;->c(Ljava/lang/String;Lcom/miui/bean/SplashRequestConfig;)V",
+          "file": "smali/com/miui/app/splashad/SplashViewManager.smali",
+          "action": "native-failure-dismissal-without-request-watchdog"
+        },
+        {
+          "rule": "splash_precache",
+          "identity": "Lcom/miui/f/f;->b()V",
+          "file": "smali/com/miui/f/f.smali",
+          "action": "void"
+        },
+        {
+          "rule": "splash_predict",
+          "identity": "Lcom/miui/app/splashad/p0;->j()V",
+          "file": "smali/com/miui/app/splashad/p0.smali",
+          "action": "void"
+        },
+        {
+          "rule": "desktop_recommendation",
+          "identity": "Lcom/miui/f/d;->b(Landroid/content/Context;Ljava/lang/String;Lcom/miui/bean/DesktopFolderInfo;)Lcom/miui/bean/internalPreinstall/DesktopRecommendAdResponse;",
+          "file": "smali/com/miui/f/d.smali",
+          "action": "null"
+        },
+        {
+          "rule": "device_identify",
+          "identity": "Lcom/miui/app/a/a;->a(Ljava/lang/String;Lcom/miui/zeus/auth/aidl/ICheckListener;)V",
+          "file": "smali/com/miui/app/a/a.smali",
+          "action": "complete-identify-failure-before-credentials"
+        },
+        {
+          "rule": "desktop_remote_config",
+          "identity": "Lcom/miui/cache/b;->a(Landroid/content/Context;)Lcom/miui/bean/NewCNCloudControlAdResponse;",
+          "file": "smali/com/miui/cache/b.smali",
+          "action": "null"
+        },
+        {
+          "rule": "push_config",
+          "identity": "Lcom/miui/f/c;->a(Lcom/miui/c/g/c;)V",
+          "file": "smali/com/miui/f/c.smali",
+          "action": "native-failure-before-notification-clientinfo"
+        },
+        {
+          "rule": "install_reminder",
+          "identity": "Lcom/miui/f/c;->a(Ljava/lang/String;Lcom/miui/c/g/c;)V",
+          "file": "smali/com/miui/f/c.smali",
+          "action": "native-failure-before-notification-clientinfo"
+        },
+        {
+          "rule": "push_ads",
+          "identity": "Lcom/miui/f/c;->a(ZLcom/miui/c/g/c;)V",
+          "file": "smali/com/miui/f/c.smali",
+          "action": "native-failure-before-notification-clientinfo"
+        },
+        {
+          "rule": "retention_reminder",
+          "identity": "Lcom/miui/f/c;->b(Lcom/miui/c/g/c;)V",
+          "file": "smali/com/miui/f/c.smali",
+          "action": "native-failure-before-notification-clientinfo"
+        },
+        {
+          "rule": "splash_config",
+          "identity": "Lcom/miui/e/i;->a(Lcom/miui/track/SplashConfigTracker$RefreshOpportunity;)V",
+          "file": "smali/com/miui/e/i.smali",
+          "action": "void"
+        },
+        {
+          "rule": "splash_config_new_package",
+          "identity": "Lcom/miui/e/i;->a(Landroid/content/Context;Ljava/lang/String;)V",
+          "file": "smali/com/miui/e/i.smali",
+          "action": "void"
+        },
+        {
+          "rule": "mover_ad_dispatch",
+          "identity": "Lcom/miui/changephone/a;->a(Landroid/content/Context;Ljava/util/List;)V",
+          "file": "smali/com/miui/changephone/a.smali",
+          "action": "void"
+        }
+      ],
+      "notes": [
+        "Fourteen methods stop fourteen reviewed ad request variants before client-info/credential collection; the splash VM completes native failure without scheduling its post-request watchdog.",
+        "Desktop recommendation and remoteConfig return null through existing null consumers; splash/predict, precache and both splashConfig refreshes stop before retry-object construction. Existing local cached configuration and data are retained.",
+        "Notification requests complete the existing failure(-1) callback. Device identify completes onFailure(message,1), null-safe and tolerant of a dead callback. No success or clean verdict is forged.",
+        "MI_MOVER advertising dispatch stops before package-list concatenation and enqueue. Ordinary migration/install mechanisms are outside this method.",
+        "Remaining privacy boundary: si/validation still sends OAID or Android-ID fallback plus installation verification metadata, and si/checkSign sends a download URL. Server acceptance of empty identifiers is unproven; signature authorization and ordinary installation behavior are preserved.",
+        "Generic Retrofit/OkHttp, download/asset, push SDK and native library code are not globally disabled. This is not proof that all MSA collection or networking has stopped. Fresh-process static patch; no hot-patch or device-network claim."
+      ]
+    }
+  ],
+  "changed_entries": [
+    "classes.dex",
+    "AndroidManifest.xml"
+  ],
+  "version_mode": "max",
+  "new_signature": false,
+  "semantic_locator": "full decoded multidex strings+prototype+calls+branch assertions; reject ambiguous/missing",
+  "runtime_verified": false
+}

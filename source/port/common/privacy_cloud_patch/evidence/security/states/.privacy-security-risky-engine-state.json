@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "profile": "security-risky-engine",
+  "package": "com.miui.securitycenter",
+  "changes": [
+    {
+      "rule": "engine-stop-cloud-scheduler",
+      "identity": "Lki/b;->b(Landroid/content/Context;Ljava/lang/String;)V",
+      "file": "smali_classes3/ki/b.smali",
+      "action": "void",
+      "before": ".method public b(Landroid/content/Context;Ljava/lang/String;)V\n    .locals 3\n\n    invoke-virtual {p0}, Lki/b;->f()Z\n\n    move-result v0\n\n    const-string v1, \"RiskyAppManager\"\n\n    if-nez v0, :cond_0\n\n    const-string p1, \"isSupportRiskAppIntercept = false\"\n\n    invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-void\n\n    :cond_0\n    invoke-static {}, Lyi/z;->D()Z\n\n    move-result v0\n\n    if-eqz v0, :cond_2\n\n    invoke-static {p1}, La5/k;->a(Landroid/content/Context;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_1\n\n    goto :goto_0\n\n    :cond_1\n    new-instance v0, Lki/b$c;\n\n    new-instance v1, Lki/b$a;\n\n    invoke-direct {v1, p0, p1}, Lki/b$a;-><init>(Lki/b;Landroid/content/Context;)V\n\n    invoke-direct {v0, p1, v1}, Lki/b$c;-><init>(Landroid/content/Context;Lki/b$f;)V\n\n    const/4 v1, 0x0\n\n    new-array v2, v1, [Ljava/lang/String;\n\n    invoke-virtual {v0, v2}, Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;\n\n    new-instance v0, Lki/b$d;\n\n    const/4 v2, 0x0\n\n    invoke-direct {v0, p1, p2, v2}, Lki/b$d;-><init>(Landroid/content/Context;Ljava/lang/String;Lki/c;)V\n\n    new-array p1, v1, [Ljava/lang/String;\n\n    invoke-virtual {v0, p1}, Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;\n\n    return-void\n\n    :cond_2\n    :goto_0\n    const-string p1, \"isConnectNetworkAlow = false\"\n\n    invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-void\n.end method",
+      "after": ".method public b(Landroid/content/Context;Ljava/lang/String;)V\n    .locals 0\n\n    return-void\n.end method"
+    },
+    {
+      "rule": "engine-stop-foreground-listener",
+      "identity": "Lki/a;->b()V",
+      "file": "smali_classes3/ki/a.smali",
+      "action": "void",
+      "before": ".method public static b()V\n    .locals 3\n\n    invoke-static {}, Lki/b;->c()Lki/b;\n\n    move-result-object v0\n\n    invoke-virtual {v0}, Lki/b;->f()Z\n\n    move-result v0\n\n    const-string v1, \"RiskyAppLaunchMonitor\"\n\n    if-nez v0, :cond_0\n\n    const-string v0, \"register: fwk not supported, skip\"\n\n    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-void\n\n    :cond_0\n    invoke-static {}, Lcom/miui/gamebooster/mutiwindow/b;->d()Lcom/miui/gamebooster/mutiwindow/b;\n\n    move-result-object v0\n\n    sget-object v2, Lki/a;->a:Lcom/miui/gamebooster/mutiwindow/b$b;\n\n    invoke-virtual {v0, v2}, Lcom/miui/gamebooster/mutiwindow/b;->b(Lcom/miui/gamebooster/mutiwindow/b$b;)V\n\n    const-string v0, \"register: listener registered\"\n\n    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-void\n.end method",
+      "after": ".method public static b()V\n    .locals 0\n\n    return-void\n.end method"
+    }
+  ],
+  "notes": [
+    "Stops SecurityCenter's own /risk/scan and /risk/issueGrade before task creation, installed-package metadata collection, cloud transport, and result database/framework writes.",
+    "Dedicated foreground listener registration is stopped; shared foreground monitor, ordinary package receiver work, permissions/AppOps, and existing risk database/framework block lists are retained.",
+    "Both cloud workers originally have empty post-result hooks; the scheduler is void with no caller completion object. No empty/clean/success result is fabricated and no result waiter is left pending.",
+    "The complete decoded direct-call and task-construction graph is checked, including repeat application. Runtime reflection/native invocation and already-running old processes are not certified by this host-only profile."
+  ],
+  "witnesses": [
+    {
+      "class": "La5/k;",
+      "signature": "a(Landroid/content/Context;)Z",
+      "exact": ".method public static a(Landroid/content/Context;)Z\n    .locals 2\n\n    const/4 v0, 0x0\n\n    if-nez p0, :cond_0\n\n    return v0\n\n    :cond_0\n    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;\n\n    move-result-object p0\n\n    const-string v1, \"connectivity\"\n\n    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;\n\n    move-result-object p0\n\n    check-cast p0, Landroid/net/ConnectivityManager;\n\n    invoke-virtual {p0}, Landroid/net/ConnectivityManager;->getActiveNetworkInfo()Landroid/net/NetworkInfo;\n\n    move-result-object p0\n\n    if-eqz p0, :cond_1\n\n    invoke-virtual {p0}, Landroid/net/NetworkInfo;->isConnected()Z\n\n    move-result p0\n\n    if-eqz p0, :cond_1\n\n    const/4 p0, 0x1\n\n    return p0\n\n    :cond_1\n    return v0\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lcom/miui/gamebooster/mutiwindow/b;",
+      "signature": "b(Lcom/miui/gamebooster/mutiwindow/b$b;)V",
+      "exact": ".method public declared-synchronized b(Lcom/miui/gamebooster/mutiwindow/b$b;)V\n    .locals 2\n\n    monitor-enter p0\n\n    if-eqz p1, :cond_0\n\n    :try_start_0\n    iget-object v0, p0, Lcom/miui/gamebooster/mutiwindow/b;->b:Ljava/util/concurrent/ConcurrentHashMap;\n\n    invoke-interface {p1}, Lcom/miui/gamebooster/mutiwindow/b$b;->getId()Lda/h;\n\n    move-result-object v1\n\n    invoke-virtual {v0, v1, p1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    invoke-direct {p0}, Lcom/miui/gamebooster/mutiwindow/b;->f()V\n\n    goto :goto_0\n\n    :catchall_0\n    move-exception p1\n\n    monitor-exit p0\n    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    throw p1\n\n    :cond_0\n    :goto_0\n    monitor-exit p0\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lcom/miui/gamebooster/mutiwindow/b;",
+      "signature": "d()Lcom/miui/gamebooster/mutiwindow/b;",
+      "exact": ".method public static declared-synchronized d()Lcom/miui/gamebooster/mutiwindow/b;\n    .locals 2\n\n    const-class v0, Lcom/miui/gamebooster/mutiwindow/b;\n\n    monitor-enter v0\n\n    :try_start_0\n    sget-object v1, Lcom/miui/gamebooster/mutiwindow/b;->d:Lcom/miui/gamebooster/mutiwindow/b;\n\n    if-nez v1, :cond_0\n\n    new-instance v1, Lcom/miui/gamebooster/mutiwindow/b;\n\n    invoke-direct {v1}, Lcom/miui/gamebooster/mutiwindow/b;-><init>()V\n\n    sput-object v1, Lcom/miui/gamebooster/mutiwindow/b;->d:Lcom/miui/gamebooster/mutiwindow/b;\n\n    goto :goto_0\n\n    :catchall_0\n    move-exception v1\n\n    goto :goto_1\n\n    :cond_0\n    :goto_0\n    sget-object v1, Lcom/miui/gamebooster/mutiwindow/b;->d:Lcom/miui/gamebooster/mutiwindow/b;\n    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    monitor-exit v0\n\n    return-object v1\n\n    :goto_1\n    :try_start_1\n    monitor-exit v0\n    :try_end_1\n    .catchall {:try_start_1 .. :try_end_1} :catchall_0\n\n    throw v1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/a$a;",
+      "signature": "onForegroundInfoChanged(Lmiui/process/ForegroundInfo;)Z",
+      "exact": ".method public onForegroundInfoChanged(Lmiui/process/ForegroundInfo;)Z\n    .locals 2\n\n    if-eqz p1, :cond_0\n\n    iget-object v0, p1, Lmiui/process/ForegroundInfo;->mForegroundPackageName:Ljava/lang/String;\n\n    if-eqz v0, :cond_0\n\n    invoke-static {}, Lcom/miui/securitycenter/Application;->B()Lcom/miui/securitycenter/Application;\n\n    move-result-object v0\n\n    iget-object v1, p1, Lmiui/process/ForegroundInfo;->mForegroundPackageName:Ljava/lang/String;\n\n    invoke-static {v0, v1}, Lcom/miui/common/utils/q1;->S(Landroid/content/Context;Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_0\n\n    invoke-static {}, Lki/b;->c()Lki/b;\n\n    move-result-object v0\n\n    invoke-static {}, Lcom/miui/securitycenter/Application;->B()Lcom/miui/securitycenter/Application;\n\n    move-result-object v1\n\n    iget-object p1, p1, Lmiui/process/ForegroundInfo;->mForegroundPackageName:Ljava/lang/String;\n\n    invoke-virtual {v0, v1, p1}, Lki/b;->a(Landroid/content/Context;Ljava/lang/String;)V\n\n    :cond_0\n    const/4 p1, 0x0\n\n    return p1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/a;",
+      "signature": "<clinit>()V",
+      "exact": ".method static constructor <clinit>()V\n    .locals 1\n\n    new-instance v0, Lki/a$a;\n\n    invoke-direct {v0}, Lki/a$a;-><init>()V\n\n    sput-object v0, Lki/a;->a:Lcom/miui/gamebooster/mutiwindow/b$b;\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$a;",
+      "signature": "<init>(Lki/b;Landroid/content/Context;)V",
+      "exact": ".method constructor <init>(Lki/b;Landroid/content/Context;)V\n    .locals 0\n\n    iput-object p1, p0, Lki/b$a;->b:Lki/b;\n\n    iput-object p2, p0, Lki/b$a;->a:Landroid/content/Context;\n\n    invoke-direct {p0}, Ljava/lang/Object;-><init>()V\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$a;",
+      "signature": "a(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V",
+      "exact": ".method public a(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V\n    .locals 4\n\n    const/4 v0, 0x0\n\n    if-eqz p1, :cond_0\n\n    invoke-virtual {p1}, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;->getDataVersion()I\n\n    move-result p1\n\n    goto :goto_0\n\n    :cond_0\n    move p1, v0\n\n    :goto_0\n    new-instance v1, Lki/b$e;\n\n    iget-object v2, p0, Lki/b$a;->a:Landroid/content/Context;\n\n    const/4 v3, 0x0\n\n    invoke-direct {v1, v2, p1, v3}, Lki/b$e;-><init>(Landroid/content/Context;ILki/c;)V\n\n    new-array p1, v0, [Ljava/lang/String;\n\n    invoke-virtual {v1, p1}, Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$b;",
+      "signature": "<init>(Lki/b;Landroid/content/Context;Ljava/lang/String;)V",
+      "exact": ".method constructor <init>(Lki/b;Landroid/content/Context;Ljava/lang/String;)V\n    .locals 0\n\n    iput-object p1, p0, Lki/b$b;->c:Lki/b;\n\n    invoke-direct {p0}, Landroid/os/AsyncTask;-><init>()V\n\n    invoke-virtual {p2}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;\n\n    move-result-object p1\n\n    iput-object p1, p0, Lki/b$b;->a:Landroid/content/Context;\n\n    iput-object p3, p0, Lki/b$b;->b:Ljava/lang/String;\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$b;",
+      "signature": "b(Ljava/lang/Boolean;)V",
+      "exact": ".method protected b(Ljava/lang/Boolean;)V\n    .locals 2\n\n    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z\n\n    move-result p1\n\n    if-eqz p1, :cond_0\n\n    new-instance p1, Ljava/lang/StringBuilder;\n\n    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v0, \"checkAppOnLaunch: no record for \"\n\n    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    iget-object v0, p0, Lki/b$b;->b:Ljava/lang/String;\n\n    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    const-string v0, \",  scan for it\"\n\n    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object p1\n\n    const-string v0, \"RiskyAppManager\"\n\n    invoke-static {v0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    iget-object p1, p0, Lki/b$b;->c:Lki/b;\n\n    iget-object v0, p0, Lki/b$b;->a:Landroid/content/Context;\n\n    iget-object v1, p0, Lki/b$b;->b:Ljava/lang/String;\n\n    invoke-virtual {p1, v0, v1}, Lki/b;->b(Landroid/content/Context;Ljava/lang/String;)V\n\n    :cond_0\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$c;",
+      "signature": "<init>(Landroid/content/Context;Lki/b$f;)V",
+      "exact": ".method public constructor <init>(Landroid/content/Context;Lki/b$f;)V\n    .locals 0\n\n    invoke-direct {p0}, Landroid/os/AsyncTask;-><init>()V\n\n    iput-object p1, p0, Lki/b$c;->b:Landroid/content/Context;\n\n    iput-object p2, p0, Lki/b$c;->a:Lki/b$f;\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$c;",
+      "signature": "a([Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;",
+      "exact": ".method protected varargs a([Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n    .locals 2\n\n    invoke-direct {p0}, Lki/b$c;->c()Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n\n    move-result-object p1\n\n    const-string v0, \"RiskyAppManager\"\n\n    const-string v1, \"RiskyAppDescriptionList query finish\"\n\n    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-object p1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$c;",
+      "signature": "b(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V",
+      "exact": ".method protected b(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V\n    .locals 1\n\n    iget-object v0, p0, Lki/b$c;->a:Lki/b$f;\n\n    if-eqz v0, :cond_0\n\n    invoke-interface {v0, p1}, Lki/b$f;->a(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V\n\n    :cond_0\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$d;",
+      "signature": "<init>(Landroid/content/Context;Ljava/lang/String;Lki/c;)V",
+      "exact": ".method synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Lki/c;)V\n    .locals 0\n\n    .line 1\n    invoke-direct {p0, p1, p2}, Lki/b$d;-><init>(Landroid/content/Context;Ljava/lang/String;)V\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$d;",
+      "signature": "a([Ljava/lang/String;)Ljava/util/List;",
+      "exact": ".method protected varargs a([Ljava/lang/String;)Ljava/util/List;\n    .locals 4\n\n    invoke-static {}, Lyi/z;->D()Z\n\n    move-result p1\n\n    const/4 v0, 0x0\n\n    if-nez p1, :cond_0\n\n    return-object v0\n\n    :cond_0\n    new-instance p1, Ljava/lang/StringBuilder;\n\n    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v1, \"start build all installed packageList  packageName =\"\n\n    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    iget-object v1, p0, Lki/b$d;->b:Ljava/lang/String;\n\n    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object p1\n\n    const-string v1, \"RiskyAppManager\"\n\n    invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    iget-object p1, p0, Lki/b$d;->a:Landroid/content/Context;\n\n    iget-object v2, p0, Lki/b$d;->b:Ljava/lang/String;\n\n    invoke-static {p1, v2}, Loi/a;->b(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;\n\n    move-result-object p1\n\n    if-eqz p1, :cond_4\n\n    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z\n\n    move-result v2\n\n    if-eqz v2, :cond_1\n\n    goto :goto_1\n\n    :cond_1\n    new-instance v0, Ljava/lang/StringBuilder;\n\n    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v2, \"start request riskList, packageCount=\"\n\n    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-interface {p1}, Ljava/util/List;->size()I\n\n    move-result v2\n\n    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    iget-object v0, p0, Lki/b$d;->a:Landroid/content/Context;\n\n    invoke-static {v0, p1}, Loi/c;->f(Landroid/content/Context;Ljava/util/List;)Ljava/util/List;\n\n    move-result-object p1\n\n    new-instance v0, Ljava/lang/StringBuilder;\n\n    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v2, \"RequestRiskyAppListTask finish \"\n\n    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    if-nez p1, :cond_2\n\n    const-string v2, \"null\"\n\n    goto :goto_0\n\n    :cond_2\n    new-instance v2, Ljava/lang/StringBuilder;\n\n    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v3, \"result.size=\"\n\n    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-interface {p1}, Ljava/util/List;->size()I\n\n    move-result v3\n\n    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v2\n\n    :goto_0\n    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    if-eqz p1, :cond_3\n\n    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z\n\n    move-result v0\n\n    if-nez v0, :cond_3\n\n    new-instance v0, Ljava/util/ArrayList;\n\n    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V\n\n    new-instance v1, Ljava/util/ArrayList;\n\n    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V\n\n    invoke-direct {p0, p1, v0, v1}, Lki/b$d;->e(Ljava/util/List;Ljava/util/List;Ljava/util/List;)V\n\n    invoke-direct {p0, v0, v1}, Lki/b$d;->b(Ljava/util/List;Ljava/util/List;)V\n\n    :cond_3\n    return-object p1\n\n    :cond_4\n    :goto_1\n    const-string p1, \"RequestRiskyAppListTask: no installed packages to scan\"\n\n    invoke-static {v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-object v0\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$d;",
+      "signature": "c(Ljava/util/List;)V",
+      "exact": ".method protected c(Ljava/util/List;)V\n    .locals 0\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$d;",
+      "signature": "doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+      "exact": ".method protected bridge synthetic doInBackground([Ljava/lang/Object;)Ljava/lang/Object;\n    .locals 0\n\n    check-cast p1, [Ljava/lang/String;\n\n    invoke-virtual {p0, p1}, Lki/b$d;->a([Ljava/lang/String;)Ljava/util/List;\n\n    move-result-object p1\n\n    return-object p1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$d;",
+      "signature": "onPostExecute(Ljava/lang/Object;)V",
+      "exact": ".method protected bridge synthetic onPostExecute(Ljava/lang/Object;)V\n    .locals 0\n\n    check-cast p1, Ljava/util/List;\n\n    invoke-virtual {p0, p1}, Lki/b$d;->c(Ljava/util/List;)V\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$e;",
+      "signature": "<init>(Landroid/content/Context;ILki/c;)V",
+      "exact": ".method synthetic constructor <init>(Landroid/content/Context;ILki/c;)V\n    .locals 0\n\n    .line 1\n    invoke-direct {p0, p1, p2}, Lki/b$e;-><init>(Landroid/content/Context;I)V\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$e;",
+      "signature": "b([Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;",
+      "exact": ".method protected varargs b([Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n    .locals 5\n\n    invoke-static {}, Lyi/z;->D()Z\n\n    move-result p1\n\n    if-nez p1, :cond_0\n\n    const/4 p1, 0x0\n\n    return-object p1\n\n    :cond_0\n    new-instance p1, Ljava/lang/StringBuilder;\n\n    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v0, \"start request dataVersion=\"\n\n    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    iget v0, p0, Lki/b$e;->b:I\n\n    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object p1\n\n    const-string v0, \"RiskyAppManager\"\n\n    invoke-static {v0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    iget-object p1, p0, Lki/b$e;->a:Landroid/content/Context;\n\n    new-instance v1, Ljava/lang/StringBuilder;\n\n    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\n\n    iget v2, p0, Lki/b$e;->b:I\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    const-string v2, \"\"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v1\n\n    invoke-static {p1, v1}, Loi/c;->g(Landroid/content/Context;Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n\n    move-result-object p1\n\n    new-instance v1, Ljava/lang/StringBuilder;\n\n    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v2, \"RequestRiskyNotifyTipTask finish \"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    const-string v2, \"null\"\n\n    if-nez p1, :cond_1\n\n    move-object v3, v2\n\n    goto :goto_0\n\n    :cond_1\n    new-instance v3, Ljava/lang/StringBuilder;\n\n    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v4, \"result.dataVersion=\"\n\n    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p1}, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;->getDataVersion()I\n\n    move-result v4\n\n    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    const-string v4, \"  dataVersion=\"\n\n    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    iget v4, p0, Lki/b$e;->b:I\n\n    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v3\n\n    :goto_0\n    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v1\n\n    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    if-eqz p1, :cond_2\n\n    invoke-virtual {p1}, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;->getDataVersion()I\n\n    move-result v1\n\n    iget v3, p0, Lki/b$e;->b:I\n\n    if-le v1, v3, :cond_2\n\n    new-instance v1, Ljava/lang/StringBuilder;\n\n    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v2, \"dataVersion changed: \"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    iget v2, p0, Lki/b$e;->b:I\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    const-string v2, \" -> \"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p1}, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;->getDataVersion()I\n\n    move-result v2\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    const-string v2, \", entering mergeRiskyAppData\"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v1\n\n    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    invoke-direct {p0, p1}, Lki/b$e;->c(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V\n\n    return-object p1\n\n    :cond_2\n    new-instance v1, Ljava/lang/StringBuilder;\n\n    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v3, \"no merge needed, result=\"\n\n    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    if-nez p1, :cond_3\n\n    goto :goto_1\n\n    :cond_3\n    new-instance v2, Ljava/lang/StringBuilder;\n\n    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v3, \"dataVersion=\"\n\n    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p1}, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;->getDataVersion()I\n\n    move-result v3\n\n    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v2\n\n    :goto_1\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v1\n\n    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-object p1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$e;",
+      "signature": "d(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V",
+      "exact": ".method protected d(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V\n    .locals 0\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$e;",
+      "signature": "doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+      "exact": ".method protected bridge synthetic doInBackground([Ljava/lang/Object;)Ljava/lang/Object;\n    .locals 0\n\n    check-cast p1, [Ljava/lang/String;\n\n    invoke-virtual {p0, p1}, Lki/b$e;->b([Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n\n    move-result-object p1\n\n    return-object p1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b$e;",
+      "signature": "onPostExecute(Ljava/lang/Object;)V",
+      "exact": ".method protected bridge synthetic onPostExecute(Ljava/lang/Object;)V\n    .locals 0\n\n    check-cast p1, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n\n    invoke-virtual {p0, p1}, Lki/b$e;->d(Lcom/miui/riskyapp/model/RiskyAppDescriptionList;)V\n\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b;",
+      "signature": "a(Landroid/content/Context;Ljava/lang/String;)V",
+      "exact": ".method public a(Landroid/content/Context;Ljava/lang/String;)V\n    .locals 1\n\n    if-eqz p2, :cond_1\n\n    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z\n\n    move-result v0\n\n    if-eqz v0, :cond_0\n\n    goto :goto_0\n\n    :cond_0\n    new-instance v0, Lki/b$b;\n\n    invoke-direct {v0, p0, p1, p2}, Lki/b$b;-><init>(Lki/b;Landroid/content/Context;Ljava/lang/String;)V\n\n    const/4 p1, 0x0\n\n    new-array p1, p1, [Ljava/lang/Void;\n\n    invoke-virtual {v0, p1}, Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;\n\n    :cond_1\n    :goto_0\n    return-void\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b;",
+      "signature": "c()Lki/b;",
+      "exact": ".method public static declared-synchronized c()Lki/b;\n    .locals 2\n\n    const-class v0, Lki/b;\n\n    monitor-enter v0\n\n    :try_start_0\n    sget-object v1, Lki/b;->a:Lki/b;\n\n    if-nez v1, :cond_0\n\n    new-instance v1, Lki/b;\n\n    invoke-direct {v1}, Lki/b;-><init>()V\n\n    sput-object v1, Lki/b;->a:Lki/b;\n\n    goto :goto_0\n\n    :catchall_0\n    move-exception v1\n\n    goto :goto_1\n\n    :cond_0\n    :goto_0\n    sget-object v1, Lki/b;->a:Lki/b;\n    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    monitor-exit v0\n\n    return-object v1\n\n    :goto_1\n    :try_start_1\n    monitor-exit v0\n    :try_end_1\n    .catchall {:try_start_1 .. :try_end_1} :catchall_0\n\n    throw v1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lki/b;",
+      "signature": "f()Z",
+      "exact": ".method public f()Z\n    .locals 4\n\n    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z\n\n    const/4 v1, 0x0\n\n    if-eqz v0, :cond_0\n\n    return v1\n\n    :cond_0\n    sget-boolean v0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z\n\n    if-eqz v0, :cond_1\n\n    return v1\n\n    :cond_1\n    const-class v0, Lmiui/security/SecurityManager;\n\n    :try_start_0\n    const-class v2, Ljava/lang/String;\n\n    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;\n\n    filled-new-array {v2, v3}, [Ljava/lang/Class;\n\n    move-result-object v2\n\n    const-string v3, \"addStartupBlockedPackage\"\n\n    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;\n    :try_end_0\n    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n    const/4 v0, 0x1\n\n    return v0\n\n    :catch_0\n    move-exception v0\n\n    const-string v2, \"RiskyAppManager\"\n\n    const-string v3, \" isSupportRiskAppIntercept error\\uff1a\"\n\n    invoke-static {v2, v3, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\n\n    return v1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Loi/a;",
+      "signature": "b(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
+      "exact": ".method public static b(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;\n    .locals 3\n\n    new-instance v0, Ljava/util/ArrayList;\n\n    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V\n\n    :try_start_0\n    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;\n\n    move-result-object p0\n\n    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\n\n    move-result v1\n\n    const/high16 v2, 0x8000000\n\n    if-eqz v1, :cond_0\n\n    invoke-virtual {p0, v2}, Landroid/content/pm/PackageManager;->getInstalledPackages(I)Ljava/util/List;\n\n    move-result-object p1\n\n    goto :goto_0\n\n    :catch_0\n    move-exception p0\n\n    goto :goto_3\n\n    :cond_0\n    invoke-virtual {p0, p1, v2}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;\n\n    move-result-object p1\n\n    new-instance v1, Ljava/util/ArrayList;\n\n    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V\n\n    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n\n    move-object p1, v1\n\n    :goto_0\n    if-nez p1, :cond_1\n\n    goto :goto_2\n\n    :cond_1\n    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;\n\n    move-result-object p1\n\n    :goto_1\n    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z\n\n    move-result v1\n\n    if-eqz v1, :cond_4\n\n    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;\n\n    move-result-object v1\n\n    check-cast v1, Landroid/content/pm/PackageInfo;\n\n    iget-object v2, v1, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;\n\n    if-nez v2, :cond_2\n\n    goto :goto_1\n\n    :cond_2\n    iget v2, v2, Landroid/content/pm/ApplicationInfo;->flags:I\n\n    and-int/lit8 v2, v2, 0x1\n\n    if-eqz v2, :cond_3\n\n    goto :goto_1\n\n    :cond_3\n    invoke-static {p0, v1}, Loi/a;->a(Landroid/content/pm/PackageManager;Landroid/content/pm/PackageInfo;)Lcom/miui/riskyapp/model/CloudScanApkInfo;\n\n    move-result-object v1\n\n    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z\n    :try_end_0\n    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n    goto :goto_1\n\n    :cond_4\n    :goto_2\n    return-object v0\n\n    :goto_3\n    const-string p1, \"ApkInfoBuilder\"\n\n    const-string v1, \"buildInstalledPackageList failed\"\n\n    invoke-static {p1, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\n\n    return-object v0\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Loi/c;",
+      "signature": "f(Landroid/content/Context;Ljava/util/List;)Ljava/util/List;",
+      "exact": ".method public static f(Landroid/content/Context;Ljava/util/List;)Ljava/util/List;\n    .locals 4\n\n    const-string v0, \"RiskyAppRequest\"\n\n    const/4 v1, 0x0\n\n    if-eqz p1, :cond_2\n\n    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z\n\n    move-result v2\n\n    if-eqz v2, :cond_0\n\n    goto :goto_0\n\n    :cond_0\n    const/4 v2, 0x3\n\n    :try_start_0\n    invoke-static {p0, v2}, Loi/c;->a(Landroid/content/Context;I)Ljava/util/Map;\n\n    move-result-object p0\n\n    const-string v2, \"62b36629-ecb4-4725-9f33-ccb0fd158191\"\n\n    invoke-static {p0, v2}, Lfk/l;->r(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v2\n\n    const-string v3, \"sign\"\n\n    invoke-interface {p0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    const-string v2, \"https://virus-engine.sec.miui.com/risk/scan\"\n\n    invoke-static {v2, p0}, Loi/c;->c(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;\n\n    move-result-object p0\n\n    invoke-static {p1}, Loi/c;->b(Ljava/util/List;)[B\n\n    move-result-object p1\n\n    if-nez p1, :cond_1\n\n    return-object v1\n\n    :cond_1\n    invoke-static {p0, p1}, Loi/c;->d(Ljava/lang/String;[B)[B\n\n    move-result-object p0\n\n    invoke-static {p0}, Loi/c;->e([B)Ljava/util/List;\n\n    move-result-object p0\n    :try_end_0\n    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n    return-object p0\n\n    :catch_0\n    move-exception p0\n\n    const-string p1, \"requestCloudScanV2 failed\"\n\n    invoke-static {v0, p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\n\n    return-object v1\n\n    :cond_2\n    :goto_0\n    const-string p0, \"requestCloudScanV2: apkInfoList is null or empty\"\n\n    invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I\n\n    return-object v1\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Loi/c;",
+      "signature": "g(Landroid/content/Context;Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;",
+      "exact": ".method public static g(Landroid/content/Context;Ljava/lang/String;)Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n    .locals 4\n\n    new-instance v0, Ljava/util/HashMap;\n\n    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V\n\n    new-instance v1, Ljava/lang/StringBuilder;\n\n    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\n\n    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J\n\n    move-result-wide v2\n\n    invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;\n\n    const-string v2, \"\"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v1\n\n    const-string v3, \"timestamp\"\n\n    invoke-interface {v0, v3, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    const-string v1, \"dataVersion\"\n\n    invoke-interface {v0, v1, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    const-string v1, \"oaid\"\n\n    invoke-static {p0}, Lyi/y;->a(Landroid/content/Context;)Ljava/lang/String;\n\n    move-result-object p0\n\n    invoke-interface {v0, v1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    const-string p0, \"ro.mi.os.version.code\"\n\n    invoke-static {p0, v2}, Lcom/miui/common/utils/f2;->c(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n\n    const-string v1, \"osVersion\"\n\n    invoke-interface {v0, v1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    const-string p0, \"device\"\n\n    sget-object v1, Lmiui/os/Build;->PRODUCT:Ljava/lang/String;\n\n    invoke-interface {v0, p0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    sget-boolean p0, Lmiui/os/Build;->IS_STABLE_VERSION:Z\n\n    if-eqz p0, :cond_0\n\n    const-string p0, \"stable\"\n\n    goto :goto_0\n\n    :cond_0\n    sget-boolean p0, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z\n\n    if-eqz p0, :cond_1\n\n    const-string p0, \"development\"\n\n    goto :goto_0\n\n    :cond_1\n    const-string p0, \"alpha\"\n\n    :goto_0\n    const-string v1, \"versionType\"\n\n    invoke-interface {v0, v1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n\n    new-instance p0, Ljava/lang/StringBuilder;\n\n    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v1, \"request dataVersion=\"\n\n    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object p0\n\n    const-string p1, \"RiskyAppRequest\"\n\n    invoke-static {p1, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    new-instance p0, Lh7/i;\n\n    const-string v1, \"riskyapp_loadriskyappinfo\"\n\n    invoke-direct {p0, v1}, Lh7/i;-><init>(Ljava/lang/String;)V\n\n    const-string v1, \"https://virus-engine.sec.miui.com/risk/issueGrade\"\n\n    const-string v2, \"62b36629-ecb4-4725-9f33-ccb0fd158191\"\n\n    invoke-static {v0, v1, v2, p0}, Lfk/l;->o(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lh7/i;)[B\n\n    move-result-object p0\n\n    const/4 v0, 0x0\n\n    :try_start_0\n    const-string v1, \"wcw1xbplx7aijwqr\"\n\n    invoke-static {p0, v1}, Loi/b;->a([BLjava/lang/String;)[B\n\n    move-result-object p0\n\n    if-eqz p0, :cond_3\n\n    invoke-static {p0}, Lef/a;->i([B)Ljava/lang/String;\n\n    move-result-object p0\n\n    new-instance v1, Ljava/lang/StringBuilder;\n\n    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V\n\n    const-string v2, \"request success result=\"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object v1\n\n    invoke-static {p1, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    new-instance v1, Lcom/google/gson/Gson;\n\n    invoke-direct {v1}, Lcom/google/gson/Gson;-><init>()V\n\n    const-class v2, Lcom/google/gson/JsonObject;\n\n    invoke-virtual {v1, p0, v2}, Lcom/google/gson/Gson;->fromJson(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\n\n    move-result-object p0\n\n    check-cast p0, Lcom/google/gson/JsonObject;\n\n    const-string v1, \"code\"\n\n    invoke-virtual {p0, v1}, Lcom/google/gson/JsonObject;->get(Ljava/lang/String;)Lcom/google/gson/JsonElement;\n\n    move-result-object v1\n\n    invoke-virtual {v1}, Lcom/google/gson/JsonElement;->getAsInt()I\n\n    move-result v1\n\n    if-eqz v1, :cond_2\n\n    return-object v0\n\n    :cond_2\n    new-instance v1, Lcom/google/gson/Gson;\n\n    invoke-direct {v1}, Lcom/google/gson/Gson;-><init>()V\n\n    const-string v2, \"data\"\n\n    invoke-virtual {p0, v2}, Lcom/google/gson/JsonObject;->get(Ljava/lang/String;)Lcom/google/gson/JsonElement;\n\n    move-result-object p0\n\n    const-class v2, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n\n    invoke-virtual {v1, p0, v2}, Lcom/google/gson/Gson;->fromJson(Lcom/google/gson/JsonElement;Ljava/lang/Class;)Ljava/lang/Object;\n\n    move-result-object p0\n\n    check-cast p0, Lcom/miui/riskyapp/model/RiskyAppDescriptionList;\n\n    return-object p0\n\n    :catch_0\n    move-exception p0\n\n    goto :goto_1\n\n    :cond_3\n    const-string p0, \"decrypted is null\"\n\n    invoke-static {p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\n    :try_end_0\n    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n    return-object v0\n\n    :goto_1\n    const-string v1, \"requestRiskyApp failed\"\n\n    invoke-static {p1, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\n\n    return-object v0\n.end method",
+      "strings": [],
+      "calls": []
+    },
+    {
+      "class": "Lyi/z;",
+      "signature": "D()Z",
+      "exact": ".method public static D()Z\n    .locals 1\n\n    invoke-static {}, Lcom/miui/common/utils/v1;->b()Z\n\n    move-result v0\n\n    return v0\n.end method",
+      "strings": [],
+      "calls": []
+    }
+  ]
+}

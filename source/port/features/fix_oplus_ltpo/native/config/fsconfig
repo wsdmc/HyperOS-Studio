@@ -1,0 +1,5 @@
+system/system/fixko 0 0 0755
+system/system/fixko/load.sh 0 0 0644
+system/system/fixko/op13_fod_bridge.ko 0 0 0644
+system/system/fixko/op13_ltpo_restore.ko 0 0 0644
+system/system/etc/init/op13_fixko.rc 0 0 0644

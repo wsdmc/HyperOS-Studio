@@ -1,0 +1,23 @@
+{
+  "status": "prepared",
+  "selected": [
+    "millet",
+    "board"
+  ],
+  "skipped": [],
+  "kernel": {
+    "kind": "explicit_current_release",
+    "release": "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k",
+    "limit": "Caller selected previously verified kernel; no runtime retest or complete stock CRC proof"
+  },
+  "protocol": "31",
+  "target_partition": "system",
+  "board_kcfi_type_ids": {
+    "board_sensor_temp_show": "0xdf43c25c",
+    "board_sensor_charge_temp_show": "0xdf43c25c",
+    "init_module": "0x36b1c5a6",
+    "cleanup_module": "0xa540670c"
+  },
+  "runtime_validation": "Previously verified original normal insmod on recorded 6.6.118 kernel; new ROM boot not tested",
+  "policy": "Full CIL including proc/sysfs genfscon; early native then registry bundle, original Maga and Xiaomi secilc"
+}

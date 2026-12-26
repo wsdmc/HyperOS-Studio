@@ -1,0 +1,3 @@
+require	project	system_ext/bin/op13-tango-postfs
+require	project	system_ext/etc/init/op13-tango-postfs.rc
+policy	vendor_policy	config/selinux_policy.cil.in

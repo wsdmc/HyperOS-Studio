@@ -1,0 +1,18 @@
+[
+  "mksquashfs",
+  "/root/op13-windows-cache-build-20261117/view",
+  "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/runtime-candidate-cache-final/rootfs.squashfs",
+  "-noappend",
+  "-all-root",
+  "-comp",
+  "zstd",
+  "-b",
+  "1048576",
+  "-processors",
+  "6",
+  "-no-progress",
+  "-no-exports",
+  "-no-recovery",
+  "-Xcompression-level",
+  "9"
+]

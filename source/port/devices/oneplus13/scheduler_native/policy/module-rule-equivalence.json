@@ -1,0 +1,29 @@
+{
+  "added_simple_rules": [
+    "(allow servicemanager hal_uniperf_default (binder (transfer)))",
+    "(allow hal_uniperf_default vendor_hal_perf2_service (service_manager (find)))",
+    "(allow vendor_hal_perf_default hal_uniperf_default (binder (transfer)))",
+    "(allow hal_uniperf_default vendor_hal_perf_default (fd (use)))",
+    "(allow system_app hal_uniperf_service (service_manager (find)))",
+    "(allow system_server hal_uniperf_service (service_manager (find)))",
+    "(allow hal_uniperf_default system_app (binder (transfer)))",
+    "(allow hal_uniperf_default system_server (binder (transfer)))",
+    "(allow hal_uniperf_default system_app (fd (use)))",
+    "(allow hal_uniperf_default system_server (fd (use)))",
+    "(allow vendor_qesdsect vendor_qesdk_service (service_manager (find)))",
+    "(allow vendor_hal_qesdhal_default vendor_qesdk_service (service_manager (find)))",
+    "(allow servicemanager vendor_qesdk_app (binder (transfer)))",
+    "(allow vendor_qesdk_app vendor_qesdsect (fd (use)))",
+    "(allow vendor_qesdk_app vendor_hal_qesdhal_default (fd (use)))",
+    "(allow vendor_qesdk_app system_server (fd (use)))"
+  ],
+  "replaced_root_framework_or_adb_rules": [
+    "allow ksu hal_uniperf_default process { transition siginh rlimitinh signal }",
+    "allow hal_uniperf_default ksu fd use",
+    "allow hal_uniperf_default ksu fifo_file { read write getattr }",
+    "allow hal_uniperf_default adb_data_file fifo_file { read write open getattr }",
+    "allow hal_uniperf_default adb_data_file dir search",
+    "allow hal_uniperf_default adb_data_file file { read write open getattr lock }"
+  ],
+  "remaining_module_rules_present": true
+}

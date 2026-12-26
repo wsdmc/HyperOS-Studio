@@ -1,0 +1,3220 @@
+Rust 离线引擎 v0.1.0 · 完整构建 · G:\HyperOS-Studio-validation-20261119\build-guest16
+阶段: runtime
+阶段: estimate
+扫描 base/system
+base/system: 1.43 GiB 逻辑 · 1.43 GiB 实际分配 · 4261 文件
+扫描 base/system_ext
+base/system_ext: 1.55 GiB 逻辑 · 1.55 GiB 实际分配 · 3569 文件
+扫描 base/product
+base/product: 0.16 GiB 逻辑 · 0.16 GiB 实际分配 · 261 文件
+扫描 base/vendor
+base/vendor: 1.11 GiB 逻辑 · 1.11 GiB 实际分配 · 3690 文件
+扫描 base/odm
+base/odm: 3.54 GiB 逻辑 · 3.55 GiB 实际分配 · 3799 文件
+扫描 base/my_product
+base/my_product: 1.78 GiB 逻辑 · 1.79 GiB 实际分配 · 3842 文件
+扫描 base/config
+base/config: 0.02 GiB 逻辑 · 0.02 GiB 实际分配 · 32 文件
+扫描 donor/system
+donor/system: 1.36 GiB 逻辑 · 1.36 GiB 实际分配 · 4516 文件
+扫描 donor/system_ext
+donor/system_ext: 1.26 GiB 逻辑 · 1.27 GiB 实际分配 · 3429 文件
+扫描 donor/product
+donor/product: 6.67 GiB 逻辑 · 6.67 GiB 实际分配 · 2017 文件
+扫描 donor/vendor
+donor/vendor: 2.37 GiB 逻辑 · 2.38 GiB 实际分配 · 4564 文件
+扫描 donor/odm
+donor/odm: 6.83 GiB 逻辑 · 6.83 GiB 实际分配 · 2710 文件
+扫描 donor/mi_ext
+donor/mi_ext: 0.16 GiB 逻辑 · 0.16 GiB 实际分配 · 81 文件
+扫描 donor/mi_product
+donor/mi_product: 0.00 GiB 逻辑 · 0.00 GiB 实际分配 · 1 文件
+扫描 donor/config
+donor/config: 0.02 GiB 逻辑 · 0.02 GiB 实际分配 · 28 文件
+单份导入 28.25 GiB，目标工作树 13.93 GiB，建议空闲 75.0 GiB
+空间依据: 输入单份导入 + 目标数据35%增量预算 + 最大APK/JAR×12或4GiB解码预算 + 未压缩目标105%镜像预算 + 最大分区在途镜像 +20%余量；实际峰值每2秒采样，未把qcow容量计作分配
+空间: 已占用 0.00 GiB · 预计还需 75.00 GiB · 可回收 0.00 GiB
+启动最小 Linux (whpx) · 8192 MiB / 8 CPU
+空间: 已占用 0.00 GiB · 预计还需 75.00 GiB · 可回收 0.00 GiB
+最小 Linux 已准备，工具与界面均离线运行。
+阶段: import-inputs
+阶段 import-inputs · running
+导入 base/system
+空间: 已占用 0.02 GiB · 预计还需 74.98 GiB · 可回收 0.00 GiB
+空间: 已占用 0.02 GiB · 预计还需 74.98 GiB · 可回收 0.00 GiB
+空间: 已占用 0.02 GiB · 预计还需 74.98 GiB · 可回收 0.00 GiB
+空间: 已占用 1.92 GiB · 预计还需 73.08 GiB · 可回收 0.00 GiB
+空间: 已占用 1.92 GiB · 预计还需 73.08 GiB · 可回收 0.00 GiB
+空间: 已占用 1.92 GiB · 预计还需 73.08 GiB · 可回收 0.00 GiB
+导入 base/system_ext
+空间: 已占用 1.92 GiB · 预计还需 73.08 GiB · 可回收 0.00 GiB
+空间: 已占用 1.92 GiB · 预计还需 73.08 GiB · 可回收 0.00 GiB
+空间: 已占用 1.92 GiB · 预计还需 73.08 GiB · 可回收 0.00 GiB
+空间: 已占用 1.92 GiB · 预计还需 73.08 GiB · 可回收 0.00 GiB
+空间: 已占用 2.77 GiB · 预计还需 72.23 GiB · 可回收 0.00 GiB
+空间: 已占用 2.77 GiB · 预计还需 72.23 GiB · 可回收 0.00 GiB
+导入 base/product
+空间: 已占用 2.77 GiB · 预计还需 72.23 GiB · 可回收 0.00 GiB
+导入 base/vendor
+空间: 已占用 2.77 GiB · 预计还需 72.23 GiB · 可回收 0.00 GiB
+空间: 已占用 3.38 GiB · 预计还需 71.62 GiB · 可回收 0.00 GiB
+空间: 已占用 3.38 GiB · 预计还需 71.62 GiB · 可回收 0.00 GiB
+空间: 已占用 3.47 GiB · 预计还需 71.53 GiB · 可回收 0.00 GiB
+空间: 已占用 3.92 GiB · 预计还需 71.08 GiB · 可回收 0.00 GiB
+导入 base/odm
+空间: 已占用 3.92 GiB · 预计还需 71.08 GiB · 可回收 0.00 GiB
+空间: 已占用 4.13 GiB · 预计还需 70.87 GiB · 可回收 0.00 GiB
+空间: 已占用 4.13 GiB · 预计还需 70.87 GiB · 可回收 0.00 GiB
+空间: 已占用 4.49 GiB · 预计还需 70.51 GiB · 可回收 0.00 GiB
+空间: 已占用 4.61 GiB · 预计还需 70.39 GiB · 可回收 0.00 GiB
+空间: 已占用 5.60 GiB · 预计还需 69.40 GiB · 可回收 0.00 GiB
+空间: 已占用 5.60 GiB · 预计还需 69.40 GiB · 可回收 0.00 GiB
+空间: 已占用 5.60 GiB · 预计还需 69.40 GiB · 可回收 0.00 GiB
+空间: 已占用 5.60 GiB · 预计还需 69.40 GiB · 可回收 0.00 GiB
+空间: 已占用 5.60 GiB · 预计还需 69.40 GiB · 可回收 0.00 GiB
+空间: 已占用 5.78 GiB · 预计还需 69.22 GiB · 可回收 0.00 GiB
+空间: 已占用 6.09 GiB · 预计还需 68.91 GiB · 可回收 0.00 GiB
+空间: 已占用 6.20 GiB · 预计还需 68.80 GiB · 可回收 0.00 GiB
+空间: 已占用 6.59 GiB · 预计还需 68.41 GiB · 可回收 0.00 GiB
+空间: 已占用 6.59 GiB · 预计还需 68.41 GiB · 可回收 0.00 GiB
+空间: 已占用 7.15 GiB · 预计还需 67.85 GiB · 可回收 0.00 GiB
+空间: 已占用 7.15 GiB · 预计还需 67.85 GiB · 可回收 0.00 GiB
+空间: 已占用 7.27 GiB · 预计还需 67.73 GiB · 可回收 0.00 GiB
+导入 base/my_product
+空间: 已占用 7.45 GiB · 预计还需 67.55 GiB · 可回收 0.00 GiB
+空间: 已占用 7.45 GiB · 预计还需 67.55 GiB · 可回收 0.00 GiB
+空间: 已占用 7.84 GiB · 预计还需 67.16 GiB · 可回收 0.00 GiB
+空间: 已占用 7.99 GiB · 预计还需 67.01 GiB · 可回收 0.00 GiB
+空间: 已占用 9.77 GiB · 预计还需 65.23 GiB · 可回收 0.00 GiB
+空间: 已占用 9.77 GiB · 预计还需 65.23 GiB · 可回收 0.00 GiB
+空间: 已占用 9.77 GiB · 预计还需 65.23 GiB · 可回收 0.00 GiB
+空间: 已占用 9.77 GiB · 预计还需 65.23 GiB · 可回收 0.00 GiB
+空间: 已占用 9.77 GiB · 预计还需 65.23 GiB · 可回收 0.00 GiB
+导入 base/config
+导入 donor/system
+空间: 已占用 9.77 GiB · 预计还需 65.23 GiB · 可回收 0.00 GiB
+空间: 已占用 9.77 GiB · 预计还需 65.23 GiB · 可回收 0.00 GiB
+空间: 已占用 9.98 GiB · 预计还需 65.02 GiB · 可回收 0.00 GiB
+空间: 已占用 9.98 GiB · 预计还需 65.02 GiB · 可回收 0.00 GiB
+空间: 已占用 10.44 GiB · 预计还需 64.56 GiB · 可回收 0.00 GiB
+空间: 已占用 10.44 GiB · 预计还需 64.56 GiB · 可回收 0.00 GiB
+空间: 已占用 10.44 GiB · 预计还需 64.56 GiB · 可回收 0.00 GiB
+空间: 已占用 10.44 GiB · 预计还需 64.56 GiB · 可回收 0.00 GiB
+空间: 已占用 10.44 GiB · 预计还需 64.56 GiB · 可回收 0.00 GiB
+导入 donor/system_ext
+空间: 已占用 10.51 GiB · 预计还需 64.49 GiB · 可回收 0.00 GiB
+空间: 已占用 10.82 GiB · 预计还需 64.18 GiB · 可回收 0.00 GiB
+空间: 已占用 11.95 GiB · 预计还需 63.05 GiB · 可回收 0.00 GiB
+空间: 已占用 11.95 GiB · 预计还需 63.05 GiB · 可回收 0.00 GiB
+导入 donor/product
+空间: 已占用 11.95 GiB · 预计还需 63.05 GiB · 可回收 0.00 GiB
+空间: 已占用 11.95 GiB · 预计还需 63.05 GiB · 可回收 0.00 GiB
+空间: 已占用 12.26 GiB · 预计还需 62.74 GiB · 可回收 0.00 GiB
+空间: 已占用 12.42 GiB · 预计还需 62.58 GiB · 可回收 0.00 GiB
+空间: 已占用 13.09 GiB · 预计还需 61.91 GiB · 可回收 0.00 GiB
+空间: 已占用 13.09 GiB · 预计还需 61.91 GiB · 可回收 0.00 GiB
+空间: 已占用 13.09 GiB · 预计还需 61.91 GiB · 可回收 0.00 GiB
+空间: 已占用 13.68 GiB · 预计还需 61.32 GiB · 可回收 0.00 GiB
+空间: 已占用 13.68 GiB · 预计还需 61.32 GiB · 可回收 0.00 GiB
+空间: 已占用 13.68 GiB · 预计还需 61.32 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 15.98 GiB · 预计还需 59.02 GiB · 可回收 0.00 GiB
+空间: 已占用 16.00 GiB · 预计还需 59.00 GiB · 可回收 0.00 GiB
+空间: 已占用 16.85 GiB · 预计还需 58.15 GiB · 可回收 0.00 GiB
+空间: 已占用 16.85 GiB · 预计还需 58.15 GiB · 可回收 0.00 GiB
+空间: 已占用 16.85 GiB · 预计还需 58.15 GiB · 可回收 0.00 GiB
+空间: 已占用 17.10 GiB · 预计还需 57.90 GiB · 可回收 0.00 GiB
+空间: 已占用 17.10 GiB · 预计还需 57.90 GiB · 可回收 0.00 GiB
+空间: 已占用 17.38 GiB · 预计还需 57.62 GiB · 可回收 0.00 GiB
+空间: 已占用 18.15 GiB · 预计还需 56.85 GiB · 可回收 0.00 GiB
+空间: 已占用 18.15 GiB · 预计还需 56.85 GiB · 可回收 0.00 GiB
+导入 donor/vendor
+空间: 已占用 18.48 GiB · 预计还需 56.52 GiB · 可回收 0.00 GiB
+空间: 已占用 18.48 GiB · 预计还需 56.52 GiB · 可回收 0.00 GiB
+空间: 已占用 19.23 GiB · 预计还需 55.77 GiB · 可回收 0.00 GiB
+空间: 已占用 19.23 GiB · 预计还需 55.77 GiB · 可回收 0.00 GiB
+空间: 已占用 19.23 GiB · 预计还需 55.77 GiB · 可回收 0.00 GiB
+空间: 已占用 20.88 GiB · 预计还需 54.12 GiB · 可回收 0.00 GiB
+空间: 已占用 20.88 GiB · 预计还需 54.12 GiB · 可回收 0.00 GiB
+空间: 已占用 20.88 GiB · 预计还需 54.12 GiB · 可回收 0.00 GiB
+空间: 已占用 20.88 GiB · 预计还需 54.12 GiB · 可回收 0.00 GiB
+导入 donor/odm
+空间: 已占用 20.88 GiB · 预计还需 54.12 GiB · 可回收 0.00 GiB
+空间: 已占用 21.37 GiB · 预计还需 53.63 GiB · 可回收 0.00 GiB
+空间: 已占用 21.37 GiB · 预计还需 53.63 GiB · 可回收 0.00 GiB
+空间: 已占用 21.37 GiB · 预计还需 53.63 GiB · 可回收 0.00 GiB
+空间: 已占用 22.65 GiB · 预计还需 52.35 GiB · 可回收 0.00 GiB
+空间: 已占用 22.65 GiB · 预计还需 52.35 GiB · 可回收 0.00 GiB
+空间: 已占用 22.65 GiB · 预计还需 52.35 GiB · 可回收 0.00 GiB
+空间: 已占用 22.75 GiB · 预计还需 52.25 GiB · 可回收 0.00 GiB
+空间: 已占用 23.08 GiB · 预计还需 51.92 GiB · 可回收 0.00 GiB
+空间: 已占用 23.38 GiB · 预计还需 51.62 GiB · 可回收 0.00 GiB
+空间: 已占用 23.72 GiB · 预计还需 51.28 GiB · 可回收 0.00 GiB
+空间: 已占用 24.71 GiB · 预计还需 50.29 GiB · 可回收 0.00 GiB
+空间: 已占用 24.71 GiB · 预计还需 50.29 GiB · 可回收 0.00 GiB
+空间: 已占用 24.89 GiB · 预计还需 50.11 GiB · 可回收 0.00 GiB
+空间: 已占用 25.28 GiB · 预计还需 49.72 GiB · 可回收 0.00 GiB
+空间: 已占用 25.39 GiB · 预计还需 49.61 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+导入 donor/mi_ext
+空间: 已占用 27.31 GiB · 预计还需 47.69 GiB · 可回收 0.00 GiB
+导入 donor/mi_product
+导入 donor/config
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+阶段: import-inputs
+阶段 import-inputs · completed
+阶段: assemble
+阶段 assemble · running
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+bind-inputs-base-system 退出码 0 · 0.1秒
+readonly-inputs-base-system 退出码 0 · 0.0秒
+bind-inputs-base-system_ext 退出码 0 · 0.0秒
+readonly-inputs-base-system_ext 退出码 0 · 0.0秒
+bind-inputs-base-product 退出码 0 · 0.0秒
+readonly-inputs-base-product 退出码 0 · 0.0秒
+bind-inputs-base-vendor 退出码 0 · 0.0秒
+readonly-inputs-base-vendor 退出码 0 · 0.0秒
+bind-inputs-base-odm 退出码 0 · 0.0秒
+readonly-inputs-base-odm 退出码 0 · 0.0秒
+bind-inputs-base-my_product 退出码 0 · 0.0秒
+readonly-inputs-base-my_product 退出码 0 · 0.0秒
+bind-inputs-donor-system 退出码 0 · 0.0秒
+readonly-inputs-donor-system 退出码 0 · 0.0秒
+bind-inputs-donor-system_ext 退出码 0 · 0.0秒
+readonly-inputs-donor-system_ext 退出码 0 · 0.0秒
+bind-inputs-donor-product 退出码 0 · 0.0秒
+readonly-inputs-donor-product 退出码 0 · 0.0秒
+bind-inputs-donor-vendor 退出码 0 · 0.0秒
+readonly-inputs-donor-vendor 退出码 0 · 0.0秒
+bind-inputs-donor-odm 退出码 0 · 0.0秒
+readonly-inputs-donor-odm 退出码 0 · 0.0秒
+bind-inputs-donor-mi_ext 退出码 0 · 0.0秒
+readonly-inputs-donor-mi_ext 退出码 0 · 0.0秒
+bind-inputs-donor-mi_product 退出码 0 · 0.0秒
+readonly-inputs-donor-mi_product 退出码 0 · 0.0秒
+bind-inputs-base-config 退出码 0 · 0.0秒
+readonly-inputs-base-config 退出码 0 · 0.0秒
+bind-inputs-donor-config 退出码 0 · 0.0秒
+readonly-inputs-donor-config 退出码 0 · 0.0秒
+bind-lower 退出码 0 · 0.0秒
+readonly-lower 退出码 0 · 0.0秒
+mount-project-overlay 退出码 0 · 0.0秒
+阶段: assemble
+阶段 assemble · completed
+阶段: bootstrap
+阶段 bootstrap · running
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+{
+  "schema": 1,
+  "root": "/work/project",
+  "mode": "apply",
+  "files": [
+    {
+      "path": "system/system/build.prop",
+      "status": "normalized",
+      "removed": [
+        {
+          "key": "ro.product.property_source_order",
+          "line": 204,
+          "kept_line": 186
+        },
+        {
+          "key": "persist.vendor.ssr.enable_ramdumps",
+          "line": 220,
+          "kept_line": 199
+        },
+        {
+          "key": "ro.miui.allow_app_playbackcapture",
+          "line": 316,
+          "kept_line": 314
+        }
+      ],
+      "duplicate_keys": [
+        "persist.vendor.ssr.enable_ramdumps",
+        "ro.miui.allow_app_playbackcapture",
+        "ro.product.property_source_order"
+      ]
+    },
+    {
+      "path": "system_ext/etc/build.prop",
+      "status": "normalized",
+      "removed": [
+        {
+          "key": "ro.config.isolated_compilation_enabled",
+          "line": 105,
+          "kept_line": 103
+        },
+        {
+          "key": "ro.audio.ihaladaptervendorextension_enabled",
+          "line": 136,
+          "kept_line": 106
+        }
+      ],
+      "duplicate_keys": [
+        "ro.audio.ihaladaptervendorextension_enabled",
+        "ro.config.isolated_compilation_enabled"
+      ]
+    },
+    {
+      "path": "product/etc/build.prop",
+      "status": "normalized",
+      "removed": [
+        {
+          "key": "ro.build.version.incremental",
+          "line": 128,
+          "kept_line": 29
+        }
+      ],
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+      "duplicate_keys": [
+        "ro.build.version.incremental"
+      ]
+    },
+    {
+      "path": "vendor/build.prop",
+      "status": "normalized",
+      "removed": [
+        {
+          "key": "persist.vendor.qcom.bluetooth.a2dp_offload_cap",
+          "line": 180,
+          "kept_line": 161
+        },
+        {
+          "key": "persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled",
+          "line": 181,
+          "kept_line": 162
+        },
+        {
+          "key": "persist.vendor.qcom.bluetooth.aptxadaptiver2_1_support",
+          "line": 182,
+          "kept_line": 163
+        },
+        {
+          "key": "persist.sys.fflag.override.settings_bluetooth_hearing_aid",
+          "line": 183,
+          "kept_line": 164
+        },
+        {
+          "key": "persist.vendor.qcom.bluetooth.lossless_aptx_adaptive_le.enabled",
+          "line": 184,
+          "kept_line": 165
+        },
+        {
+          "key": "bluetooth.profile.bap.broadcast.assist.enabled",
+          "line": 185,
+          "kept_line": 166
+        },
+        {
+          "key": "bluetooth.profile.bap.broadcast.source.enabled",
+          "line": 186,
+          "kept_line": 167
+        },
+        {
+          "key": "bluetooth.profile.bap.unicast.client.enabled",
+          "line": 187,
+          "kept_line": 168
+        },
+        {
+          "key": "bluetooth.profile.vcp.controller.enabled",
+          "line": 188,
+          "kept_line": 169
+        },
+        {
+          "key": "bluetooth.profile.csip.set_coordinator.enabled",
+          "line": 189,
+          "kept_line": 170
+        },
+        {
+          "key": "bluetooth.profile.mcp.server.enabled",
+          "line": 190,
+          "kept_line": 171
+        },
+        {
+          "key": "bluetooth.profile.ccp.server.enabled",
+          "line": 191,
+          "kept_line": 172
+        },
+        {
+          "key": "bluetooth.profile.hap.client.enabled",
+          "line": 192,
+          "kept_line": 173
+        },
+        {
+          "key": "persist.vendor.qcom.bluetooth.dualmode_transport_support",
+          "line": 193,
+          "kept_line": 174
+        },
+        {
+          "key": "persist.bluetooth.leaudio_offload.disabled",
+          "line": 194,
+          "kept_line": 175
+        },
+        {
+          "key": "ro.vendor.bluetooth.btconfigstore",
+          "line": 195,
+          "kept_line": 176
+        },
+        {
+          "key": "persist.vendor.qcom.bluetooth.fmd_header",
+          "line": 196,
+          "kept_line": 177
+        },
+        {
+          "key": "persist.vendor.qcom.bluetooth.fmd_config_info",
+          "line": 197,
+          "kept_line": 178
+        },
+        {
+          "key": "bluetooth.profile.asha.central.enabled",
+          "line": 198,
+          "kept_line": 179
+        },
+        {
+          "key": "debug.stagefright.c2inputsurface",
+          "line": 259,
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+          "kept_line": 255
+        },
+        {
+          "key": "debug.stagefright.ccodec",
+          "line": 260,
+          "kept_line": 256
+        },
+        {
+          "key": "debug.c2.use_dmabufheaps",
+          "line": 261,
+          "kept_line": 257
+        },
+        {
+          "key": "media.c2.hal.selection",
+          "line": 262,
+          "kept_line": 258
+        },
+        {
+          "key": "debug.stagefright.c2inputsurface",
+          "line": 263,
+          "kept_line": 255
+        },
+        {
+          "key": "debug.stagefright.ccodec",
+          "line": 264,
+          "kept_line": 256
+        },
+        {
+          "key": "debug.c2.use_dmabufheaps",
+          "line": 265,
+          "kept_line": 257
+        },
+        {
+          "key": "media.c2.hal.selection",
+          "line": 266,
+          "kept_line": 258
+        },
+        {
+          "key": "ro.hardware.keystore_desede",
+          "line": 273,
+          "kept_line": 252
+        },
+        {
+          "key": "debug.stagefright.c2inputsurface",
+          "line": 289,
+          "kept_line": 255
+        },
+        {
+          "key": "debug.stagefright.ccodec",
+          "line": 290,
+          "kept_line": 256
+        },
+        {
+          "key": "debug.c2.use_dmabufheaps",
+          "line": 291,
+          "kept_line": 257
+        },
+        {
+          "key": "media.c2.hal.selection",
+          "line": 292,
+          "kept_line": 258
+        },
+        {
+          "key": "wifi.aware.interface",
+          "line": 293,
+          "kept_line": 120
+        }
+      ],
+      "duplicate_keys": [
+        "bluetooth.profile.asha.central.enabled",
+        "bluetooth.profile.bap.broadcast.assist.enabled",
+        "bluetooth.profile.bap.broadcast.source.enabled",
+        "bluetooth.profile.bap.unicast.client.enabled",
+        "bluetooth.profile.ccp.server.enabled",
+        "bluetooth.profile.csip.set_coordinator.enabled",
+        "bluetooth.profile.hap.client.enabled",
+        "bluetooth.profile.mcp.server.enabled",
+        "bluetooth.profile.vcp.controller.enabled",
+        "debug.c2.use_dmabufheaps",
+        "debug.stagefright.c2inputsurface",
+        "debug.stagefright.ccodec",
+        "media.c2.hal.selection",
+        "persist.bluetooth.leaudio_offload.disabled",
+        "persist.sys.fflag.override.settings_bluetooth_hearing_aid",
+        "persist.vendor.qcom.bluetooth.a2dp_offload_cap",
+        "persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled",
+        "persist.vendor.qcom.bluetooth.aptxadaptiver2_1_support",
+        "persist.vendor.qcom.bluetooth.dualmode_transport_support",
+        "persist.vendor.qcom.bluetooth.fmd_config_info",
+        "persist.vendor.qcom.bluetooth.fmd_header",
+        "persist.vendor.qcom.bluetooth.lossless_aptx_adaptive_le.enabled",
+        "ro.hardware.keystore_desede",
+        "ro.vendor.bluetooth.btconfigstore",
+        "wifi.aware.interface"
+      ]
+    },
+    {
+      "path": "odm/etc/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    },
+    {
+      "path": "odm/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    }
+  ],
+  "changed_files": [
+    "system/system/build.prop",
+    "system_ext/etc/build.prop",
+    "product/etc/build.prop",
+    "vendor/build.prop"
+  ],
+  "property_files_written": true,
+  "all_candidates_validated": true,
+  "imports_preserved": true,
+  "automatic_backups_created": false,
+  "hashes_computed": false
+}
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+Maga source: 01-xiaomi-release
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+Maga source: 02-c16-hyperos4
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+Maga source: 03-dna-origin
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+Maga source: 04-camera-rule
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.06 GiB · 预计还需 45.94 GiB · 可回收 0.00 GiB
+空间: 已占用 29.17 GiB · 预计还需 45.83 GiB · 可回收 0.00 GiB
+空间: 已占用 29.17 GiB · 预计还需 45.83 GiB · 可回收 0.00 GiB
+Maga source: 05-companion-rule
+空间: 已占用 29.18 GiB · 预计还需 45.82 GiB · 可回收 0.00 GiB
+空间: 已占用 29.19 GiB · 预计还需 45.81 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+空间: 已占用 29.21 GiB · 预计还需 45.79 GiB · 可回收 0.00 GiB
+Maga source: 06-runtime-delta
+空间: 已占用 29.26 GiB · 预计还需 45.74 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> 已移除：odm/etc/selinux/precompiled_sepolicy
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> 已移除：odm/etc/selinux/precompiled_sepolicy_debug
+Original Maga policy installed; temporary source/target snapshots will be removed.
+bootstrap 退出码 0 · 325.8秒
+阶段: bootstrap
+阶段 bootstrap · completed
+阶段: patch:base
+阶段 patch:base · running
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+Applying common/merge_mi_ext
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+> 
+> ✅ product 文件合并完成
+> ✅ system_ext 文件合并完成
+> ✅ system 文件合并完成
+> ✅ etc 文件合并完成
+> ✅ mi_ext contexts 与 fsconfig 转换完成
+> ✅ 卸载属性标记及其后内容已迁移到 product
+> ✅ CustFeatureResolve 启用属性已迁移到 product
+> ✅ 已建立 /mi_ext/product -> /product 兼容路径
+> ✅ mi_ext product 兼容路径元数据已同步
+> 已移除：mi_ext
+> 处理完成
+Applying common/fix_pangu
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_pangu
+> 合并 product/pangu/system 到 system 分区
+> 
+> ✅ 文件合并完成
+> ✅ contexts 与 fsconfig 已转换并从 product 源路径移除
+> 已移除：product/pangu/system
+> 处理完成
+Applying common/fuck_oplus_hybridzram
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fuck_oplus_hybridzram
+> 已隐藏 vendor_dlkm 的 zram/zsmalloc，回退到 system_dlkm 版本
+> 已幂等屏蔽 Oplus zram/swap 优化模块
+> 处理完成
+Applying common/disable_mi_vulkan
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/disable_mi_vulkan
+> 禁用小米 8 Elite 的 Vulkan 特性（不禁用可能卡在首屏）
+> 
+> 处理完成
+Applying common/disable_odm_imports
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/disable_odm_imports
+> 禁用 ODM 外部 build.prop 导入
+> 
+> 已禁用 import /odm/etc/${ro.boot.prjname}/build.prop
+> 已禁用 import /mnt/vendor/my_manifest/build.prop
+! WARN: 属性导入不存在，跳过：odm/etc/build.prop 中的 import /odm/etc/${ro.boot.prjname}/build.prop
+! WARN: 属性导入不存在，跳过：odm/etc/build.prop 中的 import /mnt/vendor/my_manifest/build.prop
+> 处理完成
+Applying common/fix_sn
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_sn
+> 补齐 Xiaomi 电话 SN 展示 fallback
+> 仅在 Xiaomi PSNO 为空时，将目标 ro.serialno 复制到 Phone SN 字段
+> 
+> ✅ 已登记 Phone SN 展示 fallback；仅冷启动 DSU 后可验证
+Applying common/fix_launcher
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_launcher
+> 修复系统桌面启动配置
+> 
+> 处理完成
+Applying common/fix_device_identity
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_device_identity
+> 写入原包设备标识：Xiaomi 18 Pro Max（madrid）
+> 
+> 基础身份来源：mi_odm/etc/build.prop
+> ✅ 已写入：Xiaomi 18 Pro Max（M154FF）
+> 处理完成
+patch:base 退出码 0 · 10.3秒
+阶段: patch:base
+阶段 patch:base · completed
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+阶段: patch:display
+阶段 patch:display · running
+Applying common/coloros_display
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+> ✅ Dolby fallback：odm/etc/dolby_vision.cfg
+> ✅ Dolby fallback：vendor/etc/dolby_vision.cfg
+> ✅ Dolby fallback：odm/vendor/etc/dolby_vision.cfg
+> ✅ Dolby fallback：vendor/persist/display/dolby_vision.cfg
+> SKIP: 保留现有 FusionLight profile 与 metadata
+> SKIP: 保留现有 product display overlay 与 metadata
+> ✅ 已从底包同步 5 个 display_id 配置到 product
+> ✅ 目标 Display ID：4630946756802996883（来源：display_id_4630946756802996883.xml）
+> ✅ product/vendor displayconfig 与 contexts/fsconfig 已同步
+> ✅ 已按底包现有 schema 接入 Dolby visual fallback（不含 Dolby 音频）
+> ✅ CWB AIDL、VINTF 与 32/64 位原生库继续直接采用底包 odm/vendor 文件
+> 处理完成
+Applying common/fix_boot_refresh_rate
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.31 GiB · 预计还需 45.69 GiB · 可回收 0.00 GiB
+空间: 已占用 29.32 GiB · 预计还需 45.68 GiB · 可回收 0.00 GiB
+空间: 已占用 29.44 GiB · 预计还需 45.56 GiB · 可回收 0.00 GiB
+空间: 已占用 29.44 GiB · 预计还需 45.56 GiB · 可回收 0.00 GiB
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+[*] 修改 calculateHeightFromWidth(I)I（目标 DEX：classes3.dex）
+[*] 已登记 Settings.apk 的 classes3.dex 修改，等待统一回编译
+> ✅ 底包显示平台：sun（target.version=6）
+> ✅ 自动识别刷新率：120、90、60Hz
+> ✅ 已自动生成并合并 4 项刷新率属性：odm/etc/build.prop
+> ✅ 已更新：product/etc/device_features/madrid.xml
+> ✅ 底包分辨率：面板 1440x3168；可切换宽度 1440、1080
+> ✅ Settings 高度计算：优先匹配 supported mode 的真实宽高
+> 处理完成
+Applying devices/oneplus13/fix_refresh_rate_switch
+空间: 已占用 29.60 GiB · 预计还需 45.40 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/fix_refresh_rate_switch
+[*] 已接入小米首次默认自定义 120Hz：classes2.dex
+> 已关闭小米自适应刷新率 Pro；保留智能刷新率及原有调光能力声明
+空间: 已占用 29.60 GiB · 预计还需 45.40 GiB · 可回收 0.00 GiB
+空间: 已占用 29.60 GiB · 预计还需 45.40 GiB · 可回收 0.00 GiB
+空间: 已占用 29.77 GiB · 预计还需 45.23 GiB · 可回收 0.00 GiB
+空间: 已占用 30.08 GiB · 预计还需 44.92 GiB · 可回收 0.00 GiB
+空间: 已占用 30.08 GiB · 预计还需 44.92 GiB · 可回收 0.00 GiB
+空间: 已占用 30.08 GiB · 预计还需 44.92 GiB · 可回收 0.00 GiB
+空间: 已占用 30.08 GiB · 预计还需 44.92 GiB · 可回收 0.00 GiB
+空间: 已占用 30.11 GiB · 预计还需 44.89 GiB · 可回收 0.00 GiB
+空间: 已占用 30.11 GiB · 预计还需 44.89 GiB · 可回收 0.00 GiB
+空间: 已占用 30.11 GiB · 预计还需 44.89 GiB · 可回收 0.00 GiB
+空间: 已占用 30.41 GiB · 预计还需 44.59 GiB · 可回收 0.00 GiB
+Applying features/fix_oplus_ltpo
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/fix_oplus_ltpo
+> 修正 MI SurfaceFlinger 与 Oplus ADFR LTPO 链路
+> 补齐 ODM property contexts、automode 与 VRR/self-refresh 配置
+> 注意：不替换面板/HWC 实现，不猜写 idle 1/55Hz 数值；仅对已校验的 Apollo 路径做定点适配
+> 
+> ✅ 已启用 vendor VRR config 与 HAL self-refresh
+> ✅ 已保持 MI LTPO 关闭，写入 Oplus ADFR 与 MI-SF automode 开关
+> ✅ 已生成 /odm/etc/selinux/odm_property_contexts 并补齐 ODM metadata
+! WARN: 未设置 OPLUS_ADFR_RUS_XML_FILE，跳过 OnePlus ADFR RUS loader
+> 处理完成
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+patch:display 退出码 0 · 59.1秒
+阶段: patch:display
+阶段 patch:display · completed
+阶段: patch:services
+阶段 patch:services · running
+Applying common/fix_mi_account
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+> 
+> 方案来自 DNA 群 @夜陌、皮神，本人仅负责插件整合
+> 从小米原包分区动态提取资源，不使用模块内二进制载荷
+> mi_odm、mi_vendor 仅作为来源，最终目标保持 odm、vendor 真实分区名
+> 
+> 开始处理：mi_odm → odm
+> ✅ mi_odm → odm 文件、contexts 与 fsconfig 已合并
+> 开始处理：mi_vendor → vendor
+> ✅ mi_vendor → vendor 文件、contexts 与 fsconfig 已合并
+> ✅ Xiaomi Fido、支付与 MiKeyBag 执行标签已恢复到原包独立域
+> ✅ 已整理 mtd 独立域策略与 contexts bundle，交由下游 common/fix_vendor_avc 统一合并
+> 处理完成
+Applying common/fix_face_unlock
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+I: Baksmaling classes9.dex...
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+{"state": "patched", "callback": "smali_classes3/com/android/settings/faceunlock/MiuiNormalCameraMultiFaceInput$NewMultiFaceEnrollFragment$9.smali", "synthetic_class_number_fixed": false, "fixed_dex_number": false}
+[*] 已登记人脸目标 DEX 修改，等待统一回编译
+> SKIP: 路径不存在：system_ext/priv-app/Settings/oat
+> ✅ support_face_unlock_region_dom 的所有 item 已设为 ALL
+> SKIP: support_tee_face_unlock 已为 true
+> ✅ Settings 已同步标准 FaceManager 的录入启动、实时进度与 remaining=0 完成回调
+> ✅ 已将人脸硬件特性声明从 mi_vendor 迁移到最终 vendor
+> 处理完成
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+Applying features/fix_nci_nfc
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/fix_nci_nfc
+> 适配 NXP NFC 系统应用、属性与 SELinux 服务契约
+> 来源：补丁内置 NXP/Xiaomi NFC APK、目标设备流程显式配置；目标：原包 system、底包 odm
+> 
+! WARN: 待替换的 NFC APK 不存在，跳过 APK 子步骤：system/system/app/Nfc_st/Nfc_st.apk
+! WARN: 未提供目标设备 NFC 属性配置（NFC_PROPERTIES_FILE），跳过属性写入
+> ✅ 已登记 NXP NFC 最小 SELinux bundle，交由 common/fix_vendor_avc 统一合并
+> 处理完成
+Applying common/fix_wechat_safe_mode
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_wechat_safe_mode
+> 修复微信安全模式
+> 
+> 已移除：odm/framework/androidx.camera.extensions.impl.fake.jar
+> 处理完成
+Applying common/fix_modem_xts
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+I: Building apk file...
+I: Importing assets...
+I: Importing unknown files...
+I: Built apk into: /work/tmp/fix-modem-xts.CSiINS/rebuilt.apk
+[*] 重新对齐 APK
+[*] 回插原 APK Signing Block
+[*] 恢复原 TeleService.apk 文件属性
+[*] APPLY：补丁完成：/work/project/system/system/priv-app/TeleService/TeleService.apk
+[*] 已原样保留 Signing Block 与 META-INF 证书材料，但 DEX 修改后 v1/v2/v3 内容完整性签名必然失效
+[*] 本产物仅适用于已确认系统扫描绕过完整性校验、仍需保留原证书身份的 ROM；不能作为普通 APK 安装
+> SKIP: 路径不存在：system/system/priv-app/TeleService/oat
+> 处理完成
+Applying features/fuck_audio_appname
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/fuck_audio_appname
+> 阻止 HyperOS audio policy 向 Oplus HAL 下发 appname 遥测参数
+> 仅 NOP 两个 system_ext ARM64 库内已确认的 8 个 setParameters 调用点
+> 同时屏蔽 ODM Spatializer 已确认参数错误的一条日志调用
+> 
+> ✅ 已定点修补：system_ext/lib64/libaudiopolicymanagerimpl.so
+> ✅ 已定点修补：system_ext/lib64/libmiaudiopolicymanager.so
+> ✅ 已屏蔽 ODM Spatializer 单条坏日志（4 字节）
+> 未修改 32 位库、路由/音量控制与 SELinux 策略
+> 处理完成
+Applying features/enable_linear_motor_only
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/enable_linear_motor_only
+> Only enable sys.haptic.motor=linear; preserve native vibrator HAL and effect configuration
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+patch:services 退出码 0 · 67.6秒
+阶段: patch:services
+阶段 patch:services · completed
+阶段: patch:runtime
+阶段 patch:runtime · running
+Applying common/qcrilmsgtunnel
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/qcrilmsgtunnel
+> qcrilmsgtunnel 已替换为指定固定成品，完整保留 APK、ARM64 ODEX/VDEX 与原签名
+Applying features/enable_linear_motor_only
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/enable_linear_motor_only
+> Only enable sys.haptic.motor=linear; preserve native vibrator HAL and effect configuration
+Applying devices/oneplus13/runtime_repairs
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+OP13 runtime: identity
+OP13 runtime: density
+OP13 runtime: fingerprint
+OP13 runtime: brightness
+OP13 runtime: light
+OP13 runtime: fstab
+OP13 runtime: kernel
+OP13 runtime: jar
+OP13 runtime: battery
+OP13 runtime: padding
+Runtime repairs complete; 28 changed paths. Policy handled by the ordered merge stage.
+> OnePlus 13 runtime repairs applied; no IMG or phone writes.
+patch:runtime 退出码 0 · 28.1秒
+阶段: patch:runtime
+阶段 patch:runtime · completed
+阶段: patch:tango
+阶段 patch:tango · running
+Applying features/oplus_tango_bridge
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+I: Smaling smali_classes4 folder into classes4.dex...
+I: Building apk file...
+I: Importing unknown files...
+I: Built apk into: /work/tmp/port-tango-postfs.vEbogY/stage/services/session/rebuilt.archive
+> 已移除：system/system/framework/services.jar.fsv_meta
+> 已移除：system/system/framework/oat/arm64/services.art
+> 已移除：system/system/framework/oat/arm64/services.art.fsv_meta
+> 已移除：system/system/framework/oat/arm64/services.odex
+> 已移除：system/system/framework/oat/arm64/services.odex.fsv_meta
+> 已移除：system/system/framework/oat/arm64/services.vdex
+> 已移除：system/system/framework/oat/arm64/services.vdex.fsv_meta
+> Tango 已按参考 ZIP 原生接入；当前 services.jar 已修复转译 ABI 误判
+patch:tango 退出码 0 · 27.2秒
+阶段: patch:tango
+阶段 patch:tango · completed
+阶段: patch:native
+阶段 patch:native · running
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+decode-Settings
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+replay-fix_boot_refresh_rate
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+decode-SystemUI
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+decode-miui-services
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+replay-runtime-jar
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+decode-miui-framework
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+decode-services
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.28 GiB · 预计还需 43.72 GiB · 可回收 0.00 GiB
+空间: 已占用 31.31 GiB · 预计还需 43.69 GiB · 可回收 0.00 GiB
+空间: 已占用 31.42 GiB · 预计还需 43.58 GiB · 可回收 0.00 GiB
+空间: 已占用 31.52 GiB · 预计还需 43.48 GiB · 可回收 0.00 GiB
+decode-CloudBackup
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+decode-resources-CloudBackup
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+decode-IFAA
+decode-resources-IFAA
+decode-FindDevice
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+decode-SecurityCore
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+finalize-Settings
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+finalize-SystemUI
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+finalize-miui-services
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+finalize-miui-framework
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+finalize-services
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+空间: 已占用 33.92 GiB · 预计还需 41.08 GiB · 可回收 0.00 GiB
+finalize-CloudBackup
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+finalize-IFAA
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+finalize-FindDevice
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+finalize-SecurityCore
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+空间: 已占用 34.43 GiB · 预计还需 40.57 GiB · 可回收 0.00 GiB
+resolve-lhdc-toolchain
+build-lhdc-lifecycle
+空间: 已占用 34.48 GiB · 预计还需 40.52 GiB · 可回收 0.00 GiB
+空间: 已占用 34.48 GiB · 预计还需 40.52 GiB · 可回收 0.00 GiB
+空间: 已占用 34.48 GiB · 预计还需 40.52 GiB · 可回收 0.00 GiB
+空间: 已占用 34.48 GiB · 预计还需 40.52 GiB · 可回收 0.00 GiB
+空间: 已占用 34.48 GiB · 预计还需 40.52 GiB · 可回收 0.00 GiB
+空间: 已占用 34.48 GiB · 预计还需 40.52 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+resolve-device-features
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+preflight-stale-metadata
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-Settings
+install-SystemUI
+clean-SystemUI
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-miui-services
+clean-miui-services
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-miui-framework
+clean-miui-framework
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-services
+clean-services
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-CloudBackup
+clean-CloudBackup
+install-IFAA
+clean-IFAA
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-FindDevice
+clean-FindDevice
+install-SecurityCore
+clean-SecurityCore
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-cloud-permissions
+install-device-features-madrid
+install-keylayouts
+install-tristate-actions
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-fixko
+install-oplus_micharge_bridge
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-oplus_mi_haptics
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-display-corners
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+install-lhdc-lifecycle
+patch:native 退出码 0 · 324.7秒
+阶段: patch:native
+阶段 patch:native · completed
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+阶段: patch:voice
+阶段 patch:voice · running
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+{
+  "schema": 1,
+  "root": "/work/project",
+  "mode": "apply",
+  "files": [
+    {
+      "path": "vendor/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    }
+  ],
+  "changed_files": [],
+  "property_files_written": false,
+  "all_candidates_validated": true,
+  "imports_preserved": true,
+  "automatic_backups_created": false,
+  "hashes_computed": false
+}
+Applying devices/oneplus13/voice_wakeup
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/voice_wakeup
+> 语音唤醒候选及分区 metadata 已准备，写入固定应用/模型和当前 ROM 修补结果
+> 语音唤醒模块已写入；保留当前 ROM 的其余配置，结果记录于 voice-wakeup-manifest.json
+> 已移除：config/.voice-wakeup.urnaOX
+patch:voice 退出码 0 · 7.6秒
+阶段: patch:voice
+阶段 patch:voice · completed
+阶段: patch:display-stack
+阶段 patch:display-stack · running
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+Applying features/oplus_displayfeature_bridge
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/oplus_displayfeature_bridge
+> 从本次 ROM 现场 patch 显示链，构建 HAL/STC 并接入原厂 Fusion/CWB
+显示修复：patch-current-color-resources
+显示修复：build-current-fusion-bootstrap
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+显示修复：build-runtime
+显示修复：patch-current-java
+显示原生插件：installed_pending_policy；记录 /work/records/entry/phases/display-stack/attempt-1/runtime/display-stack/20261119-094454/result.json
+> 显示组件已写入真实分区；SELinux 由后续 bundle/Maga 阶段合并
+patch:display-stack 退出码 0 · 291.7秒
+阶段: patch:display-stack
+阶段 patch:display-stack · completed
+阶段: patch:scheduler
+阶段 patch:scheduler · running
+Applying devices/oneplus13/scheduler_native
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/scheduler_native
+> 准备原生 CPU/GPU/DDR 调度、模式和当前 APK/JAR 补丁
+Prepared native scheduler payload and current-input patches
+Scheduler metadata and service/seapp preflight passed
+> 已移除：product/priv-app/MIUISecurityCenter/oat/arm64/MIUISecurityCenter.odex
+> 已移除：product/priv-app/MIUISecurityCenter/oat/arm64/MIUISecurityCenter.vdex
+Native files and full module property manifest recorded
+> 原生调度载荷和属性已写入；SELinux 由框架 bundle + Maga 专用工具统一合并编译
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+patch:scheduler 退出码 0 · 55.0秒
+阶段: patch:scheduler
+阶段 patch:scheduler · completed
+阶段: patch:camera
+阶段 patch:camera · running
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+Applying devices/oneplus13/camera_c17
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 34.67 GiB · 预计还需 40.33 GiB · 可回收 0.00 GiB
+空间: 已占用 35.49 GiB · 预计还需 39.51 GiB · 可回收 0.00 GiB
+空间: 已占用 35.49 GiB · 预计还需 39.51 GiB · 可回收 0.00 GiB
+空间: 已占用 35.49 GiB · 预计还需 39.51 GiB · 可回收 0.00 GiB
+空间: 已占用 35.52 GiB · 预计还需 39.48 GiB · 可回收 0.00 GiB
+空间: 已占用 35.86 GiB · 预计还需 39.14 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/camera_c17
+! WARN: 原厂可选 codec Include 缺失，保留原引用：vendor/etc/media_codecs_c2_audio.xml
+! WARN: 原厂可选 codec Include 缺失，保留原引用：vendor/etc/media_codecs_c2_audio.xml
+! WARN: 原厂可选 codec Include 缺失，保留原引用：vendor/etc/media_codecs_c2_audio.xml
+Generated 346 files from selected ROMs and original tool materials: /work/tmp/op13-camera-build-iL0g43Ja/payload.zip
+Generated native grants for 6 packages on SDK 37
+Applied 350 files; 38 properties in 4 build.prop files.
+> 相机 native/HAL 已按本次原包处理，兼容应用按用户指定素材复用；继续运行杜比和统一 policy 阶段。
+patch:camera 退出码 0 · 42.1秒
+阶段: patch:camera
+阶段 patch:camera · completed
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+阶段: patch:xiaomi-camera
+阶段 patch:xiaomi-camera · running
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+Applying devices/oneplus13/xiaomi_camera
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/xiaomi_camera
+> 已移除：product/priv-app/MiuiCamera/oat/arm64/MiuiCamera.odex
+> 已移除：product/priv-app/MiuiCamera/oat/arm64/MiuiCamera.vdex
+> 小米相机 r59 已接入，旧编译缓存按白名单清理
+> 已移除：config/.xiaomi-camera.SjoAYt
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+patch:xiaomi-camera 退出码 0 · 11.8秒
+阶段: patch:xiaomi-camera
+阶段 patch:xiaomi-camera · completed
+阶段: patch:dolby
+阶段 patch:dolby · running
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+Applying features/dolby_native
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+音效配置：vendor/etc/audio/sku_kera/audio_effects_config_stub.xml
+音效配置：vendor/etc/audio/sku_sun/audio_effects_config.xml
+音效配置：vendor/etc/audio/sku_sun/audio_effects_config_stub.xml
+音效配置：vendor/etc/audio/sku_tuna/audio_effects_config.xml
+音效配置：vendor/etc/audio/sku_tuna/audio_effects_config_stub.xml
+音效配置：odm/etc/audio_effects_config.xml
+新版解码器配置：补齐缺失 Include，仅声明杜比，不恢复原厂已移除组件：vendor/etc/media_codecs_c2_audio.xml
+保留内核动态 VINTF 链接（离线无法展开）：odm/etc/vintf/manifest/network_manifest.xml -> //proc/oplusManifest/network_manifest
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+已应用：104 个文件变化；策略交由框架统一合并。
+> 杜比文件与配置已处理；SELinux 由统一 bundle/final-policy 阶段合并
+patch:dolby 退出码 0 · 4.4秒
+阶段: patch:dolby
+阶段 patch:dolby · completed
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+阶段: patch:wallet
+阶段 patch:wallet · running
+Applying features/cos_wallet_native
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.03 GiB · 预计还需 38.97 GiB · 可回收 0.00 GiB
+空间: 已占用 36.04 GiB · 预计还需 38.96 GiB · 可回收 0.00 GiB
+空间: 已占用 36.04 GiB · 预计还需 38.96 GiB · 可回收 0.00 GiB
+空间: 已占用 36.04 GiB · 预计还需 38.96 GiB · 可回收 0.00 GiB
+空间: 已占用 36.04 GiB · 预计还需 38.96 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.27 GiB · 预计还需 38.73 GiB · 可回收 0.00 GiB
+空间: 已占用 36.42 GiB · 预计还需 38.58 GiB · 可回收 0.00 GiB
+空间: 已占用 36.42 GiB · 预计还需 38.58 GiB · 可回收 0.00 GiB
+空间: 已占用 36.49 GiB · 预计还需 38.51 GiB · 可回收 0.00 GiB
+空间: 已占用 36.49 GiB · 预计还需 38.51 GiB · 可回收 0.00 GiB
+空间: 已占用 36.50 GiB · 预计还需 38.50 GiB · 可回收 0.00 GiB
+空间: 已占用 36.55 GiB · 预计还需 38.45 GiB · 可回收 0.00 GiB
+空间: 已占用 36.55 GiB · 预计还需 38.45 GiB · 可回收 0.00 GiB
+空间: 已占用 36.75 GiB · 预计还需 38.25 GiB · 可回收 0.00 GiB
+空间: 已占用 36.75 GiB · 预计还需 38.25 GiB · 可回收 0.00 GiB
+空间: 已占用 36.75 GiB · 预计还需 38.25 GiB · 可回收 0.00 GiB
+空间: 已占用 36.75 GiB · 预计还需 38.25 GiB · 可回收 0.00 GiB
+空间: 已占用 36.75 GiB · 预计还需 38.25 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.81 GiB · 预计还需 38.19 GiB · 可回收 0.00 GiB
+空间: 已占用 36.82 GiB · 预计还需 38.18 GiB · 可回收 0.00 GiB
+空间: 已占用 36.90 GiB · 预计还需 38.10 GiB · 可回收 0.00 GiB
+空间: 已占用 36.96 GiB · 预计还需 38.04 GiB · 可回收 0.00 GiB
+空间: 已占用 37.04 GiB · 预计还需 37.96 GiB · 可回收 0.00 GiB
+空间: 已占用 37.10 GiB · 预计还需 37.90 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.60 GiB · 预计还需 37.40 GiB · 可回收 0.00 GiB
+空间: 已占用 37.66 GiB · 预计还需 37.34 GiB · 可回收 0.00 GiB
+空间: 已占用 37.74 GiB · 预计还需 37.26 GiB · 可回收 0.00 GiB
+空间: 已占用 37.74 GiB · 预计还需 37.26 GiB · 可回收 0.00 GiB
+空间: 已占用 37.74 GiB · 预计还需 37.26 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+    "config/system_file_contexts",
+    "config/system_fs_config",
+    "config/system_ext_file_contexts",
+    "config/system_ext_fs_config",
+    "config/product_file_contexts",
+    "config/product_fs_config"
+  ],
+  "applied": true,
+  "new_signature": false,
+  "automatic_backups_created": false
+}
+> 钱包文件与 metadata 已处理；SELinux 继续由 bundle/Maga 阶段合并
+patch:wallet 退出码 0 · 312.0秒
+阶段: patch:wallet
+阶段 patch:wallet · completed
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+阶段: patch:privacy
+阶段 patch:privacy · running
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+Applying common/privacy_cloud_patch
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.21 GiB · 预计还需 36.79 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.36 GiB · 预计还需 36.64 GiB · 可回收 0.00 GiB
+空间: 已占用 38.42 GiB · 预计还需 36.58 GiB · 可回收 0.00 GiB
+空间: 已占用 38.42 GiB · 预计还需 36.58 GiB · 可回收 0.00 GiB
+空间: 已占用 38.44 GiB · 预计还需 36.56 GiB · 可回收 0.00 GiB
+空间: 已占用 38.50 GiB · 预计还需 36.50 GiB · 可回收 0.00 GiB
+空间: 已占用 38.51 GiB · 预计还需 36.49 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 38.65 GiB · 预计还需 36.35 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.53 GiB · 预计还需 35.47 GiB · 可回收 0.00 GiB
+空间: 已占用 39.55 GiB · 预计还需 35.45 GiB · 可回收 0.00 GiB
+空间: 已占用 39.55 GiB · 预计还需 35.45 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.73 GiB · 预计还需 35.27 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.83 GiB · 预计还需 35.17 GiB · 可回收 0.00 GiB
+空间: 已占用 39.92 GiB · 预计还需 35.08 GiB · 可回收 0.00 GiB
+空间: 已占用 39.97 GiB · 预计还需 35.03 GiB · 可回收 0.00 GiB
+空间: 已占用 39.97 GiB · 预计还需 35.03 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.17 GiB · 预计还需 34.83 GiB · 可回收 0.00 GiB
+空间: 已占用 40.23 GiB · 预计还需 34.77 GiB · 可回收 0.00 GiB
+空间: 已占用 40.31 GiB · 预计还需 34.69 GiB · 可回收 0.00 GiB
+空间: 已占用 40.45 GiB · 预计还需 34.55 GiB · 可回收 0.00 GiB
+空间: 已占用 40.58 GiB · 预计还需 34.42 GiB · 可回收 0.00 GiB
+空间: 已占用 40.61 GiB · 预计还需 34.39 GiB · 可回收 0.00 GiB
+空间: 已占用 40.70 GiB · 预计还需 34.30 GiB · 可回收 0.00 GiB
+空间: 已占用 40.79 GiB · 预计还需 34.21 GiB · 可回收 0.00 GiB
+空间: 已占用 40.86 GiB · 预计还需 34.14 GiB · 可回收 0.00 GiB
+空间: 已占用 41.00 GiB · 预计还需 34.00 GiB · 可回收 0.00 GiB
+空间: 已占用 41.11 GiB · 预计还需 33.89 GiB · 可回收 0.00 GiB
+空间: 已占用 41.18 GiB · 预计还需 33.82 GiB · 可回收 0.00 GiB
+空间: 已占用 41.20 GiB · 预计还需 33.80 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.25 GiB · 预计还需 33.75 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.43 GiB · 预计还需 33.57 GiB · 可回收 0.00 GiB
+空间: 已占用 41.44 GiB · 预计还需 33.56 GiB · 可回收 0.00 GiB
+空间: 已占用 41.51 GiB · 预计还需 33.49 GiB · 可回收 0.00 GiB
+空间: 已占用 41.56 GiB · 预计还需 33.44 GiB · 可回收 0.00 GiB
+空间: 已占用 41.70 GiB · 预计还需 33.30 GiB · 可回收 0.00 GiB
+空间: 已占用 41.81 GiB · 预计还需 33.19 GiB · 可回收 0.00 GiB
+空间: 已占用 41.86 GiB · 预计还需 33.14 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.96 GiB · 预计还需 33.04 GiB · 可回收 0.00 GiB
+空间: 已占用 41.97 GiB · 预计还需 33.03 GiB · 可回收 0.00 GiB
+空间: 已占用 41.97 GiB · 预计还需 33.03 GiB · 可回收 0.00 GiB
+空间: 已占用 41.97 GiB · 预计还需 33.03 GiB · 可回收 0.00 GiB
+空间: 已占用 41.97 GiB · 预计还需 33.03 GiB · 可回收 0.00 GiB
+空间: 已占用 41.97 GiB · 预计还需 33.03 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.03 GiB · 预计还需 32.97 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> 已移除：product/app/AnalyticsCore/oat/arm64/AnalyticsCore.odex
+> 已移除：product/app/AnalyticsCore/oat/arm64/AnalyticsCore.vdex
+> 已移除：product/app/MSA/oat/arm64/MSA.odex
+> 已移除：product/app/MSA/oat/arm64/MSA.vdex
+> 已移除：product/app/MiTrustService/oat/arm64/MiTrustService.odex
+> 已移除：product/app/MiTrustService/oat/arm64/MiTrustService.vdex
+{"status": "project-apk-replacements-completed", "profiles": ["guard", "security", "systemhelper", "analytics", "msa", "installer", "trust", "misight", "misight", "market", "aicr", "wmsvc", "hypercomm", "registration"], "missing": []}
+> 隐私修复与选择性撤回已写工作树；Analytics／MiTrust／手机管家保留，真机待验证
+Applying common/pui_package_installer
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/pui_package_installer
+PUI payload validated: com.miui.packageinstaller 3.7.43
+> 已移除：product/priv-app/MIUIPackageInstaller
+> 已移除：system/system/priv-app/PackageInstaller/oat
+> SKIP: 路径不存在：system/system/priv-app/PackageInstaller/PackageInstaller.apk.fsv_meta
+> SKIP: 路径不存在：system/system/priv-app/PackageInstaller/PackageInstaller.apk.prof
+> SKIP: 路径不存在：system/system/priv-app/PackageInstaller/PackageInstaller.apk.prof.fsv_meta
+> SKIP: 路径不存在：system/system/priv-app/PackageInstaller/PackageInstaller.apk.dm
+> SKIP: 路径不存在：system/system/priv-app/PackageInstaller/PackageInstaller.apk.idsig
+> PUI 安装器已内置 system，包名 com.miui.packageinstaller；product 重复安装器和旧 OAT 已清理
+Applying common/disable_privapp_allowlist
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/disable_privapp_allowlist
+> 特权权限模式 disable：system/system/build.prop
+> 特权权限模式 disable：system_ext/etc/build.prop
+> 特权权限模式 disable：vendor/build.prop
+patch:privacy 退出码 0 · 881.7秒
+阶段: patch:privacy
+阶段 patch:privacy · completed
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+阶段: patch:native-runtime
+阶段 patch:native-runtime · running
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+Applying devices/oneplus13/native_runtime
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/native_runtime
+{"status": "prepared", "selected": ["millet", "board"], "skipped": [], "protocol": "31", "target_partition": "system", "board_kcfi_type_ids": {"board_sensor_temp_show": "0xdf43c25c", "board_sensor_charge_temp_show": "0xdf43c25c", "init_module": "0x36b1c5a6", "cleanup_module": "0xa540670c"}, "runtime_validation": "Module loading on the resulting ROM is checked on the device", "policy": "Full CIL including proc/sysfs genfscon; early native then registry bundle, original Maga and Xiaomi secilc"}
+> 已集成所选原版 Millet/固定 30℃ 模块、原始 postboot loader 和完整 CIL/genfscon
+patch:native-runtime 退出码 0 · 1.3秒
+阶段: patch:native-runtime
+阶段 patch:native-runtime · completed
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+阶段: patch:health
+阶段 patch:health · running
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+Applying features/fix_oplus_health_current
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/fix_oplus_health_current
+Health current contract: mA/discharge-positive -> uA/charge-positive
+> Health 瞬时电流已转换为 µA、充电正值；平均电流保留原能力
+patch:health 退出码 0 · 2.1秒
+阶段: patch:health
+阶段 patch:health · completed
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+阶段: patch:log-repairs
+阶段 patch:log-repairs · running
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+Applying devices/oneplus13/log_repairs
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.04 GiB · 预计还需 32.96 GiB · 可回收 0.00 GiB
+空间: 已占用 42.05 GiB · 预计还需 32.95 GiB · 可回收 0.00 GiB
+空间: 已占用 42.05 GiB · 预计还需 32.95 GiB · 可回收 0.00 GiB
+空间: 已占用 42.05 GiB · 预计还需 32.95 GiB · 可回收 0.00 GiB
+空间: 已占用 42.05 GiB · 预计还需 32.95 GiB · 可回收 0.00 GiB
+空间: 已占用 42.05 GiB · 预计还需 32.95 GiB · 可回收 0.00 GiB
+空间: 已占用 42.05 GiB · 预计还需 32.95 GiB · 可回收 0.00 GiB
+空间: 已占用 42.12 GiB · 预计还需 32.88 GiB · 可回收 0.00 GiB
+空间: 已占用 42.36 GiB · 预计还需 32.64 GiB · 可回收 0.00 GiB
+空间: 已占用 42.36 GiB · 预计还需 32.64 GiB · 可回收 0.00 GiB
+空间: 已占用 42.45 GiB · 预计还需 32.55 GiB · 可回收 0.00 GiB
+空间: 已占用 42.54 GiB · 预计还需 32.46 GiB · 可回收 0.00 GiB
+空间: 已占用 42.60 GiB · 预计还需 32.40 GiB · 可回收 0.00 GiB
+空间: 已占用 42.67 GiB · 预计还需 32.33 GiB · 可回收 0.00 GiB
+空间: 已占用 42.76 GiB · 预计还需 32.24 GiB · 可回收 0.00 GiB
+空间: 已占用 42.80 GiB · 预计还需 32.20 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 42.85 GiB · 预计还需 32.15 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+> DONE: sla-capability
+> APPLY: sidebar-lifecycle
+> DONE: sidebar-lifecycle
+> APPLY: native-rendering-logs
+> DONE: native-rendering-logs
+> APPLY: systemui-clock-logs
+> DONE: systemui-clock-logs
+> APPLY: mishare-interconnect
+> DONE: mishare-interconnect
+> APPLY: mxbluetooth-lifecycle
+> DONE: mxbluetooth-lifecycle
+> 8项选定补丁完成；蓝牙HAL/JNI、charger及TouchFeature撤回项不执行，日志属性由defaults处理
+patch:log-repairs 退出码 0 · 356.0秒
+阶段: patch:log-repairs
+阶段 patch:log-repairs · completed
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+阶段: patch:usb
+阶段 patch:usb · running
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Applying common/fix_mtp
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+  "mode": "usb",
+  "changed_files": [
+    "system/system/etc/init/hw/init.usb.configfs.rc",
+    "system/system/framework/services.jar"
+  ],
+  "metadata_changed": [],
+  "removed_stale": [],
+  "runtime_verified": false,
+  "source": "current_project",
+  "prepared": true
+}
+> USB 处理完成
+Applying common/fix_mi_mtp_kill_self
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+  ],
+  "removed_stale": [
+    "system/system/priv-app/MtpService/oat",
+    "system/system/priv-app/DownloadProvider/oat"
+  ],
+  "runtime_verified": false,
+  "source": "current_project",
+  "prepared": true
+}
+> 已移除：system/system/priv-app/MtpService/oat
+> 已移除：system/system/priv-app/DownloadProvider/oat
+> USB 处理完成
+patch:usb 退出码 0 · 40.5秒
+阶段: patch:usb
+阶段 patch:usb · completed
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+阶段: patch:upstream-policy
+阶段 patch:upstream-policy · running
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Applying common/fix_vendor_avc
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+> 已移除：odm/etc/selinux/precompiled_sepolicy_debug.plat_sepolicy_and_mapping.sha256
+> 已移除：odm/etc/selinux/precompiled_sepolicy_debug.product_sepolicy_and_mapping.sha256
+> 已移除：odm/etc/selinux/precompiled_sepolicy_debug.system_ext_sepolicy_and_mapping.sha256
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+> ✅ 已把 DisplayFeature SELinux 片段交由统一入口合并
+> ✅ 已统一消费 SELinux bundle：fix_mi_account fix_nci_nfc oplus_displayfeature_bridge fix_ultrasonic_fingerprint fix_oplus_avc coloros_display dolby_native camera_c17 cos_wallet_native scheduler_native op13_millet op13_board_temp op13_log_repairs oplus_tango_bridge
+> ✅ 已完成 vendor 来源策略与证据规则的统一合并
+> ✅ 已精确重标 MI-SF/DFPS 属性并同步 vendor/ODM 早期 contexts
+> ✅ 已移除 stale ODM precompiled sepolicy，使开机重新合成 split CIL
+patch:upstream-policy 退出码 0 · 246.3秒
+阶段: patch:upstream-policy
+阶段 patch:upstream-policy · completed
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+阶段: patch:policy
+阶段 patch:policy · running
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+Maga source: 00-current-native
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Maga source: 01-xiaomi-release
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Maga source: 02-c16-hyperos4
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Maga source: 03-dna-origin
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Maga source: 04-camera-rule
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Maga source: 05-companion-rule
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Maga source: 06-runtime-delta
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+调度原生策略片段已生成，交由现有 bundle/Maga 合并与编译。
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Original Maga policy installed; temporary source/target snapshots will be removed.
+patch:policy 退出码 0 · 402.9秒
+阶段: patch:policy
+阶段 patch:policy · completed
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+阶段: pack:system
+阶段 pack:system · running
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+Applying Android metadata: system
+Building system with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+空间: 已占用 43.22 GiB · 预计还需 31.78 GiB · 可回收 0.00 GiB
+system: 1208483840 bytes; mkfs.erofs exit 0.
+pack:system 退出码 0 · 11.9秒
+空间: 已占用 43.26 GiB · 预计还需 31.74 GiB · 可回收 0.00 GiB
+空间: 已占用 43.35 GiB · 预计还需 31.65 GiB · 可回收 0.00 GiB
+空间: 已占用 43.46 GiB · 预计还需 31.54 GiB · 可回收 0.00 GiB
+空间: 已占用 43.58 GiB · 预计还需 31.42 GiB · 可回收 0.00 GiB
+空间: 已占用 43.69 GiB · 预计还需 31.31 GiB · 可回收 0.00 GiB
+空间: 已占用 43.81 GiB · 预计还需 31.19 GiB · 可回收 0.00 GiB
+空间: 已占用 43.92 GiB · 预计还需 31.08 GiB · 可回收 0.00 GiB
+空间: 已占用 44.03 GiB · 预计还需 30.97 GiB · 可回收 0.00 GiB
+空间: 已占用 44.15 GiB · 预计还需 30.85 GiB · 可回收 0.00 GiB
+空间: 已占用 44.26 GiB · 预计还需 30.74 GiB · 可回收 0.00 GiB
+产物: G:\HyperOS-Studio-validation-20261119\build-guest16\out\images\system.img · 1208483840 bytes
+IMG已导出: out/images/system.img · 1208483840 bytes
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+阶段: pack:system
+阶段 pack:system · completed
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+阶段: pack:system_ext
+阶段 pack:system_ext · running
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+Applying Android metadata: system_ext
+Building system_ext with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+空间: 已占用 44.34 GiB · 预计还需 30.66 GiB · 可回收 0.00 GiB
+system_ext: 1524178944 bytes; mkfs.erofs exit 0.
+pack:system_ext 退出码 0 · 17.2秒
+空间: 已占用 44.37 GiB · 预计还需 30.63 GiB · 可回收 0.00 GiB
+空间: 已占用 44.56 GiB · 预计还需 30.44 GiB · 可回收 0.00 GiB
+空间: 已占用 44.80 GiB · 预计还需 30.20 GiB · 可回收 0.00 GiB
+空间: 已占用 45.04 GiB · 预计还需 29.96 GiB · 可回收 0.00 GiB
+空间: 已占用 45.12 GiB · 预计还需 29.88 GiB · 可回收 0.00 GiB
+空间: 已占用 45.19 GiB · 预计还需 29.81 GiB · 可回收 0.00 GiB
+空间: 已占用 45.55 GiB · 预计还需 29.45 GiB · 可回收 0.00 GiB
+空间: 已占用 45.81 GiB · 预计还需 29.19 GiB · 可回收 0.00 GiB
+产物: G:\HyperOS-Studio-validation-20261119\build-guest16\out\images\system_ext.img · 1524178944 bytes
+IMG已导出: out/images/system_ext.img · 1524178944 bytes
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+阶段: pack:system_ext
+阶段 pack:system_ext · completed
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+阶段: pack:product
+阶段 pack:product · running
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+Applying Android metadata: product
+Building product with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 45.97 GiB · 预计还需 29.03 GiB · 可回收 0.00 GiB
+空间: 已占用 46.52 GiB · 预计还需 28.48 GiB · 可回收 0.00 GiB
+空间: 已占用 46.52 GiB · 预计还需 28.48 GiB · 可回收 0.00 GiB
+空间: 已占用 46.52 GiB · 预计还需 28.48 GiB · 可回收 0.00 GiB
+空间: 已占用 46.52 GiB · 预计还需 28.48 GiB · 可回收 0.00 GiB
+空间: 已占用 46.64 GiB · 预计还需 28.36 GiB · 可回收 0.00 GiB
+空间: 已占用 46.72 GiB · 预计还需 28.28 GiB · 可回收 0.00 GiB
+空间: 已占用 46.94 GiB · 预计还需 28.06 GiB · 可回收 0.00 GiB
+空间: 已占用 47.12 GiB · 预计还需 27.88 GiB · 可回收 0.00 GiB
+空间: 已占用 47.36 GiB · 预计还需 27.64 GiB · 可回收 0.00 GiB
+空间: 已占用 47.36 GiB · 预计还需 27.64 GiB · 可回收 0.00 GiB
+空间: 已占用 47.60 GiB · 预计还需 27.40 GiB · 可回收 0.00 GiB
+空间: 已占用 47.60 GiB · 预计还需 27.40 GiB · 可回收 0.00 GiB
+空间: 已占用 48.20 GiB · 预计还需 26.80 GiB · 可回收 0.00 GiB
+空间: 已占用 48.20 GiB · 预计还需 26.80 GiB · 可回收 0.00 GiB
+空间: 已占用 48.20 GiB · 预计还需 26.80 GiB · 可回收 0.00 GiB
+空间: 已占用 48.20 GiB · 预计还需 26.80 GiB · 可回收 0.00 GiB
+空间: 已占用 48.20 GiB · 预计还需 26.80 GiB · 可回收 0.00 GiB
+空间: 已占用 48.53 GiB · 预计还需 26.47 GiB · 可回收 0.00 GiB
+空间: 已占用 48.53 GiB · 预计还需 26.47 GiB · 可回收 0.00 GiB
+空间: 已占用 48.80 GiB · 预计还需 26.20 GiB · 可回收 0.00 GiB
+空间: 已占用 49.07 GiB · 预计还需 25.93 GiB · 可回收 0.00 GiB
+空间: 已占用 49.14 GiB · 预计还需 25.86 GiB · 可回收 0.00 GiB
+空间: 已占用 49.43 GiB · 预计还需 25.57 GiB · 可回收 0.00 GiB
+空间: 已占用 49.83 GiB · 预计还需 25.17 GiB · 可回收 0.00 GiB
+product: 5938180096 bytes; mkfs.erofs exit 0.
+pack:product 退出码 0 · 72.3秒
+空间: 已占用 50.24 GiB · 预计还需 24.76 GiB · 可回收 0.00 GiB
+空间: 已占用 50.42 GiB · 预计还需 24.58 GiB · 可回收 0.00 GiB
+空间: 已占用 50.66 GiB · 预计还需 24.34 GiB · 可回收 0.00 GiB
+空间: 已占用 50.88 GiB · 预计还需 24.12 GiB · 可回收 0.00 GiB
+空间: 已占用 51.11 GiB · 预计还需 23.89 GiB · 可回收 0.00 GiB
+空间: 已占用 51.34 GiB · 预计还需 23.66 GiB · 可回收 0.00 GiB
+空间: 已占用 51.59 GiB · 预计还需 23.41 GiB · 可回收 0.00 GiB
+空间: 已占用 51.79 GiB · 预计还需 23.21 GiB · 可回收 0.00 GiB
+空间: 已占用 52.00 GiB · 预计还需 23.00 GiB · 可回收 0.00 GiB
+空间: 已占用 52.23 GiB · 预计还需 22.77 GiB · 可回收 0.00 GiB
+空间: 已占用 52.48 GiB · 预计还需 22.52 GiB · 可回收 0.00 GiB
+空间: 已占用 52.69 GiB · 预计还需 22.31 GiB · 可回收 0.00 GiB
+空间: 已占用 52.93 GiB · 预计还需 22.07 GiB · 可回收 0.00 GiB
+空间: 已占用 53.16 GiB · 预计还需 21.84 GiB · 可回收 0.00 GiB
+空间: 已占用 53.40 GiB · 预计还需 21.60 GiB · 可回收 0.00 GiB
+空间: 已占用 53.63 GiB · 预计还需 21.37 GiB · 可回收 0.00 GiB
+空间: 已占用 53.86 GiB · 预计还需 21.14 GiB · 可回收 0.00 GiB
+空间: 已占用 54.06 GiB · 预计还需 20.94 GiB · 可回收 0.00 GiB
+空间: 已占用 54.30 GiB · 预计还需 20.70 GiB · 可回收 0.00 GiB
+空间: 已占用 54.51 GiB · 预计还需 20.49 GiB · 可回收 0.00 GiB
+空间: 已占用 54.74 GiB · 预计还需 20.26 GiB · 可回收 0.00 GiB
+空间: 已占用 54.97 GiB · 预计还需 20.03 GiB · 可回收 0.00 GiB
+空间: 已占用 55.18 GiB · 预计还需 19.82 GiB · 可回收 0.00 GiB
+空间: 已占用 55.42 GiB · 预计还需 19.58 GiB · 可回收 0.00 GiB
+空间: 已占用 55.66 GiB · 预计还需 19.34 GiB · 可回收 0.00 GiB
+产物: G:\HyperOS-Studio-validation-20261119\build-guest16\out\images\product.img · 5938180096 bytes
+IMG已导出: out/images/product.img · 5938180096 bytes
+阶段: pack:product
+阶段 pack:product · completed
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+阶段: pack:vendor
+阶段 pack:vendor · running
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+Applying Android metadata: vendor
+Building vendor with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+空间: 已占用 55.72 GiB · 预计还需 19.28 GiB · 可回收 0.00 GiB
+vendor: 659369984 bytes; mkfs.erofs exit 0.
+pack:vendor 退出码 0 · 6.1秒
+空间: 已占用 55.85 GiB · 预计还需 19.15 GiB · 可回收 0.00 GiB
+空间: 已占用 56.09 GiB · 预计还需 18.91 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+产物: G:\HyperOS-Studio-validation-20261119\build-guest16\out\images\vendor.img · 659369984 bytes
+IMG已导出: out/images/vendor.img · 659369984 bytes
+阶段: pack:vendor
+阶段 pack:vendor · completed
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+阶段: pack:odm
+阶段 pack:odm · running
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+Applying Android metadata: odm
+Building odm with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+空间: 已占用 56.34 GiB · 预计还需 18.66 GiB · 可回收 0.00 GiB
+odm: 2584653824 bytes; mkfs.erofs exit 0.
+All five SELinux-merged EROFS images built. Delivery records saved; stopping without image validation.
+pack:odm 退出码 0 · 26.2秒
+空间: 已占用 56.43 GiB · 预计还需 18.57 GiB · 可回收 0.00 GiB
+空间: 已占用 56.53 GiB · 预计还需 18.47 GiB · 可回收 0.00 GiB
+空间: 已占用 56.60 GiB · 预计还需 18.40 GiB · 可回收 0.00 GiB
+空间: 已占用 56.83 GiB · 预计还需 18.17 GiB · 可回收 0.00 GiB
+空间: 已占用 57.06 GiB · 预计还需 17.94 GiB · 可回收 0.00 GiB
+空间: 已占用 57.30 GiB · 预计还需 17.70 GiB · 可回收 0.00 GiB
+空间: 已占用 57.51 GiB · 预计还需 17.49 GiB · 可回收 0.00 GiB
+空间: 已占用 57.73 GiB · 预计还需 17.27 GiB · 可回收 0.00 GiB
+空间: 已占用 57.95 GiB · 预计还需 17.05 GiB · 可回收 0.00 GiB
+空间: 已占用 58.15 GiB · 预计还需 16.85 GiB · 可回收 0.00 GiB
+空间: 已占用 58.37 GiB · 预计还需 16.63 GiB · 可回收 0.00 GiB
+空间: 已占用 58.55 GiB · 预计还需 16.45 GiB · 可回收 0.00 GiB
+空间: 已占用 58.75 GiB · 预计还需 16.25 GiB · 可回收 0.00 GiB
+产物: G:\HyperOS-Studio-validation-20261119\build-guest16\out\images\odm.img · 2584653824 bytes
+IMG已导出: out/images/odm.img · 2584653824 bytes
+阶段: pack:odm
+阶段 pack:odm · completed
+空间: 已占用 58.74 GiB · 预计还需 16.26 GiB · 可回收 0.00 GiB
+空间: 已占用 58.74 GiB · 预计还需 16.26 GiB · 可回收 0.00 GiB
+空间: 已占用 58.75 GiB · 预计还需 16.25 GiB · 可回收 0.01 GiB
+空间: 已占用 58.76 GiB · 预计还需 16.24 GiB · 可回收 0.01 GiB
+空间: 已占用 58.77 GiB · 预计还需 16.23 GiB · 可回收 0.01 GiB
+空间: 已占用 58.79 GiB · 预计还需 16.21 GiB · 可回收 0.01 GiB
+空间: 已占用 58.80 GiB · 预计还需 16.20 GiB · 可回收 0.01 GiB
+空间: 已占用 58.82 GiB · 预计还需 16.18 GiB · 可回收 0.01 GiB
+空间: 已占用 58.84 GiB · 预计还需 16.16 GiB · 可回收 0.01 GiB
+空间: 已占用 58.85 GiB · 预计还需 16.15 GiB · 可回收 0.01 GiB
+空间: 已占用 58.87 GiB · 预计还需 16.13 GiB · 可回收 0.01 GiB
+空间: 已占用 58.88 GiB · 预计还需 16.12 GiB · 可回收 0.01 GiB
+空间: 已占用 58.90 GiB · 预计还需 16.10 GiB · 可回收 0.01 GiB
+空间: 已占用 58.91 GiB · 预计还需 16.09 GiB · 可回收 0.01 GiB
+空间: 已占用 58.95 GiB · 预计还需 16.05 GiB · 可回收 0.01 GiB
+空间: 已占用 58.97 GiB · 预计还需 16.03 GiB · 可回收 0.01 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.01 GiB
+阶段: cleanup
+阶段 cleanup · running
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.01 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.01 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.01 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.01 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.01 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.01 GiB
+阶段: cleanup
+阶段 cleanup · completed
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.00 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.00 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.00 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.00 GiB
+空间: 已占用 58.99 GiB · 预计还需 16.01 GiB · 可回收 0.00 GiB
+空间: 已占用 58.88 GiB · 预计还需 16.12 GiB · 可回收 0.00 GiB
+阶段: cleanup
+已清理本作业临时盘 47.53 GiB，IMG与日志已保留。
+五个 IMG 已生成并完整导出 · G:\HyperOS-Studio-validation-20261119\build-guest16
+五分区 IMG 构建完成，输出位于 G:\HyperOS-Studio-validation-20261119\build-guest16

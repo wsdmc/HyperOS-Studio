@@ -1,0 +1,1057 @@
+{
+  "compiled": true,
+  "project_written": true,
+  "project": "/root/oneplus13-hyperos4-work/project",
+  "compiler": "Bundled original Xiaomi secilc via QEMU",
+  "merge": "Original Maga semantics, original -G -N; no claim of neverallow checks",
+  "stages": [
+    {
+      "stage": "00-current-native",
+      "source": "/root/oneplus13-hyperos4-work/op13-maga-v47bb2vg/runtime-source",
+      "extra": null,
+      "exit": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/00-current-native.log",
+      "validation": {
+        "normal": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned.cil",
+            "vendor/etc/selinux/vendor_sepolicy.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3700
+        },
+        "debug": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+            "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3700
+        }
+      }
+    },
+    {
+      "stage": "01-xiaomi-release",
+      "source": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/sources/policy/xiaomi-release",
+      "extra": null,
+      "exit": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/01-xiaomi-release.log",
+      "validation": {
+        "normal": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned.cil",
+            "vendor/etc/selinux/vendor_sepolicy.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3701
+        },
+        "debug": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+            "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3701
+        }
+      }
+    },
+    {
+      "stage": "02-c16-hyperos4",
+      "source": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/sources/policy/c16-hyperos4",
+      "extra": null,
+      "exit": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/02-c16-hyperos4.log",
+      "validation": {
+        "normal": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned.cil",
+            "vendor/etc/selinux/vendor_sepolicy.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        },
+        "debug": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+            "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        }
+      }
+    },
+    {
+      "stage": "03-dna-origin",
+      "source": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/sources/policy/dna-origin",
+      "extra": null,
+      "exit": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/03-dna-origin.log",
+      "validation": {
+        "normal": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned.cil",
+            "vendor/etc/selinux/vendor_sepolicy.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        },
+        "debug": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+            "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        }
+      }
+    },
+    {
+      "stage": "04-camera-rule",
+      "source": "/root/oneplus13-hyperos4-work/op13-maga-v47bb2vg/runtime-source",
+      "extra": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/sources/rules/camera.rule",
+      "exit": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/04-camera-rule.log",
+      "validation": {
+        "normal": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned.cil",
+            "vendor/etc/selinux/vendor_sepolicy.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        },
+        "debug": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+            "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        }
+      }
+    },
+    {
+      "stage": "05-companion-rule",
+      "source": "/root/oneplus13-hyperos4-work/op13-maga-v47bb2vg/runtime-source",
+      "extra": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/sources/rules/companion-without-ksu.rule",
+      "exit": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/05-companion-rule.log",
+      "validation": {
+        "normal": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned.cil",
+            "vendor/etc/selinux/vendor_sepolicy.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        },
+        "debug": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+            "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        }
+      }
+    },
+    {
+      "stage": "06-runtime-delta",
+      "source": "/root/oneplus13-hyperos4-work/op13-maga-v47bb2vg/runtime-source",
+      "extra": null,
+      "exit": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/06-runtime-delta.log",
+      "validation": {
+        "normal": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned.cil",
+            "vendor/etc/selinux/vendor_sepolicy.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        },
+        "debug": {
+          "pass": 1,
+          "compiled": true,
+          "contexts_valid": true,
+          "inputs": [
+            "system/system/etc/selinux/plat_sepolicy.cil",
+            "system/system/etc/selinux/mapping/202404.cil",
+            "system/system/etc/selinux/mapping/202404.compat.cil",
+            "system_ext/etc/selinux/system_ext_sepolicy.cil",
+            "system_ext/etc/selinux/mapping/202404.cil",
+            "system_ext/etc/selinux/mapping/202404.compat.cil",
+            "product/etc/selinux/product_sepolicy.cil",
+            "product/etc/selinux/mapping/202404.cil",
+            "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+            "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+          ],
+          "stage": "complete",
+          "policy_version": "33",
+          "neverallow_checked": false,
+          "roundtrip": true,
+          "contexts": 3702
+        }
+      }
+    }
+  ],
+  "final": [
+    {
+      "variant": "normal",
+      "exit": 0,
+      "inputs": [
+        "system/system/etc/selinux/plat_sepolicy.cil",
+        "system/system/etc/selinux/mapping/202404.cil",
+        "system/system/etc/selinux/mapping/202404.compat.cil",
+        "system_ext/etc/selinux/system_ext_sepolicy.cil",
+        "system_ext/etc/selinux/mapping/202404.cil",
+        "system_ext/etc/selinux/mapping/202404.compat.cil",
+        "product/etc/selinux/product_sepolicy.cil",
+        "product/etc/selinux/mapping/202404.cil",
+        "vendor/etc/selinux/plat_pub_versioned.cil",
+        "vendor/etc/selinux/vendor_sepolicy.cil"
+      ],
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/final-normal.log"
+    },
+    {
+      "variant": "debug",
+      "exit": 0,
+      "inputs": [
+        "system/system/etc/selinux/plat_sepolicy.cil",
+        "system/system/etc/selinux/mapping/202404.cil",
+        "system/system/etc/selinux/mapping/202404.compat.cil",
+        "system_ext/etc/selinux/system_ext_sepolicy.cil",
+        "system_ext/etc/selinux/mapping/202404.cil",
+        "system_ext/etc/selinux/mapping/202404.compat.cil",
+        "product/etc/selinux/product_sepolicy.cil",
+        "product/etc/selinux/mapping/202404.cil",
+        "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+        "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+      ],
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy/final-debug.log"
+    }
+  ],
+  "vendor_dontaudit_removed": [
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+      "rule": "(dontaudit init_202404 hal_mtdservice_check (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+      "rule": "(dontaudit init_202404 hal_mtdservice_default (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+      "rule": "(dontaudit init_202404 hal_mtkeysoter_default (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+      "rule": "(dontaudit init_202404 hal_idmanager_default (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+      "rule": "(dontaudit init hal_dms_default (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+      "rule": "(dontaudit init_202404 hal_mtdservice_check (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+      "rule": "(dontaudit init_202404 hal_mtdservice_default (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+      "rule": "(dontaudit init_202404 hal_mtkeysoter_default (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+      "rule": "(dontaudit init_202404 hal_idmanager_default (process (noatsecure)))"
+    },
+    {
+      "file": "vendor/etc/selinux/vendor_sepolicy.cil",
+      "rule": "(dontaudit init hal_dms_default (process (noatsecure)))"
+    }
+  ],
+  "changed_paths": [
+    "system_ext/etc/selinux/system_ext_file_contexts",
+    "vendor/etc/selinux/vendor_file_contexts",
+    "vendor/etc/selinux/vendor_property_contexts",
+    "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+    "vendor/etc/selinux/vendor_sepolicy.cil",
+    "odm/etc/selinux/precompiled_property_contexts"
+  ],
+  "deleted_cache_paths": [],
+  "metadata_synchronized": true,
+  "automatic_backups_created": false,
+  "temporary_maga_snapshots_removed": true,
+  "new_user_app_grants": "No extra user-app grants beyond original Maga merge; audit contains source expansions.",
+  "at": "2026-11-09T11:30:59+0800",
+  "policy_input_identity": {
+    "config/odm_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6696770,
+      "st_size": 329750,
+      "st_mtime_ns": 1794195059675087220
+    },
+    "config/odm_fs_config": {
+      "st_dev": 2096,
+      "st_ino": 5266079,
+      "st_size": 237209,
+      "st_mtime_ns": 1794189618760382759
+    },
+    "config/product_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 5980271,
+      "st_size": 241610,
+      "st_mtime_ns": 1794192722243641106
+    },
+    "config/product_fs_config": {
+      "st_dev": 2096,
+      "st_ino": 22430,
+      "st_size": 187135,
+      "st_mtime_ns": 1794192722455641051
+    },
+    "config/system_ext_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6696767,
+      "st_size": 247039,
+      "st_mtime_ns": 1794195059503087260
+    },
+    "config/system_ext_fs_config": {
+      "st_dev": 2096,
+      "st_ino": 1670427,
+      "st_size": 177261,
+      "st_mtime_ns": 1794185380928703678
+    },
+    "config/system_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1670425,
+      "st_size": 326588,
+      "st_mtime_ns": 1794185286136729236
+    },
+    "config/system_fs_config": {
+      "st_dev": 2096,
+      "st_ino": 1670424,
+      "st_size": 230706,
+      "st_mtime_ns": 1794185286184729225
+    },
+    "config/vendor_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6271423,
+      "st_size": 310471,
+      "st_mtime_ns": 1794193093095552468
+    },
+    "config/vendor_fs_config": {
+      "st_dev": 2096,
+      "st_ino": 2642497,
+      "st_size": 198206,
+      "st_mtime_ns": 1794183457805159586
+    },
+    "odm/etc/selinux/odm_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6206812,
+      "st_size": 329950,
+      "st_mtime_ns": 1794193112939547900
+    },
+    "odm/etc/selinux/odm_property_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1677271,
+      "st_size": 66,
+      "st_mtime_ns": 1793684423000000000
+    },
+    "odm/etc/selinux/precompiled_property_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6694499,
+      "st_size": 288849,
+      "st_mtime_ns": 1794195059387087288
+    },
+    "odm/etc/selinux/precompiled_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6694516,
+      "st_size": 81783,
+      "st_mtime_ns": 1794194535355207752
+    },
+    "product/etc/selinux/mapping/202404.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680362,
+      "st_size": 680,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/mapping/202504.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680363,
+      "st_size": 542,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/mapping/202604.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680364,
+      "st_size": 542,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/mapping/31.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680365,
+      "st_size": 1587,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/mapping/32.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680366,
+      "st_size": 1396,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/mapping/33.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680367,
+      "st_size": 1328,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/mapping/34.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680368,
+      "st_size": 801,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 2052199,
+      "st_size": 706,
+      "st_mtime_ns": 1794182907202636763
+    },
+    "product/etc/selinux/product_hwservice_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1680347,
+      "st_size": 0,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_keystore2_key_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1680348,
+      "st_size": 178,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_mac_permissions.xml": {
+      "st_dev": 2096,
+      "st_ino": 1680349,
+      "st_size": 101,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_property_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1680350,
+      "st_size": 2093,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_seapp_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1680351,
+      "st_size": 702,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_sepolicy.cil": {
+      "st_dev": 2096,
+      "st_ino": 1680352,
+      "st_size": 93161,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_sepolicy_and_mapping.sha256": {
+      "st_dev": 2096,
+      "st_ino": 1680359,
+      "st_size": 65,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1680360,
+      "st_size": 103,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "product/etc/selinux/product_tee_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1680361,
+      "st_size": 176,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/bug_map": {
+      "st_dev": 2096,
+      "st_ino": 1670098,
+      "st_size": 1481,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/202404.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670112,
+      "st_size": 167358,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/202404.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670113,
+      "st_size": 572,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/202504.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670114,
+      "st_size": 170316,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/202504.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670115,
+      "st_size": 1742,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/202604.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670116,
+      "st_size": 234473,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/31.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670117,
+      "st_size": 142600,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/31.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670118,
+      "st_size": 860,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/32.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670119,
+      "st_size": 142708,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/32.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670120,
+      "st_size": 669,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/33.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670121,
+      "st_size": 150588,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/33.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670122,
+      "st_size": 1412,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/34.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670123,
+      "st_size": 156939,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/mapping/34.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670124,
+      "st_size": 1830,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1686237,
+      "st_size": 47208,
+      "st_mtime_ns": 1794182907202636763
+    },
+    "system/system/etc/selinux/plat_hwservice_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1670100,
+      "st_size": 8865,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_keystore2_key_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1670101,
+      "st_size": 1544,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_mac_permissions.xml": {
+      "st_dev": 2096,
+      "st_ino": 1670102,
+      "st_size": 15254,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_property_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1698803,
+      "st_size": 129350,
+      "st_mtime_ns": 1794151822275410288
+    },
+    "system/system/etc/selinux/plat_seapp_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1670103,
+      "st_size": 5012,
+      "st_mtime_ns": 1794151822275410288
+    },
+    "system/system/etc/selinux/plat_sepolicy.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670105,
+      "st_size": 3301671,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_sepolicy_and_mapping.sha256": {
+      "st_dev": 2096,
+      "st_ino": 1670106,
+      "st_size": 65,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_sepolicy_genfs_202504.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670107,
+      "st_size": 142,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_sepolicy_genfs_202604.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670108,
+      "st_size": 463,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_sepolicy_genfs_202704.cil": {
+      "st_dev": 2096,
+      "st_ino": 1670109,
+      "st_size": 303,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1670110,
+      "st_size": 47192,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system/system/etc/selinux/plat_tee_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1670111,
+      "st_size": 832,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/bug_map": {
+      "st_dev": 2096,
+      "st_ino": 1674389,
+      "st_size": 0,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/202404.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674401,
+      "st_size": 10565,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/202404.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674402,
+      "st_size": 29,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/202504.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674403,
+      "st_size": 8432,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/202504.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674404,
+      "st_size": 29,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/202604.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674405,
+      "st_size": 43831,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/31.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674406,
+      "st_size": 16301,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/31.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674407,
+      "st_size": 214,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/32.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674408,
+      "st_size": 14774,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/32.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674409,
+      "st_size": 214,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/33.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674410,
+      "st_size": 13325,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/33.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674411,
+      "st_size": 214,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/34.0.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674412,
+      "st_size": 12027,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/mapping/34.0.compat.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674413,
+      "st_size": 57,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/system_ext_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6696765,
+      "st_size": 43055,
+      "st_mtime_ns": 1794195059355087296
+    },
+    "system_ext/etc/selinux/system_ext_hwservice_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1674390,
+      "st_size": 524,
+      "st_mtime_ns": 1794151822287410284
+    },
+    "system_ext/etc/selinux/system_ext_keystore2_key_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1674392,
+      "st_size": 177,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/system_ext_mac_permissions.xml": {
+      "st_dev": 2096,
+      "st_ino": 2863414,
+      "st_size": 2210,
+      "st_mtime_ns": 1794183710109097580
+    },
+    "system_ext/etc/selinux/system_ext_property_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1674398,
+      "st_size": 88213,
+      "st_mtime_ns": 1794151822287410284
+    },
+    "system_ext/etc/selinux/system_ext_seapp_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1674391,
+      "st_size": 11559,
+      "st_mtime_ns": 1794151822287410284
+    },
+    "system_ext/etc/selinux/system_ext_sepolicy.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674396,
+      "st_size": 1108557,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256": {
+      "st_dev": 2096,
+      "st_ino": 1674397,
+      "st_size": 65,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/system_ext_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1674395,
+      "st_size": 24204,
+      "st_mtime_ns": 1794151822287410284
+    },
+    "system_ext/etc/selinux/system_ext_tee_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1674399,
+      "st_size": 175,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "system_ext/etc/selinux/userdebug_plat_sepolicy.cil": {
+      "st_dev": 2096,
+      "st_ino": 1674400,
+      "st_size": 3444874,
+      "st_mtime_ns": 1230768000000000000
+    },
+    "vendor/etc/selinux/plat_pub_versioned.cil": {
+      "st_dev": 2096,
+      "st_ino": 1662005,
+      "st_size": 452455,
+      "st_mtime_ns": 1791380379000000000
+    },
+    "vendor/etc/selinux/plat_pub_versioned_debug.cil": {
+      "st_dev": 2096,
+      "st_ino": 1662009,
+      "st_size": 453055,
+      "st_mtime_ns": 1794151822295410281
+    },
+    "vendor/etc/selinux/plat_sepolicy_vers.txt": {
+      "st_dev": 2096,
+      "st_ino": 1662007,
+      "st_size": 7,
+      "st_mtime_ns": 1791380379000000000
+    },
+    "vendor/etc/selinux/selinux_denial_metadata": {
+      "st_dev": 2096,
+      "st_ino": 1662008,
+      "st_size": 0,
+      "st_mtime_ns": 1791380379000000000
+    },
+    "vendor/etc/selinux/vendor_file_contexts": {
+      "st_dev": 2096,
+      "st_ino": 5982596,
+      "st_size": 258035,
+      "st_mtime_ns": 1794195059363087294
+    },
+    "vendor/etc/selinux/vendor_hwservice_contexts": {
+      "st_dev": 2096,
+      "st_ino": 5266057,
+      "st_size": 15360,
+      "st_mtime_ns": 1794189516212407618
+    },
+    "vendor/etc/selinux/vendor_keystore2_key_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1662011,
+      "st_size": 1066,
+      "st_mtime_ns": 1791380379000000000
+    },
+    "vendor/etc/selinux/vendor_mac_permissions.xml": {
+      "st_dev": 2096,
+      "st_ino": 1662012,
+      "st_size": 3199,
+      "st_mtime_ns": 1791380379000000000
+    },
+    "vendor/etc/selinux/vendor_property_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6099771,
+      "st_size": 72857,
+      "st_mtime_ns": 1794195059367087293
+    },
+    "vendor/etc/selinux/vendor_seapp_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1662006,
+      "st_size": 1627,
+      "st_mtime_ns": 1794151822295410281
+    },
+    "vendor/etc/selinux/vendor_sepolicy.cil": {
+      "st_dev": 2096,
+      "st_ino": 6694500,
+      "st_size": 8433713,
+      "st_mtime_ns": 1794195059379087290
+    },
+    "vendor/etc/selinux/vendor_sepolicy_debug.cil": {
+      "st_dev": 2096,
+      "st_ino": 6694532,
+      "st_size": 10109470,
+      "st_mtime_ns": 1794195059371087292
+    },
+    "vendor/etc/selinux/vendor_service_contexts": {
+      "st_dev": 2096,
+      "st_ino": 6694515,
+      "st_size": 30332,
+      "st_mtime_ns": 1794194535243207771
+    },
+    "vendor/etc/selinux/vndservice_contexts": {
+      "st_dev": 2096,
+      "st_ino": 1674394,
+      "st_size": 8977,
+      "st_mtime_ns": 1794151822291410281
+    }
+  },
+  "policy_identity_kind": "local_stat_v1; freshness only, no digest"
+}

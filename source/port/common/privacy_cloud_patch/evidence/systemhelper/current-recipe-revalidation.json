@@ -1,0 +1,233 @@
+{
+  "schema": 3,
+  "release": "0.3.0",
+  "profile": "systemhelper",
+  "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\device-source-20261107\\SystemHelper.apk",
+  "original": {
+    "package": "com.mobiletools.systemhelper",
+    "versionName": "4.0.0-20260729",
+    "versionCode": 34,
+    "versionCodeMajor": null,
+    "dex_entries": [
+      "classes.dex"
+    ],
+    "bytes": 3916505
+  },
+  "patched_manifest": {
+    "package": "com.mobiletools.systemhelper",
+    "versionName": "4.0.0-20260729",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null
+  },
+  "results": [
+    {
+      "profile": "systemhelper",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "operator_collect",
+          "identity": "Lh1/p;->d(Landroid/content/Context;Ljava/lang/String;)Lg1/b;",
+          "file": "smali/h1/p.smali",
+          "action": "null"
+        },
+        {
+          "rule": "operator_test",
+          "identity": "Lcom/mobiletools/systemhelper/Activity/TestActivity;->B()V",
+          "file": "smali/com/mobiletools/systemhelper/Activity/TestActivity.smali",
+          "action": "void"
+        },
+        {
+          "rule": "operator_listen",
+          "identity": "Lh1/a;->o(Landroid/content/Context;)V",
+          "file": "smali/h1/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "operator_history",
+          "identity": "Lg1/e;->run()V",
+          "file": "smali/g1/e.smali",
+          "action": "void"
+        },
+        {
+          "rule": "operator_http",
+          "identity": "Li1/f;->f(Ljava/lang/String;[B)Z",
+          "file": "smali/i1/f.smali",
+          "action": "false"
+        },
+        {
+          "rule": "operator_https",
+          "identity": "Li1/f;->g(Ljava/lang/String;[B[B)Z",
+          "file": "smali/i1/f.smali",
+          "action": "false"
+        },
+        {
+          "rule": "receiver_boot",
+          "identity": "Lcom/mobiletools/systemhelper/control/OnBootReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/OnBootReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "receiver_appinfo",
+          "identity": "Lcom/mobiletools/systemhelper/control/AppInfoRegisterReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/AppInfoRegisterReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "receiver_schedule",
+          "identity": "Lcom/mobiletools/systemhelper/control/ScheduleRegisterReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/ScheduleRegisterReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "receiver_signal",
+          "identity": "Lcom/mobiletools/systemhelper/control/SignalInfoRegisterReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/SignalInfoRegisterReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "receiver_signal_collect",
+          "identity": "Lcom/mobiletools/systemhelper/control/GetSignalInfoReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/GetSignalInfoReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "receiver_sim",
+          "identity": "Lcom/mobiletools/systemhelper/control/SIMStateReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/SIMStateReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "receiver_connectivity",
+          "identity": "Lcom/mobiletools/systemhelper/control/ConnectStateReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/ConnectStateReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "sim_watch",
+          "identity": "Lcom/mobiletools/systemhelper/control/SIMStateReceiver;->b(Landroid/content/Context;)V",
+          "file": "smali/com/mobiletools/systemhelper/control/SIMStateReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "alarm_0",
+          "identity": "Li1/a;->a(Landroid/content/Context;JJ)V",
+          "file": "smali/i1/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "alarm_1",
+          "identity": "Li1/a;->b(Landroid/content/Context;J)V",
+          "file": "smali/i1/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "alarm_2",
+          "identity": "Li1/a;->c(Landroid/content/Context;J)V",
+          "file": "smali/i1/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "alarm_3",
+          "identity": "Li1/a;->d(Landroid/content/Context;J)V",
+          "file": "smali/i1/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "alarm_4",
+          "identity": "Li1/a;->e(Landroid/content/Context;JJ)V",
+          "file": "smali/i1/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "alarm_5",
+          "identity": "Li1/a;->f(Landroid/content/Context;JJ)V",
+          "file": "smali/i1/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "job_start",
+          "identity": "Lcom/mobiletools/systemhelper/service/RegisterJobService;->onStartJob(Landroid/app/job/JobParameters;)Z",
+          "file": "smali/com/mobiletools/systemhelper/service/RegisterJobService.smali",
+          "action": "false"
+        },
+        {
+          "rule": "job_stop",
+          "identity": "Lcom/mobiletools/systemhelper/service/RegisterJobService;->onStopJob(Landroid/app/job/JobParameters;)Z",
+          "file": "smali/com/mobiletools/systemhelper/service/RegisterJobService.smali",
+          "action": "false"
+        },
+        {
+          "rule": "intentservice_create",
+          "identity": "Lcom/mobiletools/systemhelper/service/RegisterIntentService;->onCreate()V",
+          "file": "smali/com/mobiletools/systemhelper/service/RegisterIntentService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "intentservice_work",
+          "identity": "Lcom/mobiletools/systemhelper/service/RegisterIntentService;->onHandleIntent(Landroid/content/Intent;)V",
+          "file": "smali/com/mobiletools/systemhelper/service/RegisterIntentService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "usage_worker",
+          "identity": "Lg1/f;->run()V",
+          "file": "smali/g1/f.smali",
+          "action": "void"
+        },
+        {
+          "rule": "address_worker",
+          "identity": "Lg1/c;->run()V",
+          "file": "smali/g1/c.smali",
+          "action": "void"
+        },
+        {
+          "rule": "register_worker",
+          "identity": "Lg1/g;->run()V",
+          "file": "smali/g1/g.smali",
+          "action": "void"
+        },
+        {
+          "rule": "operator_payload",
+          "identity": "Lg1/b;->b()Ljava/lang/String;",
+          "file": "smali/g1/b.smali",
+          "action": "empty_string"
+        }
+      ],
+      "files": [
+        "smali/com/mobiletools/systemhelper/Activity/TestActivity.smali",
+        "smali/com/mobiletools/systemhelper/control/AppInfoRegisterReceiver.smali",
+        "smali/com/mobiletools/systemhelper/control/ConnectStateReceiver.smali",
+        "smali/com/mobiletools/systemhelper/control/GetSignalInfoReceiver.smali",
+        "smali/com/mobiletools/systemhelper/control/OnBootReceiver.smali",
+        "smali/com/mobiletools/systemhelper/control/SIMStateReceiver.smali",
+        "smali/com/mobiletools/systemhelper/control/ScheduleRegisterReceiver.smali",
+        "smali/com/mobiletools/systemhelper/control/SignalInfoRegisterReceiver.smali",
+        "smali/com/mobiletools/systemhelper/service/RegisterIntentService.smali",
+        "smali/com/mobiletools/systemhelper/service/RegisterJobService.smali",
+        "smali/g1/b.smali",
+        "smali/g1/c.smali",
+        "smali/g1/e.smali",
+        "smali/g1/f.smali",
+        "smali/g1/g.smali",
+        "smali/h1/a.smali",
+        "smali/h1/p.smali",
+        "smali/i1/a.smali",
+        "smali/i1/f.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "notes": [
+        "Dedicated listeners, receivers, six alarm setters, collectors, history and both transports stopped. Existing history is retained; no server-success state is forged. Application/binder/basic Service lifecycle remains."
+      ]
+    }
+  ],
+  "changed_entries": [
+    "classes.dex",
+    "AndroidManifest.xml"
+  ],
+  "version_mode": "max",
+  "new_signature": false,
+  "semantic_locator": "full decoded multidex strings+prototype+calls+branch assertions; reject ambiguous/missing",
+  "runtime_verified": false
+}

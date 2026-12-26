@@ -1,0 +1,20 @@
+﻿{
+    "success":  true,
+    "old_candidates":  [
+                           "runtime-candidate-dolby107",
+                           "runtime-candidate-openssl",
+                           "runtime-candidate-recipe11",
+                           "runtime-candidate-rg",
+                           "runtime-candidate-tools",
+                           "runtime-candidate-verifier"
+                       ],
+    "old_runtime_data_allocated_bytes_released":  14071999424,
+    "diagnostic_extracted_cache_logical_bytes_removed":  2504930660,
+    "E_free_before":  95650164736,
+    "E_free_after":  112227893248,
+    "observed_E_free_increase":  16577728512,
+    "old_manifests_and_licenses_preserved":  true,
+    "source_tools_ROM_and_user_backups_preserved":  true,
+    "new_candidate_and_final_executable_preserved":  true,
+    "external_G_accessed":  false
+}

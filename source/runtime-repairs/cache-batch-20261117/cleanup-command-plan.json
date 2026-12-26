@@ -1,0 +1,122 @@
+﻿[
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-dolby107\\qemu",
+        "recursive":  true,
+        "files":  224
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-dolby107\\initrd.gz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-dolby107\\rootfs.squashfs",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-dolby107\\vmlinuz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-openssl\\qemu",
+        "recursive":  true,
+        "files":  224
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-openssl\\initrd.gz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-openssl\\rootfs.squashfs",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-openssl\\vmlinuz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-recipe11\\qemu",
+        "recursive":  true,
+        "files":  224
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-recipe11\\initrd.gz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-recipe11\\rootfs.squashfs",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-recipe11\\vmlinuz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-rg\\qemu",
+        "recursive":  true,
+        "files":  224
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-rg\\initrd.gz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-rg\\rootfs.squashfs",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-rg\\vmlinuz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-tools\\qemu",
+        "recursive":  true,
+        "files":  224
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-tools\\initrd.gz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-tools\\rootfs.squashfs",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-tools\\vmlinuz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-verifier\\qemu",
+        "recursive":  true,
+        "files":  224
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-verifier\\initrd.gz",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-verifier\\rootfs.squashfs",
+        "recursive":  false,
+        "files":  1
+    },
+    {
+        "path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-verifier\\vmlinuz",
+        "recursive":  false,
+        "files":  1
+    }
+]

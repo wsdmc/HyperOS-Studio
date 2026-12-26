@@ -1,0 +1,8 @@
+{
+  "provider": "common/fix_oplus_avc",
+  "policy": "/root/oneplus13-hyperos4-work/project/vendor/etc/selinux/vendor_sepolicy.cil",
+  "api_version": "202404",
+  "changes": [],
+  "permissions_preserved": true,
+  "scope": "complete provider shapes in current unified managed block"
+}

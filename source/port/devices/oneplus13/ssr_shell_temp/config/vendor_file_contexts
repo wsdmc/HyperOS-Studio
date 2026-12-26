@@ -1,0 +1,2 @@
+/vendor/bin/op13_shell_tempd u:object_r:op13_shell_tempd_exec:s0
+/vendor/etc/init/init\.op13_ssr_chg\.rc u:object_r:vendor_configs_file:s0

@@ -1,0 +1,2 @@
+require	project	system/system/bin/logd
+policy	vendor_policy	logd-bluetooth-prop.cil

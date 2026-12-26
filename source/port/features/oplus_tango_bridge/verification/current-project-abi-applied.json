@@ -1,0 +1,17 @@
+{
+  "scope": "services-only-current-ROM",
+  "services_native_abi": {
+    "patch": "op13-tango-native-abi-filter-v1",
+    "state": "applied",
+    "rollback_only": false,
+    "target": "smali_classes3/com/android/server/pm/PackageAbiHelperImpl.smali",
+    "changed_entries": [
+      "classes3.dex"
+    ],
+    "translation_property": "ro.vendor.mi_fake_32bit_support",
+    "excluded_instruction_set": "arm",
+    "register_count_changed": false,
+    "stale_artifacts": [],
+    "source": "system/system/framework/services.jar"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "sources": {
+    "base": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/runtime/work/inputs/base",
+    "donor": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/runtime/work/inputs/donor"
+  },
+  "destination": "/mnt/e/MIO/HyperOS-Studio-validation-20261119/inputs",
+  "partitions": {
+    "base": [
+      "system",
+      "system_ext",
+      "product",
+      "vendor",
+      "odm",
+      "my_product"
+    ],
+    "donor": [
+      "system",
+      "system_ext",
+      "product",
+      "vendor",
+      "odm",
+      "mi_ext",
+      "mi_product"
+    ]
+  },
+  "excluded": {
+    "base": [
+      "my_stock",
+      "vendor_dlkm",
+      "system_dlkm"
+    ]
+  },
+  "format": "ordinary Windows files with UTF-16-LE Cygwin symlink markers",
+  "labels": {
+    "base": {
+      "regular_files": 18724,
+      "symlinks": 730,
+      "logical_bytes": 10295099878
+    },
+    "donor": {
+      "regular_files": 16552,
+      "symlinks": 794,
+      "logical_bytes": 20036321841
+    }
+  },
+  "original_work_layout": {
+    "work": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/runtime/work",
+    "job_id": "op13-1795067445-731cb00e3fca",
+    "layout": {
+      "schema": 1,
+      "job_id": "op13-1795067445-731cb00e3fca",
+      "rows": [
+        {
+          "input": "base/system",
+          "lower": ".input-sources/base/system",
+          "moved": true,
+          "source_partition": "system",
+          "project_partition": null
+        },
+        {
+          "input": "base/system_ext",
+          "lower": ".input-sources/base/system_ext",
+          "moved": true,
+          "source_partition": "system_ext",
+          "project_partition": null
+        },
+        {
+          "input": "base/product",
+          "lower": ".input-sources/base/product",
+          "moved": true,
+          "source_partition": "product",
+          "project_partition": null
+        },
+        {
+          "input": "base/vendor",
+          "lower": "vendor",
+          "moved": true,
+          "source_partition": "vendor",
+          "project_partition": "vendor"
+        },
+        {
+          "input": "base/odm",
+          "lower": "odm",
+          "moved": true,
+          "source_partition": "odm",
+          "project_partition": "odm"
+        },
+        {
+          "input": "base/my_product",
+          "lower": "my_product",
+          "moved": true,
+          "source_partition": "my_product",
+          "project_partition": "my_product"
+        },
+        {
+          "input": "base/vendor_dlkm",
+          "lower": ".input-sources/base/vendor_dlkm",
+          "moved": true,
+          "source_partition": "vendor_dlkm",
+          "project_partition": null
+        },
+        {
+          "input": "base/system_dlkm",
+          "lower": ".input-sources/base/system_dlkm",
+          "moved": true,
+          "source_partition": "system_dlkm",
+          "project_partition": null
+        },
+        {
+          "input": "donor/system",
+          "lower": "system",
+          "moved": true,
+          "source_partition": "system",
+          "project_partition": "system"
+        },
+        {
+          "input": "donor/system_ext",
+          "lower": "system_ext",
+          "moved": true,
+          "source_partition": "system_ext",
+          "project_partition": "system_ext"
+        },
+        {
+          "input": "donor/product",
+          "lower": "product",
+          "moved": true,
+          "source_partition": "product",
+          "project_partition": "product"
+        },
+        {
+          "input": "donor/vendor",
+          "lower": "mi_vendor",
+          "moved": true,
+          "source_partition": "vendor",
+          "project_partition": "mi_vendor"
+        },
+        {
+          "input": "donor/odm",
+          "lower": "mi_odm",
+          "moved": true,
+          "source_partition": "odm",
+          "project_partition": "mi_odm"
+        },
+        {
+          "input": "donor/mi_ext",
+          "lower": "mi_ext",
+          "moved": true,
+          "source_partition": "mi_ext",
+          "project_partition": "mi_ext"
+        },
+        {
+          "input": "donor/mi_product",
+          "lower": "mi_product",
+          "moved": true,
+          "source_partition": "mi_product",
+          "project_partition": "mi_product"
+        }
+      ],
+      "single_physical_input_copy": true,
+      "config_initialized": true
+    }
+  },
+  "case_sensitive_directories": [
+    {
+      "source": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/runtime/work/lower/my_product/cust/EUEX/etc/extension",
+      "destination": "/mnt/e/MIO/HyperOS-Studio-validation-20261119/inputs/base/my_product/cust/EUEX/etc/extension"
+    },
+    {
+      "source": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/runtime/work/lower/my_product/cust/EUEX-ALL-CUST/etc/extension",
+      "destination": "/mnt/e/MIO/HyperOS-Studio-validation-20261119/inputs/base/my_product/cust/EUEX-ALL-CUST/etc/extension"
+    },
+    {
+      "source": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/runtime/work/lower/my_product/properties",
+      "destination": "/mnt/e/MIO/HyperOS-Studio-validation-20261119/inputs/base/my_product/properties"
+    }
+  ]
+}

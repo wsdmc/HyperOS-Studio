@@ -1,0 +1,59 @@
+# OS3-derived triggers. Global SILENT plus explicit Bluetooth thresholds.
+# Logging only; no codec, sample-rate, link-quality or HAL settings.
+
+on post-fs-data
+    setprop log.tag S
+    setprop persist.log.tag S
+    setprop log.tag.bluetooth S
+    setprop persist.log.tag.bluetooth S
+    setprop persist.bluetooth.btsnooplogmode disabled
+    setprop persist.bluetooth.btsnoopenable false
+
+on boot
+    setprop log.tag S
+    setprop persist.log.tag S
+    setprop log.tag.bluetooth S
+    setprop persist.log.tag.bluetooth S
+    setprop persist.bluetooth.btsnooplogmode disabled
+    setprop persist.bluetooth.btsnoopenable false
+
+on property:sys.boot_completed=1
+    setprop log.tag S
+    setprop persist.log.tag S
+    setprop log.tag.bluetooth S
+    setprop persist.log.tag.bluetooth S
+    setprop persist.bluetooth.btsnooplogmode disabled
+    setprop persist.bluetooth.btsnoopenable false
+
+on property:dev.bootcomplete=1
+    setprop log.tag S
+    setprop persist.log.tag S
+    setprop log.tag.bluetooth S
+    setprop persist.log.tag.bluetooth S
+    setprop persist.bluetooth.btsnooplogmode disabled
+    setprop persist.bluetooth.btsnoopenable false
+
+on property:init.svc.vendor.bluetooth-aidl-qti=running
+    setprop log.tag S
+    setprop persist.log.tag S
+    setprop log.tag.bluetooth S
+    setprop persist.log.tag.bluetooth S
+    setprop persist.bluetooth.btsnooplogmode disabled
+    setprop persist.bluetooth.btsnoopenable false
+
+on property:init.svc.vendor.bluetooth-aidl-qti=restarting
+    setprop log.tag S
+    setprop persist.log.tag S
+    setprop log.tag.bluetooth S
+    setprop persist.log.tag.bluetooth S
+    setprop persist.bluetooth.btsnooplogmode disabled
+    setprop persist.bluetooth.btsnoopenable false
+
+on property:persist.vendor.bluetooth.state=1
+    setprop log.tag S
+    setprop persist.log.tag S
+    setprop log.tag.bluetooth S
+    setprop persist.log.tag.bluetooth S
+    setprop persist.bluetooth.btsnooplogmode disabled
+    setprop persist.bluetooth.btsnoopenable false
+

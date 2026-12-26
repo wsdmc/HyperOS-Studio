@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "command": [
+    "G:\\自动做包\\HyperOS Studio Windows repaired 20261119.exe",
+    "build",
+    "--base",
+    "E:\\MIO\\HyperOS-Studio-validation-20261119\\inputs\\base",
+    "--donor",
+    "E:\\MIO\\HyperOS-Studio-validation-20261119\\inputs\\donor",
+    "--out",
+    "G:\\HyperOS-Studio-validation-20261119\\build-guest16",
+    "--cache",
+    "G:\\HyperOS-Studio-validation-20261119\\cache",
+    "--cpus",
+    "8",
+    "--memory-mb",
+    "8192"
+  ],
+  "started_at": "2026-11-19T09:25:15.524334+00:00",
+  "stdout": "verification\\windows-guest16-full-rom.stdout.log",
+  "stderr": "verification\\windows-guest16-full-rom.stderr.log",
+  "pid": 12068,
+  "exit_code": 0,
+  "finished_at": "2026-11-19T10:36:32.688213+00:00",
+  "seconds": 4277.156
+}

@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "runtime_build_id": "op13-rust-runtime-20261119-zstd-guest-16",
+  "job_id": "op13-1795080315-675d05dc1063",
+  "output": "G:\\HyperOS-Studio-validation-20261119\\build-guest16",
+  "exit_code": 0,
+  "successful_completion_process": {
+    "schema": 1,
+    "status": "completed",
+    "command": [
+      "G:\\自动做包\\HyperOS Studio Windows repaired 20261119.exe",
+      "build",
+      "--base",
+      "E:\\MIO\\HyperOS-Studio-validation-20261119\\inputs\\base",
+      "--donor",
+      "E:\\MIO\\HyperOS-Studio-validation-20261119\\inputs\\donor",
+      "--out",
+      "G:\\HyperOS-Studio-validation-20261119\\build-guest16",
+      "--cache",
+      "G:\\HyperOS-Studio-validation-20261119\\cache",
+      "--cpus",
+      "8",
+      "--memory-mb",
+      "8192"
+    ],
+    "started_at": "2026-11-19T09:25:15.524334+00:00",
+    "stdout": "verification\\windows-guest16-full-rom.stdout.log",
+    "stderr": "verification\\windows-guest16-full-rom.stderr.log",
+    "pid": 12068,
+    "exit_code": 0,
+    "finished_at": "2026-11-19T10:36:32.688213+00:00",
+    "seconds": 4277.156
+  },
+  "recorded_at": "2026-11-19T10:37:00.820800+00:00",
+  "baseline": "OS4.0.30.0.XEOCNXM",
+  "phases": [
+    {
+      "phase": "base",
+      "attempt": 1,
+      "seconds": 10.664
+    },
+    {
+      "phase": "display",
+      "attempt": 1,
+      "seconds": 59.512
+    },
+    {
+      "phase": "services",
+      "attempt": 1,
+      "seconds": 67.908
+    },
+    {
+      "phase": "runtime",
+      "attempt": 1,
+      "seconds": 28.474
+    },
+    {
+      "phase": "tango",
+      "attempt": 1,
+      "seconds": 27.508
+    },
+    {
+      "phase": "native",
+      "attempt": 1,
+      "seconds": 325.013
+    },
+    {
+      "phase": "voice",
+      "attempt": 1,
+      "seconds": 8.433
+    },
+    {
+      "phase": "display-stack",
+      "attempt": 1,
+      "seconds": 291.97
+    },
+    {
+      "phase": "scheduler",
+      "attempt": 1,
+      "seconds": 55.292
+    },
+    {
+      "phase": "camera",
+      "attempt": 1,
+      "seconds": 42.856
+    },
+    {
+      "phase": "xiaomi-camera",
+      "attempt": 1,
+      "seconds": 12.559
+    },
+    {
+      "phase": "dolby",
+      "attempt": 1,
+      "seconds": 5.632
+    },
+    {
+      "phase": "wallet",
+      "attempt": 1,
+      "seconds": 312.806
+    },
+    {
+      "phase": "privacy",
+      "attempt": 1,
+      "seconds": 884.167
+    },
+    {
+      "phase": "native-runtime",
+      "attempt": 1,
+      "seconds": 3.779
+    },
+    {
+      "phase": "health",
+      "attempt": 1,
+      "seconds": 4.819
+    },
+    {
+      "phase": "log-repairs",
+      "attempt": 1,
+      "seconds": 358.55
+    },
+    {
+      "phase": "usb",
+      "attempt": 1,
+      "seconds": 44.693
+    },
+    {
+      "phase": "upstream-policy",
+      "attempt": 1,
+      "seconds": 250.492
+    },
+    {
+      "phase": "policy",
+      "attempt": 1,
+      "seconds": 407.097
+    }
+  ],
+  "images": [
+    {
+      "partition": "system",
+      "path": "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\system.img",
+      "bytes": 1208483840,
+      "exit_code": 0,
+      "host_status": 200,
+      "pack_seconds": 11.13,
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "12ff1be0-288a-5c5a-93c4-cd30e8878a94",
+        "--workers=8",
+        "--mount-point=/system",
+        "--file-contexts=/work/project/config/system_file_contexts",
+        "/work/out/images/system.img.building",
+        "/work/project/system"
+      ],
+      "pack_attempt": 1
+    },
+    {
+      "partition": "system_ext",
+      "path": "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\system_ext.img",
+      "bytes": 1524178944,
+      "exit_code": 0,
+      "host_status": 200,
+      "pack_seconds": 16.61,
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "c5f887df-c470-58a4-9a18-47f2dad4eb5b",
+        "--workers=8",
+        "--mount-point=/system_ext",
+        "--file-contexts=/work/project/config/system_ext_file_contexts",
+        "/work/out/images/system_ext.img.building",
+        "/work/project/system_ext"
+      ],
+      "pack_attempt": 1
+    },
+    {
+      "partition": "product",
+      "path": "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\product.img",
+      "bytes": 5938180096,
+      "exit_code": 0,
+      "host_status": 200,
+      "pack_seconds": 71.58,
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "8b1bf4fd-4ac8-5814-8428-c573545bc01b",
+        "--workers=8",
+        "--mount-point=/product",
+        "--file-contexts=/work/project/config/product_file_contexts",
+        "/work/out/images/product.img.building",
+        "/work/project/product"
+      ],
+      "pack_attempt": 1
+    },
+    {
+      "partition": "vendor",
+      "path": "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\vendor.img",
+      "bytes": 659369984,
+      "exit_code": 0,
+      "host_status": 200,
+      "pack_seconds": 5.47,
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "c1b2a79d-de53-5c96-90a6-e713abd6686d",
+        "--workers=8",
+        "--mount-point=/vendor",
+        "--file-contexts=/work/project/config/vendor_file_contexts",
+        "-C",
+        "16384",
+        "/work/out/images/vendor.img.building",
+        "/work/project/vendor"
+      ],
+      "pack_attempt": 1
+    },
+    {
+      "partition": "odm",
+      "path": "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\odm.img",
+      "bytes": 2584653824,
+      "exit_code": 0,
+      "host_status": 200,
+      "pack_seconds": 25.54,
+      "command": [
+        "mkfs.erofs",
+        "-zlz4hc",
+        "-b4096",
+        "-T",
+        "0",
+        "-U",
+        "2f2ea3d1-c76b-5f2c-b99b-45ba6421cc21",
+        "--workers=8",
+        "--mount-point=/odm",
+        "--file-contexts=/work/project/config/odm_file_contexts",
+        "-C",
+        "16384",
+        "/work/out/images/odm.img.building",
+        "/work/project/odm"
+      ],
+      "pack_attempt": 1
+    }
+  ],
+  "policy_compiler": "Bundled original Xiaomi secilc via QEMU",
+  "policy_merge": "Original Maga semantics, original -G -N; no claim of neverallow checks",
+  "policy_variants": [
+    {
+      "variant": "normal",
+      "exit": 0,
+      "inputs": [
+        "system/system/etc/selinux/plat_sepolicy.cil",
+        "system/system/etc/selinux/mapping/202404.cil",
+        "system/system/etc/selinux/mapping/202404.compat.cil",
+        "system_ext/etc/selinux/system_ext_sepolicy.cil",
+        "system_ext/etc/selinux/mapping/202404.cil",
+        "system_ext/etc/selinux/mapping/202404.compat.cil",
+        "product/etc/selinux/product_sepolicy.cil",
+        "product/etc/selinux/mapping/202404.cil",
+        "vendor/etc/selinux/plat_pub_versioned.cil",
+        "vendor/etc/selinux/vendor_sepolicy.cil"
+      ],
+      "log": "/work/records/entry/policy/final-normal.log"
+    },
+    {
+      "variant": "debug",
+      "exit": 0,
+      "inputs": [
+        "system/system/etc/selinux/plat_sepolicy.cil",
+        "system/system/etc/selinux/mapping/202404.cil",
+        "system/system/etc/selinux/mapping/202404.compat.cil",
+        "system_ext/etc/selinux/system_ext_sepolicy.cil",
+        "system_ext/etc/selinux/mapping/202404.cil",
+        "system_ext/etc/selinux/mapping/202404.compat.cil",
+        "product/etc/selinux/product_sepolicy.cil",
+        "product/etc/selinux/mapping/202404.cil",
+        "vendor/etc/selinux/plat_pub_versioned_debug.cil",
+        "vendor/etc/selinux/vendor_sepolicy_debug.cil"
+      ],
+      "log": "/work/records/entry/policy/final-debug.log"
+    }
+  ],
+  "vendor_dontaudit_removed": 10,
+  "host_attempts": [
+    {
+      "accelerator": "whpx",
+      "command": [
+        "-machine",
+        "q35,kernel-irqchip=off",
+        "-accel",
+        "whpx",
+        "-cpu",
+        "max",
+        "-m",
+        "8192",
+        "-smp",
+        "8",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "stdio",
+        "-no-reboot",
+        "-kernel",
+        "G:\\HyperOS-Studio-validation-20261119\\cache\\op13-rust-runtime-20261119-zstd-guest-16\\vmlinuz",
+        "-initrd",
+        "G:\\HyperOS-Studio-validation-20261119\\cache\\op13-rust-runtime-20261119-zstd-guest-16\\initrd.gz",
+        "-append",
+        "console=ttyS0 panic=5 quiet noxsave op13.port=59953 op13.token=<session-token>",
+        "-drive",
+        "file=G:\\HyperOS-Studio-validation-20261119\\cache\\op13-rust-runtime-20261119-zstd-guest-16\\rootfs.squashfs,format=raw,if=virtio,readonly=on",
+        "-drive",
+        "file=G:\\HyperOS-Studio-validation-20261119\\build-guest16\\runtime\\work.qcow2,format=qcow2,if=virtio,discard=unmap,detect-zeroes=unmap",
+        "-netdev",
+        "user,id=n0",
+        "-device",
+        "virtio-net-pci,netdev=n0"
+      ],
+      "exit_code": 0,
+      "failure": null,
+      "guest_ready": true,
+      "seconds": 4273.4682583
+    }
+  ],
+  "host_cleanup": {
+    "allocated_bytes_released": 51035373568,
+    "owned_files": [
+      "runtime/work.qcow2",
+      "runtime/.op13-owned.json"
+    ],
+    "shared_runtime_retained": true,
+    "status": "removed"
+  },
+  "peak_host_allocated_bytes": 63341199360,
+  "peak_guest_work_bytes": 49336066048,
+  "records_retained": true,
+  "hashes_calculated": false,
+  "img_readback_performed": false,
+  "physical_phone_tested": false,
+  "evidence": {
+    "records/guest-state.json": "records/files/00001457-guest-state.json",
+    "records/guest-build-result.json": "records/files/00000003-guest-build-result.json",
+    "out/partition_build.json": "records/files/00001448-partition_build.json",
+    "records/entry/policy/policy-installed.json": "records/files/00001245-policy-installed.json"
+  }
+}

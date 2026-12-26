@@ -1,0 +1,33 @@
+.section .text,"ax",%progbits
+.balign 16
+.global current_fix
+.type current_fix,%function
+current_fix:
+    paciasp
+    stp x29, x30, [sp, #-16]!
+    mov x29, sp
+    bl original_reader
+    mov w9, #1000
+    smnegl x10, w0, w9
+    cmp x10, w10, sxtw
+    b.ne overflow
+    mov w0, w10
+return_value:
+    ldp x29, x30, [sp], #16
+    autiasp
+    ret
+overflow:
+    bl errno_plt
+    mov w9, #34
+    str w9, [x0]
+    mov w0, wzr
+    b return_value
+.size current_fix, .-current_fix
+
+.balign 16
+.global property_current_fix
+.type property_current_fix,%function
+property_current_fix:
+    bl current_fix
+    b property_result
+.size property_current_fix, .-property_current_fix

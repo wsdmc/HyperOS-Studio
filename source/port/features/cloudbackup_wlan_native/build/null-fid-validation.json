@@ -1,0 +1,34 @@
+{
+  "source_session": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/session_evidence/feedback-full-pipeline-20261104/native/carriers/CloudBackup/session",
+  "source_mutated": false,
+  "unit_tests": 5,
+  "tests_exit": 0,
+  "actual_changed_methods": [
+    "d()Ljava/lang/String;"
+  ],
+  "cached_token_method_identical": true,
+  "smali_assembly_exit": 0,
+  "command": [
+    "java",
+    "-jar",
+    "/root/oneplus13-hyperos4-work/port/host_tools/apktool_3.0.3.jar",
+    "b",
+    "/tmp/cloud-null-fid-build-5mqcz2mx/fixture",
+    "-o",
+    "/tmp/cloud-null-fid-build-5mqcz2mx/fixture.jar"
+  ],
+  "new_signature": false,
+  "device_modified": false,
+  "runtime_backup_completion_verified": true,
+  "ast_checks_exit": 0,
+  "trailing_whitespace": [],
+  "owned_module_python_caches": [],
+  "shell_syntax_checked": 85,
+  "shell_syntax_failures": [],
+  "git_diff_check": "unavailable: checkout has no .git",
+  "runtime_verification": "/root/oneplus13-hyperos4-work/port/devices/oneplus13/session_evidence/runtime-feedback-20261104/cloudbackup/post-hotupdate-verification.json",
+  "runtime_result": "RESULT_CODE_SUCCESSED",
+  "runtime_completed_packages": 4,
+  "runtime_failed_packages": 0,
+  "runtime_user_confirmed": true
+}

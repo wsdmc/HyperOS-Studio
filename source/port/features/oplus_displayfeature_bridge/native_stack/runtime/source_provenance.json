@@ -1,0 +1,422 @@
+{
+  "revision": "display-stack-v0.6",
+  "sources": [
+    {
+      "source": "candidate/toolbox-v3/native-hal/color_relay_v2.cpp",
+      "destination": "src/toolbox/native-hal/color_relay_v2.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-hal/color_relay_v2.h",
+      "destination": "src/toolbox/native-hal/color_relay_v2.h"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-hal/displayfeature_bridge.cpp",
+      "destination": "src/toolbox/native-hal/displayfeature_bridge.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-plugin/publication.h",
+      "destination": "src/toolbox/native-plugin/publication.h"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-plugin/stc_plugin.cpp",
+      "destination": "src/toolbox/native-plugin/stc_plugin.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-protocol/color_receiver_v2.cpp",
+      "destination": "src/toolbox/native-protocol/color_receiver_v2.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-protocol/color_receiver_v2.h",
+      "destination": "src/toolbox/native-protocol/color_receiver_v2.h"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-protocol/color_socket_v2.cpp",
+      "destination": "src/toolbox/native-protocol/color_socket_v2.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-protocol/color_validate_v2.cpp",
+      "destination": "src/toolbox/native-protocol/color_validate_v2.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-protocol/color_wire_v2.h",
+      "destination": "src/toolbox/native-protocol/color_wire_v2.h"
+    },
+    {
+      "source": "candidate/toolbox-v3/toolbox_assets.cpp",
+      "destination": "src/toolbox/toolbox_assets.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/toolbox_assets.h",
+      "destination": "src/toolbox/toolbox_assets.h"
+    },
+    {
+      "source": "candidate/toolbox-v3/toolbox_control.cpp",
+      "destination": "src/toolbox/toolbox_control.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/toolbox_control.h",
+      "destination": "src/toolbox/toolbox_control.h"
+    },
+    {
+      "source": "candidate/toolbox-v3/video-lut/video_lut.cpp",
+      "destination": "src/toolbox/video-lut/video_lut.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/video-lut/video_lut.h",
+      "destination": "src/toolbox/video-lut/video_lut.h"
+    },
+    {
+      "source": "candidate/color/expert_color.cpp",
+      "destination": "src/color/expert_color.cpp"
+    },
+    {
+      "source": "candidate/color/expert_color.h",
+      "destination": "src/color/expert_color.h"
+    },
+    {
+      "source": "candidate/color/qti_validation.h",
+      "destination": "src/color/qti_validation.h"
+    },
+    {
+      "source": "candidate/color/hardware_compat.h",
+      "destination": "src/color/hardware_compat.h"
+    },
+    {
+      "source": "candidate/color/platform_binder_compat.h",
+      "destination": "src/color/platform_binder_compat.h"
+    },
+    {
+      "source": "candidate/color/stc_abi.h",
+      "destination": "src/color/stc_abi.h"
+    },
+    {
+      "source": "candidate/color/stc_assets.cpp",
+      "destination": "src/color/stc_assets.cpp"
+    },
+    {
+      "source": "candidate/color/stc_assets.h",
+      "destination": "src/color/stc_assets.h"
+    },
+    {
+      "source": "candidate/color/stc_control.cpp",
+      "destination": "src/color/stc_control.cpp"
+    },
+    {
+      "source": "candidate/color/stc_control.h",
+      "destination": "src/color/stc_control.h"
+    },
+    {
+      "source": "candidate/color/stc_wire.cpp",
+      "destination": "src/color/stc_wire.cpp"
+    },
+    {
+      "source": "candidate/color/stc_wire.h",
+      "destination": "src/color/stc_wire.h"
+    },
+    {
+      "source": "candidate/color/stc_socket.cpp",
+      "destination": "src/color/stc_socket.cpp"
+    },
+    {
+      "source": "candidate/color/stc_adapter.inc",
+      "destination": "src/color/stc_adapter.inc"
+    },
+    {
+      "source": "candidate/color/qti_adapter.inc",
+      "destination": "src/color/qti_adapter.inc"
+    },
+    {
+      "source": "candidate/color/paper-color-fix/paper_matrix.inc",
+      "destination": "src/color/paper_matrix.inc"
+    },
+    {
+      "source": "candidate/color/protocol-v2/bridge_refresh_v2.inc",
+      "destination": "src/color/bridge_refresh_v2.inc"
+    },
+    {
+      "source": "evidence/stc-public-metadata.h",
+      "destination": "src/color/stc_public_metadata.h"
+    },
+    {
+      "source": "candidate/color/stc_public_NOTICE.txt",
+      "destination": "LICENSES/stc_public_NOTICE.txt"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/stc_observer.cpp",
+      "destination": "src/seed/stc_observer.cpp"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/stc_observer.h",
+      "destination": "src/seed/stc_observer.h"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/seed_stock_dispatcher.cpp",
+      "destination": "src/seed/seed_stock_dispatcher.cpp"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/seed_stock_dispatcher.h",
+      "destination": "src/seed/seed_stock_dispatcher.h"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/seed_integrated_worker.cpp",
+      "destination": "src/seed/seed_integrated_worker.cpp"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/seed_integrated_worker.h",
+      "destination": "src/seed/seed_integrated_worker.h"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/seed_panel_ndk.cpp",
+      "destination": "src/seed/seed_panel_ndk.cpp"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/seed_panel_ndk.h",
+      "destination": "src/seed/seed_panel_ndk.h"
+    },
+    {
+      "source": "candidate/seed-flicker-runtime-v2/seed_owner.h",
+      "destination": "src/seed/seed_owner.h"
+    },
+    {
+      "source": "candidate/flicker-runtime-v3/pulse_request.h",
+      "destination": "src/flicker/pulse_request.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_aidl.cpp",
+      "destination": "src/cwb-v2/core/cwb_aidl.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_batch.cpp",
+      "destination": "src/cwb-v2/core/cwb_batch.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_batch.h",
+      "destination": "src/cwb-v2/core/cwb_batch.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_binder_death.cpp",
+      "destination": "src/cwb-v2/core/cwb_binder_death.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_binder_death.h",
+      "destination": "src/cwb-v2/core/cwb_binder_death.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_cct.cpp",
+      "destination": "src/cwb-v2/core/cwb_cct.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_cct.h",
+      "destination": "src/cwb-v2/core/cwb_cct.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_core.cpp",
+      "destination": "src/cwb-v2/core/cwb_core.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_core.h",
+      "destination": "src/cwb-v2/core/cwb_core.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_event_pipeline.cpp",
+      "destination": "src/cwb-v2/core/cwb_event_pipeline.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_event_pipeline.h",
+      "destination": "src/cwb-v2/core/cwb_event_pipeline.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_hidl_batch.cpp",
+      "destination": "src/cwb-v2/core/cwb_hidl_batch.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_hidl_batch.h",
+      "destination": "src/cwb-v2/core/cwb_hidl_batch.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_hook_api.cpp",
+      "destination": "src/cwb-v2/core/cwb_hook_api.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_hook_api.h",
+      "destination": "src/cwb-v2/core/cwb_hook_api.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_log.h",
+      "destination": "src/cwb-v2/core/cwb_log.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_lux_filter.cpp",
+      "destination": "src/cwb-v2/core/cwb_lux_filter.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_lux_filter.h",
+      "destination": "src/cwb-v2/core/cwb_lux_filter.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_raw_event.cpp",
+      "destination": "src/cwb-v2/core/cwb_raw_event.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_raw_event.h",
+      "destination": "src/cwb-v2/core/cwb_raw_event.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_region_queue.cpp",
+      "destination": "src/cwb-v2/core/cwb_region_queue.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_region_queue.h",
+      "destination": "src/cwb-v2/core/cwb_region_queue.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_screenoff.cpp",
+      "destination": "src/cwb-v2/core/cwb_screenoff.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_screenoff.h",
+      "destination": "src/cwb-v2/core/cwb_screenoff.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_sensor_aidl.cpp",
+      "destination": "src/cwb-v2/core/cwb_sensor_aidl.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_sensor_feature.h",
+      "destination": "src/cwb-v2/core/cwb_sensor_feature.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_sensor_protocol.cpp",
+      "destination": "src/cwb-v2/core/cwb_sensor_protocol.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_worker.cpp",
+      "destination": "src/cwb-v2/core/cwb_worker.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_worker.h",
+      "destination": "src/cwb-v2/core/cwb_worker.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_worker_api.cpp",
+      "destination": "src/cwb-v2/core/cwb_worker_api.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/cwb_worker_api.h",
+      "destination": "src/cwb-v2/core/cwb_worker_api.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/third_party/cjson/cJSON.c",
+      "destination": "src/cwb-v2/core/third_party/cjson/cJSON.c"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/third_party/cjson/cJSON.h",
+      "destination": "src/cwb-v2/core/third_party/cjson/cJSON.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/third_party/cjson/LICENSE",
+      "destination": "src/cwb-v2/core/third_party/cjson/LICENSE"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/runtime.h",
+      "destination": "src/cwb-v2/runtime.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/profile_identity.cpp",
+      "destination": "src/cwb-v2/profile_identity.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/profile_identity.h",
+      "destination": "src/cwb-v2/profile_identity.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/service_observer.cpp",
+      "destination": "src/cwb-v2/service_observer.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/runtime.cpp",
+      "destination": "src/cwb-v3/runtime.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/runtime_jni.cpp",
+      "destination": "src/cwb-v3/runtime_jni.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/diagnostics.cpp",
+      "destination": "src/cwb-v3/diagnostics.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/diagnostics.h",
+      "destination": "src/cwb-v3/diagnostics.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/hook/aidl_ownership.cpp",
+      "destination": "src/cwb-v3/hook/aidl_ownership.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/hook/aidl_ownership.h",
+      "destination": "src/cwb-v3/hook/aidl_ownership.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/core/cwb_aidl_batch.cpp",
+      "destination": "src/cwb-v3/core/cwb_aidl_batch.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/core/cwb_aidl_batch.h",
+      "destination": "src/cwb-v3/core/cwb_aidl_batch.h"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/core/cwb_hook_api.cpp",
+      "destination": "src/cwb-v3/core/cwb_hook_api.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/core/cwb_region_queue.cpp",
+      "destination": "src/cwb-v3/core/cwb_region_queue.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/core/cwb_worker.cpp",
+      "destination": "src/cwb-v3/core/cwb_worker.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/core/third_party/cjson/LICENSE",
+      "destination": "LICENSES/cJSON.txt"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-hal/test_relay.cpp",
+      "destination": "tests/test_relay.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-plugin/test_plugin.cpp",
+      "destination": "tests/test_plugin.cpp"
+    },
+    {
+      "source": "candidate/toolbox-v3/native-plugin/build/test_seed_regression.cpp",
+      "destination": "tests/test_seed_regression.cpp"
+    },
+    {
+      "source": "candidate/flicker-runtime-v3/test_pulse_request.cpp",
+      "destination": "tests/test_pulse_request.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/test_aidl_batch.cpp",
+      "destination": "tests/test_aidl_batch.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/test_aidl_runtime.cpp",
+      "destination": "tests/test_aidl_runtime.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v3/test_positive_worker.cpp",
+      "destination": "tests/test_positive_worker.cpp"
+    },
+    {
+      "source": "candidate/cwb-runtime-v2/test_integration.cpp",
+      "destination": "tests/test_integration.cpp"
+    }
+  ],
+  "path_rewrites": [
+    "stc public metadata include",
+    "generated CWB source binding include"
+  ],
+  "binaries_archived": false
+}

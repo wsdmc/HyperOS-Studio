@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+runtime=/root/oneplus13-hyperos4-work/policy-host/xiaomi-runtime
+exec /usr/bin/qemu-aarch64 -L "$runtime" -E LD_LIBRARY_PATH="$runtime/system/lib64/bootstrap" "$runtime/system/bin/secilc" "$@"

@@ -1,0 +1,4 @@
+; Existing donor MiCharge domain acts as an Oplus charger AIDL client.
+(allow hal_micharge_default hal_charger_service (service_manager (find)))
+(allow hal_micharge_default hal_charger_oplus (binder (call transfer)))
+(allow hal_charger_oplus hal_micharge_default (binder (transfer)))

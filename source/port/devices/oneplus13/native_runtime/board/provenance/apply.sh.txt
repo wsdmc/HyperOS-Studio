@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+init_port_env "${1:-}"
+board_module=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+board_ko="$board_module/../artifacts/op13_board_temp.ko"
+# shellcheck disable=SC2154 # project_dir comes from the current tools interface.
+board_project="$project_dir"
+board_contexts=$(get_part_contexts_path system)
+board_fsconfig=$(get_part_fsconfig_path system)
+python3 -B "$board_module/preflight.py" "$board_project" "$board_ko" "$board_contexts" "$board_fsconfig"
+load_selinux_bundle_manifest "$board_module/config/selinux_bundle.tsv" "$board_module"
+replace_file_if_different "$board_ko" "$board_project/system/system/op13-compat/op13_board_temp.ko"
+replace_file_if_different "$board_module/load_board_temp.sh" "$board_project/system/system/op13-compat/load_board_temp.sh"
+replace_file_if_different "$board_module/config/init.op13_board_temp.rc" "$board_project/system/system/etc/init/init.op13_board_temp.rc"
+merge_contexts_file "$board_module/config/system_contexts" "$board_contexts"
+merge_fsconfig_file "$board_module/config/system_fsconfig" "$board_fsconfig"
+std_print '已接入用户指定30℃板温节点；APK保持原输入，KO加载结果需运行时验证'

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "profile": "guard-cache",
+  "package": "com.miui.guardprovider",
+  "changes": [
+    {
+      "rule": "guard-onetrack-stop-cached-events",
+      "identity": "Lcom/xiaomi/onetrack/api/au;->b()V",
+      "file": "smali/com/xiaomi/onetrack/api/au.smali",
+      "action": "void",
+      "before": ".method private b()V\n    .locals 2\n\n    :try_start_0\n    invoke-static {}, Lcom/xiaomi/onetrack/c/m;->a()Lcom/xiaomi/onetrack/c/m;\n\n    move-result-object v0\n\n    iget-object v1, p0, Lcom/xiaomi/onetrack/api/au;->f:Lcom/xiaomi/onetrack/Configuration;\n\n    invoke-virtual {v1}, Lcom/xiaomi/onetrack/Configuration;->getAppId()Ljava/lang/String;\n\n    move-result-object v1\n\n    invoke-virtual {v0, v1}, Lcom/xiaomi/onetrack/c/m;->c(Ljava/lang/String;)V\n\n    iget-object v0, p0, Lcom/xiaomi/onetrack/api/au;->f:Lcom/xiaomi/onetrack/Configuration;\n\n    invoke-virtual {v0}, Lcom/xiaomi/onetrack/Configuration;->getAdEventAppId()Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_0\n\n    invoke-static {}, Lcom/xiaomi/onetrack/c/m;->a()Lcom/xiaomi/onetrack/c/m;\n\n    move-result-object v0\n\n    iget-object p0, p0, Lcom/xiaomi/onetrack/api/au;->f:Lcom/xiaomi/onetrack/Configuration;\n\n    invoke-virtual {p0}, Lcom/xiaomi/onetrack/Configuration;->getAdEventAppId()Ljava/lang/String;\n\n    move-result-object p0\n\n    invoke-virtual {v0, p0}, Lcom/xiaomi/onetrack/c/m;->c(Ljava/lang/String;)V\n    :try_end_0\n    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n    :cond_0\n    return-void\n\n    :catch_0\n    move-exception p0\n\n    new-instance v0, Ljava/lang/StringBuilder;\n\n    const-string v1, \"trackCachedEvents: \"\n\n    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V\n\n    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;\n\n    move-result-object p0\n\n    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n    move-result-object p0\n\n    const-string v0, \"OneTrackSystemImp\"\n\n    invoke-static {v0, p0}, Lcom/xiaomi/onetrack/util/q;->a(Ljava/lang/String;Ljava/lang/String;)V\n\n    return-void\n.end method",
+      "after": ".method private b()V\n    .locals 0\n\n    return-void\n.end method"
+    }
+  ],
+  "notes": [
+    "GuardProvider-only dedicated OneTrack system-cache replay entry returns before singleton creation, app/ad-app queue scheduling, database read, Binder send, or replay deletion.",
+    "No callback or success result exists at this private void entry; no fake success, retry, data removal, global Analytics or transport modification is introduced.",
+    "Independent original SDK initialization/retention maintenance and data already handed to Analytics are outside this replay cut; this is not a guarantee that all historical SDK files are frozen."
+  ]
+}

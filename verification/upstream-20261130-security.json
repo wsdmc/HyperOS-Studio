@@ -1,0 +1,45 @@
+{
+  "actual": {
+    "dates": {
+      "system": {
+        "before": "2026-09-01",
+        "after": "2026-11-01"
+      },
+      "product": {
+        "before": "2026-09-01",
+        "after": "2026-11-01"
+      },
+      "vendor": {
+        "before": "2026-11-01",
+        "after": "2026-11-01"
+      }
+    },
+    "target": "2026-11-01",
+    "only_date_values_changed": true,
+    "same_vendor_preserved": true,
+    "second_run_no_write": true,
+    "pack_drift_rejected": true
+  },
+  "winner_per_partition": [
+    "product",
+    "system",
+    "vendor"
+  ],
+  "preflight_rejected_without_writing": [
+    "contradictory_product",
+    "invalid_calendar",
+    "missing_file",
+    "missing_key",
+    "symlink"
+  ],
+  "resume": {
+    "interrupted_between_two_system_files": true,
+    "original_before_values_retained": true
+  },
+  "pack_cli": {
+    "missing_record_blocked": true,
+    "aligned_dates_reached_policy_gate": true,
+    "drift_blocked_before_writing": true,
+    "images_built": false
+  }
+}

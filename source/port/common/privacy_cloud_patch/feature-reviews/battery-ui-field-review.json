@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "old_contract_accepted_reviewed_fixture": true,
+  "contract_method_changes_only_field_identity_normalization": true,
+  "literal_field_identities": 150,
+  "reviewed_methods": 130,
+  "target_output_unchanged": 59,
+  "witnesses_unchanged": 125,
+  "field_policy": "literal-owner-name-type",
+  "stock_code_changed_by_hardening": false,
+  "no_rom_or_plugin_writes": true,
+  "full_stock": {
+    "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\hyperprivacy-0.9.8-audit\\nonime-integration\\decoded\\security",
+    "classes": 33002,
+    "methods": 209448,
+    "changes": 59,
+    "witnesses": 125,
+    "target_outputs_and_witnesses_equal_pre_hardening": true,
+    "elapsed_seconds": 22.398
+  },
+  "semantic_tests": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 10.872,
+    "new_field_substitution_rejected": true,
+    "unreviewed_writer_substitution_rejected": true,
+    "coherent_method_rename_supported": true,
+    "all_field_identities_literal": true
+  }
+}

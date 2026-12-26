@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "command": [
+    "G:\\自动做包\\HyperOS Studio Windows repaired 20261119.exe",
+    "diagnose",
+    "--out",
+    "G:\\HyperOS-Studio-validation-20261119\\diagnose",
+    "--cache",
+    "G:\\HyperOS-Studio-validation-20261119\\cache",
+    "--cpus",
+    "4",
+    "--memory-mb",
+    "4096"
+  ],
+  "started_at": "2026-11-19T06:49:26.122110+00:00",
+  "stdout": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-studio-ota-fix-20261118\\verification\\windows-guest14-diagnose.stdout.log",
+  "stderr": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-studio-ota-fix-20261118\\verification\\windows-guest14-diagnose.stderr.log",
+  "pid": 18020,
+  "exit_code": 1,
+  "finished_at": "2026-11-19T06:49:55.296002+00:00",
+  "seconds": 29.172
+}

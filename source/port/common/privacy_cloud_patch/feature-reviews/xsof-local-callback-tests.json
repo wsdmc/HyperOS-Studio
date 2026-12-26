@@ -1,0 +1,11 @@
+{
+  "tests": 36,
+  "failures": 0,
+  "errors": 0,
+  "success": true,
+  "elapsed_seconds": 4.48,
+  "limitations": [
+    "Host-side selected-instruction models are not Android Binder execution.",
+    "No phone, Hunter run, HAL, cloud or signature verification is claimed."
+  ]
+}

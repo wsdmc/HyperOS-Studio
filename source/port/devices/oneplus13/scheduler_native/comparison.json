@@ -1,0 +1,150 @@
+{
+  "baseline": "ksu-test-r8/module + chre-path-r1/module",
+  "core_source_byte_equal": {
+    "bridge.cpp": true,
+    "bridge.h": true,
+    "frequency_ordinal.h": true,
+    "mode_policy.h": true
+  },
+  "module_files": [
+    {
+      "module_file": "README.md",
+      "native_replacement": "native documentation"
+    },
+    {
+      "module_file": "action.sh",
+      "native_replacement": "dumpsys/logcat documented diagnostics"
+    },
+    {
+      "module_file": "bin/scheduler-logd",
+      "native_replacement": "Android logd bounded ring"
+    },
+    {
+      "module_file": "bin/scheduler-moded",
+      "native_replacement": "system_ext/bin/scheduler-moded"
+    },
+    {
+      "module_file": "bin/uniperf-test-client",
+      "native_replacement": "diagnostic only; not production payload"
+    },
+    {
+      "module_file": "common.sh",
+      "native_replacement": "init/runtime state ownership"
+    },
+    {
+      "module_file": "config.conf",
+      "native_replacement": "qcom plus experimental scene fallback init arguments"
+    },
+    {
+      "module_file": "control.sh",
+      "native_replacement": "native init/signals and documentation"
+    },
+    {
+      "module_file": "customize.sh",
+      "native_replacement": "prepare/apply/metadata and pre-zygote exact package cache invalidation"
+    },
+    {
+      "module_file": "log-reader.sh",
+      "native_replacement": "Android logd bounded ring"
+    },
+    {
+      "module_file": "mode-observer.jar",
+      "native_replacement": "system_ext/framework/op13-scheduler-observer.jar"
+    },
+    {
+      "module_file": "module.prop",
+      "native_replacement": "module-manager metadata omitted"
+    },
+    {
+      "module_file": "qesd-start.sh",
+      "native_replacement": "system_ext/bin/op13-qesd-start"
+    },
+    {
+      "module_file": "sepolicy.rule",
+      "native_replacement": "native policy bundle/CIL/contexts"
+    },
+    {
+      "module_file": "service.sh",
+      "native_replacement": "native init rc"
+    },
+    {
+      "module_file": "system.prop",
+      "native_replacement": "config/properties.json + native persistent-property rc"
+    },
+    {
+      "module_file": "system/product/etc/device_features/madrid.xml",
+      "native_replacement": "current feature false->true only (intentional user requirement)"
+    },
+    {
+      "module_file": "system/product/priv-app/MIUISecurityCenter/MIUISecurityCenter.apk",
+      "native_replacement": "current-input semantic FPS/provider/version patch"
+    },
+    {
+      "module_file": "system/system_ext/etc/permissions/privapp-permissions-qesdsys-test.xml",
+      "native_replacement": "config/privapp-permissions-op13-qesdsys.xml same bytes"
+    },
+    {
+      "module_file": "system/system_ext/framework/miui-services.jar",
+      "native_replacement": "current-input semantic brightness patch"
+    },
+    {
+      "module_file": "system/system_ext/priv-app/FrameworksUtilsSysService/FrameworksUtilsSysService.apk",
+      "native_replacement": "same system_ext priv-app APK bytes"
+    },
+    {
+      "module_file": "system/vendor/bin/scheduler-uniperf-r1",
+      "native_replacement": "vendor/bin/scheduler-uniperf-r1"
+    },
+    {
+      "module_file": "uninstall.sh",
+      "native_replacement": "native image rollback, no module removal"
+    }
+  ],
+  "chre_files": [
+    "action.sh",
+    "module.prop",
+    "README.md",
+    "system.prop"
+  ],
+  "original_properties": {
+    "persist.sys.power_mode_support": "true",
+    "vendor.chre.preloaded_nanoapps.path": "/apex/vendor.oplus.chre.continuity/etc/chre/qcom/sm8750,/vendor/lib/rfsa/adsp"
+  },
+  "native_properties": {
+    "persist.sys.power_mode_support": "true",
+    "vendor.chre.preloaded_nanoapps.path": "/apex/vendor.oplus.chre.continuity/etc/chre/qcom/sm8750,/vendor/lib/rfsa/adsp"
+  },
+  "all_module_properties_preserved": true,
+  "unchanged_qesd_apk": true,
+  "unchanged_privapp_permissions": true,
+  "feature_rule": "unique top-level support_power_mode false -> true; other/missing/duplicate unchanged",
+  "native_cache_action": "post-fs-data synchronous system:system same dedicated domain, nofollow regular MIUISecurityCenter-* only",
+  "new_native_domain": "op13_scheduler_mode",
+  "core_scope_unchanged": [
+    "CPU/GPU/DDR",
+    "UAH",
+    "default QoS/RTG",
+    "no rage mode",
+    "no Hans/Millet/kernel changes"
+  ],
+  "module_management_not_preserved": [
+    "mountify",
+    "KSU Action",
+    "disable/remove file controls",
+    "module uninstall",
+    "shadow config knob",
+    "module file log rotation"
+  ],
+  "native_device_tested": false,
+  "phone_connected": false,
+  "full_runtime_equivalence_proven": false,
+  "hashes_computed": false,
+  "remaining_validation": [
+    "native init boot",
+    "new domain ART/provider/UAH",
+    "QESD boot timing",
+    "old data cache invalidation",
+    "persistent property load",
+    "native modes and GPU/DDR hardware readback"
+  ]
+}

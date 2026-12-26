@@ -1,0 +1,17 @@
+#!/sbin/sh
+# Standard local Magisk installer bootstrap; no downloaded installer code.
+umask 022
+ui_print() { echo "$1"; }
+require_new_magisk() {
+    ui_print '请用 Magisk 或 KernelSU 管理器安装此模块'
+    exit 1
+}
+OUTFD=$2
+ZIPFILE=$3
+export OUTFD ZIPFILE
+[ -f /data/adb/magisk/util_functions.sh ] || require_new_magisk
+# shellcheck source=/dev/null
+. /data/adb/magisk/util_functions.sh
+[ "${MAGISK_VER_CODE:-0}" -ge 20400 ] || require_new_magisk
+install_module
+exit 0

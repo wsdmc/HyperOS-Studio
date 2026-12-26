@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "fixture_exit_code": 0,
+  "zip_dates": {
+    "BACKUP-INVENTORY.json": [
+      2026,
+      11,
+      19,
+      18,
+      49,
+      28
+    ],
+    "future.txt": [
+      2107,
+      12,
+      31,
+      23,
+      59,
+      58
+    ],
+    "old.txt": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "source_mtimes_unchanged": true,
+  "mode_metadata_preserved": true,
+  "ROM_IMG_or_APK_read": false
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "bash",
+    "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/ui-logs/systemui-wallpaper/module/run_session.sh",
+    "/root/oneplus13-hyperos4-work/port",
+    "framework",
+    "/root/oneplus13-hyperos4-work/project/system/system/framework/framework.jar",
+    "/tmp/op13-boot-experiments.fx87quk9/framework-ui-logs/framework.jar",
+    "/tmp/op13-boot-experiments.fx87quk9/framework-ui-logs/session",
+    "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11/experiments/framework-ui-logs/build"
+  ],
+  "started_unix": 1794193414.8939853,
+  "source": "/root/oneplus13-hyperos4-work/project/system/system/framework/framework.jar",
+  "candidate": "/tmp/op13-boot-experiments.fx87quk9/framework-ui-logs/framework.jar",
+  "archive_kind": "jar",
+  "candidate_created_as_independent_regular_file": true,
+  "exit_code": 0,
+  "input_bytes_unchanged": true,
+  "input_inode_unchanged": true,
+  "input_attributes_unchanged": true,
+  "finished_unix": 1794193436.3452337
+}

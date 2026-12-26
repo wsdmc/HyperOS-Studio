@@ -1,0 +1,4 @@
+; IFAA is platform-signed, target SDK 36, without a shared UID.
+(allow platform_app_36 hal_fingerprintpay_service (service_manager (find)))
+(allow platform_app_36 hal_fingerprintpay_oplus (binder (call transfer)))
+(allow hal_fingerprintpay_oplus platform_app_36 (binder (transfer)))

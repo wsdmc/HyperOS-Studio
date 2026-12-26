@@ -1,0 +1,37 @@
+{
+  "commands": [
+    [
+      "javac",
+      "--release",
+      "8",
+      "-cp",
+      "/root/oneplus13-hyperos4-work/port/host_tools/android-sdk37/android.jar",
+      "-d",
+      "/root/oneplus13-hyperos4-work/port/features/cloudbackup_wlan_native/build/classes",
+      "/root/oneplus13-hyperos4-work/port/features/cloudbackup_wlan_native/src/CloudBackupMac.java"
+    ],
+    [
+      "/root/oneplus13-hyperos4-work/port/host_tools/android-build-tools/d8",
+      "--min-api",
+      "33",
+      "--lib",
+      "/root/oneplus13-hyperos4-work/port/host_tools/android-sdk37/android.jar",
+      "--output",
+      "/root/oneplus13-hyperos4-work/port/features/cloudbackup_wlan_native/build/dex",
+      "/root/oneplus13-hyperos4-work/port/features/cloudbackup_wlan_native/build/helper-classes.jar"
+    ],
+    [
+      "java",
+      "-jar",
+      "/root/oneplus13-hyperos4-work/port/host_tools/apktool_3.0.3.jar",
+      "d",
+      "-f",
+      "-r",
+      "-o",
+      "/root/oneplus13-hyperos4-work/port/features/cloudbackup_wlan_native/build/decoded",
+      "/root/oneplus13-hyperos4-work/port/features/cloudbackup_wlan_native/build/helper.jar"
+    ]
+  ],
+  "exit_code": 0,
+  "new_signature": false
+}

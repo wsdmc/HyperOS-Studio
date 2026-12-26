@@ -1,0 +1,2 @@
+require	project	odm/bin/hw/vendor.oplus.micharge-bridge
+policy	vendor_policy	config/micharge-oplus.cil

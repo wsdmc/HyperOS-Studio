@@ -1,0 +1,123 @@
+{
+  "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\session\\decoded",
+  "scope": "static candidate tests, no device operations",
+  "fixture_smali_files": 56,
+  "layout_variants": [
+    "res/lZ.xml"
+  ],
+  "changed_methods": [
+    {
+      "rule": "installer_inventory_schedule",
+      "identity": "Lcom/android/packageinstaller/job/AppSecuritySyncWorker$a;->a()V",
+      "file": "smali/com/android/packageinstaller/job/AppSecuritySyncWorker$a.smali",
+      "action": "void"
+    },
+    {
+      "rule": "installer_inventory_existing_work",
+      "identity": "Lcom/android/packageinstaller/job/AppSecuritySyncWorker;->r(Lx3/d;)Ljava/lang/Object;",
+      "file": "smali/com/android/packageinstaller/job/AppSecuritySyncWorker.smali",
+      "action": "work-failure-before-enumeration"
+    },
+    {
+      "rule": "installer_active_receiver",
+      "identity": "Lcom/android/packageinstaller/AppActiveReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "file": "smali/com/android/packageinstaller/AppActiveReceiver.smali",
+      "action": "void"
+    },
+    {
+      "rule": "installer_active_service",
+      "identity": "Lcom/android/packageinstaller/AppActiveStatService;->onHandleIntent(Landroid/content/Intent;)V",
+      "file": "smali/com/android/packageinstaller/AppActiveStatService.smali",
+      "action": "void"
+    },
+    {
+      "rule": "installer_active_history_dispatch",
+      "identity": "Lcom/android/packageinstaller/AppActiveStatService$a;->d()V",
+      "file": "smali/com/android/packageinstaller/AppActiveStatService$a.smali",
+      "action": "void"
+    },
+    {
+      "rule": "installer_avl_enqueue",
+      "identity": "Lcom/miui/packageInstaller/util/a;->f(Lcom/miui/packageInstaller/CallingPackage;Lcom/miui/packageInstaller/model/ApkInfo;ZLk2/h;)V",
+      "file": "smali/com/miui/packageInstaller/util/a.smali",
+      "action": "void"
+    },
+    {
+      "rule": "installer_cloud_request",
+      "identity": "Lcom/miui/packageInstaller/e;->c(Landroid/content/Context;Lcom/miui/packageInstaller/CallingPackage;ILcom/miui/packageInstaller/model/ApkInfo;Ljava/util/HashMap;Lx3/d;)Ljava/lang/Object;",
+      "file": "smali/com/miui/packageInstaller/e.1.smali",
+      "action": "return-existing-other-error"
+    },
+    {
+      "rule": "installer_layout_coroutine",
+      "identity": "Lc2/c;->l(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lx3/d;)Ljava/lang/Object;",
+      "file": "smali/c2.1/c.smali",
+      "action": "null"
+    },
+    {
+      "rule": "installer_layout_callback",
+      "identity": "Lc2/c;->j(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lc2/a;)V",
+      "file": "smali/c2.1/c.smali",
+      "action": "dispatch-null-on-original-main-handler"
+    },
+    {
+      "rule": "installer_xsof_record_creation",
+      "identity": "Lcom/miui/packageInstaller/InstallProgressParentActivity;->A2()V",
+      "file": "smali/com/miui/packageInstaller/InstallProgressParentActivity.smali",
+      "action": "void"
+    },
+    {
+      "rule": "installer_unavailable_card_factory",
+      "identity": "Ls2/b;->F(Lcom/miui/packageInstaller/model/ApkInfo;)LJ2/b;",
+      "file": "smali/s2.1/b.smali",
+      "action": "show-cloud-unavailable-in-null-cloud-layout"
+    },
+    {
+      "rule": "installer_unavailable_card_binding",
+      "identity": "Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject;->E(Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject$ViewHolder;)V",
+      "file": "smali/com/miui/packageInstaller/ui/listcomponets/NetworkErrorObject.smali",
+      "action": "explicit-cloud-unavailable-hide-retry"
+    },
+    {
+      "rule": "installer_offline_dialog_message",
+      "identity": "Lt2/r;->b2(Lt2/r;Landroid/view/View;)V",
+      "file": "smali/t2.1/r.smali",
+      "action": "replace-only-offline-dialog-message-read"
+    }
+  ],
+  "tests": [
+    "test_01_apply_and_semantic_replay",
+    "test_02_failure_and_callback_contracts",
+    "test_03_preserve_install_consumers_and_databases",
+    "test_04_missing_endpoint_rejects",
+    "test_05_duplicate_schedule_rejects",
+    "test_06_consumer_failure_branch_change_rejects",
+    "test_07_layout_shape_change_rejects",
+    "test_08_patched_body_tamper_rejects",
+    "test_09_replay_detects_new_ambiguity",
+    "test_10_wrong_package_rejects",
+    "test_11_dialog_change_is_only_message_read",
+    "test_12_dialog_message_resource_change_rejects",
+    "test_13_dialog_argument_mapping_change_rejects",
+    "test_14_dialog_resource_new_user_rejects",
+    "test_15_old_twelve_method_state_rejects",
+    "test_16_null_cloud_wrong_enum_rejects",
+    "test_17_constructed_listener_not_bound_rejects",
+    "test_18_wrong_enum_branch_calls_offline_controls_rejects",
+    "test_19_dialog_message_overwritten_after_read_rejects",
+    "test_20_dialog_title_overwritten_after_read_rejects",
+    "test_21_offline_enhanced_gate_reversed_rejects",
+    "test_22_dialog_dead_message_code_rejects",
+    "test_23_dialog_listener_show_order_reversed_rejects"
+  ],
+  "observed_test_run": {
+    "command": "python implementation/independent-astra/test_installer_privacy.py",
+    "passed": 23,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 17.593,
+    "result": "OK",
+    "profile_state_version": 2
+  }
+}

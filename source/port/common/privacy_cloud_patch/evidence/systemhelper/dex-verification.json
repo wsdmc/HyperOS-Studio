@@ -1,0 +1,868 @@
+{
+  "status": "targeted-dex-static-passed",
+  "apk": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\candidate.apk",
+  "states": [
+    "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\session\\decoded\\.privacy-systemhelper-state.json"
+  ],
+  "method_count": 28,
+  "exact_method_comparisons": 28,
+  "runtime_verified": false,
+  "art_verifier_executed": false,
+  "digest_performed": false,
+  "limits": [
+    "Only recorded changed methods and witnesses are inspected.",
+    "No complete register type-flow, class resolution, monitor or runtime lifecycle proof.",
+    "Original APK signing validity and installation are outside this verifier."
+  ],
+  "methods": [
+    {
+      "identity": "Lh1/p;->d(Landroid/content/Context;Ljava/lang/String;)Lg1/b;",
+      "rules": [
+        "operator_collect"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\h1\\p.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/Activity/TestActivity;->B()V",
+      "rules": [
+        "operator_test"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\Activity\\TestActivity.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lh1/a;->o(Landroid/content/Context;)V",
+      "rules": [
+        "operator_listen"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\h1\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lg1/e;->run()V",
+      "rules": [
+        "operator_history"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\g1\\e.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/f;->f(Ljava/lang/String;[B)Z",
+      "rules": [
+        "operator_http"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 4,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\f.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/f;->g(Ljava/lang/String;[B[B)Z",
+      "rules": [
+        "operator_https"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 4,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\f.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/OnBootReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "receiver_boot"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\OnBootReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/AppInfoRegisterReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "receiver_appinfo"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\AppInfoRegisterReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/ScheduleRegisterReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "receiver_schedule"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\ScheduleRegisterReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/SignalInfoRegisterReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "receiver_signal"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\SignalInfoRegisterReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/GetSignalInfoReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "receiver_signal_collect"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\GetSignalInfoReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/SIMStateReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "receiver_sim"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\SIMStateReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/ConnectStateReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "receiver_connectivity"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\ConnectStateReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/control/SIMStateReceiver;->b(Landroid/content/Context;)V",
+      "rules": [
+        "sim_watch"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 2,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\control\\SIMStateReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/a;->a(Landroid/content/Context;JJ)V",
+      "rules": [
+        "alarm_0"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 5,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/a;->b(Landroid/content/Context;J)V",
+      "rules": [
+        "alarm_1"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/a;->c(Landroid/content/Context;J)V",
+      "rules": [
+        "alarm_2"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/a;->d(Landroid/content/Context;J)V",
+      "rules": [
+        "alarm_3"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/a;->e(Landroid/content/Context;JJ)V",
+      "rules": [
+        "alarm_4"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 5,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Li1/a;->f(Landroid/content/Context;JJ)V",
+      "rules": [
+        "alarm_5"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 5,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\i1\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/service/RegisterJobService;->onStartJob(Landroid/app/job/JobParameters;)Z",
+      "rules": [
+        "job_start"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\service\\RegisterJobService.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/service/RegisterJobService;->onStopJob(Landroid/app/job/JobParameters;)Z",
+      "rules": [
+        "job_stop"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\service\\RegisterJobService.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/service/RegisterIntentService;->onCreate()V",
+      "rules": [
+        "intentservice_create"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 1,
+      "instruction_count": 2,
+      "code_bytes": 8,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "invoke-super",
+          "length": 6,
+          "text": "v0, Landroid/app/IntentService;->onCreate()V",
+          "registers": [
+            0
+          ],
+          "references": [
+            "Landroid/app/IntentService;->onCreate()V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\service\\RegisterIntentService.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/mobiletools/systemhelper/service/RegisterIntentService;->onHandleIntent(Landroid/content/Intent;)V",
+      "rules": [
+        "intentservice_work"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 2,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\com\\mobiletools\\systemhelper\\service\\RegisterIntentService.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lg1/f;->run()V",
+      "rules": [
+        "usage_worker"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\g1\\f.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lg1/c;->run()V",
+      "rules": [
+        "address_worker"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\g1\\c.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lg1/g;->run()V",
+      "rules": [
+        "register_worker"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\g1\\g.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lg1/b;->b()Ljava/lang/String;",
+      "rules": [
+        "operator_payload"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 2,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 6,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const-string",
+          "length": 4,
+          "text": "v0, \"\"",
+          "registers": [
+            0
+          ],
+          "references": [
+            ""
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-final\\systemhelper\\dex-check\\disassembled\\classes.dex\\g1\\b.smali",
+      "errors": []
+    }
+  ]
+}

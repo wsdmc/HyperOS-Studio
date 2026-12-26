@@ -1,0 +1,24 @@
+[
+  {
+    "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\hyperprivacy-0.9.8-audit\\nonime-integration\\decoded\\security",
+    "label": "stock",
+    "classes_scanned": 33002,
+    "methods_scanned": 209448,
+    "targets": 10,
+    "witnesses": 95,
+    "fixed_contract_verified": true,
+    "read_only": true,
+    "elapsed_seconds": 40.609
+  },
+  {
+    "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\hyperprivacy-0.9.8-audit\\nonime-integration\\fresh-decoded\\security",
+    "label": "privacy-patched",
+    "classes_scanned": 33006,
+    "methods_scanned": 209469,
+    "targets": 10,
+    "witnesses": 95,
+    "fixed_contract_verified": true,
+    "read_only": true,
+    "elapsed_seconds": 37.922
+  }
+]

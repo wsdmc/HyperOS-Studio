@@ -1,0 +1,5 @@
+# 类型	目标	相对 ssr_shell_temp 目录的片段或项目内必需文件
+require	project	vendor/bin/op13_shell_tempd
+require	project	vendor/etc/init/init.op13_ssr_chg.rc
+policy	vendor_policy	config/selinux_policy.cil.in
+contexts	vendor_file_contexts	config/vendor_file_contexts

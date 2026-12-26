@@ -1,0 +1,164 @@
+{
+  "sources": [
+    "common/fix_oplus_avc/apply.sh",
+    "common/fix_oplus_avc/config/selinux_policy.cil.in",
+    "common/fix_oplus_avc/test_contract.py",
+    "common/fix_oplus_avc/README.md",
+    "common/fix_oplus_avc/migrate_policy.py",
+    "common/fix_oplus_avc/test_migrate_policy.py",
+    "common/fix_vendor_avc/apply.sh"
+  ],
+  "commands": [
+    {
+      "command": [
+        "shellcheck",
+        "/root/oneplus13-hyperos4-work/port/common/fix_oplus_avc/apply.sh",
+        "/root/oneplus13-hyperos4-work/port/common/fix_vendor_avc/apply.sh"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/common/fix_oplus_avc/test_contract.py"
+      ],
+      "exit_code": 0,
+      "output": "Oplus AVC contract passed\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/common/fix_oplus_avc/test_migrate_policy.py"
+      ],
+      "exit_code": 0,
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.010s\n\nOK\n"
+    }
+  ],
+  "real_input": [
+    {
+      "path": "vendor/etc/selinux/vendor_sepolicy.cil",
+      "changes": [
+        {
+          "before": "(allow system_app_202504 hal_bluetooth_default (binder (call)))",
+          "after": "(allow system_app_202404 hal_bluetooth_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 hal_bootctl_default (binder (call)))",
+          "after": "(allow system_app_202404 hal_bootctl_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 hal_contexthub_default (binder (call)))",
+          "after": "(allow system_app_202404 hal_contexthub_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 vendor_hal_gatekeeper_qti (binder (call)))",
+          "after": "(allow system_app_202404 vendor_hal_gatekeeper_qti (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 vendor_hal_gnss_qti (binder (call)))",
+          "after": "(allow system_app_202404 vendor_hal_gnss_qti (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow shell_202504 vendor_hal_perf_default (binder (call)))",
+          "after": "(allow shell_202404 vendor_hal_perf_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow shell_202504 zygote (unix_stream_socket (getopt)))",
+          "after": "(allow shell_202404 zygote (unix_stream_socket (getopt)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow vendor_init_202504 radio_prop (property_service (set)))",
+          "after": "(allow vendor_init_202404 radio_prop (property_service (set)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow vendor_init_202504 config_prop (property_service (set)))",
+          "after": "(allow vendor_init_202404 config_prop (property_service (set)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        }
+      ],
+      "repeat_unchanged": true,
+      "project_written": false
+    },
+    {
+      "path": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+      "changes": [
+        {
+          "before": "(allow system_app_202504 hal_bluetooth_default (binder (call)))",
+          "after": "(allow system_app_202404 hal_bluetooth_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 hal_bootctl_default (binder (call)))",
+          "after": "(allow system_app_202404 hal_bootctl_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 hal_contexthub_default (binder (call)))",
+          "after": "(allow system_app_202404 hal_contexthub_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 vendor_hal_gatekeeper_qti (binder (call)))",
+          "after": "(allow system_app_202404 vendor_hal_gatekeeper_qti (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow system_app_202504 vendor_hal_gnss_qti (binder (call)))",
+          "after": "(allow system_app_202404 vendor_hal_gnss_qti (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow shell_202504 vendor_hal_perf_default (binder (call)))",
+          "after": "(allow shell_202404 vendor_hal_perf_default (binder (call)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow shell_202504 zygote (unix_stream_socket (getopt)))",
+          "after": "(allow shell_202404 zygote (unix_stream_socket (getopt)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow vendor_init_202504 radio_prop (property_service (set)))",
+          "after": "(allow vendor_init_202404 radio_prop (property_service (set)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        },
+        {
+          "before": "(allow vendor_init_202504 config_prop (property_service (set)))",
+          "after": "(allow vendor_init_202404 config_prop (property_service (set)))",
+          "from_api": "202504",
+          "to_api": "202404"
+        }
+      ],
+      "repeat_unchanged": true,
+      "project_written": false
+    }
+  ]
+}

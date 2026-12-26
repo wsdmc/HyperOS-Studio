@@ -1,0 +1,186 @@
+{
+  "status": "passed",
+  "recipe": 4,
+  "fixture_only": true,
+  "real_apk_builds": 0,
+  "real_patch_methods_executed": false,
+  "device_operations": 0,
+  "shared_writes": false,
+  "digests_computed": false,
+  "bytecode_generation": false,
+  "output": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\release-03\\recipe-test-xz3ao1ec",
+  "tests": [
+    {
+      "name": "complete-source-capture-and-six-profile-defaults",
+      "status": "passed",
+      "details": {
+        "full_source_files": 23,
+        "required_new_modules": 9
+      }
+    },
+    {
+      "name": "profile-dispatch-arguments-order-and-version-contract",
+      "status": "passed",
+      "details": {
+        "observed_calls": {
+          "guard": [
+            "patch_guard",
+            "patch_telemetry",
+            "patch_scanning",
+            "patch_guard_cache"
+          ],
+          "security": [
+            "patch_profiles",
+            "patch_telemetry",
+            "patch_xsof",
+            "patch_scan_scheduling",
+            "patch_app_category",
+            "patch_security_risk",
+            "patch_security_engine",
+            "patch_security_sign",
+            "patch_security_completion"
+          ],
+          "systemhelper": [
+            "patch_profiles"
+          ],
+          "analytics": [
+            "patch_profiles",
+            "patch_analytics_queue"
+          ],
+          "msa": [
+            "patch_telemetry",
+            "patch_msa_privacy"
+          ],
+          "installer": [
+            "patch_installer_privacy"
+          ]
+        },
+        "real_patch_methods_executed": false,
+        "completion_rejection_does_not_finalize": true
+      }
+    },
+    {
+      "name": "all-subset-all-exact-artifact-reuse",
+      "status": "passed",
+      "details": {
+        "fake_builds": 6,
+        "profiles": [
+          "guard",
+          "security",
+          "systemhelper",
+          "analytics",
+          "msa",
+          "installer"
+        ]
+      }
+    },
+    {
+      "name": "source-drift-patch_app_category.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_app_category.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_security_risk.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_security_risk.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_security_engine.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_security_engine.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_security_sign.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_security_sign.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_guard_cache.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_guard_cache.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_msa_privacy.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_msa_privacy.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_analytics_queue.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_analytics_queue.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_installer_privacy.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_installer_privacy.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "source-drift-patch_security_completion.py",
+      "status": "passed",
+      "details": {
+        "module": "patch_security_completion.py",
+        "fake_builder_calls": 3,
+        "patched_input_rejection": "simulated locator"
+      }
+    },
+    {
+      "name": "recipe-3-cache-invalidation",
+      "status": "passed",
+      "details": {
+        "fake_builder_calls": 3
+      }
+    },
+    {
+      "name": "invalid-reuse-cases",
+      "status": "passed",
+      "details": {
+        "cases": [
+          "missing-candidate-rejected-before-build",
+          "outside-record-candidate-rejected",
+          "cross-project-record-rejected",
+          "different-target-path-loses-reuse",
+          "max-version-does-not-bypass-exact-byte-check",
+          "new-original-version-rebuilds"
+        ]
+      }
+    },
+    {
+      "name": "production-plugin-files-remain-unchanged",
+      "status": "passed"
+    }
+  ],
+  "limits": "Generated APK-shaped ZIP/AXML and simulated builder/patch modules; not actual DEX semantic, signature, ART, UI or runtime validation.",
+  "elapsed_seconds": 6.657
+}

@@ -1,0 +1,112 @@
+{
+  "state": "mimd_v2_independent_review_pass_offline_runtime_pending",
+  "owner": "/root/freeze_sol",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "root_cause_confidence": "high_for_missing_name_node_and_FileWriter_O_CREAT",
+  "target_partition": "system_ext",
+  "target": "system_ext/framework/miui-services.jar",
+  "entry": "module/apply.sh",
+  "candidate": "artifacts-mimd-v2/system_ext/framework/miui-services.jar",
+  "candidate_review_hold": false,
+  "candidate_offline_release": true,
+  "candidate_ready_for_final_delivery": false,
+  "device_operations_owner": "root_coordinator",
+  "production_integration_performed": false,
+  "current_blockers": [],
+  "linux_run": "/root/op13-log-repairs-20261108/thermal-power/freeze/run.ufe_y20p",
+  "evidence": "evidence/current-mimd-v2/build-result.json",
+  "behavior": "only memory.mctrl.name uses Os.open O_WRONLY|O_CLOEXEC without O_CREAT; boolean failure gates dependencies; original other writes/errors retained",
+  "name_writes": 6,
+  "composed_sla": false,
+  "changed_dex_current": [
+    "classes.dex"
+  ],
+  "tests": {
+    "behavior_locator": 17,
+    "lifecycle": 4,
+    "failures": 0,
+    "errors": 0
+  },
+  "fresh_reopen_idempotent": true,
+  "source_attributes_and_bytes_unchanged": true,
+  "signing_flow": "existing apk_patcher.sh jar flow preserving original META-INF; no new signing",
+  "checks": {
+    "python_ast": "passed",
+    "bash_n": "passed_all_4",
+    "shellcheck": "passed_all_4",
+    "whitespace_scan": "passed",
+    "git_diff_check": "unavailable_no_git"
+  },
+  "production_written": false,
+  "device_tested": false,
+  "freeze_backend_restored": false,
+  "pending": [
+    "ART verifier/boot",
+    "legacy name-before-registration kernel protocol",
+    "current Millet backend via root owner",
+    "freeze function and log/CPU/power runtime results"
+  ],
+  "input_provenance": "evidence/current-mimd-v2/input-provenance.json",
+  "builder_distro": "Ubuntu-26.04",
+  "sla_requested": false,
+  "public_entry_two_rounds": {
+    "first": "applied_exit_0",
+    "second": "already_applied_exit_0",
+    "second_bytes_attributes_unchanged": true
+  },
+  "old_composed_candidate": {
+    "path": "artifacts/system_ext/framework/miui-services.jar",
+    "state": "review_hold_do_not_integrate",
+    "do_not_integrate_deliver_or_device_test": true,
+    "reason": "19:03 candidate includes old SLA EMPTY-cache guard now on review_hold; independent Mimd rebuild required"
+  },
+  "previous_wsl_failed_run": {
+    "run": "/root/op13-log-repairs-20261108/thermal-power/freeze/run.45g0zipe",
+    "sla_requested": false,
+    "reported_exit_zero": [
+      "decode-current",
+      "behavior-tests",
+      "lifecycle-tests",
+      "patch-decoded",
+      "mimd-only-finalize",
+      "fresh-reopen-mimd"
+    ],
+    "public_entry_first": "started_result_unconfirmed_due_actual_WSL_IO_error",
+    "public_entry_second": "not_completed",
+    "state": "not_ready_actual_WSL_IO_error",
+    "do_not_integrate_or_device_test": true,
+    "actual_failure": "[Errno 5] Input/output error writing assigned run build-result.json; subsequent WSL getpwnam(root) failed 5"
+  },
+  "resolved_blockers": [
+    "existing_directory_cross_event_name_gate",
+    "unknown_caller_exception_structure_rejected",
+    "complete_AppMsg_UID_setter_admission"
+  ],
+  "setter_admission": {
+    "state": "passed",
+    "coordinator_positive_cases": 4,
+    "coordinator_negative_cases": 12,
+    "additional_positive_cases": 3,
+    "additional_negative_cases": 26,
+    "candidate_output_graphs_unchanged": true,
+    "fresh_already_applied": true,
+    "existing_candidate_written": false,
+    "build_decode_21_test_suite_or_device_repeated": false,
+    "python_ast_and_changed_file_whitespace": "passed",
+    "evidence": "evidence/current-mimd-v2/setter-admission.json",
+    "counterexamples": "evidence/current-mimd-v2/setter-counterexamples.json",
+    "command": "evidence/current-mimd-v2/setter-admission-command.json"
+  },
+  "integration_review": "independent_pass_offline_runtime_pending",
+  "independent_review_evidence": [
+    "../../coordinator/evidence/mimd-review/V2_PASS.md",
+    "../../coordinator/evidence/mimd-review/v2-status.json",
+    "../../coordinator/evidence/mimd-review/setter-admission.json"
+  ],
+  "old_mimd_v1_candidate": {
+    "path": "artifacts-mimd-only/system_ext/framework/miui-services.jar",
+    "state": "review_hold_do_not_integrate",
+    "do_not_integrate_deliver_or_device_test": true
+  }
+}

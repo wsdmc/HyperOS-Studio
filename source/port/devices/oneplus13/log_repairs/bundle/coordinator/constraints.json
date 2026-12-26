@@ -1,0 +1,11 @@
+{
+  "protected_roots": [
+    "/root/oneplus13-hyperos4-work/project",
+    "/mnt/e/MIO/XiaoMi-Release",
+    "/mnt/e/MIO/OnePlus13-ColorOS17",
+    "/mnt/e/MIO/OnePlus13-ColorOS16-plantHyperOS4",
+    "E:/MIO/XiaoMi-Release",
+    "E:/MIO/OnePlus13-ColorOS17",
+    "E:/MIO/OnePlus13-ColorOS16-plantHyperOS4"
+  ]
+}

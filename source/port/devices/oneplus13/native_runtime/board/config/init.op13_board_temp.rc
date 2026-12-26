@@ -1,0 +1,12 @@
+service op13_board_temp_loader /system/bin/sh /system/op13-compat/load_board_temp.sh
+    class late_start
+    user root
+    group root readproc
+    capabilities SYS_MODULE KILL
+    seclabel u:r:op13_board_temp_loader:s0
+    disabled
+    oneshot
+
+# User-requested late boot loading, following the Millet module preference.
+on property:sys.boot_completed=1
+    start op13_board_temp_loader

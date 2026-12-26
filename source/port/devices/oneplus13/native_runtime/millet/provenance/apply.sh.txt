@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+init_port_env "${1:-}"
+millet_module=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+# shellcheck disable=SC2154 # Selected by the existing port environment.
+millet_project="$project_dir"
+millet_contexts=$(get_part_contexts_path system)
+millet_fsconfig=$(get_part_fsconfig_path system)
+python3 -B "$millet_module/preflight.py" "$millet_project" "$millet_contexts" "$millet_fsconfig"
+load_selinux_bundle_manifest "$millet_module/config/selinux_bundle.tsv" "$millet_module"
+replace_file_if_different "$millet_module/../artifacts-original-zip/millet_core.ko" "$millet_project/system/system/op13-compat/millet_core.ko"
+replace_file_if_different "$millet_module/load.sh" "$millet_project/system/system/op13-compat/load_millet.sh"
+replace_file_if_different "$millet_module/config/init.op13_millet.rc" "$millet_project/system/system/etc/init/init.op13_millet.rc"
+merge_contexts_file "$millet_module/config/system_contexts" "$millet_contexts"
+merge_fsconfig_file "$millet_module/config/system_fsconfig" "$millet_fsconfig"
+std_print 'Millet晚期结果检查加载器接入；设备功能以实际验证为准'

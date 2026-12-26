@@ -1,0 +1,14 @@
+{
+  "FinShell.der": {
+    "source": "/mnt/e/MIO/OnePlus13-ColorOS17/my_stock/del-app/FinShellWallet/FinShellWallet.apk",
+    "entry": "META-INF/REMOTE-S.RSA",
+    "versionName": "5.50.9",
+    "extraction": "openssl pkcs7 -print_certs followed by openssl x509 -outform DER; no digest"
+  },
+  "Tas.der": {
+    "source": "/mnt/e/MIO/OnePlus13-ColorOS16-plantHyperOS4/my_preload/system/app/TasWallet/TasWallet.apk",
+    "entry": "META-INF/ANDROIDH.RSA",
+    "reuse": "explicit prepared-app exception",
+    "extraction": "openssl pkcs7 -print_certs followed by openssl x509 -outform DER; no digest"
+  }
+}

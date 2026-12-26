@@ -1,0 +1,145 @@
+{
+  "schema": 3,
+  "release": "0.3.0",
+  "profile": "installer",
+  "source": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/hyperos-antifraud-audit-20261106/implementation/device-source-20261107/MIUIPackageInstaller.apk",
+  "original": {
+    "package": "com.miui.packageinstaller",
+    "versionName": "5.5.4.0.0-20260701",
+    "versionCode": 55400,
+    "versionCodeMajor": null,
+    "dex_entries": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "bytes": 11532619
+  },
+  "patched_manifest": {
+    "package": "com.miui.packageinstaller",
+    "versionName": "5.5.4.0.0-20260701",
+    "versionCode": 2147483647,
+    "versionCodeMajor": null
+  },
+  "results": [
+    {
+      "profile": "installer",
+      "status": "already-patched-verified",
+      "changes": [
+        {
+          "rule": "installer_inventory_schedule",
+          "identity": "Lcom/android/packageinstaller/job/AppSecuritySyncWorker$a;->a()V",
+          "file": "smali/com/android/packageinstaller/job/AppSecuritySyncWorker$a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "installer_inventory_existing_work",
+          "identity": "Lcom/android/packageinstaller/job/AppSecuritySyncWorker;->r(Lx3/d;)Ljava/lang/Object;",
+          "file": "smali/com/android/packageinstaller/job/AppSecuritySyncWorker.smali",
+          "action": "work-failure-before-enumeration"
+        },
+        {
+          "rule": "installer_active_receiver",
+          "identity": "Lcom/android/packageinstaller/AppActiveReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "file": "smali/com/android/packageinstaller/AppActiveReceiver.smali",
+          "action": "void"
+        },
+        {
+          "rule": "installer_active_service",
+          "identity": "Lcom/android/packageinstaller/AppActiveStatService;->onHandleIntent(Landroid/content/Intent;)V",
+          "file": "smali/com/android/packageinstaller/AppActiveStatService.smali",
+          "action": "void"
+        },
+        {
+          "rule": "installer_active_history_dispatch",
+          "identity": "Lcom/android/packageinstaller/AppActiveStatService$a;->d()V",
+          "file": "smali/com/android/packageinstaller/AppActiveStatService$a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "installer_avl_enqueue",
+          "identity": "Lcom/miui/packageInstaller/util/a;->f(Lcom/miui/packageInstaller/CallingPackage;Lcom/miui/packageInstaller/model/ApkInfo;ZLk2/h;)V",
+          "file": "smali/com/miui/packageInstaller/util/a.smali",
+          "action": "void"
+        },
+        {
+          "rule": "installer_cloud_request",
+          "identity": "Lcom/miui/packageInstaller/e;->c(Landroid/content/Context;Lcom/miui/packageInstaller/CallingPackage;ILcom/miui/packageInstaller/model/ApkInfo;Ljava/util/HashMap;Lx3/d;)Ljava/lang/Object;",
+          "file": "smali/com/miui/packageInstaller/e.1.smali",
+          "action": "return-existing-other-error"
+        },
+        {
+          "rule": "installer_layout_coroutine",
+          "identity": "Lc2/c;->l(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lx3/d;)Ljava/lang/Object;",
+          "file": "smali/c2.1/c.smali",
+          "action": "null"
+        },
+        {
+          "rule": "installer_layout_callback",
+          "identity": "Lc2/c;->j(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lc2/a;)V",
+          "file": "smali/c2.1/c.smali",
+          "action": "dispatch-null-on-original-main-handler"
+        },
+        {
+          "rule": "installer_xsof_record_creation",
+          "identity": "Lcom/miui/packageInstaller/InstallProgressParentActivity;->A2()V",
+          "file": "smali/com/miui/packageInstaller/InstallProgressParentActivity.smali",
+          "action": "void"
+        },
+        {
+          "rule": "installer_unavailable_card_factory",
+          "identity": "Ls2/b;->F(Lcom/miui/packageInstaller/model/ApkInfo;)LJ2/b;",
+          "file": "smali/s2.1/b.smali",
+          "action": "show-cloud-unavailable-in-null-cloud-layout"
+        },
+        {
+          "rule": "installer_unavailable_card_binding",
+          "identity": "Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject;->E(Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject$ViewHolder;)V",
+          "file": "smali/com/miui/packageInstaller/ui/listcomponets/NetworkErrorObject.smali",
+          "action": "explicit-cloud-unavailable-hide-retry"
+        },
+        {
+          "rule": "installer_offline_dialog_message",
+          "identity": "Lt2/r;->b2(Lt2/r;Landroid/view/View;)V",
+          "file": "smali/t2.1/r.smali",
+          "action": "replace-only-offline-dialog-message-read"
+        }
+      ],
+      "files": [
+        "smali/c2.1/c.smali",
+        "smali/com/android/packageinstaller/AppActiveReceiver.smali",
+        "smali/com/android/packageinstaller/AppActiveStatService$a.smali",
+        "smali/com/android/packageinstaller/AppActiveStatService.smali",
+        "smali/com/android/packageinstaller/job/AppSecuritySyncWorker$a.smali",
+        "smali/com/android/packageinstaller/job/AppSecuritySyncWorker.smali",
+        "smali/com/miui/packageInstaller/InstallProgressParentActivity.smali",
+        "smali/com/miui/packageInstaller/e.1.smali",
+        "smali/com/miui/packageInstaller/ui/listcomponets/NetworkErrorObject.smali",
+        "smali/com/miui/packageInstaller/util/a.smali",
+        "smali/s2.1/b.smali",
+        "smali/t2.1/r.smali"
+      ],
+      "changed_entries": [
+        "classes.dex"
+      ],
+      "notes": [
+        "AppSecurity periodic scheduling is disabled; already persisted work returns the native WorkManager Failure before installed-app enumeration, requests or response-driven classification/AppOps changes.",
+        "First-launch receiver and exported IntentService ingress stop before record creation/insertion. Application-start history dispatch stops before reading retained records; no database is erased.",
+        "AVL report submission stops before its Runnable, metadata collection or optional encrypted APK-byte segment payload. Generic HTTP, installation and permission APIs remain unchanged.",
+        "Three interceptcheck modes return existing CloudResult.OtherError synchronously. Both original coroutine consumers retain null CloudParams and complete; no Success or clean result is constructed.",
+        "Both layout request forms stop before payload collection: coroutine returns null; callback receives null through the existing main-Looper Handler and original failure Runnable.",
+        "The null-cloud layout always shows an explicit cloud-check-disabled card and hides retry. Standard-mode offline acknowledgement and advanced-mode restrictions remain unchanged; local virus warnings remain separate.",
+        "Only the dedicated offline dialog message read is replaced with cloud-check-disabled wording. Its title, risk enum, both listeners, shared dialog class and original installation authorization/verification remain unchanged; the cancel callback is not an installation-success callback.",
+        "Installer XSOF record construction stops at its dedicated source; the previously patched SecurityCenter provider sink and existing databases are not edited here.",
+        "This profile is for APK replacement followed by a fresh process. Static evidence does not establish device runtime behavior or universal suppression of unrelated analytics/configuration traffic."
+      ]
+    }
+  ],
+  "changed_entries": [
+    "classes.dex",
+    "AndroidManifest.xml"
+  ],
+  "version_mode": "max",
+  "new_signature": false,
+  "semantic_locator": "full decoded multidex strings+prototype+calls+branch assertions; reject ambiguous/missing",
+  "runtime_verified": false
+}

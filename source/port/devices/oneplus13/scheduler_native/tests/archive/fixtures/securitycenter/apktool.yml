@@ -1,0 +1,37 @@
+version: 3.0.3
+apkFileName: MIUISecurityCenter.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 36
+versionInfo:
+  versionCode: 2147483647
+  versionName: 13.6.6-260928.0.1
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc
+- dex
+- gif
+- mp3
+- mp4
+- ogg
+- png
+- so
+- wav
+- webp
+- META-INF/com/android/build/gradle/app-metadata.properties
+- META-INF/services/aq.r
+- META-INF/services/up.l0
+- META-INF/version-control-info.textproto
+- assets/censor_source
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- assets/night_charge_back_list.json
+- assets/placement_id
+- okhttp3/internal/publicsuffix/publicsuffixes.gz
+- org/bouncycastle/pqc/crypto/picnic/lowmcL1.bin.properties
+- org/bouncycastle/pqc/crypto/picnic/lowmcL3.bin.properties
+- org/bouncycastle/pqc/crypto/picnic/lowmcL5.bin.properties

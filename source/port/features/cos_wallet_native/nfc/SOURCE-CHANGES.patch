@@ -1,0 +1,2853 @@
+--- upstream/HookEntry.kt
++++ src/NfcRuntime.kt
+@@ -21,29 +21,14 @@
+ import android.os.SystemClock
+ import android.provider.Settings
+ import android.widget.Toast
+-import de.robv.android.xposed.IXposedHookLoadPackage
+-import de.robv.android.xposed.IXposedHookZygoteInit
+-import de.robv.android.xposed.XC_MethodHook
+-import de.robv.android.xposed.XC_MethodReplacement
+-import de.robv.android.xposed.XposedBridge
+-import de.robv.android.xposed.XposedHelpers
+-import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
+ import java.io.File
+ import java.security.MessageDigest
+ import java.util.HashMap
+ import java.util.Locale
+ import java.util.zip.ZipFile
+ 
+-/**
+- * Compatibility layer for the stock ColorOS wallet packages on a OnePlus 13
+- * running a transplanted system image.
+- *
+- * This deliberately changes only public software identity values visible to
+- * the three wallet processes. It does not modify attestation properties,
+- * secure-element identifiers, CPLC, certificates, TEE data, or device keys.
+- */
+-class HookEntry : IXposedHookLoadPackage, IXposedHookZygoteInit {
+-    private companion object {
++class NfcRuntime {
++    companion object {
+         const val TAG = "ColorOSWalletCompat"
+         const val NFC_PACKAGE = "com.android.nfc"
+         const val FIN_SHELL_PACKAGE = "com.finshell.wallet"
+@@ -61,20 +46,6 @@
+         const val NFC_PAYMENT_FOREGROUND = "nfc_payment_foreground"
+         const val NFC_MULTISE_ACTIVE = "nfc_multise_active"
+         const val NFC_MULTISE_LIST = "nfc_multise_list"
+-        const val MISSING_NFC_PAYMENT_FRAGMENT =
+-            "com.android.settings.nfc.PaymentSettings"
+-        const val WORKING_NFC_PAYMENT_FRAGMENT =
+-            "com.android.settings.nfc.DefaultPaymentSettings"
+-        const val ONEPLUS13_MODEL = "PJZ110"
+-        const val ONEPLUS13_OFFICIAL_OTA =
+-            "PJZ110_11.C.92_1920_202607071800"
+-        const val TRANSIT_REQUEST_PATH = "nfc/transit/"
+-        const val OPLUS_FRAMEWORK_CALLBACK_CLASS =
+-            "com.oplus.osense.task.BgRunningCallback"
+-        const val EMBEDDED_OPLUS_FRAMEWORK_ASSET =
+-            "assets/oplus-fwk.jar"
+-        const val EMBEDDED_OPLUS_FRAMEWORK_SHA256 =
+-            "b56f6e6d682d78e9f7995eae854122c49a6174fd1822497b6922cc674a2d0d46"
+         const val FIN_SHELL_EVENT_PERMISSION =
+             "oplus.permission.OPLUS_COMPONENT_SAFE"
+ 
+@@ -140,535 +111,64 @@
+         @Volatile
+         var routingEse: Int? = null
+ 
+-        @Volatile
+-        var moduleApkPath: String? = null
+-
+-        @Volatile
+-        var oplusFrameworkAttachHookInstalled = false
+-
+-        @Volatile
+-        var finShellUnfreezeHookInstalled = false
+-
+-        val TARGETS = setOf(
+-            FIN_SHELL_PACKAGE,
+-            "com.heytap.tas",
+-            "com.unionpay.tsmservice",
+-        )
+-
+-        val OFF_HOST_WALLET_PACKAGES = setOf(
+-            FIN_SHELL_PACKAGE,
+-            "com.heytap.tas",
+-        )
+-
+-        const val SECURE_ELEMENT_PACKAGE = "com.android.se"
+-        const val MIUI_TSM_PACKAGE = "com.miui.tsmclient"
+-        const val MIUI_TRANSIT_SHORTCUT =
+-            "com.miui.tsmclient.ui.quick.DoubleClickActivity"
+-        const val MIUI_DOUBLE_CLICK_ACTION =
+-            "com.miui.intent.action.DOUBLE_CLICK"
+-        const val MIUI_EVENT_SOURCE_TYPE = "event_source_type"
+-        val MIUI_AUTOMATIC_NFC_EVENT_TYPES = setOf(
+-            "com.miui.nfc.action.RF_ON",
+-            "com.miui.nfc.action.TRANSACTION",
+-            "com.miui.nfc.action.SMART_SELECT_CARD",
+-        )
+-        const val FIN_SHELL_CARD_PACKAGE =
+-            "com.nearme.pay.business.cardpackage.ui.CardPackageActivity"
+-        const val FIN_SHELL_LOCKSCREEN_SESSION =
+-            "local.mio.coloroswalletcompat.extra.LOCKSCREEN_SESSION"
+-        const val LOCKSCREEN_WALLET_SESSION_MS = 60_000L
+-
+-        @Volatile
+-        var lockscreenWalletSessionUntil = 0L
+-
+-        // These are the original signer certificates shipped in the ColorOS
+-        // donor. Package name and certificate must both match.
+-        val ESE_ALLOWED_SIGNERS = mapOf(
+-            "com.finshell.wallet" to setOf(
+-                "7f68e808c85fc6f97f63197aad345a904242145ef4499310f90f8d0653e855be",
+-            ),
+-            "com.heytap.tas" to setOf(
+-                "bdab0168db8aae8dd157d975ee63c129756d923b9bb64120086f78db26b9c6d2",
+-            ),
+-        )
+-
+-        val BUILD_FIELDS = mapOf(
+-            "BRAND" to "OnePlus",
+-            "MANUFACTURER" to "OnePlus",
+-            "MODEL" to ONEPLUS13_MODEL,
+-            "DEVICE" to "OP5D0DL1",
+-            "PRODUCT" to ONEPLUS13_MODEL,
+-        )
+-
+-        val PROPERTY_VALUES = mapOf(
+-            "ro.product.brand" to "OnePlus",
+-            "ro.product.manufacturer" to "OnePlus",
+-            "ro.product.model" to ONEPLUS13_MODEL,
+-            "ro.product.device" to "OP5D0DL1",
+-            "ro.product.name" to ONEPLUS13_MODEL,
+-            "ro.build.product" to "OP5D0DL1",
+-            "ro.product.brand.sub" to "OnePlus",
+-            "ro.product.marketname" to "OnePlus 13",
+-            "ro.vendor.oplus.market.name" to "OnePlus 13",
+-            "ro.vendor.oplus.market.enname" to "OnePlus 13",
+-            "ro.boot.prjname" to "23821",
+-            "ro.build.version.oplusrom" to "V16.1.0",
+-            "ro.build.version.oplusrom.display" to "16.1",
+-            "ro.build.version.ota" to ONEPLUS13_OFFICIAL_OTA,
+-            "persist.sys.pkwallet.support" to "true",
+-            "persist.sys.oplus.region" to "CN",
+-            "persist.sys.oppo.region" to "CN",
+-            "ro.vendor.oplus.regionmark" to "CN",
+-            // Match FinShell's built-in OnePlus ESE carrier descriptor exactly.
+-            // The local gate only requires the value to contain Build.BRAND;
+-            // adding an OPPO prefix shifts the fixed-position TSM fields.
+-            "ro.product.cuptsm" to "ONEPLUS|ESE|01|02",
+-        )
++        val OFF_HOST_WALLET_PACKAGES = setOf(FIN_SHELL_PACKAGE, "com.heytap.tas")
++        private val runtime = NfcRuntime()
++        private var policyRef: FixedWalletPolicy? = null
++        @JvmStatic fun route(value: Int): Int = if (value == STALE_XIAOMI_ESE_ROUTE) ONEPLUS13_ESE_NFCEE_ID else value
++        @JvmStatic fun isoRoute(value: Int): Int { if (routingOriginalIsoDep == null) routingOriginalIsoDep=value; return route(value) }
++        @JvmStatic fun offHostRoute(value: Int): Int { if (routingOriginalOffHost == null) routingOriginalOffHost=value; return route(value) }
++        @JvmStatic fun felicaRoute(value: Int): Int { if (routingOriginalFelica == null) routingOriginalFelica=value; return route(value) }
++        @JvmStatic fun routes(value: ByteArray?): ByteArray {
++            if (value == null || value.isEmpty()) return byteArrayOf(ONEPLUS13_ESE_NFCEE_ID.toByte())
++            for (i in value.indices) if ((value[i].toInt() and 255) == 1) value[i]=ONEPLUS13_ESE_NFCEE_ID.toByte()
++            return value
++        }
++        @JvmStatic fun routingReady(value: Any) {
++            routingManagerRef=value; routingEse=ONEPLUS13_ESE_NFCEE_ID; routingCompatEnabled=true
++            if(routingOriginalIsoDep==null) routingOriginalIsoDep=Reflect.getIntField(value,"mDefaultIsoDepRoute")
++            if(routingOriginalOffHost==null) routingOriginalOffHost=Reflect.getIntField(value,"mDefaultOffHostRoute")
++            if(routingOriginalFelica==null) routingOriginalFelica=Reflect.getIntField(value,"mDefaultFelicaRoute")
++            runtime.patchOfficialEseIdentity(value); runtime.patchOfficialRoutingObjects(true)
++        }
++        @JvmStatic fun cardReady(value: Any) { cardEmulationManagerRef=value; runtime.patchCachedEseRouteArray(value); runtime.patchOfficialRoutingObjects(true) }
++        @JvmStatic fun aidReady(value: Any) { aidRoutingManagerRef=value; runtime.patchCachedEseRouteArray(value); runtime.patchOfficialRoutingObjects(true) }
++        @JvmStatic fun routingChanged() { runtime.patchOfficialRoutingObjects(true) }
++        @JvmStatic fun serviceReady(value: Any) {
++            try { runtime.installNfcBridgeIfReady(value,value.javaClass.classLoader!!) }
++            catch (failure: Throwable) { NativeLog.log("NFC native bridge unavailable: $failure") }
++        }
++        @JvmStatic fun applicationReady(value: Context) {
++            routingContextRef=value
++            val type=Reflect.findClass("com.android.nfc.NfcService",value.classLoader)
++            val service=Reflect.getStaticObjectField(type,"sService") ?: return
++            serviceReady(service)
++        }
++        @JvmStatic fun policyEvent() { policyRef?.schedule("native_service_callback") }
++        @JvmStatic fun tagPreferenceEvent(user:Int, pkg:String?, result:Int):Int {
++            if(result==0 && user==0 && pkg in FixedWalletPolicy.TAG_PREFERENCES) policyRef?.schedule("tag_preference_changed")
++            return result
++        }
++        @JvmStatic fun parsedApdu(value: Any) { runtime.applyFinShellOffHostSecureElement(value) }
++        @JvmStatic fun offHost(value: Any): String? {
++            val current=Reflect.callMethod(value,"getOffHostSecureElement") as? String
++            if(!current.isNullOrBlank() || !runtime.isFinShellOffHostService(value)) return current
++            val context=runtime.currentApplicationContext() ?: return current
++            return if(runtime.isEmbeddedSecureElementConfigured(context)) OFF_HOST_ESE_NAME else current
++        }
++        @JvmStatic fun chooser(value: Any, intent:Intent, result:Boolean):Boolean {
++            if(result) return true
++            val component=intent.component ?: return false
++            if(component.packageName!=NFC_PACKAGE || !component.className.endsWith(".TechListChooserActivity")) return false
++            return try {
++                val root=Reflect.getObjectField(value,"rootIntent") as Intent
++                val context=Reflect.getObjectField(value,"context") as Context
++                root.putExtra("launchIntent",intent)
++                val current=Reflect.getStaticObjectField(Reflect.findClass("android.os.UserHandle",null),"CURRENT")
++                Reflect.callMethod(context,"startActivityAsUser",root,current)
++                true
++            } catch(failure:Throwable) { NativeLog.log("NFC chooser fallback failed: $failure"); false }
++        }
+     }
+-
+-    override fun initZygote(startupParam: IXposedHookZygoteInit.StartupParam) {
+-        moduleApkPath = startupParam.modulePath
+-    }
+-
+-    override fun handleLoadPackage(lpparam: LoadPackageParam) {
+-        if (lpparam.packageName == "android" && lpparam.processName == "android") {
+-            WalletRuntimePermissions.installSystemHooks(lpparam.classLoader)
+-            return
+-        }
+-        if (lpparam.packageName == OPLUS_EID_PACKAGE) {
+-            hookOplusEidDeclaredServiceCompat()
+-            return
+-        }
+-        if (lpparam.packageName == NFC_PACKAGE) {
+-            hookOfficialColorOsRoutingDefaults(lpparam.classLoader)
+-            hookOffHostSecureElementResolution(lpparam.classLoader)
+-            hookNfcTechChooserCompat(lpparam.classLoader)
+-            hookColorOsAccessCardBridge(lpparam.classLoader)
+-            return
+-        }
+-        if (lpparam.packageName == "com.android.settings") {
+-            hookNfcPaymentSettingsFragmentCompatibility(lpparam.classLoader)
+-            WalletRuntimePermissions.installSettingsFallback()
+-            return
+-        }
+-        if (lpparam.packageName == SECURE_ELEMENT_PACKAGE) {
+-            hookSecureElementOplusAccessFallback(lpparam.classLoader)
+-            return
+-        }
+-        if (lpparam.packageName == MIUI_TSM_PACKAGE) {
+-            hookMiuiAutomaticNfcActivityLaunch()
+-            hookMiuiTransitShortcut(lpparam.classLoader)
+-            return
+-        }
+-        if (lpparam.packageName !in TARGETS) return
+-
+-        XposedBridge.log("$TAG: applying to ${lpparam.packageName}/${lpparam.processName}")
+-        spoofBuildFields()
+-        hookSystemProperties()
+-        runCatching {
+-            WalletCapabilityCompat.install(lpparam.classLoader, lpparam.packageName)
+-        }.onFailure {
+-            XposedBridge.log("$TAG: wallet capability compatibility unavailable: $it")
+-        }
+-
+-        if (lpparam.packageName == FIN_SHELL_PACKAGE ||
+-            lpparam.packageName == "com.heytap.tas"
+-        ) {
+-            /*
+-             * FinShell and TAS bundle separate copies of the same vendor,
+-             * eID and NFC compatibility classes. The old smali payload
+-             * patched both APKs, so install the equivalent hooks in both
+-             * processes as well.
+-             */
+-            hookEidServiceSelection(lpparam.classLoader)
+-            hookFinShellLocalVendorGate(lpparam)
+-            hookFinShellNfcEnvironment(lpparam.classLoader)
+-            hookFinShellAccessCardTuningGate(lpparam.classLoader)
+-        }
+-
+-        if (lpparam.packageName == FIN_SHELL_PACKAGE) {
+-            makeOplusFrameworkVisible(lpparam.classLoader)
+-            WalletCapabilityCompat.installOplusFeatures(lpparam.classLoader)
+-            // Only FinShell carried the old OSense-unfreeze smali patch.
+-            hookFinShellUnfreezeCompat(lpparam.classLoader)
+-            hookFinShellLockscreenWalletSession()
+-            hookFinShellTransitRequestIdentity(lpparam.classLoader)
+-        }
+-    }
+-
+-    /**
+-     * HyperOS 4 / Android 17 rejects IServiceManager.isDeclared() from the
+-     * transplanted OPlus eID bridge even though the eID HAL is registered and
+-     * the same domain has the normal service_manager find permission. The
+-     * bridge consequently never reaches waitForService() and reports state 47.
+-     *
+-     * Bypass only that redundant declaration probe, only in com.oplus.eid and
+-     * only for the physical OPlus eID HAL. The following waitForService() and
+-     * Binder calls are untouched, so an absent or inaccessible HAL still fails
+-     * normally instead of being emulated.
+-     */
+-    private fun hookOplusEidDeclaredServiceCompat() {
+-        runCatching {
+-            XposedHelpers.findAndHookMethod(
+-                "android.os.ServiceManager",
+-                null,
+-                "isDeclared",
+-                String::class.java,
+-                object : XC_MethodHook() {
+-                    override fun beforeHookedMethod(param: MethodHookParam) {
+-                        if (param.args.firstOrNull() == OPLUS_EID_HAL_SERVICE) {
+-                            param.result = true
+-                        }
+-                    }
+-                },
+-            )
+-            XposedBridge.log(
+-                "$TAG: OPlus eID Android 17 declaration compat installed",
+-            )
+-        }.onFailure {
+-            XposedBridge.log("$TAG: OPlus eID declaration compat unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * Xiaomi persists default protocol/technology routes in
+-     * RoutingOptionPrefs. Those values override the NXP configuration files
+-     * and can survive a ROM transplant, so a stale DH/UICC choice wins even
+-     * after the SN220 defaults have been restored.
+-     *
+-     * ColorOS resolves the eSE NFCEE from RoutingOptionManager and uses it as
+-     * the ISO-DEP and A/B technology default. Recreate that decision in
+-     * memory, before CardEmulationManager consumes the values. Do not delete
+-     * or rewrite another ROM's preferences: system mode can therefore return
+-     * to the exact routes that were present when NfcService started.
+-     */
+-    private fun hookOfficialColorOsRoutingDefaults(classLoader: ClassLoader) {
+-        runCatching {
+-            val routingClass = XposedHelpers.findClass(
+-                "com.android.nfc.cardemulation.RoutingOptionManager",
+-                classLoader,
+-            )
+-            val aidRoutingClass = XposedHelpers.findClass(
+-                "com.android.nfc.cardemulation.AidRoutingManager",
+-                classLoader,
+-            )
+-            val cardEmulationClass = XposedHelpers.findClass(
+-                "com.android.nfc.cardemulation.CardEmulationManager",
+-                classLoader,
+-            )
+-            val deviceConfigClass = XposedHelpers.findClass(
+-                "com.android.nfc.DeviceConfigFacade",
+-                classLoader,
+-            )
+-
+-            /*
+-             * Install these hooks before RoutingOptionManager.getInstance()
+-             * constructs the singleton. This makes createLookUpTable() build
+-             * the correct eSE1 <-> 0xC0 mapping on its first pass, and also
+-             * fixes every later "-2 / restore native default" read.
+-             */
+-            XposedBridge.hookAllMethods(
+-                routingClass,
+-                "doGetOffHostEseDestination",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val routes = param.result as? ByteArray
+-                        if (routes == null || routes.isEmpty()) {
+-                            param.result =
+-                                byteArrayOf(ONEPLUS13_ESE_NFCEE_ID.toByte())
+-                            return
+-                        }
+-                        routes.indices.forEach { index ->
+-                            if (
+-                                routes[index].toInt() and 0xFF ==
+-                                STALE_XIAOMI_ESE_ROUTE
+-                            ) {
+-                                routes[index] =
+-                                    ONEPLUS13_ESE_NFCEE_ID.toByte()
+-                            }
+-                        }
+-                    }
+-                },
+-            )
+-            listOf(
+-                "doGetDefaultRouteDestination",
+-                "doGetDefaultIsoDepRouteDestination",
+-                "doGetDefaultOffHostRouteDestination",
+-                "doGetDefaultFelicaRouteDestination",
+-                "doGetDefaultScRouteDestination",
+-            ).forEach { methodName ->
+-                XposedBridge.hookAllMethods(
+-                    routingClass,
+-                    methodName,
+-                    object : XC_MethodHook() {
+-                        override fun afterHookedMethod(
+-                            param: MethodHookParam,
+-                        ) {
+-                            val nativeRoute =
+-                                (param.result as? Number)?.toInt() ?: return
+-                            synchronized(HookEntry::class.java) {
+-                                when (methodName) {
+-                                    "doGetDefaultIsoDepRouteDestination" ->
+-                                        if (routingOriginalIsoDep == null) {
+-                                            routingOriginalIsoDep = nativeRoute
+-                                        }
+-
+-                                    "doGetDefaultOffHostRouteDestination" ->
+-                                        if (routingOriginalOffHost == null) {
+-                                            routingOriginalOffHost = nativeRoute
+-                                        }
+-
+-                                    "doGetDefaultFelicaRouteDestination" ->
+-                                        if (routingOriginalFelica == null) {
+-                                            routingOriginalFelica = nativeRoute
+-                                        }
+-                                }
+-                            }
+-                            if (nativeRoute == STALE_XIAOMI_ESE_ROUTE) {
+-                                param.result = ONEPLUS13_ESE_NFCEE_ID
+-                            }
+-                        }
+-                    },
+-                )
+-            }
+-
+-            val legacyPrefsHook = object : XC_MethodHook() {
+-                    override fun beforeHookedMethod(param: MethodHookParam) {
+-                        /*
+-                         * If the singleton was initialized unusually early,
+-                         * repair its identity before preference strings such
+-                         * as "eSE1" are converted back into numeric routes.
+-                         */
+-                        patchOfficialEseIdentity(param.thisObject)
+-                    }
+-
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val context = param.args[0] as? Context ?: return
+-                        val manager = param.thisObject
+-                        patchOfficialEseIdentity(manager)
+-                        val eseRoute = (
+-                            XposedHelpers.callMethod(
+-                                manager,
+-                                "getRouteForSecureElement",
+-                                "eSE1",
+-                            ) as? Number
+-                            )?.toInt() ?: return
+-                        if (eseRoute <= 0) {
+-                            XposedBridge.log(
+-                                "$TAG: eSE1 route unavailable; " +
+-                                    "leaving platform routing unchanged",
+-                            )
+-                            return
+-                        }
+-
+-                        synchronized(HookEntry::class.java) {
+-                            routingManagerRef = manager
+-                            routingEse = eseRoute
+-                            routingContextRef = context
+-                        }
+-
+-                        val compatEnabled = true
+-                        routingCompatEnabled = compatEnabled
+-                        patchOfficialRoutingObjects(compatEnabled)
+-
+-                        XposedBridge.log(
+-                            "$TAG: routing defaults captured " +
+-                                "iso=${routingOriginalIsoDep}, " +
+-                                "offhost=${routingOriginalOffHost}, " +
+-                                "felica=${routingOriginalFelica}, " +
+-                                "eSE=$eseRoute",
+-                        )
+-                    }
+-                }
+-            hookExactMethodIfPresent(
+-                routingClass,
+-                "readRoutingOptionsFromPrefs",
+-                arrayOf(Context::class.java, deviceConfigClass),
+-                legacyPrefsHook,
+-            )
+-
+-            /*
+-             * Android 17 moved preference loading into CardEmulationManager
+-             * and removed readRoutingOptionsFromPrefs/getDefault* helpers.
+-             * Capture the singleton at construction time as a version-neutral
+-             * fallback. The native doGet* hooks above preserve the exact
+-             * pre-compat routes before any stale 0x01 translation occurs.
+-             */
+-            XposedBridge.hookAllConstructors(
+-                routingClass,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val manager = param.thisObject
+-                        synchronized(HookEntry::class.java) {
+-                            routingManagerRef = manager
+-                            routingEse = ONEPLUS13_ESE_NFCEE_ID
+-                            if (routingOriginalIsoDep == null) {
+-                                routingOriginalIsoDep = XposedHelpers.getIntField(
+-                                    manager,
+-                                    "mDefaultIsoDepRoute",
+-                                )
+-                            }
+-                            if (routingOriginalOffHost == null) {
+-                                routingOriginalOffHost = XposedHelpers.getIntField(
+-                                    manager,
+-                                    "mDefaultOffHostRoute",
+-                                )
+-                            }
+-                            if (routingOriginalFelica == null) {
+-                                routingOriginalFelica = XposedHelpers.getIntField(
+-                                    manager,
+-                                    "mDefaultFelicaRoute",
+-                                )
+-                            }
+-                            routingCompatEnabled = true
+-                        }
+-                        patchOfficialEseIdentity(manager)
+-                        patchOfficialRoutingObjects(true)
+-                        XposedBridge.log(
+-                            "$TAG: routing singleton captured " +
+-                                "iso=$routingOriginalIsoDep, " +
+-                                "offhost=$routingOriginalOffHost, " +
+-                                "felica=$routingOriginalFelica, " +
+-                                "eSE=$ONEPLUS13_ESE_NFCEE_ID",
+-                        )
+-                    }
+-                },
+-            )
+-
+-            val defaultRouteResultHook = object : XC_MethodHook() {
+-                override fun afterHookedMethod(param: MethodHookParam) {
+-                    if (routingCompatEnabled != true) return
+-                    val eseRoute = routingEse ?: return
+-                    if (eseRoute > 0) {
+-                        param.result = eseRoute
+-                    }
+-                }
+-            }
+-            hookExactMethodIfPresent(
+-                routingClass,
+-                "getDefaultIsoDepRoute",
+-                emptyArray(),
+-                defaultRouteResultHook,
+-            )
+-            hookExactMethodIfPresent(
+-                routingClass,
+-                "getDefaultOffHostRoute",
+-                emptyArray(),
+-                defaultRouteResultHook,
+-            )
+-
+-            XposedBridge.hookAllMethods(
+-                routingClass,
+-                "recoverOverridedRoutingTable",
+-                object : XC_MethodHook() {
+-                    override fun beforeHookedMethod(param: MethodHookParam) {
+-                        refreshOfficialRoutingMode()
+-                        patchOfficialRoutingObjects(
+-                            routingCompatEnabled == true,
+-                        )
+-                    }
+-                },
+-            )
+-            XposedBridge.hookAllMethods(
+-                routingClass,
+-                "overwriteRoutingTable",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        refreshOfficialRoutingMode()
+-                        patchOfficialRoutingObjects(
+-                            routingCompatEnabled == true,
+-                        )
+-                    }
+-                },
+-            )
+-
+-            XposedBridge.hookAllConstructors(
+-                cardEmulationClass,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        cardEmulationManagerRef = param.thisObject
+-                        (param.args.firstOrNull { it is Context } as? Context)?.let {
+-                            routingContextRef = it
+-                            refreshOfficialRoutingMode()
+-                        }
+-                        patchCachedEseRouteArray(param.thisObject)
+-                        patchOfficialRoutingObjects(
+-                            routingCompatEnabled == true,
+-                        )
+-                    }
+-                },
+-            )
+-
+-            XposedBridge.hookAllConstructors(
+-                aidRoutingClass,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        aidRoutingManagerRef = param.thisObject
+-                        patchCachedEseRouteArray(param.thisObject)
+-                        refreshOfficialRoutingMode()
+-                        patchOfficialRoutingObjects(
+-                            routingCompatEnabled == true,
+-                        )
+-                        XposedBridge.log(
+-                            "$TAG: AidRoutingManager follows live ColorOS route",
+-                        )
+-                    }
+-                },
+-            )
+-            XposedBridge.hookAllMethods(
+-                aidRoutingClass,
+-                "configureRouting",
+-                object : XC_MethodHook() {
+-                    override fun beforeHookedMethod(param: MethodHookParam) {
+-                        // Multiple managers can be constructed by the
+-                        // platform injector. Always patch the instance that
+-                        // is actually rebuilding the live table.
+-                        aidRoutingManagerRef = param.thisObject
+-                        refreshOfficialRoutingMode()
+-                        patchOfficialRoutingObjects(
+-                            routingCompatEnabled == true,
+-                        )
+-                    }
+-
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        patchOfficialRoutingObjects(
+-                            routingCompatEnabled == true,
+-                        )
+-                    }
+-                },
+-            )
+-
+-            XposedBridge.log(
+-                "$TAG: official ColorOS eSE routing-default hook installed",
+-            )
+-        }.onFailure {
+-            XposedBridge.log("$TAG: ColorOS eSE routing-default hook unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    private fun hookExactMethodIfPresent(
+-        targetClass: Class<*>,
+-        methodName: String,
+-        parameterTypes: Array<Class<*>>,
+-        callback: XC_MethodHook,
+-    ): Boolean {
+-        val method = targetClass.declaredMethods.firstOrNull { candidate ->
+-            candidate.name == methodName &&
+-                candidate.parameterTypes.contentEquals(parameterTypes)
+-        } ?: return false
+-        XposedBridge.hookMethod(method, callback)
+-        return true
+-    }
+-
+-    /**
+-     * Invoke a platform method using its exact primitive signature. This is
+-     * deliberately independent of XposedHelpers' runtime argument matching:
+-     * Android 17 removed NfcService#setIsoDepProtocolRoute and the boxed
+-     * Integer supplied by Kotlin can otherwise turn that API change into an
+-     * ambiguous NoSuchMethodError.
+-     */
+     private fun callExactMethod(
+         receiver: Any,
+         methodName: String,
+@@ -737,7 +237,7 @@
+      * Use the platform cache lock for the latter, matching its own caller.
+      */
+     private fun rebuildAidRouting(cardEmulationManager: Any): Int? {
+-        val aidCache = XposedHelpers.getObjectField(
++        val aidCache = Reflect.getObjectField(
+             cardEmulationManager,
+             "mAidCache",
+         )
+@@ -752,7 +252,7 @@
+         if (legacy.isSuccess) return legacy.getOrNull()
+ 
+         val cacheLock = runCatching {
+-            XposedHelpers.getObjectField(aidCache, "mLock")
++            Reflect.getObjectField(aidCache, "mLock")
+         }.getOrElse { aidCache }
+         return synchronized(cacheLock) {
+             (callExactMethod(
+@@ -785,14 +285,14 @@
+         runCatching {
+             @Suppress("UNCHECKED_CAST")
+             val routeForSecureElement =
+-                XposedHelpers.getObjectField(
++                Reflect.getObjectField(
+                     routingManager,
+                     "mRouteForSecureElement",
+                 ) as? MutableMap<Any?, Any?>
+                     ?: return@runCatching
+             @Suppress("UNCHECKED_CAST")
+             val secureElementForRoute =
+-                XposedHelpers.getObjectField(
++                Reflect.getObjectField(
+                     routingManager,
+                     "mSecureElementForRoute",
+                 ) as? MutableMap<Any?, Any?>
+@@ -810,8 +310,8 @@
+             }
+             secureElementForRoute[ONEPLUS13_ESE_NFCEE_ID] = "eSE1"
+         }.onFailure {
+-            XposedBridge.log("$TAG: failed to repair eSE route lookup tables")
+-            XposedBridge.log(it)
++            NativeLog.log("$TAG: failed to repair eSE route lookup tables")
++            NativeLog.log(it)
+         }
+ 
+         listOf(
+@@ -842,7 +342,7 @@
+ 
+         runCatching {
+             val routes =
+-                XposedHelpers.getObjectField(
++                Reflect.getObjectField(
+                     owner,
+                     "mOffHostRouteEse",
+                 ) as? ByteArray
+@@ -856,18 +356,18 @@
+                 }
+             }
+         }.onFailure {
+-            XposedBridge.log("$TAG: failed to repair cached eSE route array")
+-            XposedBridge.log(it)
++            NativeLog.log("$TAG: failed to repair cached eSE route array")
++            NativeLog.log(it)
+         }
+     }
+ 
+     private fun translateStaleEseField(owner: Any, fieldName: String) {
+         runCatching {
+             if (
+-                XposedHelpers.getIntField(owner, fieldName) ==
++                Reflect.getIntField(owner, fieldName) ==
+                 STALE_XIAOMI_ESE_ROUTE
+             ) {
+-                XposedHelpers.setIntField(
++                Reflect.setIntField(
+                     owner,
+                     fieldName,
+                     ONEPLUS13_ESE_NFCEE_ID,
+@@ -894,17 +394,17 @@
+         } ?: return
+         val felicaRoute = routingOriginalFelica ?: return
+ 
+-        XposedHelpers.setIntField(
++        Reflect.setIntField(
+             routingManager,
+             "mDefaultIsoDepRoute",
+             isoRoute,
+         )
+-        XposedHelpers.setIntField(
++        Reflect.setIntField(
+             routingManager,
+             "mDefaultOffHostRoute",
+             offHostRoute,
+         )
+-        XposedHelpers.setIntField(
++        Reflect.setIntField(
+             routingManager,
+             "mDefaultFelicaRoute",
+             felicaRoute,
+@@ -912,75 +412,21 @@
+ 
+         aidRoutingManagerRef?.let { aidManager ->
+             translateStaleEseField(aidManager, "mDefaultRoute")
+-            XposedHelpers.setIntField(
++            Reflect.setIntField(
+                 aidManager,
+                 "mDefaultIsoDepRoute",
+                 isoRoute,
+             )
+-            XposedHelpers.setIntField(
++            Reflect.setIntField(
+                 aidManager,
+                 "mDefaultOffHostRoute",
+                 offHostRoute,
+             )
+-            XposedHelpers.setIntField(
++            Reflect.setIntField(
+                 aidManager,
+                 "mDefaultFelicaRoute",
+                 felicaRoute,
+             )
+-        }
+-    }
+-
+-    /**
+-     * Android's parsed off-host service metadata is the source of truth for
+-     * dynamic AID routing. A shell-side `cmd nfc set-offhost-se` entry can be
+-     * lost when the package cache is rebuilt or after an OTA. Keep the genuine
+-     * FinShell/TAS CardService on the physical embedded secure element while
+-     * compatibility mode is active, directly at the framework object that the
+-     * NFC service already uses.
+-     */
+-    private fun hookOffHostSecureElementResolution(classLoader: ClassLoader) {
+-        runCatching {
+-            val apduServiceInfo = XposedHelpers.findClass(
+-                "android.nfc.cardemulation.ApduServiceInfo",
+-                classLoader,
+-            )
+-            XposedBridge.hookAllConstructors(
+-                apduServiceInfo,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        applyFinShellOffHostSecureElement(param.thisObject)
+-                    }
+-                },
+-            )
+-            val getterHooks = XposedBridge.hookAllMethods(
+-                apduServiceInfo,
+-                "getOffHostSecureElement",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val current = param.result as? String
+-                        if (!current.isNullOrBlank()) return
+-                        if (!isFinShellOffHostService(param.thisObject)) return
+-                        val context = currentApplicationContext() ?: return
+-                        if (!isColorOsWalletMode(context) ||
+-                            !isEmbeddedSecureElementConfigured(context)
+-                        ) {
+-                            return
+-                        }
+-                        param.result = OFF_HOST_ESE_NAME
+-                    }
+-                },
+-            )
+-            check(getterHooks.isNotEmpty()) {
+-                "ApduServiceInfo.getOffHostSecureElement hook target not found"
+-            }
+-            XposedBridge.log(
+-                "$TAG: FinShell off-host secure-element resolution installed",
+-            )
+-        }.onFailure {
+-            XposedBridge.log(
+-                "$TAG: FinShell off-host secure-element resolution unavailable",
+-            )
+-            XposedBridge.log(it)
+         }
+     }
+ 
+@@ -993,20 +439,20 @@
+             return
+         }
+         runCatching {
+-            XposedHelpers.callMethod(
++            Reflect.callMethod(
+                 serviceInfo,
+                 "setOffHostSecureElement",
+                 OFF_HOST_ESE_NAME,
+             )
+         }.onFailure {
+-            XposedBridge.log("$TAG: unable to set parsed FinShell off-host route")
++            NativeLog.log("$TAG: unable to set parsed FinShell off-host route")
+         }
+     }
+ 
+     private fun isFinShellOffHostService(serviceInfo: Any?): Boolean {
+         if (serviceInfo == null) return false
+         val component = runCatching {
+-            XposedHelpers.callMethod(serviceInfo, "getComponent") as? ComponentName
++            Reflect.callMethod(serviceInfo, "getComponent") as? ComponentName
+         }.getOrNull() ?: return false
+         return component.packageName in OFF_HOST_WALLET_PACKAGES &&
+             component.className == FIN_SHELL_CARD_SERVICE
+@@ -1015,11 +461,11 @@
+     private fun currentApplicationContext(): Context? {
+         routingContextRef?.let { return it }
+         return runCatching {
+-            val activityThread = XposedHelpers.findClass(
++            val activityThread = Reflect.findClass(
+                 "android.app.ActivityThread",
+                 null,
+             )
+-            XposedHelpers.callStaticMethod(
++            Reflect.callStaticMethod(
+                 activityThread,
+                 "currentApplication",
+             ) as? Context
+@@ -1042,103 +488,20 @@
+             active == EMBEDDED_SE_ROUTE
+     }
+ 
+-    /**
+-     * FinShell already has a backward-compatible broadcast path for systems
+-     * without OPlus' VendorNfcAdapter. Only its aggregate tuning gate is false
+-     * on the transplanted system, which suppresses the per-card parameter
+-     * index. Enable that narrow gate; leave SET_CONFIG itself unsupported so
+-     * FinShell continues to use its normal explicit broadcast fallback.
+-     */
+-    private fun hookFinShellAccessCardTuningGate(classLoader: ClassLoader) {
+-        runCatching {
+-            XposedHelpers.findAndHookMethod(
+-                "com.nearme.nfc.e.f",
+-                classLoader,
+-                "a",
+-                XC_MethodReplacement.returnConstant(true),
+-            )
+-            XposedBridge.log("$TAG: FinShell access-card tuning gate enabled")
+-        }.onFailure {
+-            XposedBridge.log("$TAG: FinShell access-card tuning gate unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * Recreates the small part of ColorOS VendorNfcService required by an
+-     * off-host access card:
+-     *
+-     *  1. cache UPDATE_CITY_CONFIG card identity sent by FinShell;
+-     *  2. while that card remains selected, load the matching access-card RF
+-     *     profile through the existing NXP vendor AIDL;
+-     *  3. disable the global forced ISO-DEP SAK bit in register A11B so the
+-     *     selected eSE applet can advertise its own SAK (normally 0x08);
+-     *  4. keep the selected card usable from the lock screen, and restore the
+-     *     exact previous profile/register value on card or wallet-mode change.
+-     *
+-     * No polling, wake lock, TEE emulation, CPLC modification or secure-world
+-     * bypass is involved. All controller operations run on NfcService's own
+-     * handler and are transactional.
+-     */
+-    private fun hookColorOsAccessCardBridge(classLoader: ClassLoader) {
+-        runCatching {
+-            val nfcServiceClass = XposedHelpers.findClass(
+-                "com.android.nfc.NfcService",
+-                classLoader,
+-            )
+-            XposedBridge.hookAllConstructors(
+-                nfcServiceClass,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        installNfcBridgeIfReady(param.thisObject, classLoader)
+-                    }
+-                },
+-            )
+-
+-            // Android 17 creates an empty NfcService and initializes all of
+-            // its fields manually from NfcApplication.onCreate. The
+-            // constructor callback above therefore runs before mContext and
+-            // mHandler exist. Retry once after application initialization;
+-            // Android 16 remains covered by the constructor path.
+-            val nfcApplicationClass = XposedHelpers.findClass(
+-                "com.android.nfc.NfcApplication",
+-                classLoader,
+-            )
+-            XposedBridge.hookAllMethods(
+-                nfcApplicationClass,
+-                "onCreate",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val service = runCatching {
+-                            XposedHelpers.getStaticObjectField(
+-                                nfcServiceClass,
+-                                "sService",
+-                            )
+-                        }.getOrNull() ?: return
+-                        installNfcBridgeIfReady(service, classLoader)
+-                    }
+-                },
+-            )
+-            XposedBridge.log("$TAG: ColorOS access-card bridge constructor hook installed")
+-        }.onFailure {
+-            XposedBridge.log("$TAG: ColorOS access-card bridge unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+     private fun installNfcBridgeIfReady(
+         service: Any,
+         classLoader: ClassLoader,
+     ) {
+-        synchronized(HookEntry::class.java) {
++        synchronized(NfcRuntime::class.java) {
+             if (nfcBridgeInstalled) return
+             val context = runCatching {
+-                XposedHelpers.getObjectField(service, "mContext") as? Context
++                Reflect.getObjectField(service, "mContext") as? Context
+             }.getOrNull() ?: return
+             val handler = runCatching {
+-                XposedHelpers.getObjectField(service, "mHandler") as? Handler
++                Reflect.getObjectField(service, "mHandler") as? Handler
+             }.getOrNull() ?: return
+ 
++            preflight(service, classLoader)
+             ColorOsAccessCardBridge(
+                 context,
+                 handler,
+@@ -1195,7 +558,7 @@
+ 
+         private val timeoutRollback = Runnable {
+             if (!swipePage) return@Runnable
+-            XposedBridge.log(
++            NativeLog.log(
+                 "$TAG: access-card swipe-page context expired; " +
+                     "selected-card RF profile remains active",
+             )
+@@ -1258,8 +621,8 @@
+         }
+ 
+         fun install() {
+-            runCatching { fixedWalletPolicy.install() }.onFailure {
+-                XposedBridge.log("$TAG: fixed wallet policy install failed: $it")
++            runCatching { policyRef = fixedWalletPolicy; fixedWalletPolicy.install() }.onFailure {
++                NativeLog.log("$TAG: fixed wallet policy install failed: $it")
+             }
+             val walletFilter = IntentFilter().apply {
+                 addAction(ACTION_UPDATE_CITY_CONFIG)
+@@ -1295,7 +658,7 @@
+                 },
+                 1_500L,
+             )
+-            XposedBridge.log(
++            NativeLog.log(
+                 "$TAG: protected, event-driven ColorOS access-card bridge installed",
+             )
+         }
+@@ -1342,7 +705,7 @@
+                 showEidSwitchToast()
+             }
+ 
+-            XposedBridge.log(
++            NativeLog.log(
+                 "$TAG: cached NFC card config type=$cardType, " +
+                     "access=${isAccessCard()}, dh=$usingDh",
+             )
+@@ -1380,23 +743,23 @@
+             if (!isCompatEnabled() || !isOffHostWalletCard()) return false
+ 
+             val selectedAid = normalizeAid(aid) ?: run {
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: ignored invalid selected wallet-card AID ($reason)",
+                 )
+                 return false
+             }
+ 
+             return runCatching {
+-                val cardEmulationManager = XposedHelpers.getObjectField(
++                val cardEmulationManager = Reflect.getObjectField(
+                     nfcService,
+                     "mCardEmulationManager",
+                 )
+-                val serviceCache = XposedHelpers.getObjectField(
++                val serviceCache = Reflect.getObjectField(
+                     cardEmulationManager,
+                     "mServiceCache",
+                 )
+                 val cardEmulationInterface = runCatching {
+-                    XposedHelpers.getObjectField(
++                    Reflect.getObjectField(
+                         cardEmulationManager,
+                         "mCardEmulationInterface",
+                     )
+@@ -1413,7 +776,7 @@
+                 val existingGroup = runCatching {
+                     // Android 16 and earlier keep the privileged UID-aware
+                     // helper directly on RegisteredServicesCache.
+-                    XposedHelpers.callMethod(
++                    Reflect.callMethod(
+                         serviceCache,
+                         "getAidGroupForService",
+                         userId,
+@@ -1425,7 +788,7 @@
+                     // Android 17 moved the implementation into the card-
+                     // emulation Binder stub and derives the caller UID there.
+                     val cardInterface = cardEmulationInterface ?: throw it
+-                    XposedHelpers.callMethod(
++                    Reflect.callMethod(
+                         cardInterface,
+                         "getAidGroupForService",
+                         userId,
+@@ -1438,7 +801,7 @@
+                 } else {
+                     @Suppress("UNCHECKED_CAST")
+                     (
+-                        XposedHelpers.callMethod(
++                        Reflect.callMethod(
+                             existingGroup,
+                             "getAids",
+                         ) as? List<Any?>
+@@ -1455,17 +818,17 @@
+                     return@runCatching false
+                 }
+ 
+-                val aidGroupClass = XposedHelpers.findClass(
++                val aidGroupClass = Reflect.findClass(
+                     "android.nfc.cardemulation.AidGroup",
+                     classLoader,
+                 )
+-                val aidGroup = XposedHelpers.newInstance(
++                val aidGroup = Reflect.newInstance(
+                     aidGroupClass,
+                     desiredAids,
+                     "other",
+                 )
+                 val updated = runCatching {
+-                    XposedHelpers.callMethod(
++                    Reflect.callMethod(
+                         serviceCache,
+                         "registerAidGroupForService",
+                         userId,
+@@ -1475,7 +838,7 @@
+                     )
+                 }.getOrElse {
+                     val cardInterface = cardEmulationInterface ?: throw it
+-                    XposedHelpers.callMethod(
++                    Reflect.callMethod(
+                         cardInterface,
+                         "registerAidGroupForService",
+                         userId,
+@@ -1484,23 +847,23 @@
+                     )
+                 } as? Boolean == true
+                 if (updated) {
+-                    XposedBridge.log(
++                    NativeLog.log(
+                         "$TAG: synchronized selected wallet-card dynamic AID " +
+                             "type=$cardType aid=$selectedAid ($reason)",
+                     )
+                 } else {
+-                    XposedBridge.log(
++                    NativeLog.log(
+                         "$TAG: selected wallet-card dynamic AID update " +
+                             "was rejected ($reason)",
+                     )
+                 }
+                 updated
+             }.getOrElse {
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: selected wallet-card dynamic AID sync failed " +
+                         "($reason)",
+                 )
+-                XposedBridge.log(it)
++                NativeLog.log(it)
+                 false
+             }
+         }
+@@ -1539,8 +902,8 @@
+                             500L,
+                         )
+                     }.onFailure {
+-                        XposedBridge.log("$TAG: eID switch toast failed")
+-                        XposedBridge.log(it)
++                        NativeLog.log("$TAG: eID switch toast failed")
++                        NativeLog.log(it)
+                     }
+                 },
+                 180L,
+@@ -1575,10 +938,10 @@
+                         .apply()
+                 }
+             }.onFailure {
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: selected card settings hydration failed",
+                 )
+-                XposedBridge.log(it)
++                NativeLog.log(it)
+             }
+         }
+ 
+@@ -1608,13 +971,13 @@
+             when (intent.getIntExtra("swipePage", -1)) {
+                 1 -> {
+                     if (!isAccessCard()) {
+-                        XposedBridge.log(
++                        NativeLog.log(
+                             "$TAG: ignored swipe-page enter for non-access card",
+                         )
+                         return
+                     }
+                     if (usingDh) {
+-                        XposedBridge.log(
++                        NativeLog.log(
+                             "$TAG: DH/HCE access-card parameters are not changed; " +
+                                 "off-host eSE path remains isolated",
+                         )
+@@ -1632,7 +995,7 @@
+                     swipePage = false
+                     persistPageState()
+                     handler.removeCallbacks(timeoutRollback)
+-                    XposedBridge.log(
++                    NativeLog.log(
+                         "$TAG: wallet swipe page exited; " +
+                             "selected access-card RF profile retained",
+                     )
+@@ -1723,7 +1086,7 @@
+             fullRoutingRebuiltCompat = null
+             runtimeApplied = false
+             persistRuntimeState()
+-            XposedBridge.log(
++            NativeLog.log(
+                 "$TAG: NFC off; retained selected-card RF snapshot for " +
+                     "event-driven replay or exact mode-change restore",
+             )
+@@ -1776,17 +1139,17 @@
+                     felicaRoute,
+                 )
+                 routingLiveCompat = compat
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: official routing queued ($reason) " +
+                         "iso=$isoRoute, ab=$offHostRoute, " +
+                         "felica=$felicaRoute, compat=$compat",
+                 )
+                 true
+             }.getOrElse {
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: official routing reconciliation failed ($reason)",
+                 )
+-                XposedBridge.log(it)
++                NativeLog.log(it)
+                 false
+             }
+         }
+@@ -1798,7 +1161,7 @@
+                     // routing table. ColorOS commits that transaction before
+                     // refreshing discovery; applyRouting alone does not make
+                     // the pending NFCEE destinations live.
+-                    XposedHelpers.callMethod(
++                    Reflect.callMethod(
+                         nfcService,
+                         "commitRouting",
+                         false,
+@@ -1822,17 +1185,17 @@
+                                 }
+                             }
+                         }.onFailure {
+-                            XposedBridge.log(
++                            NativeLog.log(
+                                 "$TAG: official full routing rebuild failed " +
+                                     "($reason)",
+                             )
+-                            XposedBridge.log(it)
++                            NativeLog.log(it)
+                         }
+                     }
+                 }
+             }.onFailure {
+-                XposedBridge.log("$TAG: final official routing commit failed")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: final official routing commit failed")
++                NativeLog.log(it)
+             }
+         }
+ 
+@@ -1855,17 +1218,17 @@
+                 {
+                     val rebuildStatus = runCatching {
+                         val cardEmulationManager =
+-                            XposedHelpers.getObjectField(
++                            Reflect.getObjectField(
+                                 nfcService,
+                                 "mCardEmulationManager",
+                             )
+                         rebuildAidRouting(cardEmulationManager)
+                     }.getOrElse {
+-                        XposedBridge.log(
++                        NativeLog.log(
+                             "$TAG: official full routing worker failed " +
+                                 "($reason)",
+                         )
+-                        XposedBridge.log(it)
++                        NativeLog.log(it)
+                         null
+                     }
+ 
+@@ -1876,7 +1239,7 @@
+                                 fullRoutingRebuiltCompat = compat
+                             }
+                         }
+-                        XposedBridge.log(
++                        NativeLog.log(
+                             "$TAG: official full routing rebuild " +
+                                 "status=$rebuildStatus ($reason)",
+                         )
+@@ -1912,7 +1275,7 @@
+                                     routingOriginalFelica
+                                         ?: return@runCatching
+                                 val deviceHost =
+-                                    XposedHelpers.getObjectField(
++                                    Reflect.getObjectField(
+                                         nfcService,
+                                         "mDeviceHost",
+                                     )
+@@ -1932,34 +1295,34 @@
+                                     arrayOf(offHostRoute, felicaRoute),
+                                 )
+                                 val status = (
+-                                    XposedHelpers.callMethod(
++                                    Reflect.callMethod(
+                                         deviceHost,
+                                         "commitRouting",
+                                     ) as? Number
+                                     )?.toInt()
+-                                XposedBridge.log(
++                                NativeLog.log(
+                                     "$TAG: direct official routing commit " +
+                                         "status=$status iso=$isoRoute, " +
+                                         "ab=$offHostRoute, " +
+                                         "felica=$felicaRoute ($reason)",
+                                 )
+-                                XposedHelpers.callMethod(
++                                Reflect.callMethod(
+                                     nfcService,
+                                     "applyRouting",
+                                     true,
+                                 )
+                 }
+             }.onFailure {
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: post-rebuild native routing commit failed ($reason)",
+                 )
+-                XposedBridge.log(it)
++                NativeLog.log(it)
+                 }
+         }
+ 
+         private fun activateRuntime(reason: String) {
+             if (!isNfcEnabled()) {
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: deferred access-card RF activation until NFC is on",
+                 )
+                 return
+@@ -1970,14 +1333,14 @@
+ 
+             val existingSnapshot = savedSak
+             val sakSnapshot = existingSnapshot ?: readSakRegister() ?: run {
+-                    XposedBridge.log(
++                    NativeLog.log(
+                         "$TAG: A11B snapshot failed; access-card RF change aborted",
+                     )
+                     return
+                 }
+             val existingDh85Snapshot = savedDh85Mode
+             val dh85Snapshot = existingDh85Snapshot ?: readDh85Mode() ?: run {
+-                    XposedBridge.log(
++                    NativeLog.log(
+                         "$TAG: DH85 snapshot failed; access-card RF change aborted",
+                     )
+                     return
+@@ -1992,6 +1355,10 @@
+                 savedTransitConfig
+             }
+             val accessConfig = readTransitConfig(resolveAccessProfile())
++            if (baseConfig == null || accessConfig == null) {
++                NativeLog.log("$TAG: access-card RF unavailable: original/selected transit profile missing; no RF mutation")
++                return
++            }
+ 
+             if (existingSnapshot == null) {
+                 savedSak = sakSnapshot
+@@ -2002,22 +1369,9 @@
+             }
+             persistRuntimeState()
+ 
+-            if (accessConfig != null) {
+-                if (!applyTransitConfig(accessConfig)) {
+-                    XposedBridge.log(
+-                        "$TAG: access-card transit profile rejected; " +
+-                            "continuing with transactional SAK compatibility",
+-                    )
+-                } else {
+-                    XposedBridge.log(
+-                        "$TAG: selected access-card transit profile applied " +
+-                            "(${profileLabel()})",
+-                    )
+-                }
+-            } else {
+-                XposedBridge.log(
+-                    "$TAG: access-card transit profile missing; using current RF profile",
+-                )
++            if (!applyTransitConfig(accessConfig)) {
++                NativeLog.log("$TAG: access-card profile rejected; RF mutation stopped")
++                return
+             }
+ 
+             // ColorOS' official non-DH/eSE branch first writes CORE_SET_CONFIG
+@@ -2028,7 +1382,7 @@
+                 if (baseConfig != null) {
+                     applyTransitConfig(baseConfig)
+                 }
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: official eSE DH85 switch failed; restored transit profile",
+                 )
+                 return
+@@ -2038,7 +1392,7 @@
+                 if (baseConfig != null) {
+                     applyTransitConfig(baseConfig)
+                 }
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: A11B update failed; restored DH85/transit state",
+                 )
+                 return
+@@ -2046,7 +1400,7 @@
+ 
+             runtimeApplied = true
+             persistRuntimeState()
+-            XposedBridge.log(
++            NativeLog.log(
+                 "$TAG: selected access-card RF state active ($reason)",
+             )
+         }
+@@ -2082,11 +1436,11 @@
+                 savedDh85Mode = null
+                 savedTransitConfig = null
+                 persistRuntimeState()
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: restored exact pre-access-card RF state ($reason)",
+                 )
+             } else {
+-                XposedBridge.log(
++                NativeLog.log(
+                     "$TAG: RF restore incomplete ($reason) profile=$profileRestored " +
+                         "sak=$sakRestored dh85=$dh85Restored; snapshot retained",
+                 )
+@@ -2148,8 +1502,8 @@
+                 }
+                 file.readText(Charsets.UTF_8)
+             }.getOrElse {
+-                XposedBridge.log("$TAG: failed reading ${file.absolutePath}")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: failed reading ${file.absolutePath}")
++                NativeLog.log(it)
+                 null
+             }
+         }
+@@ -2158,17 +1512,17 @@
+             var data: Parcel? = null
+             var reply: Parcel? = null
+             return runCatching {
+-                val serviceManager = XposedHelpers.findClass(
++                val serviceManager = Reflect.findClass(
+                     "android.os.ServiceManager",
+                     classLoader,
+                 )
+-                val binder = XposedHelpers.callStaticMethod(
++                val binder = Reflect.callStaticMethod(
+                     serviceManager,
+                     "getService",
+                     NXP_TRANSIT_SERVICE,
+                 ) as? IBinder ?: return@runCatching false
+                 if (binder.interfaceDescriptor != NXP_TRANSIT_DESCRIPTOR) {
+-                    XposedBridge.log(
++                    NativeLog.log(
+                         "$TAG: unexpected NXP transit descriptor " +
+                             binder.interfaceDescriptor,
+                     )
+@@ -2192,8 +1546,8 @@
+                 reply!!.readException()
+                 reply!!.readInt() != 0
+             }.getOrElse {
+-                XposedBridge.log("$TAG: NXP transit config transaction failed")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: NXP transit config transaction failed")
++                NativeLog.log(it)
+                 false
+             }.also {
+                 reply?.recycle()
+@@ -2203,23 +1557,23 @@
+ 
+         private fun readSakRegister(): ByteArray? {
+             return runCatching {
+-                val rfConfigUtils = XposedHelpers.findClass(
++                val rfConfigUtils = Reflect.findClass(
+                     "com.android.nfc.rftools.RFConfigUtils",
+                     classLoader,
+                 )
+-                val utils = XposedHelpers.callStaticMethod(
++                val utils = Reflect.callStaticMethod(
+                     rfConfigUtils,
+                     "getInstance",
+                 )
+-                val response = XposedHelpers.callMethod(
++                val response = Reflect.callMethod(
+                     utils,
+                     "getRegisterInfo",
+                     byteArrayOf(0xA1.toByte(), 0x1B),
+                 )
+                 val status = (
+-                    XposedHelpers.getObjectField(response, "status") as? Number
++                    Reflect.getObjectField(response, "status") as? Number
+                     )?.toInt()
+-                val payload = XposedHelpers.getObjectField(
++                val payload = Reflect.getObjectField(
+                     response,
+                     "payload",
+                 ) as? ByteArray
+@@ -2228,8 +1582,8 @@
+                 }
+                 payload.copyOfRange(5, payload.size)
+             }.getOrElse {
+-                XposedBridge.log("$TAG: failed to snapshot A11B")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: failed to snapshot A11B")
++                NativeLog.log(it)
+                 null
+             }
+         }
+@@ -2247,7 +1601,7 @@
+                 if (readSakRegister()?.contentEquals(target) == true) {
+                     return@runCatching true
+                 }
+-                val result = XposedHelpers.callMethod(
++                val result = Reflect.callMethod(
+                     nfcService,
+                     "sendRFConfig",
+                     byteArrayOf(0xA1.toByte(), 0x1B),
+@@ -2259,37 +1613,37 @@
+                 // property absent on OnePlus. Do not enable Xiaomi's entire
+                 // automatic RF policy. Send exactly its original CORE_SET
+                 // packet, limited to this bridge's A11B snapshot/SAK update.
+-                val feature = XposedHelpers.findClassIfExists(
++                val feature = Reflect.findClassIfExists(
+                     "com.android.nfc.Feature", classLoader,
+                 ) ?: return@runCatching false
+                 if (result?.toInt() != 3 ||
+-                    XposedHelpers.callStaticMethod(feature, "isRFCustomEnabled") != false
++                    Reflect.callStaticMethod(feature, "isRFCustomEnabled") != false
+                 ) return@runCatching false
+-                val deviceHost = XposedHelpers.getObjectField(nfcService, "mDeviceHost")
++                val deviceHost = Reflect.getObjectField(nfcService, "mDeviceHost")
+                 val lock = runCatching {
+-                    XposedHelpers.getObjectField(nfcService, "mRfConfigLock")
++                    Reflect.getObjectField(nfcService, "mRfConfigLock")
+                 }.getOrDefault(nfcService)
+                 synchronized(lock) {
+-                    XposedHelpers.callMethod(deviceHost, "disableDiscovery")
++                    Reflect.callMethod(deviceHost, "disableDiscovery")
+                     try {
+                         val payload = byteArrayOf(1, 0xA1.toByte(), 0x1B, target.size.toByte()) + target
+                         val response = sendRawCoreCommand(0x02, payload)
+                             ?: return@runCatching false
+-                        val status = (XposedHelpers.getObjectField(response, "status") as? Number)?.toInt()
+-                        val data = XposedHelpers.getObjectField(response, "payload") as? ByteArray
++                        val status = (Reflect.getObjectField(response, "status") as? Number)?.toInt()
++                        val data = Reflect.getObjectField(response, "payload") as? ByteArray
+                         val accepted = status == 0 && data != null && data.isNotEmpty() && data[0].toInt() == 0
+                         val verified = accepted && readSakRegister()?.contentEquals(target) == true
+-                        XposedBridge.log(
++                        NativeLog.log(
+                             "$TAG: A17 wallet SAK fallback accepted=$accepted verified=$verified mode=${target[0].toInt() and 255}",
+                         )
+                         verified
+                     } finally {
+-                        XposedHelpers.callMethod(nfcService, "applyRouting", true)
++                        Reflect.callMethod(nfcService, "applyRouting", true)
+                     }
+                 }
+             }.getOrElse {
+-                XposedBridge.log("$TAG: failed writing A11B")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: failed writing A11B")
++                NativeLog.log(it)
+                 false
+             }
+         }
+@@ -2305,9 +1659,9 @@
+                     byteArrayOf(0x01, 0x85.toByte()),
+                 ) ?: return@runCatching null
+                 val status = (
+-                    XposedHelpers.getObjectField(response, "status") as? Number
++                    Reflect.getObjectField(response, "status") as? Number
+                     )?.toInt()
+-                val payload = XposedHelpers.getObjectField(
++                val payload = Reflect.getObjectField(
+                     response,
+                     "payload",
+                 ) as? ByteArray
+@@ -2325,8 +1679,8 @@
+                 }
+                 null
+             }.getOrElse {
+-                XposedBridge.log("$TAG: failed to snapshot DH85")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: failed to snapshot DH85")
++                NativeLog.log(it)
+                 null
+             }
+         }
+@@ -2338,11 +1692,11 @@
+                 val success = if (current == value) {
+                     true
+                 } else {
+-                    val deviceHost = XposedHelpers.getObjectField(
++                    val deviceHost = Reflect.getObjectField(
+                         nfcService,
+                         "mDeviceHost",
+                     )
+-                    XposedHelpers.callMethod(deviceHost, "disableDiscovery")
++                    Reflect.callMethod(deviceHost, "disableDiscovery")
+                     try {
+                         val response = sendRawCoreCommand(
+                             0x02,
+@@ -2354,12 +1708,12 @@
+                             ),
+                         ) ?: return@runCatching false
+                         val status = (
+-                            XposedHelpers.getObjectField(
++                            Reflect.getObjectField(
+                                 response,
+                                 "status",
+                             ) as? Number
+                             )?.toInt()
+-                        val responsePayload = XposedHelpers.getObjectField(
++                        val responsePayload = Reflect.getObjectField(
+                             response,
+                             "payload",
+                         ) as? ByteArray
+@@ -2369,7 +1723,7 @@
+                                     responsePayload.isEmpty() ||
+                                     responsePayload[0].toInt() == 0)
+                         if (!accepted) {
+-                            XposedBridge.log(
++                            NativeLog.log(
+                                 "$TAG: DH85 CORE_SET rejected " +
+                                     "status=$status payload=" +
+                                     bytesToHex(responsePayload),
+@@ -2377,7 +1731,7 @@
+                         }
+                         accepted
+                     } finally {
+-                        XposedHelpers.callMethod(
++                        Reflect.callMethod(
+                             nfcService,
+                             "applyRouting",
+                             true,
+@@ -2395,8 +1749,8 @@
+                 }
+                 success
+             }.getOrElse {
+-                XposedBridge.log("$TAG: failed writing DH85")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: failed writing DH85")
++                NativeLog.log(it)
+                 false
+             }
+         }
+@@ -2405,11 +1759,11 @@
+             oid: Int,
+             payload: ByteArray,
+         ): Any? {
+-            val deviceHost = XposedHelpers.getObjectField(
++            val deviceHost = Reflect.getObjectField(
+                 nfcService,
+                 "mDeviceHost",
+             )
+-            return XposedHelpers.callMethod(
++            return Reflect.callMethod(
+                 deviceHost,
+                 "sendRawVendorCmd",
+                 1,
+@@ -2421,7 +1775,7 @@
+ 
+         private fun isNfcEnabled(): Boolean {
+             return runCatching {
+-                XposedHelpers.callMethod(
++                Reflect.callMethod(
+                     nfcService,
+                     "isNfcEnabled",
+                 ) as Boolean
+@@ -2449,8 +1803,8 @@
+                     sak?.toIntOrNull(16) ?: 0,
+                 )
+             }.onFailure {
+-                XposedBridge.log("$TAG: failed mirroring ColorOS card settings")
+-                XposedBridge.log(it)
++                NativeLog.log("$TAG: failed mirroring ColorOS card settings")
++                NativeLog.log(it)
+             }
+         }
+ 
+@@ -2505,983 +1859,26 @@
+         }
+     }
+ 
+-    /**
+-     * HyperOS 4 kept DefaultPaymentSettings but some vendor callers still
+-     * target the removed PaymentSettings fragment. Remap only that exact class
+-     * name through the stock Settings launch APIs; no custom settings page or
+-     * module UI is injected.
+-     */
+-    private fun hookNfcPaymentSettingsFragmentCompatibility(
+-        classLoader: ClassLoader,
+-    ) {
+-        var installed = 0
+-        val targets = listOf(
+-            "com.android.settings.SettingsActivity" to "switchToFragment",
+-            "com.android.settings.SettingsActivity" to "getStartingFragmentClass",
+-            "com.android.settings.Utils" to "getTargetFragment",
+-            "com.android.settings.core.SubSettingLauncher" to "setDestination",
+-        )
+-        targets.forEach { (className, methodName) ->
+-            val targetClass = runCatching {
+-                XposedHelpers.findClass(className, classLoader)
+-            }.getOrNull() ?: return@forEach
+-            runCatching {
+-                val hooks = XposedBridge.hookAllMethods(
+-                    targetClass,
+-                    methodName,
+-                    object : XC_MethodHook() {
+-                        override fun beforeHookedMethod(param: MethodHookParam) {
+-                            param.args.indices.forEach { index ->
+-                                if (param.args[index] == MISSING_NFC_PAYMENT_FRAGMENT) {
+-                                    param.args[index] = WORKING_NFC_PAYMENT_FRAGMENT
+-                                }
+-                            }
+-                        }
+-
+-                        override fun afterHookedMethod(param: MethodHookParam) {
+-                            if (param.result == MISSING_NFC_PAYMENT_FRAGMENT) {
+-                                param.result = WORKING_NFC_PAYMENT_FRAGMENT
+-                            }
+-                        }
+-                    },
+-                )
+-                installed += hooks.size
+-            }.onFailure {
+-                XposedBridge.log(
+-                    "$TAG: NFC payment fragment hook unavailable " +
+-                        "$className.$methodName",
+-                )
+-            }
+-        }
+-        XposedBridge.log(
+-            "$TAG: stock NFC payment settings compatibility installed " +
+-                "hooks=$installed",
+-        )
++    /** Check the complete Java routing/RF contract before any controller write. */
++    private fun preflight(service: Any, loader: ClassLoader) {
++        val intType=Int::class.javaPrimitiveType!!
++        val boolType=Boolean::class.javaPrimitiveType!!
++        val host=Reflect.getObjectField(service,"mDeviceHost")
++        Reflect.requireMethod(service,"sendMessage",intType,Any::class.java)
++        Reflect.requireMethod(service,"setTechnologyABFRoute",intType,intType)
++        Reflect.requireMethod(service,"commitRouting",boolType)
++        Reflect.requireMethod(service,"applyRouting",boolType)
++        Reflect.requireMethod(service,"sendRFConfig",ByteArray::class.java,ByteArray::class.java)
++        Reflect.requireMethod(host,"setIsoDepProtocolRoute",intType)
++        Reflect.requireMethod(host,"setTechnologyABFRoute",intType,intType)
++        Reflect.requireMethod(host,"commitRouting")
++        Reflect.requireMethod(host,"disableDiscovery")
++        Reflect.requireMethod(host,"sendRawVendorCmd",intType,intType,intType,ByteArray::class.java)
++        val manager=Reflect.getObjectField(service,"mCardEmulationManager")
++        val aidCache=Reflect.getObjectField(manager,"mAidCache")
++        Reflect.requireMethod(aidCache,"updateRoutingLocked",boolType,boolType)
++        val rf=Reflect.callStaticMethod(Reflect.findClass("com.android.nfc.rftools.RFConfigUtils",loader),"getInstance")!!
++        Reflect.requireMethod(rf,"getRegisterInfo",ByteArray::class.java)
+     }
+-
+-    /**
+-     * HyperOS 4 / Android 17 builds the original TECH candidate list correctly,
+-     * but DispatchInfo.tryStartActivity(Intent) rejects its own explicit,
+-     * non-exported TechListChooserActivity while checking whether the target is
+-     * launchable. The method then returns false before NfcRootActivity is ever
+-     * started.
+-     *
+-     * Preserve Xiaomi's complete candidate list and all TagIntentAppPreference
+-     * decisions. Only when the stock method has already failed for the internal
+-     * chooser do we continue through the root intent it originally prepared.
+-     * NDEF/AAR, foreground dispatch, Reader Mode and HCE never match this hook.
+-     */
+-    private fun hookNfcTechChooserCompat(classLoader: ClassLoader) {
+-        runCatching {
+-            val dispatchInfo = XposedHelpers.findClass(
+-                "com.android.nfc.NfcDispatcher\$DispatchInfo",
+-                classLoader,
+-            )
+-            val hooks = XposedBridge.hookAllMethods(
+-                dispatchInfo,
+-                "tryStartActivity",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        if (param.hasThrowable() || param.result != false) return
+-                        if (param.args.size != 1) return
+-
+-                        val chooserIntent = param.args[0] as? Intent ?: return
+-                        val component = chooserIntent.component ?: return
+-                        if (component.packageName != NFC_PACKAGE ||
+-                            !component.className.endsWith(".TechListChooserActivity")
+-                        ) return
+-
+-                        val rootIntent = XposedHelpers.getObjectField(
+-                            param.thisObject,
+-                            "rootIntent",
+-                        ) as? Intent ?: return
+-                        val context = XposedHelpers.getObjectField(
+-                            param.thisObject,
+-                            "context",
+-                        ) as? Context ?: return
+-                        val userHandleClass = XposedHelpers.findClass(
+-                            "android.os.UserHandle",
+-                            null,
+-                        )
+-                        val currentUser = XposedHelpers.getStaticObjectField(
+-                            userHandleClass,
+-                            "CURRENT",
+-                        )
+-
+-                        rootIntent.putExtra("launchIntent", chooserIntent)
+-                        XposedHelpers.callMethod(
+-                            context,
+-                            "startActivityAsUser",
+-                            rootIntent,
+-                            currentUser,
+-                        )
+-                        param.result = true
+-                        XposedBridge.log(
+-                            "$TAG: resumed stock Android 17 NFC TECH chooser",
+-                        )
+-                    }
+-                },
+-            )
+-            check(hooks.isNotEmpty()) {
+-                "DispatchInfo.tryStartActivity hook target not found"
+-            }
+-            XposedBridge.log(
+-                "$TAG: stock NFC TECH chooser compatibility installed (${hooks.size})",
+-            )
+-        }.onFailure {
+-            XposedBridge.log("$TAG: NFC TECH chooser compatibility unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    private fun isColorOsWalletMode(context: Context): Boolean {
+-        return true
+-    }
+-
+-    private fun isMiuiAutomaticNfcLaunch(intent: Intent): Boolean {
+-        if (intent.action != MIUI_DOUBLE_CLICK_ACTION) return false
+-        val sourceType = intent.getStringExtra(MIUI_EVENT_SOURCE_TYPE)
+-        return sourceType in MIUI_AUTOMATIC_NFC_EVENT_TYPES
+-    }
+-
+-    /**
+-     * Mi TSM's NFC event service turns RF_ON/TRANSACTION notifications into a
+-     * NEW_TASK launch of DoubleClickActivity. When FinShell is the wallet role
+-     * holder this steals foreground from the actual wallet, even though the
+-     * secure-element transaction has already been routed correctly.
+-     *
+-     * Stop that automatic launch at ContextImpl, before ActivityTaskManager
+-     * creates a task. This hook runs only inside the Mi TSM process and only
+-     * matches intents carrying Mi TSM's own NFC event_source_type marker.
+-     * User-initiated power-button shortcuts have no such marker and continue
+-     * through the dedicated redirect below.
+-     */
+-    private fun hookMiuiAutomaticNfcActivityLaunch() {
+-        runCatching {
+-            val contextImpl = XposedHelpers.findClass(
+-                "android.app.ContextImpl",
+-                null,
+-            )
+-            XposedBridge.hookAllMethods(
+-                contextImpl,
+-                "startActivity",
+-                object : XC_MethodHook() {
+-                    override fun beforeHookedMethod(param: MethodHookParam) {
+-                        val context = param.thisObject as? Context ?: return
+-                        if (!isColorOsWalletMode(context)) return
+-                        val intent = param.args.firstOrNull { it is Intent }
+-                            as? Intent ?: return
+-                        if (!isMiuiAutomaticNfcLaunch(intent)) return
+-                        val targetPackage = intent.`package`
+-                        if (targetPackage != null &&
+-                            targetPackage != MIUI_TSM_PACKAGE
+-                        ) {
+-                            return
+-                        }
+-
+-                        param.result = null
+-                        XposedBridge.log(
+-                            "$TAG: suppressed Mi TSM automatic NFC foreground launch " +
+-                                intent.getStringExtra(MIUI_EVENT_SOURCE_TYPE),
+-                        )
+-                    }
+-                },
+-            )
+-            XposedBridge.log(
+-                "$TAG: Mi TSM automatic NFC foreground guard installed",
+-            )
+-        }.onFailure {
+-            XposedBridge.log(
+-                "$TAG: Mi TSM automatic NFC foreground guard unavailable",
+-            )
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * HyperOS sends the double-press transit-card shortcut to Mi TSM's
+-     * DoubleClickActivity. Redirect only that dedicated entry activity to
+-     * FinShell's card-package page; normal Mi TSM launches are untouched.
+-     */
+-    private fun hookMiuiTransitShortcut(classLoader: ClassLoader) {
+-        runCatching {
+-            XposedHelpers.findAndHookMethod(
+-                MIUI_TRANSIT_SHORTCUT,
+-                classLoader,
+-                "onCreate",
+-                Bundle::class.java,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val activity = param.thisObject as? Activity ?: return
+-                        if (!isColorOsWalletMode(activity)) return
+-
+-                        // Fallback for launch paths that bypass ContextImpl in
+-                        // this process. Do not redirect an automatic RF/HCI
+-                        // notification into the visible FinShell card page.
+-                        if (isMiuiAutomaticNfcLaunch(activity.intent)) {
+-                            activity.overridePendingTransition(0, 0)
+-                            activity.finish()
+-                            activity.overridePendingTransition(0, 0)
+-                            XposedBridge.log(
+-                                "$TAG: finished Mi TSM automatic NFC activity fallback",
+-                            )
+-                            return
+-                        }
+-
+-                        val redirect = Intent().apply {
+-                            component = ComponentName(
+-                                "com.finshell.wallet",
+-                                FIN_SHELL_CARD_PACKAGE,
+-                            )
+-                            putExtra(FIN_SHELL_LOCKSCREEN_SESSION, true)
+-                            addFlags(0x00080000)
+-                        }
+-                        activity.startActivity(redirect)
+-                        activity.finish()
+-                        XposedBridge.log(
+-                            "$TAG: redirected Mi TSM transit shortcut to FinShell",
+-                        )
+-                    }
+-                },
+-            )
+-            XposedBridge.log("$TAG: Mi TSM transit shortcut redirect installed")
+-        }.onFailure {
+-            XposedBridge.log("$TAG: Mi TSM transit shortcut redirect unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * FinShell's card-package entry can be shown over the keyguard, but most
+-     * activities opened after choosing a card do not declare showWhenLocked.
+-     * Android 17 therefore pauses the selected card page with reason=sleep as
+-     * soon as it becomes top, which looks like the wallet disappeared.
+-     *
+-     * Mark only redirects from the physical power-button shortcut. During a
+-     * short-lived session, keep FinShell's following activity visible over the
+-     * still-locked keyguard. This does not dismiss the keyguard, authenticate
+-     * the user, or alter any NFC/card routing state. Normal wallet launches
+-     * and automatic RF/HCI notifications never activate the session.
+-     */
+-    private fun hookFinShellLockscreenWalletSession() {
+-        runCatching {
+-            fun updateActivity(activity: Activity, intent: Intent?) {
+-                if (intent?.getBooleanExtra(
+-                        FIN_SHELL_LOCKSCREEN_SESSION,
+-                        false,
+-                    ) == true
+-                ) {
+-                    lockscreenWalletSessionUntil =
+-                        SystemClock.elapsedRealtime() +
+-                            LOCKSCREEN_WALLET_SESSION_MS
+-                    // Avoid accidentally forwarding the marker elsewhere.
+-                    intent.removeExtra(FIN_SHELL_LOCKSCREEN_SESSION)
+-                    XposedBridge.log(
+-                        "$TAG: FinShell lockscreen wallet session started",
+-                    )
+-                }
+-
+-                if (SystemClock.elapsedRealtime() >=
+-                    lockscreenWalletSessionUntil
+-                ) {
+-                    return
+-                }
+-                val keyguard = activity.getSystemService(
+-                    Context.KEYGUARD_SERVICE,
+-                ) as? KeyguardManager ?: return
+-                if (!keyguard.isKeyguardLocked) return
+-
+-                activity.setShowWhenLocked(true)
+-                XposedBridge.log(
+-                    "$TAG: kept ${activity.javaClass.name} visible over keyguard",
+-                )
+-            }
+-
+-            XposedBridge.hookAllMethods(
+-                Activity::class.java,
+-                "onCreate",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val activity = param.thisObject as? Activity ?: return
+-                        updateActivity(activity, activity.intent)
+-                    }
+-                },
+-            )
+-            XposedBridge.hookAllMethods(
+-                Activity::class.java,
+-                "onNewIntent",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val activity = param.thisObject as? Activity ?: return
+-                        val intent = param.args.firstOrNull() as? Intent
+-                        updateActivity(activity, intent)
+-                    }
+-                },
+-            )
+-            XposedBridge.hookAllMethods(
+-                Activity::class.java,
+-                "onResume",
+-                object : XC_MethodHook() {
+-                    override fun beforeHookedMethod(param: MethodHookParam) {
+-                        val activity = param.thisObject as? Activity ?: return
+-                        updateActivity(activity, activity.intent)
+-                    }
+-                },
+-            )
+-            XposedBridge.log(
+-                "$TAG: FinShell lockscreen wallet continuity installed",
+-            )
+-        }.onFailure {
+-            XposedBridge.log(
+-                "$TAG: FinShell lockscreen wallet continuity unavailable",
+-            )
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * FinShell accepts exactly one eID bridge marked as platform-signed.
+-     * Select the original OPlus bridge matching this device's physical eID HAL
+-     * and exclude the transplanted Xiaomi bridge from this local decision.
+-     */
+-    private fun hookEidServiceSelection(classLoader: ClassLoader) {
+-        runCatching {
+-            XposedHelpers.findAndHookMethod(
+-                "android.app.ApplicationPackageManager",
+-                classLoader,
+-                "getPackageInfo",
+-                String::class.java,
+-                Int::class.javaPrimitiveType,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        val packageName = param.args[0] as? String ?: return
+-                        val packageInfo = param.result as? PackageInfo ?: return
+-                        val applicationInfo = packageInfo.applicationInfo ?: return
+-                        val platformKeyFlag = 0x00100000
+-                        val privateFlags = XposedHelpers.getIntField(
+-                            applicationInfo,
+-                            "privateFlags",
+-                        )
+-                        when (packageName) {
+-                            "com.oplus.eid" -> {
+-                                XposedHelpers.setIntField(
+-                                    applicationInfo,
+-                                    "privateFlags",
+-                                    privateFlags or platformKeyFlag,
+-                                )
+-                            }
+-                            "com.rongcard.eid" -> {
+-                                XposedHelpers.setIntField(
+-                                    applicationInfo,
+-                                    "privateFlags",
+-                                    privateFlags and platformKeyFlag.inv(),
+-                                )
+-                            }
+-                            else -> return
+-                        }
+-                    }
+-                },
+-            )
+-            XposedBridge.log("$TAG: OPlus eID bridge selection installed")
+-        }.onFailure {
+-            XposedBridge.log("$TAG: eID bridge selection hook unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * ColorOS SecureElement adds an OPlus fallback around the standard
+-     * GlobalPlatform access-rule check. The transplanted AOSP/Xiaomi
+-     * SecureElement service does not contain that extension, so the genuine
+-     * FinShell/TAS certificates are rejected even though the eSE is present.
+-     *
+-     * Recreate only the narrow package+certificate decision. No wildcard,
+-     * no arbitrary caller and no change to on-card ARA-M rules.
+-     */
+-    private fun hookSecureElementOplusAccessFallback(classLoader: ClassLoader) {
+-        runCatching {
+-            val enforcer = XposedHelpers.findClass(
+-                "com.android.se.security.AccessControlEnforcer",
+-                classLoader,
+-            )
+-            val channelAccess = XposedHelpers.findClass(
+-                "com.android.se.security.ChannelAccess",
+-                classLoader,
+-            )
+-            XposedBridge.hookAllMethods(enforcer, "setUpChannelAccess", object : XC_MethodHook() {
+-                override fun beforeHookedMethod(param: MethodHookParam) {
+-                    val packageName = param.args.getOrNull(1) as? String ?: return
+-                    if (!hasExpectedSigner(packageName)) return
+-
+-                    param.result = XposedHelpers.callStaticMethod(
+-                        channelAccess,
+-                        "getPrivilegeAccess",
+-                        packageName,
+-                        Binder.getCallingPid(),
+-                    )
+-                    XposedBridge.log(
+-                        "$TAG: granted donor-equivalent eSE access to $packageName",
+-                    )
+-                }
+-            })
+-            XposedBridge.log("$TAG: SecureElement OPlus access fallback installed")
+-        }.onFailure {
+-            XposedBridge.log("$TAG: SecureElement access fallback unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    private fun hasExpectedSigner(packageName: String): Boolean {
+-        val expected = ESE_ALLOWED_SIGNERS[packageName] ?: return false
+-        val activityThread = XposedHelpers.findClass("android.app.ActivityThread", null)
+-        val application = XposedHelpers.callStaticMethod(
+-            activityThread,
+-            "currentApplication",
+-        ) as? Context ?: return false
+-        return runCatching {
+-            val packageInfo = application.packageManager.getPackageInfo(
+-                packageName,
+-                PackageManager.GET_SIGNING_CERTIFICATES,
+-            )
+-            val signingInfo = packageInfo.signingInfo ?: return@runCatching false
+-            val certificates = if (signingInfo.hasMultipleSigners()) {
+-                signingInfo.apkContentsSigners
+-            } else {
+-                signingInfo.signingCertificateHistory
+-            }
+-            certificates.any { signature ->
+-                val digest = MessageDigest.getInstance("SHA-256")
+-                    .digest(signature.toByteArray())
+-                    .joinToString("") { byte ->
+-                        String.format(Locale.ROOT, "%02x", byte.toInt() and 0xff)
+-                    }
+-                digest in expected
+-            }
+-        }.getOrElse {
+-            XposedBridge.log("$TAG: signer verification failed for $packageName")
+-            XposedBridge.log(it)
+-            false
+-        }
+-    }
+-
+-    /**
+-     * FinShell references OSense classes from the device's OPlus framework,
+-     * but its manifest does not request the oplus-fwk shared library on this
+-     * transplanted system. Prefer an already-installed framework jar. If the
+-     * ROM does not provide one, extract the bundled compatibility jar into
+-     * FinShell's private code cache and add that read-only copy only to the
+-     * wallet process. The system boot class path and signed wallet APK remain
+-     * untouched, and a camera/framework Magisk module is not required.
+-     */
+-    private fun makeOplusFrameworkVisible(classLoader: ClassLoader) {
+-        if (isOplusFrameworkVisible(classLoader)) {
+-            return
+-        }
+-
+-        val frameworkPaths = listOf(
+-            "/system/framework/oplus-fwk.jar",
+-            "/system/system/framework/oplus-fwk.jar",
+-            "/system_ext/framework/oplus-fwk.jar",
+-            "/system/system_ext/framework/oplus-fwk.jar",
+-            "/product/framework/oplus-fwk.jar",
+-            "/system/product/framework/oplus-fwk.jar",
+-        )
+-        for (path in frameworkPaths) {
+-            if (addFrameworkDexPath(classLoader, path)) {
+-                XposedBridge.log("$TAG: exposed $path to FinShell")
+-                return
+-            }
+-        }
+-
+-        val application = currentApplicationContext()
+-        if (application != null &&
+-            exposeEmbeddedOplusFramework(application, classLoader)
+-        ) {
+-            return
+-        }
+-
+-        installEmbeddedOplusFrameworkAttachHook(classLoader)
+-        XposedBridge.log("$TAG: deferred bundled oplus-fwk loading until Application.attach")
+-    }
+-
+-    private fun isOplusFrameworkVisible(classLoader: ClassLoader): Boolean =
+-        runCatching {
+-            XposedHelpers.findClass(OPLUS_FRAMEWORK_CALLBACK_CLASS, classLoader)
+-        }.isSuccess
+-
+-    private fun addFrameworkDexPath(
+-        classLoader: ClassLoader,
+-        frameworkPath: String,
+-    ): Boolean {
+-        val frameworkFile = File(frameworkPath)
+-        if (!frameworkFile.isFile || !frameworkFile.canRead()) return false
+-        return runCatching {
+-            XposedHelpers.callMethod(classLoader, "addDexPath", frameworkPath)
+-            XposedHelpers.findClass(OPLUS_FRAMEWORK_CALLBACK_CLASS, classLoader)
+-        }.isSuccess
+-    }
+-
+-    private fun installEmbeddedOplusFrameworkAttachHook(classLoader: ClassLoader) {
+-        if (oplusFrameworkAttachHookInstalled) return
+-        oplusFrameworkAttachHookInstalled = true
+-
+-        runCatching {
+-            XposedHelpers.findAndHookMethod(
+-                Application::class.java,
+-                "attach",
+-                Context::class.java,
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        if (isOplusFrameworkVisible(classLoader)) return
+-                        val context = param.args.firstOrNull() as? Context ?: return
+-                        if (exposeEmbeddedOplusFramework(context, classLoader)) {
+-                            WalletCapabilityCompat.installOplusFeatures(classLoader)
+-                            hookFinShellUnfreezeCompat(classLoader)
+-                        }
+-                    }
+-                },
+-            )
+-        }.onFailure {
+-            oplusFrameworkAttachHookInstalled = false
+-            XposedBridge.log("$TAG: unable to schedule bundled oplus-fwk loading")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    private fun exposeEmbeddedOplusFramework(
+-        context: Context,
+-        classLoader: ClassLoader,
+-    ): Boolean {
+-        if (isOplusFrameworkVisible(classLoader)) return true
+-        val frameworkFile = extractEmbeddedOplusFramework(context) ?: return false
+-        val added = addFrameworkDexPath(classLoader, frameworkFile.absolutePath)
+-        if (added) {
+-            XposedBridge.log("$TAG: exposed bundled oplus-fwk to FinShell")
+-        } else {
+-            XposedBridge.log("$TAG: bundled oplus-fwk was extracted but could not be loaded")
+-        }
+-        return added
+-    }
+-
+-    private fun extractEmbeddedOplusFramework(context: Context): File? = runCatching {
+-        val apkPath = moduleApkPath?.takeIf { it.isNotBlank() }
+-            ?: error("module APK path unavailable")
+-        val outputDirectory = File(context.codeCacheDir, "coloros_wallet_compat")
+-        check(outputDirectory.isDirectory || outputDirectory.mkdirs())
+-
+-        val outputFile = File(
+-            outputDirectory,
+-            "oplus-fwk-${EMBEDDED_OPLUS_FRAMEWORK_SHA256.take(12)}.jar",
+-        )
+-        if (outputFile.isFile &&
+-            sha256File(outputFile) == EMBEDDED_OPLUS_FRAMEWORK_SHA256
+-        ) {
+-            check(outputFile.setReadOnly() || !outputFile.canWrite())
+-            return@runCatching outputFile
+-        }
+-
+-        val temporaryFile = File(
+-            outputDirectory,
+-            "${outputFile.name}.${android.os.Process.myPid()}.tmp",
+-        )
+-        if (temporaryFile.exists()) check(temporaryFile.delete())
+-        ZipFile(apkPath).use { moduleApk ->
+-            val asset = moduleApk.getEntry(EMBEDDED_OPLUS_FRAMEWORK_ASSET)
+-                ?: error("bundled oplus-fwk asset missing")
+-            moduleApk.getInputStream(asset).use { input ->
+-                temporaryFile.outputStream().use { output -> input.copyTo(output) }
+-            }
+-        }
+-        check(sha256File(temporaryFile) == EMBEDDED_OPLUS_FRAMEWORK_SHA256)
+-        if (outputFile.isFile &&
+-            sha256File(outputFile) == EMBEDDED_OPLUS_FRAMEWORK_SHA256
+-        ) {
+-            check(temporaryFile.delete())
+-        } else {
+-            if (outputFile.exists()) check(outputFile.delete())
+-            if (!temporaryFile.renameTo(outputFile)) {
+-                check(
+-                    outputFile.isFile &&
+-                        sha256File(outputFile) == EMBEDDED_OPLUS_FRAMEWORK_SHA256,
+-                )
+-                check(temporaryFile.delete())
+-            }
+-        }
+-        check(outputFile.setReadOnly() || !outputFile.canWrite())
+-        outputFile
+-    }.onFailure {
+-        XposedBridge.log("$TAG: failed to prepare bundled oplus-fwk")
+-        XposedBridge.log(it)
+-    }.getOrNull()
+-
+-    private fun sha256File(file: File): String =
+-        file.inputStream().use { input ->
+-            val digest = MessageDigest.getInstance("SHA-256")
+-            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+-            while (true) {
+-                val count = input.read(buffer)
+-                if (count < 0) break
+-                if (count > 0) digest.update(buffer, 0, count)
+-            }
+-            digest.digest().joinToString("") { byte ->
+-                String.format(Locale.ROOT, "%02x", byte.toInt() and 0xff)
+-            }
+-        }
+-
+-    private fun spoofBuildFields() {
+-        BUILD_FIELDS.forEach { (field, value) ->
+-            runCatching {
+-                XposedHelpers.setStaticObjectField(Build::class.java, field, value)
+-            }.onFailure {
+-                XposedBridge.log("$TAG: failed to set Build.$field")
+-                XposedBridge.log(it)
+-            }
+-        }
+-    }
+-
+-    private fun hookSystemProperties() {
+-        runCatching {
+-            val systemProperties = XposedHelpers.findClass("android.os.SystemProperties", null)
+-            XposedBridge.hookAllMethods(systemProperties, "get", object : XC_MethodHook() {
+-                override fun beforeHookedMethod(param: MethodHookParam) {
+-                    val key = param.args.firstOrNull() as? String ?: return
+-                    PROPERTY_VALUES[key]?.let { param.result = it }
+-                }
+-            })
+-            XposedBridge.hookAllMethods(
+-                systemProperties,
+-                "getBoolean",
+-                object : XC_MethodHook() {
+-                    override fun beforeHookedMethod(param: MethodHookParam) {
+-                        val key = param.args.firstOrNull() as? String ?: return
+-                        val value = PROPERTY_VALUES[key] ?: return
+-                        when {
+-                            value.equals("true", ignoreCase = true) ||
+-                                value == "1" -> param.result = true
+-                            value.equals("false", ignoreCase = true) ||
+-                                value == "0" -> param.result = false
+-                        }
+-                    }
+-                },
+-            )
+-        }.onFailure {
+-            XposedBridge.log("$TAG: failed to hook SystemProperties identity reads")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * Keep FinShell's local NFC capability predicates consistent across the
+-     * 5.44 and 5.47 package layouts. These hooks only repair exact NFC/eSE
+-     * checks and the platform default-payment result; unrelated wallet gates,
+-     * server responses and secure-element identifiers remain untouched.
+-     */
+-    private fun hookFinShellNfcEnvironment(classLoader: ClassLoader) {
+-        runCatching {
+-            val supportClass = XposedHelpers.findClass(
+-                "com.nearme.utils.ba",
+-                classLoader,
+-            )
+-            XposedHelpers.findAndHookMethod(
+-                supportClass,
+-                "a",
+-                XC_MethodReplacement.returnConstant(true),
+-            )
+-            XposedBridge.log("$TAG: FinShell OPlus NFC capability gate installed")
+-        }.onFailure {
+-            XposedBridge.log("$TAG: FinShell OPlus NFC capability gate unavailable")
+-        }
+-
+-        var facadeHooks = 0
+-        listOf(
+-            "com.nearme.nfc.e.e",
+-            "com.nearme.nfc.utils.e",
+-        ).forEach { className ->
+-            val facade = runCatching {
+-                XposedHelpers.findClass(className, classLoader)
+-            }.getOrNull() ?: return@forEach
+-
+-            runCatching {
+-                XposedHelpers.findAndHookMethod(
+-                    facade,
+-                    "m",
+-                    Context::class.java,
+-                    XC_MethodReplacement.returnConstant(true),
+-                )
+-                facadeHooks++
+-            }
+-
+-            listOf("d", "h").forEach { methodName ->
+-                runCatching {
+-                    XposedHelpers.findAndHookMethod(
+-                        facade,
+-                        methodName,
+-                        Context::class.java,
+-                        object : XC_MethodHook() {
+-                            override fun afterHookedMethod(param: MethodHookParam) {
+-                                if (param.result == true) return
+-                                val context = param.args.firstOrNull() as? Context
+-                                    ?: currentApplicationContext()
+-                                    ?: return
+-                                if (!isColorOsWalletMode(context)) return
+-                                val aligned = when (methodName) {
+-                                    "d" -> isEmbeddedSecureElementConfigured(context)
+-                                    "h" -> isFinShellDefaultPayment(context)
+-                                    else -> false
+-                                }
+-                                if (aligned) param.result = true
+-                            }
+-                        },
+-                    )
+-                    facadeHooks++
+-                }
+-            }
+-        }
+-
+-        hookWalletMultiseReadFallback()
+-        hookWalletDefaultPaymentResult()
+-        XposedBridge.log(
+-            "$TAG: FinShell NFC environment compatibility installed " +
+-                "facadeHooks=$facadeHooks",
+-        )
+-    }
+-
+-    private fun hookWalletMultiseReadFallback() {
+-        val hook = object : XC_MethodHook() {
+-            override fun afterHookedMethod(param: MethodHookParam) {
+-                val key = param.args.getOrNull(1) as? String ?: return
+-                if (key != NFC_MULTISE_ACTIVE && key != NFC_MULTISE_LIST) return
+-                val current = param.result as? String
+-                if (!current.isNullOrBlank() && current != "null") return
+-                val context = currentApplicationContext() ?: return
+-                if (isColorOsWalletMode(context)) {
+-                    param.result = EMBEDDED_SE_ROUTE
+-                }
+-            }
+-        }
+-        listOf(Settings.Global::class.java, Settings.System::class.java).forEach {
+-            settingsClass ->
+-            runCatching {
+-                XposedHelpers.findAndHookMethod(
+-                    settingsClass,
+-                    "getString",
+-                    android.content.ContentResolver::class.java,
+-                    String::class.java,
+-                    hook,
+-                )
+-            }.onFailure {
+-                XposedBridge.log(
+-                    "$TAG: ${settingsClass.simpleName} multise read fallback unavailable",
+-                )
+-            }
+-        }
+-    }
+-
+-    private fun hookWalletDefaultPaymentResult() {
+-        runCatching {
+-            val cardEmulation = XposedHelpers.findClass(
+-                "android.nfc.cardemulation.CardEmulation",
+-                null,
+-            )
+-            XposedBridge.hookAllMethods(
+-                cardEmulation,
+-                "isDefaultServiceForCategory",
+-                object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        if (param.result == true) return
+-                        val component = param.args.firstOrNull {
+-                            it is ComponentName
+-                        } as? ComponentName ?: return
+-                        val category = param.args.firstOrNull {
+-                            it is String
+-                        } as? String
+-                        if (category != null && category != "payment") return
+-                        if (component.packageName != FIN_SHELL_PACKAGE ||
+-                            component.className != FIN_SHELL_CARD_SERVICE
+-                        ) {
+-                            return
+-                        }
+-                        val context = currentApplicationContext() ?: return
+-                        if (isColorOsWalletMode(context) &&
+-                            isFinShellDefaultPayment(context)
+-                        ) {
+-                            param.result = true
+-                        }
+-                    }
+-                },
+-            )
+-        }.onFailure {
+-            XposedBridge.log("$TAG: FinShell default-payment result hook unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    private fun isFinShellDefaultPayment(context: Context): Boolean {
+-        return runCatching {
+-            Settings.Secure.getString(
+-                context.contentResolver,
+-                NFC_PAYMENT_DEFAULT_COMPONENT,
+-            ) == FIN_SHELL_PAYMENT_COMPONENT
+-        }.getOrDefault(false)
+-    }
+-
+-    private fun hookFinShellLocalVendorGate(lpparam: LoadPackageParam) {
+-        val classLoader = lpparam.classLoader
+-
+-        // The lifecycle callback otherwise presents a non-dismissible
+-        // "unsupported vendor" dialog and exits the wallet.
+-        runCatching {
+-            val lifecycle = XposedHelpers.findClass(
+-                "com.nearme.common.lib.BaseActivityLifecycleCallbacks",
+-                classLoader,
+-            )
+-            XposedBridge.hookAllConstructors(lifecycle, object : XC_MethodHook() {
+-                override fun afterHookedMethod(param: MethodHookParam) {
+-                    XposedHelpers.setBooleanField(param.thisObject, "isNeedShowDialog", false)
+-                }
+-            })
+-            XposedBridge.hookAllMethods(
+-                lifecycle,
+-                "showForbidRunDialog",
+-                XC_MethodReplacement.returnConstant(null),
+-            )
+-        }.onFailure {
+-            XposedBridge.log("$TAG: lifecycle vendor-gate hook unavailable")
+-            XposedBridge.log(it)
+-        }
+-
+-        // Current FinShell implementation:
+-        // c(Context) == third-party vendor, d(Context) == OnePlus,
+-        // e(Context) == any supported OPlus-family vendor.
+-        runCatching {
+-            val vendorUtil = XposedHelpers.findClass(
+-                "com.finshell.common.util.i",
+-                classLoader,
+-            )
+-            XposedHelpers.findAndHookMethod(
+-                vendorUtil,
+-                "c",
+-                Context::class.java,
+-                XC_MethodReplacement.returnConstant(false),
+-            )
+-            XposedHelpers.findAndHookMethod(
+-                vendorUtil,
+-                "d",
+-                Context::class.java,
+-                XC_MethodReplacement.returnConstant(true),
+-            )
+-            XposedHelpers.findAndHookMethod(
+-                vendorUtil,
+-                "e",
+-                Context::class.java,
+-                XC_MethodReplacement.returnConstant(true),
+-            )
+-        }.onFailure {
+-            XposedBridge.log("$TAG: FinShell vendor utility hook unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
+-
+-    /**
+-     * FinShell builds transit-service headers in a cached vendor layer. On a
+-     * transplanted system those two fields can retain the Xiaomi donor model
+-     * even though Build/SystemProperties have already been aligned. Rewrite
+-     * only the official transit endpoint's explicit model and OTA headers.
+-     * Other wallet requests, authentication material and response bodies are
+-     * not changed.
+-     */
+-    private fun hookFinShellTransitRequestIdentity(classLoader: ClassLoader) {
+-        val headerHook = object : XC_MethodHook() {
+-            override fun afterHookedMethod(param: MethodHookParam) {
+-                val original = param.result as? Map<*, *> ?: return
+-                val requestUrl = findRequestUrl(param.args)
+-                if (!requestUrl.contains(TRANSIT_REQUEST_PATH)) return
+-
+-                val rewritten = runCatching {
+-                    @Suppress("UNCHECKED_CAST")
+-                    (original as MutableMap<Any?, Any?>).also { headers ->
+-                        rewriteTransitIdentityHeaders(headers)
+-                    }
+-                }.getOrElse {
+-                    HashMap<Any?, Any?>(original).also { headers ->
+-                        rewriteTransitIdentityHeaders(headers)
+-                    }
+-                }
+-                param.result = rewritten
+-            }
+-        }
+-
+-        var installed = 0
+-        listOf(
+-            "com.nearme.network.header.d",
+-            "com.nearme.network.header.b",
+-        ).forEach { className ->
+-            val headerClass = runCatching {
+-                XposedHelpers.findClass(className, classLoader)
+-            }.getOrNull() ?: return@forEach
+-            headerClass.declaredMethods.forEach { method ->
+-                if (method.name != "a" ||
+-                    !Map::class.java.isAssignableFrom(method.returnType)
+-                ) {
+-                    return@forEach
+-                }
+-                runCatching {
+-                    XposedBridge.hookMethod(method, headerHook)
+-                    installed++
+-                }
+-            }
+-        }
+-        XposedBridge.log(
+-            "$TAG: FinShell transit request identity installed hooks=$installed",
+-        )
+-    }
+-
+-    private fun findRequestUrl(arguments: Array<Any?>): String {
+-        arguments.forEach { argument ->
+-            if (argument is String && argument.contains(TRANSIT_REQUEST_PATH)) {
+-                return argument
+-            }
+-            if (argument == null) return@forEach
+-            val url = runCatching {
+-                XposedHelpers.callMethod(argument, "getUrl") as? String
+-            }.getOrNull()
+-            if (!url.isNullOrBlank()) return url
+-        }
+-        return ""
+-    }
+-
+-    private fun rewriteTransitIdentityHeaders(headers: MutableMap<Any?, Any?>) {
+-        headers["--p-c-model--"] = ONEPLUS13_MODEL
+-        if (headers["model"] is String) {
+-            headers["model"] = ONEPLUS13_MODEL
+-        }
+-        headers["otav"] = ONEPLUS13_OFFICIAL_OTA
+-    }
+-
+-    /**
+-     * OSense is used here only to keep the wallet process temporarily
+-     * unfrozen around an APDU job. The wallet already ships an empty manager
+-     * for systems where that optimization is unavailable. Force that safe
+-     * fallback so NFC/eSE work is not coupled to the donor ROM's OSense
+-     * service implementation.
+-     */
+-    private fun hookFinShellUnfreezeCompat(classLoader: ClassLoader) {
+-        if (finShellUnfreezeHookInstalled) return
+-        runCatching {
+-            val manager = XposedHelpers.findClass(
+-                "com.finshell.unfreeze.c",
+-                classLoader,
+-            )
+-            XposedHelpers.findAndHookMethod(
+-                manager,
+-                "a",
+-                XC_MethodReplacement.returnConstant(false),
+-            )
+-            finShellUnfreezeHookInstalled = true
+-            XposedBridge.log("$TAG: FinShell OSense unfreeze fallback enabled")
+-        }.onFailure {
+-            XposedBridge.log("$TAG: FinShell OSense fallback hook unavailable")
+-            XposedBridge.log(it)
+-        }
+-    }
++    private fun isColorOsWalletMode(context: Context): Boolean = true
+ }
+--- upstream/FixedWalletPolicy.kt
++++ src/FixedWalletPolicy.kt
+@@ -14,9 +14,6 @@
+ import android.os.UserHandle
+ import android.os.UserManager
+ import android.provider.Settings
+-import de.robv.android.xposed.XC_MethodHook
+-import de.robv.android.xposed.XposedBridge
+-import de.robv.android.xposed.XposedHelpers
+ import java.util.concurrent.Executor
+ import java.util.function.Consumer
+ 
+@@ -87,7 +84,7 @@
+     fun install() {
+         // The existing card bridge is owner-user scoped. Do not copy owner
+         // defaults or cards into a guest/work/clone profile.
+-        userContext = XposedHelpers.callMethod(
++        userContext = Reflect.callMethod(
+             context, "createContextAsUser", owner(), 0,
+         ) as Context
+         val resolver = userContext!!.contentResolver
+@@ -128,36 +125,14 @@
+             addDataScheme("package")
+         }, null, handler, Context.RECEIVER_EXPORTED)
+ 
+-        // These callbacks occur after PM scanning, wallet role updates and
+-        // user switches. Post to the NFC handler; never re-enter its cache lock.
+-        step("service_events") {
+-            val manager = manager() ?: return@step
+-            listOf("onServicesUpdated", "onWalletRoleHolderChanged", "onUserSwitched").forEach { name ->
+-                XposedBridge.hookAllMethods(manager.javaClass, name, object : XC_MethodHook() {
+-                    override fun afterHookedMethod(param: MethodHookParam) {
+-                        schedule(name)
+-                    }
+-                })
+-            }
+-        }
+-        step("tag_events") {
+-            val adapter = XposedHelpers.getObjectField(service, "mNfcAdapter")
+-            XposedBridge.hookAllMethods(adapter.javaClass, "setTagIntentAppPreferenceForUser", object : XC_MethodHook() {
+-                override fun afterHookedMethod(param: MethodHookParam) {
+-                    if (param.hasThrowable() || param.result != 0) return
+-                    if (param.args.getOrNull(0) == 0 && param.args.getOrNull(1) in TAG_PREFERENCES) {
+-                        schedule("tag_preference_changed")
+-                    }
+-                }
+-            })
+-        }
++        // Native DEX callbacks call policyEvent after stock methods return.
+         schedule("install")
+         // A finite boot settling check also covers wallet roles created late.
+         handler.postDelayed({ schedule("boot_settled") }, 20_000L)
+-        XposedBridge.log("$TAG: fixed OPPO wallet policy installed (event-driven, no Action)")
+-    }
+-
+-    private fun schedule(reason: String) {
++        NativeLog.log("$TAG: fixed OPPO wallet policy installed (event-driven, no Action)")
++    }
++
++    fun schedule(reason: String) {
+         if (correctionsPaused) return
+         pendingReason = reason
+         handler.removeCallbacks(reconcileTask)
+@@ -194,17 +169,17 @@
+             }
+             step("offhost") {
+                 val manager = manager() ?: return@step
+-                val cache = XposedHelpers.getObjectField(manager, "mServiceCache")
++                val cache = Reflect.getObjectField(manager, "mServiceCache")
+                 for (pkg in listOf(WALLET, "com.heytap.tas")) {
+                     val component = ComponentName(pkg, CARD_SERVICE)
+-                    val info = XposedHelpers.callMethod(cache, "getService", 0, component) ?: continue
+-                    if (XposedHelpers.callMethod(info, "isOnHost") == true) continue
+-                    if (XposedHelpers.callMethod(info, "getOffHostSecureElement") != "eSE1") {
++                    val info = Reflect.callMethod(cache, "getService", 0, component) ?: continue
++                    if (Reflect.callMethod(info, "isOnHost") == true) continue
++                    if (Reflect.callMethod(info, "getOffHostSecureElement") != "eSE1") {
+                         // A17 inlines the cache setter into the Binder facade.
+                         // The NFC UID is privileged in NfcInjector; keep all of
+                         // the facade's user/service/ownership checks intact.
+-                        val api = XposedHelpers.getObjectField(manager, "mCardEmulationInterface")
+-                        check(XposedHelpers.callMethod(
++                        val api = Reflect.getObjectField(manager, "mCardEmulationInterface")
++                        check(Reflect.callMethod(
+                             api, "setOffHostForService", 0, component, "eSE1",
+                         ) == true)
+                         changed = true
+@@ -215,7 +190,7 @@
+             step("payment") {
+                 if (Settings.Secure.getString(resolver, DEFAULT) != COMPONENT) {
+                     manager()?.let { manager ->
+-                        XposedHelpers.callMethod(manager, "setDefaultServiceForCategoryChecked",
++                        Reflect.callMethod(manager, "setDefaultServiceForCategoryChecked",
+                             0, ComponentName(WALLET, CARD_SERVICE), "payment")
+                     }
+                     if (Settings.Secure.getString(resolver, DEFAULT) != COMPONENT) {
+@@ -227,13 +202,13 @@
+             }
+             step("wallet_role") { reconcileRole(ownerContext, reason) }
+             step("tag_preferences") {
+-                val adapter = XposedHelpers.getObjectField(service, "mNfcAdapter")
+-                val current = XposedHelpers.callMethod(
++                val adapter = Reflect.getObjectField(service, "mNfcAdapter")
++                val current = Reflect.callMethod(
+                     adapter, "getTagIntentAppPreferenceForUser", 0,
+                 ) as Map<*, *>
+                 TAG_PREFERENCES.forEach { (pkg, allowed) ->
+                     if (current[pkg] != allowed && packageInstalled(ownerContext, pkg)) {
+-                        check(XposedHelpers.callMethod(adapter,
++                        check(Reflect.callMethod(adapter,
+                             "setTagIntentAppPreferenceForUser", 0, pkg, allowed) == 0)
+                         changed = true
+                     }
+@@ -241,7 +216,7 @@
+             }
+             if (changed || !finishedLogged) {
+                 finishedLogged = true
+-                XposedBridge.log("$TAG: fixed wallet policy reconciled reason=$reason changed=$changed")
++                NativeLog.log("$TAG: fixed wallet policy reconciled reason=$reason changed=$changed")
+             }
+             if (changed) recordCorrection()
+             // Tag preference repairs need only the stock preference setter;
+@@ -268,7 +243,7 @@
+         if (correctionTimes.size >= MAX_CORRECTIONS) {
+             correctionsPaused = true
+             handler.removeCallbacks(reconcileTask)
+-            XposedBridge.log("$TAG: repeated wallet policy conflict; corrections paused until unlock, NFC ON or package update")
++            NativeLog.log("$TAG: repeated wallet policy conflict; corrections paused until unlock, NFC ON or package update")
+             // No delayed reset or periodic retry. Another writer cannot keep
+             // waking this policy forever by fighting the same Settings values.
+         }
+@@ -276,8 +251,8 @@
+ 
+     private fun reconcileRole(ownerContext: Context, reason: String) {
+         val roles = ownerContext.getSystemService("role") ?: return
+-        if (XposedHelpers.callMethod(roles, "isRoleAvailable", ROLE) != true) return
+-        val holders = XposedHelpers.callMethod(roles, "getRoleHoldersAsUser", ROLE, owner()) as List<*>
++        if (Reflect.callMethod(roles, "isRoleAvailable", ROLE) != true) return
++        val holders = Reflect.callMethod(roles, "getRoleHoldersAsUser", ROLE, owner()) as List<*>
+         if (holders == listOf(WALLET)) {
+             roleAttempts = 0
+             return
+@@ -289,11 +264,11 @@
+         try {
+             // Single-holder role replacement: never clear first, which produces
+             // a transient no-wallet state and can tear down foreground HCE.
+-            XposedHelpers.callMethod(roles, "addRoleHolderAsUser", ROLE, WALLET, 0, owner(),
++            Reflect.callMethod(roles, "addRoleHolderAsUser", ROLE, WALLET, 0, owner(),
+                 executor, Consumer<Boolean> { accepted ->
+                     roleInFlight = false
+                     roleReplayPending = accepted
+-                    XposedBridge.log("$TAG: wallet role request accepted=$accepted reason=$reason")
++                    NativeLog.log("$TAG: wallet role request accepted=$accepted reason=$reason")
+                     schedule("wallet_role_result")
+                 })
+         } catch (error: Throwable) {
+@@ -303,15 +278,15 @@
+     }
+ 
+     private fun manager(): Any? = runCatching {
+-        XposedHelpers.getObjectField(service, "mCardEmulationManager")
++        Reflect.getObjectField(service, "mCardEmulationManager")
+     }.getOrNull()
+ 
+-    private fun owner(): UserHandle = XposedHelpers.callStaticMethod(
++    private fun owner(): UserHandle = Reflect.callStaticMethod(
+         UserHandle::class.java, "of", 0,
+     ) as UserHandle
+ 
+     private fun isOwnerActive(): Boolean = runCatching {
+-        (XposedHelpers.callMethod(service, "getUserId") as Number).toInt() == 0
++        (Reflect.callMethod(service, "getUserId") as Number).toInt() == 0
+     }.getOrDefault(false)
+ 
+     private fun walletInstalled(context: Context): Boolean = runCatching {
+@@ -329,7 +304,7 @@
+             errors.remove(name)
+         } catch (error: Throwable) {
+             if (errors.add(name)) {
+-                XposedBridge.log("$TAG: fixed wallet policy $name unavailable: $error")
++                NativeLog.log("$TAG: fixed wallet policy $name unavailable: $error")
+             }
+         }
+     }

@@ -1,0 +1,399 @@
+{
+  "status": "accepted_actual_windows_generation_install_and_final_policy_reports",
+  "job_id": "op13-1795080315-675d05dc1063",
+  "runtime_build_id": "op13-rust-runtime-20261119-zstd-guest-16",
+  "job_root": "G:\\HyperOS-Studio-validation-20261119\\build-guest16",
+  "read_scope": "Completed exported JSON/XML/log records only; no VM/EXE/cache/original or output IMG/APK content reads",
+  "full_job": {
+    "host_exit_code": 0,
+    "host_exit_evidence": "windows_fix truewait session 10437 exit 0 (reported by root/windows_fix)",
+    "host_seconds": 4277.156,
+    "job_status": "completed",
+    "guest_finished": "completed",
+    "all_20_phases_succeeded": true,
+    "five_image_export_http_200": true,
+    "cleanup": {
+      "allocated_bytes_released": 51035373568,
+      "owned_files": [
+        "runtime/work.qcow2",
+        "runtime/.op13-owned.json"
+      ],
+      "shared_runtime_retained": true,
+      "status": "removed"
+    }
+  },
+  "camera": {
+    "module_exit_code": 0,
+    "module_seconds": 41.5,
+    "attempt": 1,
+    "generated_current_source_files": 346,
+    "installed_payload_files_recorded": 350,
+    "all_generation_to_installed_mappings_validated": 346,
+    "cameraserver_mapping": "system/system/bin/cameraserver",
+    "metadata_synchronized_recorded": true,
+    "native_commands_all_zero": 11,
+    "native_current_source_guards": {
+      "package_index": 46,
+      "package_tag_strategy": "runtime per-provider descriptor; no fixed section base",
+      "client_abi_guard": {
+        "reused": true,
+        "reason": "标准 client 的代码与 ABI-bearing 节区逐字节一致；未计算哈希"
+      }
+    },
+    "property_targets": [
+      "vendor/build.prop",
+      "system/system/build.prop",
+      "odm/build.prop",
+      "odm/etc/build.prop"
+    ],
+    "properties_per_file": 38,
+    "property_union": {
+      "persist.vendor.camera.privapp.list": {
+        "current": {
+          "system/system/build.prop": "org.codeaurora.snapcam"
+        },
+        "recipe": "org.codeaurora.snapcam,com.oplus.camera",
+        "installed": "org.codeaurora.snapcam,com.oplus.camera"
+      },
+      "vendor.camera.aux.packagelist": {
+        "current": {
+          "system/system/build.prop": "com.xiaomi.runin,com.xiaomi.cameratest,com.xiaomi.factory.mmi,org.codeaurora.snapcam"
+        },
+        "recipe": "com.oplus.camera",
+        "installed": "com.xiaomi.runin,com.xiaomi.cameratest,com.xiaomi.factory.mmi,org.codeaurora.snapcam,com.oplus.camera"
+      }
+    },
+    "all_four_installed_property_change_reports_match_union": true,
+    "permissions": {
+      "sdk": 37,
+      "current_framework_permissions": 1109,
+      "managed_packages": [
+        "com.coloros.video",
+        "com.oneplus.gallery",
+        "com.oplus.aiunit",
+        "com.oplus.appplatform",
+        "com.oplus.camera",
+        "com.oplus.stdid"
+      ],
+      "xml_checks": {
+        "camera-default-permissions.xml": {
+          "packages": 6,
+          "grants_match_generated_inventory": true,
+          "grant_counts": {
+            "com.coloros.video": 3,
+            "com.oneplus.gallery": 10,
+            "com.oplus.aiunit": 2,
+            "com.oplus.appplatform": 0,
+            "com.oplus.camera": 9,
+            "com.oplus.stdid": 0
+          }
+        },
+        "camera-privapp-permissions.xml": {
+          "packages": 6,
+          "grants_match_generated_inventory": true,
+          "grant_counts": {
+            "com.coloros.video": 0,
+            "com.oneplus.gallery": 2,
+            "com.oplus.aiunit": 0,
+            "com.oplus.appplatform": 7,
+            "com.oplus.camera": 7,
+            "com.oplus.stdid": 1
+          }
+        }
+      }
+    },
+    "dolby_video_generation_audit": [
+      {
+        "root": "vendor/etc/media_codecs.xml",
+        "added": [
+          "c2.qti.dv.encoder"
+        ],
+        "declarations_verified": [
+          "c2.qti.dv.decoder",
+          "c2.qti.dv.decoder.secure",
+          "c2.qti.dv.encoder"
+        ],
+        "inherited_missing_includes": [
+          {
+            "parent": "vendor/etc/media_codecs.xml",
+            "include": "vendor/etc/media_codecs_c2_audio.xml",
+            "source": "/work/inputs/base/vendor/etc/media_codecs.xml",
+            "reason": "Unmodified stock also references this absent optional Include; preserve XML and Android NAME_NOT_FOUND handling"
+          }
+        ]
+      },
+      {
+        "root": "vendor/etc/media_codecs_sun.xml",
+        "added": [
+          "c2.qti.dv.encoder"
+        ],
+        "declarations_verified": [
+          "c2.qti.dv.decoder",
+          "c2.qti.dv.decoder.secure",
+          "c2.qti.dv.encoder"
+        ],
+        "inherited_missing_includes": [
+          {
+            "parent": "vendor/etc/media_codecs_sun.xml",
+            "include": "vendor/etc/media_codecs_c2_audio.xml",
+            "source": "/work/inputs/base/vendor/etc/media_codecs_sun.xml",
+            "reason": "Unmodified stock also references this absent optional Include; preserve XML and Android NAME_NOT_FOUND handling"
+          }
+        ]
+      },
+      {
+        "root": "vendor/etc/media_codecs_sun_vendor.xml",
+        "added": [
+          "c2.qti.dv.decoder",
+          "c2.qti.dv.decoder.secure",
+          "c2.qti.dv.encoder"
+        ],
+        "declarations_verified": [
+          "c2.qti.dv.decoder",
+          "c2.qti.dv.decoder.secure",
+          "c2.qti.dv.encoder"
+        ],
+        "inherited_missing_includes": [
+          {
+            "parent": "vendor/etc/media_codecs_sun_vendor.xml",
+            "include": "vendor/etc/media_codecs_c2_audio.xml",
+            "source": "/work/inputs/base/vendor/etc/media_codecs_sun_vendor.xml",
+            "reason": "Unmodified stock also references this absent optional Include; preserve XML and Android NAME_NOT_FOUND handling"
+          }
+        ]
+      }
+    ]
+  },
+  "xiaomi_camera": {
+    "module_exit_code": 0,
+    "module_seconds": 8.79,
+    "r59_install_and_two_stale_oat_removals_recorded": true,
+    "prepare_manifest_exported": false,
+    "scope": "Actual module result and patch log; no APK read/decode and no unexported manifest metrics claimed"
+  },
+  "dolby": {
+    "module_exit_code": 0,
+    "module_seconds": 3.83,
+    "later_c2_audio_created_file": [
+      "vendor/etc/media_codecs_c2_audio.xml"
+    ],
+    "three_video_roots_covered_by_later_audio_include": true
+  },
+  "final_policy": {
+    "compiled": true,
+    "project_written": true,
+    "metadata_synchronized": true,
+    "at": "2026-11-19T10:30:25+0000",
+    "compiler": "Bundled original Xiaomi secilc via QEMU",
+    "merge_validation_boundary": "Original Maga semantics, original -G -N; no claim of neverallow checks",
+    "seven_maga_stages_all_zero": [
+      {
+        "stage": "00-current-native",
+        "exit": 0
+      },
+      {
+        "stage": "01-xiaomi-release",
+        "exit": 0
+      },
+      {
+        "stage": "02-c16-hyperos4",
+        "exit": 0
+      },
+      {
+        "stage": "03-dna-origin",
+        "exit": 0
+      },
+      {
+        "stage": "04-camera-rule",
+        "exit": 0
+      },
+      {
+        "stage": "05-companion-rule",
+        "exit": 0
+      },
+      {
+        "stage": "06-runtime-delta",
+        "exit": 0
+      }
+    ],
+    "normal_debug_compiles_all_zero": [
+      {
+        "variant": "normal",
+        "exit": 0
+      },
+      {
+        "variant": "debug",
+        "exit": 0
+      }
+    ],
+    "camera_dynamic_import_and_final_reconciliation_completed": true,
+    "camera_data_labels": {
+      "/data/system/camera_rus(/.*)?": "data_system_camera_rus",
+      "/data/vendor/camera_process(/.*)?": "vendor_camera_update_data_file",
+      "/data/vendor/cam_alog(/.*)?": "vendor_camera_update_data_file",
+      "/data/vendor/camera_rus(/.*)?": "vendor_camera_data_file"
+    },
+    "camera_data_entries": [
+      {
+        "path": "/data/system/camera_rus(/.*)?",
+        "label": "u:object_r:data_system_camera_rus:s0",
+        "owner": "system_ext/etc/selinux/system_ext_file_contexts",
+        "existing_entries": 1
+      },
+      {
+        "path": "/data/vendor/camera_process(/.*)?",
+        "label": "u:object_r:vendor_camera_update_data_file:s0",
+        "owner": "system_ext/etc/selinux/system_ext_file_contexts",
+        "existing_entries": 1
+      },
+      {
+        "path": "/data/vendor/cam_alog(/.*)?",
+        "label": "u:object_r:vendor_camera_update_data_file:s0",
+        "owner": "system_ext/etc/selinux/system_ext_file_contexts",
+        "existing_entries": 1
+      },
+      {
+        "path": "/data/vendor/camera_rus(/.*)?",
+        "label": "u:object_r:vendor_camera_data_file:s0",
+        "owner": "system/system/etc/selinux/plat_file_contexts",
+        "existing_entries": 1
+      }
+    ],
+    "unresolved_file_context_reconciliation_conflicts": 0,
+    "system_fsconfig_freshness_identity": {
+      "st_dev": 29,
+      "st_ino": 1573109,
+      "st_size": 298821,
+      "st_mtime_ns": 1795083496985000000
+    }
+  },
+  "cameraserver_metadata_scope": {
+    "pre_camera_current_metadata_from_actual_export": "system/system/bin/cameraserver 0 2000 0755 capabilities=0x0",
+    "final_content_snapshot_exported": false,
+    "final_windows_gid_mode_capability_content_independently_read": false,
+    "actual_installer_applied_and_metadata_step_no_failure": true,
+    "supporting_source_regressions_passed": 16,
+    "corresponding_linux_final_content_verified": "system/system/bin/cameraserver 0 2000 0755 capabilities=0x0",
+    "boundary": "Windows final fsconfig content and all 350 final file inode/metadata rows were not independently read; exports provide successful installer reports and final metadata freshness identity. Linux check and source regressions are supporting evidence, not Windows readback."
+  },
+  "limitations": [
+    "No final Windows project snapshot: 350 files and metadata are accepted as successful installation/mapping reports, not direct final content/inode inspection.",
+    "Whitelist values are verified against four installation change reports; final build.prop contents not separately exported.",
+    "Codec component verification uses current generation reports and later Dolby report; no final XML or IMG readback performed.",
+    "Xiaomi prepare manifest was not exported; only actual module success and recorded r59 install/cleanup claimed.",
+    "No device boot or camera mode testing; original Maga -G -N semantics do not establish neverallow verification."
+  ],
+  "issues": [],
+  "evidence": {
+    "records/entry/phases/camera/attempt-1/runtime/module-results.json": {
+      "stored_path": "records/files/00000385-module-results.json",
+      "export_status": "completed",
+      "bytes": 468
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/result.json": {
+      "stored_path": "records/files/00000395-result.json",
+      "export_status": "completed",
+      "bytes": 22336
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/generation.json": {
+      "stored_path": "records/files/00000391-generation.json",
+      "export_status": "completed",
+      "bytes": 412548
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/file-map.json": {
+      "stored_path": "records/files/00000390-file-map.json",
+      "export_status": "completed",
+      "bytes": 40781
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/build-commands.json": {
+      "stored_path": "records/files/00000388-build-commands.json",
+      "export_status": "completed",
+      "bytes": 4145
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/property-list-union.json": {
+      "stored_path": "records/files/00000394-property-list-union.json",
+      "export_status": "completed",
+      "bytes": 591
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/property-changes.json": {
+      "stored_path": "records/files/00000393-property-changes.json",
+      "export_status": "completed",
+      "bytes": 16377
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/permissions/permission-inputs.json": {
+      "stored_path": "records/files/00000400-permission-inputs.json",
+      "export_status": "completed",
+      "bytes": 390
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/permissions/permission-inventory.json": {
+      "stored_path": "records/files/00000401-permission-inventory.json",
+      "export_status": "completed",
+      "bytes": 18697
+    },
+    "records/entry/policy/camera-data-context-final.json": {
+      "stored_path": "records/files/00001240-camera-data-context-final.json",
+      "export_status": "completed",
+      "bytes": 1290
+    },
+    "records/entry/policy/policy-installed.json": {
+      "stored_path": "records/files/00001245-policy-installed.json",
+      "export_status": "completed",
+      "bytes": 34913
+    },
+    "records/entry/policy/file-context-reconciliation.json": {
+      "stored_path": "records/files/00001242-file-context-reconciliation.json",
+      "export_status": "completed",
+      "bytes": 1345
+    },
+    "records/entry/phases/xiaomi-camera/attempt-1/runtime/module-results.json": {
+      "stored_path": "records/files/00001201-module-results.json",
+      "export_status": "completed",
+      "bytes": 491
+    },
+    "records/entry/phases/dolby/attempt-1/runtime/module-results.json": {
+      "stored_path": "records/files/00000756-module-results.json",
+      "export_status": "completed",
+      "bytes": 444
+    },
+    "records/entry/phases/dolby/attempt-1/runtime/dolby-native/configuration-report.json": {
+      "stored_path": "records/files/00000759-configuration-report.json",
+      "export_status": "completed",
+      "bytes": 2770
+    },
+    "records/entry/guest-phase-completions.json": {
+      "stored_path": "records/files/00000070-guest-phase-completions.json",
+      "export_status": "completed",
+      "bytes": 1933
+    },
+    "records/guest-build-result.json": {
+      "stored_path": "records/files/00000003-guest-build-result.json",
+      "export_status": "completed",
+      "bytes": 1730
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/permissions/camera-default-permissions.xml": {
+      "stored_path": "records/files/00000397-camera-default-permissions.xml",
+      "export_status": "completed",
+      "bytes": 2372
+    },
+    "records/entry/phases/camera/attempt-1/runtime/camera-c17/permissions/camera-privapp-permissions.xml": {
+      "stored_path": "records/files/00000398-camera-privapp-permissions.xml",
+      "export_status": "completed",
+      "bytes": 1703
+    },
+    "records/entry/phases/display-stack/attempt-1/runtime/display-stack/20261119-094454/files/config/system_fs_config": {
+      "stored_path": "records/files/00000435-system_fs_config",
+      "export_status": "completed",
+      "bytes": 358992
+    },
+    "records/commands/patch-xiaomi-camera.log": {
+      "stored_path": "records/files/00000053-patch-xiaomi-camera.log",
+      "export_status": "completed",
+      "bytes": 478
+    },
+    "records/commands/patch-policy.log": {
+      "stored_path": "records/files/00000043-patch-policy.log",
+      "export_status": "completed",
+      "bytes": 499
+    }
+  }
+}

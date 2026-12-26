@@ -1,0 +1,4 @@
+package androidx.preference;
+import android.content.Context;
+public class Preference {public interface OnPreferenceChangeListener {boolean onPreferenceChange(Preference p,Object value);}public final Context context;public PreferenceGroup parent;public String key;public CharSequence title,summary;public boolean persistent=true,enabled=true;public int order;public OnPreferenceChangeListener listener;
+public Preference(Context c){context=c;}public Context getContext(){return context;}public PreferenceGroup getParent(){return parent;}public int getOrder(){return order;}public void setOrder(int v){order=v;}public void setKey(String v){key=v;}public void setPersistent(boolean v){persistent=v;}public void setTitle(CharSequence v){title=v;}public void setSummary(CharSequence v){summary=v;}public void setEnabled(boolean v){enabled=v;}public void setOnPreferenceChangeListener(OnPreferenceChangeListener l){listener=l;}}

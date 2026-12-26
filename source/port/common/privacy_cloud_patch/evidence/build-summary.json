@@ -1,0 +1,317 @@
+{
+  "schema": 4,
+  "version": "0.3.0-device",
+  "plugin_version": "0.3.0",
+  "date": "2026-11-07",
+  "module_profiles": [
+    "guard",
+    "security",
+    "systemhelper",
+    "msa",
+    "installer"
+  ],
+  "plugin_default_profiles": [
+    "guard",
+    "security",
+    "systemhelper",
+    "analytics",
+    "msa",
+    "installer"
+  ],
+  "items": [
+    {
+      "profile": "guard",
+      "package": "com.miui.guardprovider",
+      "original": {
+        "package": "com.miui.guardprovider",
+        "versionName": "3.1.4-20260902.0",
+        "versionCode": 330,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 14483252
+      },
+      "patched": {
+        "package": "com.miui.guardprovider",
+        "versionName": "3.1.4-20260902.0",
+        "versionCode": 2147483647,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 17750304
+      },
+      "source_byte_identical_to_original": true,
+      "source_kind": "phone-pull",
+      "changed_entries": [
+        "classes.dex",
+        "AndroidManifest.xml"
+      ],
+      "result_groups": [
+        "guard",
+        "onetrack",
+        "guard-scanning",
+        "guard-cache"
+      ],
+      "changed_methods": 46,
+      "dex_checked_methods": 79,
+      "exact_method_comparisons": 73,
+      "anchor_only_witnesses": 6,
+      "reused_unchanged": false,
+      "module_included": true,
+      "runtime_verified": false,
+      "stock_signature_valid": false,
+      "original_signing_block_preserved": true
+    },
+    {
+      "profile": "security",
+      "package": "com.miui.securitycenter",
+      "original": {
+        "package": "com.miui.securitycenter",
+        "versionName": "13.6.6-260928.0.1",
+        "versionCode": 2147483647,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex",
+          "classes2.dex",
+          "classes3.dex",
+          "classes4.dex"
+        ],
+        "bytes": 71955073
+      },
+      "patched": {
+        "package": "com.miui.securitycenter",
+        "versionName": "13.6.6-260928.0.1",
+        "versionCode": 2147483647,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex",
+          "classes2.dex",
+          "classes3.dex",
+          "classes4.dex"
+        ],
+        "bytes": 80734201
+      },
+      "source_byte_identical_to_original": true,
+      "source_kind": "phone-pull",
+      "changed_entries": [
+        "classes2.dex",
+        "classes3.dex",
+        "classes4.dex"
+      ],
+      "result_groups": [
+        "security",
+        "onetrack",
+        "xsof",
+        "security-scan-scheduling",
+        "security-app-category",
+        "security-risk-app",
+        "security-risky-engine",
+        "security-payment-sign",
+        "security-local-completion"
+      ],
+      "changed_methods": 115,
+      "dex_checked_methods": 255,
+      "exact_method_comparisons": 255,
+      "anchor_only_witnesses": 0,
+      "reused_unchanged": false,
+      "module_included": true,
+      "runtime_verified": false,
+      "stock_signature_valid": false,
+      "original_signing_block_preserved": true
+    },
+    {
+      "profile": "systemhelper",
+      "package": "com.mobiletools.systemhelper",
+      "original": {
+        "package": "com.mobiletools.systemhelper",
+        "versionName": "4.0.0-20260729",
+        "versionCode": 34,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 3916505
+      },
+      "patched": {
+        "package": "com.mobiletools.systemhelper",
+        "versionName": "4.0.0-20260729",
+        "versionCode": 2147483647,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 3924369
+      },
+      "source_byte_identical_to_original": true,
+      "source_kind": "phone-pull",
+      "changed_entries": [
+        "classes.dex",
+        "AndroidManifest.xml"
+      ],
+      "result_groups": [
+        "systemhelper"
+      ],
+      "changed_methods": 28,
+      "dex_checked_methods": 28,
+      "exact_method_comparisons": 28,
+      "anchor_only_witnesses": 0,
+      "reused_unchanged": true,
+      "module_included": true,
+      "runtime_verified": false,
+      "stock_signature_valid": false,
+      "original_signing_block_preserved": true
+    },
+    {
+      "profile": "msa",
+      "package": "com.miui.systemAdSolution",
+      "original": {
+        "package": "com.miui.systemAdSolution",
+        "versionName": "2026.05.20.26-release",
+        "versionCode": 2026052026,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 9260997
+      },
+      "patched": {
+        "package": "com.miui.systemAdSolution",
+        "versionName": "2026.05.20.26-release",
+        "versionCode": 2147483647,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 9283719
+      },
+      "source_byte_identical_to_original": true,
+      "source_kind": "phone-pull",
+      "changed_entries": [
+        "classes.dex",
+        "AndroidManifest.xml"
+      ],
+      "result_groups": [
+        "onetrack",
+        "msa_privacy"
+      ],
+      "changed_methods": 22,
+      "dex_checked_methods": 22,
+      "exact_method_comparisons": 22,
+      "anchor_only_witnesses": 0,
+      "reused_unchanged": false,
+      "module_included": true,
+      "runtime_verified": false,
+      "stock_signature_valid": false,
+      "original_signing_block_preserved": true
+    },
+    {
+      "profile": "installer",
+      "package": "com.miui.packageinstaller",
+      "original": {
+        "package": "com.miui.packageinstaller",
+        "versionName": "5.5.4.0.0-20260701",
+        "versionCode": 55400,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex",
+          "classes2.dex"
+        ],
+        "bytes": 11532619
+      },
+      "patched": {
+        "package": "com.miui.packageinstaller",
+        "versionName": "5.5.4.0.0-20260701",
+        "versionCode": 2147483647,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex",
+          "classes2.dex"
+        ],
+        "bytes": 16242054
+      },
+      "source_byte_identical_to_original": true,
+      "source_kind": "phone-pull",
+      "changed_entries": [
+        "classes.dex",
+        "AndroidManifest.xml"
+      ],
+      "result_groups": [
+        "installer"
+      ],
+      "changed_methods": 13,
+      "dex_checked_methods": 13,
+      "exact_method_comparisons": 13,
+      "anchor_only_witnesses": 0,
+      "reused_unchanged": false,
+      "module_included": true,
+      "runtime_verified": false,
+      "stock_signature_valid": false,
+      "original_signing_block_preserved": true
+    },
+    {
+      "profile": "analytics",
+      "package": "com.miui.analytics",
+      "original": {
+        "package": "com.miui.analytics",
+        "versionName": "@7f010000",
+        "versionCode": 2026082100,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 1074479
+      },
+      "patched": {
+        "package": "com.miui.analytics",
+        "versionName": "@7f010000",
+        "versionCode": 2147483647,
+        "versionCodeMajor": null,
+        "dex_entries": [
+          "classes.dex"
+        ],
+        "bytes": 1069827
+      },
+      "source_byte_identical_to_original": true,
+      "source_kind": "plugin-only",
+      "changed_entries": [
+        "classes.dex",
+        "AndroidManifest.xml"
+      ],
+      "result_groups": [
+        "analytics",
+        "analytics-direct-queue"
+      ],
+      "changed_methods": 26,
+      "dex_checked_methods": 26,
+      "exact_method_comparisons": 26,
+      "anchor_only_witnesses": 0,
+      "reused_unchanged": false,
+      "module_included": false,
+      "runtime_verified": false,
+      "stock_signature_valid": false,
+      "original_signing_block_preserved": true
+    }
+  ],
+  "recipe": 4,
+  "runtime_verified": false,
+  "analytics_in_module": false,
+  "analytics_device_update_untouched": true,
+  "original_signing_materials_preserved": true,
+  "stock_signature_valid": false,
+  "new_signature": false,
+  "digest_performed": false,
+  "device_operations": false,
+  "existing_databases_deleted": false,
+  "hosts_in_main_module": false,
+  "pipeline": "unmodified upstream apk_patcher_open / record_entry / finalize",
+  "source_checks_relaxed": false,
+  "limits": [
+    "Static evidence does not prove Android installation, ART acceptance, battery impact, or runtime behavior.",
+    "Preserved signing material does not make modified content cryptographically original-valid.",
+    "Analytics is plugin-only evidence; its existing device update is retained.",
+    "SystemHelper candidate and exact DEX evidence are reused unchanged; other candidates are fresh.",
+    "Changed methods and exact witnesses require full comparison; other witnesses use declared anchor checks."
+  ]
+}

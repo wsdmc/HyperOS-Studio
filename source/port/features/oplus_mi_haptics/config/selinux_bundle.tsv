@@ -1,0 +1,2 @@
+require	project	odm/lib64/liboplus_mi_haptics.so
+policy	vendor_policy	config/haptics-policy.cil

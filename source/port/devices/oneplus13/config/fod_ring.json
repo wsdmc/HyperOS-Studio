@@ -1,0 +1,42 @@
+{
+  "density": 440,
+  "display_density": 640,
+  "target_stroke": 8,
+  "resources": [
+    {
+      "resource": "finger_circle_image_normal",
+      "width": 158,
+      "height": 158,
+      "outer_diameter": 150,
+      "original_stroke": 13
+    },
+    {
+      "resource": "finger_circle_image_light",
+      "width": 158,
+      "height": 158,
+      "outer_diameter": 150,
+      "original_stroke": 15
+    },
+    {
+      "resource": "finger_circle_image_grey",
+      "width": 150,
+      "height": 150,
+      "outer_diameter": 150,
+      "original_stroke": 13
+    },
+    {
+      "resource": "finger_circle_image_grey_enroll",
+      "width": 150,
+      "height": 150,
+      "outer_diameter": 150,
+      "original_stroke": 13
+    },
+    {
+      "resource": "finger_circle_image_aod",
+      "width": 228,
+      "height": 228,
+      "outer_diameter": 150,
+      "original_stroke": 13
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 3,
+  "date": "2026-11-09",
+  "source_revision": "global-s-20261109-r4",
+  "mode": "global_silent_with_bluetooth_overrides",
+  "properties_count": 4,
+  "previous_properties_count": 533,
+  "properties": {
+    "log.tag": "S",
+    "persist.log.tag": "S",
+    "log.tag.bluetooth": "S",
+    "persist.log.tag.bluetooth": "S"
+  },
+  "user_authorization": "User explicitly approved global S after correction that INFO is also suppressed.",
+  "previous_provenance_evidence": "E:\\MIO\\OnePlus13-HyperOS4-work\\research\\merge-review-20261108\\diagnostics\\repairs-20261108\\coordinator\\withdrawal-20261109\\resetprop-expansion-20261109\\selection.json",
+  "producer_filtering": "liblog threshold lookup; no wildcard tag matching",
+  "migration": "Remove redundant tag assignments from *.prop in current five-partition tree; normalize literal tag assignments in *.rc/*.sh to S. Existing dynamic assignments fail before mutation. Keep nonlogging configuration.",
+  "runtime_tested": true,
+  "boot_trigger_runtime_tested": false,
+  "runtime_evidence": "E:\\MIO\\OnePlus13-HyperOS4-work\\research\\merge-review-20261108\\diagnostics\\repairs-20261108\\coordinator\\withdrawal-20261109\\global-s-20261109-postreboot",
+  "limitations": [
+    "Kernel printk, binary events and writers bypassing is_loggable may continue.",
+    "App minimum-priority setting may defeat property thresholds.",
+    "Global S includes prior excluded text messages; this is user-authorized blanket suppression, not their functional repair.",
+    "Logd remains running and SELinux stays Enforcing.",
+    "No reboot, service restart, property-area rebuild or persistent-device-storage write requested by this session."
+  ],
+  "sources": [
+    "https://android.googlesource.com/platform/system/logging/+/refs/heads/main/liblog/properties.cpp",
+    "https://android.googlesource.com/platform/system/logging/+/refs/heads/main/liblog/logger_write.cpp",
+    "https://developer.android.com/tools/logcat"
+  ],
+  "runtime_result": {
+    "global_readback": "S",
+    "existing_overrides_normalized": 132,
+    "capture_seconds": 30.016,
+    "new_records": 0,
+    "carried_tail_records": 1,
+    "logd_cpu_single_core_percent": 0.19834710743801653
+  },
+  "parser_revision": "Gate shell parsing on literal setprop and selected logging property; preserve unrelated multiline shell/RC"
+}

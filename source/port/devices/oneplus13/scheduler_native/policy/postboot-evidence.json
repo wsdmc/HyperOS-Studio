@@ -1,0 +1,2286 @@
+{
+  "source_archive": "E:/MIO/OnePlus13-HyperOS4-work/isolated-research/scheduler-hal-20261104-164348/native-plugin/device-audit-20261105/op13-native-postboot-selinux.zip",
+  "source_reports": [
+    "RESULTS.md",
+    "policy-plan.json",
+    "policy-validation/incremental-validation.json",
+    "static-review/FINDINGS.md",
+    "static-review/raw-request-review.md"
+  ],
+  "authorization": "User explicitly requested the complete audit policy including permissive and broad fallback permissions.",
+  "allow_count": 197,
+  "allowx_count": 5,
+  "permissive_added": true,
+  "permissive_domains_added": [
+    "op13_scheduler_mode"
+  ],
+  "init_to_mode_all_classes": 108,
+  "observed_avc_groups": 88,
+  "other_service_observed_groups": 77,
+  "neverallow_checked": false,
+  "classification": [
+    {
+      "line": 1,
+      "rule": "(typepermissive op13_scheduler_mode)",
+      "original_review_category": "exclude-permissive",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 2,
+      "rule": "(allow init op13_scheduler_mode_exec (file (read open getattr execute map)))",
+      "original_review_category": "include-init-exec-complete-file-access",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 3,
+      "rule": "(allow init op13_scheduler_mode (alg_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 4,
+      "rule": "(allow init op13_scheduler_mode (anon_inode (append audit_access create execmod execute getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 5,
+      "rule": "(allow init op13_scheduler_mode (appletalk_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 6,
+      "rule": "(allow init op13_scheduler_mode (association (polmatch recvfrom sendto setcontext)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 7,
+      "rule": "(allow init op13_scheduler_mode (atmpvc_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 8,
+      "rule": "(allow init op13_scheduler_mode (atmsvc_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 9,
+      "rule": "(allow init op13_scheduler_mode (ax25_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 10,
+      "rule": "(allow init op13_scheduler_mode (binder (call impersonate set_context_mgr transfer)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 11,
+      "rule": "(allow init op13_scheduler_mode (blk_file (append audit_access create execmod execute getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 12,
+      "rule": "(allow init op13_scheduler_mode (bluetooth_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 13,
+      "rule": "(allow init op13_scheduler_mode (bpf (map_create map_read map_write prog_load prog_run)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 14,
+      "rule": "(allow init op13_scheduler_mode (caif_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 15,
+      "rule": "(allow init op13_scheduler_mode (can_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 16,
+      "rule": "(allow init op13_scheduler_mode (cap2_userns (audit_read block_suspend bpf checkpoint_restore mac_admin mac_override perfmon syslog wake_alarm)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 17,
+      "rule": "(allow init op13_scheduler_mode (cap_userns (audit_control audit_write chown dac_override dac_read_search fowner fsetid ipc_lock ipc_owner kill lease linux_immutable mknod net_admin net_bind_service net_broadcast net_raw setfcap setgid setpcap setuid sys_admin sys_boot sys_chroot sys_module sys_nice sys_pacct sys_ptrace sys_rawio sys_resource sys_time sys_tty_config)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 18,
+      "rule": "(allow init op13_scheduler_mode (capability (audit_control audit_write chown dac_override dac_read_search fowner fsetid ipc_lock ipc_owner kill lease linux_immutable mknod net_admin net_bind_service net_broadcast net_raw setfcap setgid setpcap setuid sys_admin sys_boot sys_chroot sys_module sys_nice sys_pacct sys_ptrace sys_rawio sys_resource sys_time sys_tty_config)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 19,
+      "rule": "(allow init op13_scheduler_mode (capability2 (audit_read block_suspend bpf checkpoint_restore mac_admin mac_override perfmon syslog wake_alarm)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 20,
+      "rule": "(allow init op13_scheduler_mode (chr_file (append audit_access create entrypoint execmod execute execute_no_trans getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 21,
+      "rule": "(allow init op13_scheduler_mode (dccp_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind name_connect node_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 22,
+      "rule": "(allow init op13_scheduler_mode (decnet_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 23,
+      "rule": "(allow init op13_scheduler_mode (diced (demote demote_self derive get_attestation_chain use_seal use_sign)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 24,
+      "rule": "(allow init op13_scheduler_mode (dir (add_name append audit_access create execmod execute getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto remove_name rename reparent rmdir search setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 25,
+      "rule": "(allow init op13_scheduler_mode (drmservice (closeDecryptSession consumeRights decrypt finalizeDecryptUnit initializeDecryptUnit openDecryptSession pread setPlaybackStatus)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 26,
+      "rule": "(allow init op13_scheduler_mode (fd (use)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 27,
+      "rule": "(allow init op13_scheduler_mode (fifo_file (append audit_access create execmod execute getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 28,
+      "rule": "(allow init op13_scheduler_mode (file (append audit_access create entrypoint execmod execute execute_no_trans getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 29,
+      "rule": "(allow init op13_scheduler_mode (filesystem (associate getattr mount quotaget quotamod relabelfrom relabelto remount unmount watch)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 30,
+      "rule": "(allow init op13_scheduler_mode (hwservice_manager (add find list)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 31,
+      "rule": "(allow init op13_scheduler_mode (icmp_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind node_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 32,
+      "rule": "(allow init op13_scheduler_mode (ieee802154_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 33,
+      "rule": "(allow init op13_scheduler_mode (infiniband_endport (manage_subnet)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 34,
+      "rule": "(allow init op13_scheduler_mode (infiniband_pkey (access)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 35,
+      "rule": "(allow init op13_scheduler_mode (io_uring (allowed cmd override_creds sqpoll)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 36,
+      "rule": "(allow init op13_scheduler_mode (ipc (associate create destroy getattr read setattr unix_read unix_write write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 37,
+      "rule": "(allow init op13_scheduler_mode (ipx_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 38,
+      "rule": "(allow init op13_scheduler_mode (irda_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 39,
+      "rule": "(allow init op13_scheduler_mode (isdn_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 40,
+      "rule": "(allow init op13_scheduler_mode (iucv_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 41,
+      "rule": "(allow init op13_scheduler_mode (kcm_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 42,
+      "rule": "(allow init op13_scheduler_mode (kernel_service (create_files_as use_as_override)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 43,
+      "rule": "(allow init op13_scheduler_mode (key (create link read search setattr view write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 44,
+      "rule": "(allow init op13_scheduler_mode (key_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 45,
+      "rule": "(allow init op13_scheduler_mode (keystore2 (add_auth change_password change_user clear_ns clear_uid delete_all_keys early_boot_ended get_attestation_key get_auth_token get_last_auth_time get_state list lock pull_metrics report_off_body reset unlock)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 46,
+      "rule": "(allow init op13_scheduler_mode (keystore2_key (convert_storage_key_to_ephemeral delete gen_unique_id get_info grant manage_blob rebind req_forced_op update use use_dev_id)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 47,
+      "rule": "(allow init op13_scheduler_mode (keystore_key (add_auth clear_uid delete duplicate exist gen_unique_id get get_state grant insert is_empty list lock password reset sign unlock user_changed verify)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 48,
+      "rule": "(allow init op13_scheduler_mode (llc_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 49,
+      "rule": "(allow init op13_scheduler_mode (lnk_file (append audit_access create execmod execute getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 50,
+      "rule": "(allow init op13_scheduler_mode (lockdown (confidentiality integrity)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 51,
+      "rule": "(allow init op13_scheduler_mode (mctp_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 52,
+      "rule": "(allow init op13_scheduler_mode (memfd_file (append audit_access create entrypoint execmod execute execute_no_trans getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 53,
+      "rule": "(allow init op13_scheduler_mode (memprotect (mmap_zero)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 54,
+      "rule": "(allow init op13_scheduler_mode (msg (receive send)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 55,
+      "rule": "(allow init op13_scheduler_mode (msgq (associate create destroy enqueue getattr read setattr unix_read unix_write write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 56,
+      "rule": "(allow init op13_scheduler_mode (netif (egress ingress)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 57,
+      "rule": "(allow init op13_scheduler_mode (netlink_audit_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind nlmsg nlmsg_read nlmsg_readpriv nlmsg_relay nlmsg_tty_audit nlmsg_write read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 58,
+      "rule": "(allow init op13_scheduler_mode (netlink_connector_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 59,
+      "rule": "(allow init op13_scheduler_mode (netlink_crypto_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 60,
+      "rule": "(allow init op13_scheduler_mode (netlink_dnrt_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 61,
+      "rule": "(allow init op13_scheduler_mode (netlink_fib_lookup_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 62,
+      "rule": "(allow init op13_scheduler_mode (netlink_generic_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 63,
+      "rule": "(allow init op13_scheduler_mode (netlink_iscsi_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 64,
+      "rule": "(allow init op13_scheduler_mode (netlink_kobject_uevent_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 65,
+      "rule": "(allow init op13_scheduler_mode (netlink_netfilter_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 66,
+      "rule": "(allow init op13_scheduler_mode (netlink_nflog_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 67,
+      "rule": "(allow init op13_scheduler_mode (netlink_rdma_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 68,
+      "rule": "(allow init op13_scheduler_mode (netlink_route_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind nlmsg nlmsg_getneigh nlmsg_read nlmsg_readpriv nlmsg_write read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 69,
+      "rule": "(allow init op13_scheduler_mode (netlink_scsitransport_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 70,
+      "rule": "(allow init op13_scheduler_mode (netlink_selinux_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 71,
+      "rule": "(allow init op13_scheduler_mode (netlink_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 72,
+      "rule": "(allow init op13_scheduler_mode (netlink_tcpdiag_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind nlmsg nlmsg_read nlmsg_write read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 73,
+      "rule": "(allow init op13_scheduler_mode (netlink_xfrm_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind nlmsg nlmsg_read nlmsg_write read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 74,
+      "rule": "(allow init op13_scheduler_mode (netrom_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 75,
+      "rule": "(allow init op13_scheduler_mode (nfc_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 76,
+      "rule": "(allow init op13_scheduler_mode (node (recvfrom sendto)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 77,
+      "rule": "(allow init op13_scheduler_mode (packet (forward_in forward_out recv relabelto send)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 78,
+      "rule": "(allow init op13_scheduler_mode (packet_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 79,
+      "rule": "(allow init op13_scheduler_mode (peer (recv)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 80,
+      "rule": "(allow init op13_scheduler_mode (perf_event (cpu kernel open read tracepoint write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 81,
+      "rule": "(allow init op13_scheduler_mode (phonet_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 82,
+      "rule": "(allow init op13_scheduler_mode (pppox_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 83,
+      "rule": "(allow init op13_scheduler_mode (process (dyntransition execheap execmem execstack fork getattr getcap getpgid getrlimit getsched getsession noatsecure ptrace rlimitinh setcap setcurrent setexec setfscreate setkeycreate setpgid setrlimit setsched setsockcreate share sigchld siginh sigkill signal signull sigstop transition)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 84,
+      "rule": "(allow init op13_scheduler_mode (process2 (nnp_transition nosuid_transition)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 85,
+      "rule": "(allow init op13_scheduler_mode (property_service (set)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 86,
+      "rule": "(allow init op13_scheduler_mode (qipcrtr_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 87,
+      "rule": "(allow init op13_scheduler_mode (rawip_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind node_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 88,
+      "rule": "(allow init op13_scheduler_mode (rds_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 89,
+      "rule": "(allow init op13_scheduler_mode (rose_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 90,
+      "rule": "(allow init op13_scheduler_mode (rxrpc_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 91,
+      "rule": "(allow init op13_scheduler_mode (sctp_socket (accept append association bind connect create getattr getopt ioctl listen lock map name_bind name_connect node_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 92,
+      "rule": "(allow init op13_scheduler_mode (security (check_context compute_av compute_create compute_member compute_relabel compute_user load_policy read_policy setbool setcheckreqprot setenforce setsecparam validate_trans)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 93,
+      "rule": "(allow init op13_scheduler_mode (sem (associate create destroy getattr read setattr unix_read unix_write write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 94,
+      "rule": "(allow init op13_scheduler_mode (service_manager (add find list)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 95,
+      "rule": "(allow init op13_scheduler_mode (shm (associate create destroy getattr lock read setattr unix_read unix_write write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 96,
+      "rule": "(allow init op13_scheduler_mode (smc_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 97,
+      "rule": "(allow init op13_scheduler_mode (sock_file (append audit_access create execmod execute getattr ioctl link lock map mounton open quotaon read relabelfrom relabelto rename setattr unlink watch watch_mount watch_reads watch_sb watch_with_perm write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 98,
+      "rule": "(allow init op13_scheduler_mode (socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 99,
+      "rule": "(allow init op13_scheduler_mode (system (firmware_load ipc_info kexec_image_load kexec_initramfs_load module_load module_request policy_load syslog_console syslog_mod syslog_read x509_certificate_load)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 100,
+      "rule": "(allow init op13_scheduler_mode (tcp_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind name_connect node_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 101,
+      "rule": "(allow init op13_scheduler_mode (tee_service (use)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 102,
+      "rule": "(allow init op13_scheduler_mode (tipc_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 103,
+      "rule": "(allow init op13_scheduler_mode (tun_socket (accept append attach_queue bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 104,
+      "rule": "(allow init op13_scheduler_mode (udp_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind node_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 105,
+      "rule": "(allow init op13_scheduler_mode (unix_dgram_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 106,
+      "rule": "(allow init op13_scheduler_mode (unix_stream_socket (accept append bind connect connectto create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 107,
+      "rule": "(allow init op13_scheduler_mode (user_namespace (create)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 108,
+      "rule": "(allow init op13_scheduler_mode (vsock_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 109,
+      "rule": "(allow init op13_scheduler_mode (x25_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 110,
+      "rule": "(allow init op13_scheduler_mode (xdp_socket (accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write)))",
+      "original_review_category": "exclude-blanket-init-all-classes",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 111,
+      "rule": "(allow bluetooth mcd_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 112,
+      "rule": "(allow bluetooth vendor_mi_bt_logcat_prop (property_service (set)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 113,
+      "rule": "(allow bluetooth vendor_turbosched_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 114,
+      "rule": "(allow dex2oat system_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 115,
+      "rule": "(allow hal_urcc_default hal_urcc_default (capability (sys_ptrace)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 116,
+      "rule": "(allow hal_vibrator_default tmpfs (file (getattr map open read write)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 117,
+      "rule": "(allow hypsys_ssi_default adb_timeout_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 118,
+      "rule": "(allow hypsys_ssi_default adbd_config_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 119,
+      "rule": "(allow hypsys_ssi_default adbd_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 120,
+      "rule": "(allow hypsys_ssi_default adbd_tradeinmode_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 121,
+      "rule": "(allow hypsys_ssi_default aiseal_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 122,
+      "rule": "(allow init op13_scheduler_mode (process (noatsecure)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 123,
+      "rule": "(allow init op13_scheduler_mode_exec (file (execute)))",
+      "original_review_category": "covered-by-complete-init-exec-rule",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 124,
+      "rule": "(allow logd bluetooth_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 125,
+      "rule": "(allow mediacodec vendor_sys_nonsp_comp (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 126,
+      "rule": "(allow mediaprovider temp_apk_data_file (file (unlink)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 127,
+      "rule": "(allow mediaprovider_app temp_apk_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 128,
+      "rule": "(allow mediaserver vendor_frc_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 129,
+      "rule": "(allow mediaserver vendor_mm_mi_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 130,
+      "rule": "(allow mediaserver vendor_video_mi_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 131,
+      "rule": "(allow op13_scheduler_mode apex_art_data_file (dir (getattr open read search)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 132,
+      "rule": "(allow op13_scheduler_mode apex_art_data_file (file (getattr map open read)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 133,
+      "rule": "(allow op13_scheduler_mode apex_module_data_file (dir (getattr open read search)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 134,
+      "rule": "(allow op13_scheduler_mode build_attestation_prop (file (getattr map open read)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 135,
+      "rule": "(allow op13_scheduler_mode display_service (service_manager (find)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 136,
+      "rule": "(allow op13_scheduler_mode mqs_service (service_manager (find)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 137,
+      "rule": "(allow op13_scheduler_mode odsign_prop (file (getattr map open read)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 138,
+      "rule": "(allow op13_scheduler_mode op13_scheduler_mode (anon_inode (create)))",
+      "original_review_category": "include-observed-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 139,
+      "rule": "(allow permissioncontroller_app vendor_frc_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 140,
+      "rule": "(allow platform_app crosvm_exec (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 141,
+      "rule": "(allow platform_app crosvm_vu_fs_exec (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 142,
+      "rule": "(allow platform_app crosvm_vu_snd_exec (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 143,
+      "rule": "(allow platform_app early_virtmgr_exec (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 144,
+      "rule": "(allow platform_app fd_server_exec (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 145,
+      "rule": "(allow platform_app_36 bluetooth_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 146,
+      "rule": "(allow platform_app_36 build_bootimage_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 147,
+      "rule": "(allow platform_app_36 cgroup_v2 (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 148,
+      "rule": "(allow platform_app_36 default_android_hwservice (hwservice_manager (find)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 149,
+      "rule": "(allow platform_app_36 migt_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 150,
+      "rule": "(allow platform_app_36 migt_file (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 151,
+      "rule": "(allow platform_app_36 proc_net_tcp_udp (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 152,
+      "rule": "(allow platform_app_36 proc_pid_max (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 153,
+      "rule": "(allow platform_app_36 proc_version (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 154,
+      "rule": "(allow platform_app_36 system_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 155,
+      "rule": "(allow platform_app_36 vendor_frc_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 156,
+      "rule": "(allow platform_app_36 vendor_mm_mi_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 157,
+      "rule": "(allow platform_app_36 vendor_turbosched_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 158,
+      "rule": "(allow priv_app mcd_data_file (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 159,
+      "rule": "(allow priv_app privapp_data_file (dir (add_name create getattr open read remove_name search write)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 160,
+      "rule": "(allow priv_app privapp_data_file (file (append create getattr ioctl lock map open read rename setattr unlink)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 161,
+      "rule": "(allow priv_app_36 aac_drc_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 162,
+      "rule": "(allow priv_app_36 ab_update_gki_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 163,
+      "rule": "(allow priv_app_36 abreuse_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 164,
+      "rule": "(allow priv_app_36 adaptive_haptics_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 165,
+      "rule": "(allow priv_app_36 adb_timeout_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 166,
+      "rule": "(allow priv_app_36 data_log_stability_file (dir (add_name getattr open read search write)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 167,
+      "rule": "(allow priv_app_36 data_log_stability_file (file (create getattr map open read write)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 168,
+      "rule": "(allow priv_app_36 migt_file (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 169,
+      "rule": "(allow priv_app_36 privapp_data_file (dir (add_name create getattr open read remove_name search setattr write)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 170,
+      "rule": "(allow priv_app_36 privapp_data_file (file (append create getattr ioctl lock map open read rename setattr unlink)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 171,
+      "rule": "(allow priv_app_36 system_app_service (service_manager (find)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 172,
+      "rule": "(allow priv_app_36 vendor_file (dir (watch)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 173,
+      "rule": "(allow surfaceflinger vendor_hal_display_color_aidl_service (service_manager (find)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 174,
+      "rule": "(allow system_app aac_drc_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 175,
+      "rule": "(allow system_app ab_update_gki_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 176,
+      "rule": "(allow system_app abreuse_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 177,
+      "rule": "(allow system_app adb_timeout_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 178,
+      "rule": "(allow system_app adbd_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 179,
+      "rule": "(allow system_app vendor_turbosched_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 180,
+      "rule": "(allow system_server artd (process (setsched)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 181,
+      "rule": "(allow theme vendor_turbosched_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 182,
+      "rule": "(allow theme vendor_ultrasonic_fp_compat_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 183,
+      "rule": "(allow updater mcd_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 184,
+      "rule": "(allow updater vendor_cpuid_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 185,
+      "rule": "(allow updater vendor_turbosched_prop (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 186,
+      "rule": "(allow vendor_hal_usb_qti vendor_sysfs_qcom_battery (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 187,
+      "rule": "(allow vendor_hal_usb_qti vendor_sysfs_qcom_battery (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 188,
+      "rule": "(allow vendor_qti_init_shell vendor_debugfs_bt_tracing (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 189,
+      "rule": "(allow vendor_qti_poweroffalarm_app hyperos_cust_feature_resolve_service (service_manager (find)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 190,
+      "rule": "(allow vendor_qti_poweroffalarm_app mcd_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 191,
+      "rule": "(allow vendor_wlc_app mcd_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 192,
+      "rule": "(allow vendor_wlc_app mcd_data_file (file (getattr map open read)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 193,
+      "rule": "(allow vendor_xpanprovider_app mcd_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 194,
+      "rule": "(allow vold mnt_product_file (dir (getattr ioctl open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 195,
+      "rule": "(allow vold oppo_block_device (blk_file (getattr)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 196,
+      "rule": "(allow vold temp_apk_data_file (dir (getattr open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 197,
+      "rule": "(allow vold vendor_qmcs_file (dir (getattr ioctl open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 198,
+      "rule": "(allow vold vendor_spunvm_file (dir (getattr ioctl open read search)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 199,
+      "rule": "(allowx priv_app privapp_data_file (ioctl file (0xf50c)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 200,
+      "rule": "(allowx priv_app_36 privapp_data_file (ioctl file (0xf501 0xf50c)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 201,
+      "rule": "(allowx vold mnt_product_file (ioctl dir (0x5879)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 202,
+      "rule": "(allowx vold vendor_qmcs_file (ioctl dir (0x5879)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    },
+    {
+      "line": 203,
+      "rule": "(allowx vold vendor_spunvm_file (ioctl dir (0x5879)))",
+      "original_review_category": "defer-non-scheduler",
+      "integration": "include-exact-input"
+    }
+  ],
+  "observed_rules": [
+    {
+      "source": "bluetooth",
+      "target": "mcd_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2458.770938] type=1400 audit(1793883044.848:51805): avc:  denied  { search } for  comm=\"droid.bluetooth\" name=\"mcd\" dev=\"dm-78\" ino=566 scontext=u:r:bluetooth:s0 tcontext=u:object_r:mcd_data_file:s0 tclass=dir permissive=0"
+    },
+    {
+      "source": "bluetooth",
+      "target": "vendor_mi_bt_logcat_prop",
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ],
+      "evidence": "[ 2458.931741] type=1107 audit(1793883045.008:51807): uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=persist.vendor.bluetooth.btlogcat pid=30274 uid=1002 gid=1002 scontext=u:r:bluetooth:s0 tcontext=u:object_r:vendor_mi_bt_logcat_prop:s0 tclass=property_service permissive=0'"
+    },
+    {
+      "source": "bluetooth",
+      "target": "vendor_turbosched_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2458.792187] type=1400 audit(1793883044.868:51806): avc:  denied  { read } for  comm=\"droid.bluetooth\" name=\"u:object_r:vendor_turbosched_prop:s0\" dev=\"tmpfs\" ino=802 scontext=u:r:bluetooth:s0 tcontext=u:object_r:vendor_turbosched_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "dex2oat",
+      "target": "system_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[  838.108551] type=1400 audit(1793881424.184:31547): avc:  denied  { search } for  comm=\"dex2oat64\" name=\"data\" dev=\"dm-78\" ino=346 scontext=u:r:dex2oat:s0 tcontext=u:object_r:system_data_file:s0:c512,c768 tclass=dir permissive=0"
+    },
+    {
+      "source": "hal_urcc_default",
+      "target": "hal_urcc_default",
+      "class": "capability",
+      "permissions": [
+        "sys_ptrace"
+      ],
+      "evidence": "[ 2708.716354] type=1400 audit(1793883294.792:55373): avc:  denied  { sys_ptrace } for  comm=\"UrccMainThread\" capability=19  scontext=u:r:hal_urcc_default:s0 tcontext=u:r:hal_urcc_default:s0 tclass=capability permissive=0"
+    },
+    {
+      "source": "hal_vibrator_default",
+      "target": "tmpfs",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read",
+        "write"
+      ],
+      "evidence": "[  524.351114] type=1400 audit(1793881026.123:29624): avc:  denied  { write } for  comm=\"vendor.oplus.ha\" path=2F6D656D66643A6D6975692D6861707469632D727470202864656C6574656429 dev=\"tmpfs\" ino=16263 scontext=u:r:hal_vibrator_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "hypsys_ssi_default",
+      "target": "adb_timeout_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1131.482366] type=1400 audit(1793881717.560:36979): avc:  denied  { open } for  comm=\"getprop\" path=\"/dev/__properties__/u:object_r:adb_timeout_prop:s0\" dev=\"tmpfs\" ino=129 scontext=u:r:hypsys_ssi_default:s0 tcontext=u:object_r:adb_timeout_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "hypsys_ssi_default",
+      "target": "adbd_config_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1131.482439] type=1400 audit(1793881717.560:36982): avc:  denied  { map } for  comm=\"getprop\" path=\"/dev/__properties__/u:object_r:adbd_config_prop:s0\" dev=\"tmpfs\" ino=130 scontext=u:r:hypsys_ssi_default:s0 tcontext=u:object_r:adbd_config_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "hypsys_ssi_default",
+      "target": "adbd_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1131.482453] type=1400 audit(1793881717.560:36983): avc:  denied  { open } for  comm=\"getprop\" path=\"/dev/__properties__/u:object_r:adbd_prop:s0\" dev=\"tmpfs\" ino=131 scontext=u:r:hypsys_ssi_default:s0 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "hypsys_ssi_default",
+      "target": "adbd_tradeinmode_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1848.954808] type=1400 audit(1793882435.032:48563): avc:  denied  { open } for  comm=\"getprop\" path=\"/dev/__properties__/u:object_r:adbd_tradeinmode_prop:s0\" dev=\"tmpfs\" ino=132 scontext=u:r:hypsys_ssi_default:s0 tcontext=u:object_r:adbd_tradeinmode_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "hypsys_ssi_default",
+      "target": "aiseal_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2621.472966] type=1400 audit(1793883207.548:53581): avc:  denied  { open } for  comm=\"getprop\" path=\"/dev/__properties__/u:object_r:aiseal_prop:s0\" dev=\"tmpfs\" ino=133 scontext=u:r:hypsys_ssi_default:s0 tcontext=u:object_r:aiseal_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "init",
+      "target": "op13_scheduler_mode",
+      "class": "process",
+      "permissions": [
+        "noatsecure"
+      ],
+      "evidence": "[ 1362.344089] type=1400 audit(1793881948.420:38773): avc:  denied  { noatsecure } for  comm=\"init\" scontext=u:r:init:s0 tcontext=u:r:op13_scheduler_mode:s0 tclass=process permissive=0"
+    },
+    {
+      "source": "init",
+      "target": "op13_scheduler_mode_exec",
+      "class": "file",
+      "permissions": [
+        "execute"
+      ],
+      "evidence": "[  987.459312] type=1400 audit(1793881573.536:35296): avc:  denied  { execute } for  comm=\"init\" name=\"scheduler-moded\" dev=\"dm-19\" ino=4502143 scontext=u:r:init:s0 tcontext=u:object_r:op13_scheduler_mode_exec:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "logd",
+      "target": "bluetooth_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  544.520984] type=1400 audit(1793881046.291:29667): avc:  denied  { read } for  comm=\"logd.writer\" name=\"u:object_r:bluetooth_prop:s0\" dev=\"tmpfs\" ino=157 scontext=u:r:logd:s0 tcontext=u:object_r:bluetooth_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "mediacodec",
+      "target": "vendor_sys_nonsp_comp",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2298.832077] type=1400 audit(1793882884.908:50407): avc:  denied  { read } for  comm=\"vEQcvpF_126\" name=\"subset_parts\" dev=\"sysfs\" ino=82941 scontext=u:r:mediacodec:s0 tcontext=u:object_r:vendor_sys_nonsp_comp:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "mediaprovider",
+      "target": "temp_apk_data_file",
+      "class": "file",
+      "permissions": [
+        "unlink"
+      ],
+      "evidence": "[ 2453.168822] type=1400 audit(1793883039.244:51779): avc:  denied  { unlink } for  comm=\"et_main\" name=2EE6ACA2E5BE8B5F31372E362E355F3131373030363030355F636F6D2E6865797461702E686561647365745F6D61696E5F7374616E64616C6F6E652E61706B2E6A73 dev=\"dm-78\" ino=33540 scontext=u:r:mediaprovider:s0:c512,c768 tcontext=u:object_r:temp_apk_data_file:s0:c512,c768 tclass=file permissive=0 app=com.android.providers.downloads"
+    },
+    {
+      "source": "mediaprovider_app",
+      "target": "temp_apk_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2455.320296] type=1400 audit(1793883041.392:51783): avc:  denied  { search } for  comm=\"binder:8373_1\" name=\"download\" dev=\"dm-78\" ino=33526 scontext=u:r:mediaprovider_app:s0:c13,c257,c512,c768 tcontext=u:object_r:temp_apk_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module"
+    },
+    {
+      "source": "mediaserver",
+      "target": "vendor_frc_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  494.611923] type=1400 audit(1793880996.383:28144): avc:  denied  { map } for  comm=\"binder:2730_9\" path=\"/dev/__properties__/u:object_r:vendor_frc_prop:s0\" dev=\"tmpfs\" ino=645 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_frc_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "mediaserver",
+      "target": "vendor_mm_mi_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  495.621406] type=1400 audit(1793880997.395:28180): avc:  denied  { read } for  comm=\"NPDecoder\" name=\"u:object_r:vendor_mm_mi_prop:s0\" dev=\"tmpfs\" ino=685 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_mm_mi_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "mediaserver",
+      "target": "vendor_video_mi_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  495.621878] type=1400 audit(1793880997.395:28182): avc:  denied  { read } for  comm=\"NPDecoder\" name=\"u:object_r:vendor_video_mi_prop:s0\" dev=\"tmpfs\" ino=808 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_video_mi_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "apex_art_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 1922.029989] type=1400 audit(1793882508.104:50342): avc:  denied  { search } for  comm=\"app_process\" name=\"com.android.art\" dev=\"dm-78\" ino=289 scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:apex_art_data_file:s0 tclass=dir permissive=1"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "apex_art_data_file",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1922.030218] type=1400 audit(1793882508.104:50343): avc:  denied  { read } for  comm=\"app_process\" name=\"cache-info.xml\" dev=\"dm-78\" ino=414 scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:apex_art_data_file:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "apex_module_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 1362.435458] type=1400 audit(1793881948.512:38774): avc:  denied  { search } for  comm=\"app_process\" name=\"apexdata\" dev=\"dm-78\" ino=96 scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:apex_module_data_file:s0 tclass=dir permissive=0"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "build_attestation_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1362.743134] type=1400 audit(1793881948.820:38777): avc:  denied  { read } for  comm=\"main\" name=\"u:object_r:build_attestation_prop:s0\" dev=\"tmpfs\" ino=168 scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "display_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "evidence": "[ 1362.942943] SELinux: avc:  denied  { find } for pid=11862 uid=0 name=display scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:display_service:s0 tclass=service_manager permissive=0"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "mqs_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "evidence": "[ 1362.951502] SELinux: avc:  denied  { find } for pid=11862 uid=0 name=miui.mqsas.MQSService scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:mqs_service:s0 tclass=service_manager permissive=0"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "odsign_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1362.437664] type=1400 audit(1793881948.512:38775): avc:  denied  { read } for  comm=\"app_process\" name=\"u:object_r:odsign_prop:s0\" dev=\"tmpfs\" ino=383 scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "op13_scheduler_mode",
+      "target": "op13_scheduler_mode",
+      "class": "anon_inode",
+      "permissions": [
+        "create"
+      ],
+      "evidence": "[ 1362.439875] type=1400 audit(1793881948.516:38776): avc:  denied  { create } for  comm=\"app_process\" anonclass=[userfaultfd] scontext=u:r:op13_scheduler_mode:s0 tcontext=u:object_r:op13_scheduler_mode:s0 tclass=anon_inode permissive=0"
+    },
+    {
+      "source": "permissioncontroller_app",
+      "target": "vendor_frc_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2468.276973] type=1400 audit(1793883054.352:51814): avc:  denied  { open } for  comm=\"ssioncontroller\" path=\"/dev/__properties__/u:object_r:vendor_frc_prop:s0\" dev=\"tmpfs\" ino=645 scontext=u:r:permissioncontroller_app:s0:c27,c257,c512,c768 tcontext=u:object_r:vendor_frc_prop:s0 tclass=file permissive=0 app=com.android.permissioncontroller"
+    },
+    {
+      "source": "platform_app",
+      "target": "crosvm_exec",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  755.138839] type=1400 audit(1793881341.216:31357): avc:  denied  { getattr } for  comm=\"TuringFdCore_90\" path=\"/apex/com.android.virt/bin/crosvm\" dev=\"loop10\" ino=158 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:crosvm_exec:s0 tclass=file permissive=1 app=com.miui.guardprovider"
+    },
+    {
+      "source": "platform_app",
+      "target": "crosvm_vu_fs_exec",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  755.139148] type=1400 audit(1793881341.216:31358): avc:  denied  { getattr } for  comm=\"TuringFdCore_90\" path=\"/apex/com.android.virt/bin/crosvm_vu_fs\" dev=\"loop10\" ino=825216 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:crosvm_vu_fs_exec:s0 tclass=file permissive=1 app=com.miui.guardprovider"
+    },
+    {
+      "source": "platform_app",
+      "target": "crosvm_vu_snd_exec",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  755.139225] type=1400 audit(1793881341.216:31359): avc:  denied  { getattr } for  comm=\"TuringFdCore_90\" path=\"/apex/com.android.virt/bin/crosvm_vu_snd\" dev=\"loop10\" ino=825344 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:crosvm_vu_snd_exec:s0 tclass=file permissive=1 app=com.miui.guardprovider"
+    },
+    {
+      "source": "platform_app",
+      "target": "early_virtmgr_exec",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  755.139397] type=1400 audit(1793881341.216:31360): avc:  denied  { getattr } for  comm=\"TuringFdCore_90\" path=\"/apex/com.android.virt/bin/early_virtmgr\" dev=\"loop10\" ino=825472 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:early_virtmgr_exec:s0 tclass=file permissive=1 app=com.miui.guardprovider"
+    },
+    {
+      "source": "platform_app",
+      "target": "fd_server_exec",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  755.139447] type=1400 audit(1793881341.216:31361): avc:  denied  { getattr } for  comm=\"TuringFdCore_90\" path=\"/apex/com.android.virt/bin/fd_server\" dev=\"loop10\" ino=825515 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:fd_server_exec:s0 tclass=file permissive=1 app=com.miui.guardprovider"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "bluetooth_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2383.521624] type=1400 audit(1793882969.596:51755): avc:  denied  { read } for  comm=\"link.service:ui\" name=\"u:object_r:bluetooth_prop:s0\" dev=\"tmpfs\" ino=157 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:bluetooth_prop:s0 tclass=file permissive=0 app=com.milink.service"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "build_bootimage_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2454.138909] type=1400 audit(1793883040.212:51781): avc:  denied  { read } for  comm=\".xiaomi.com/...\" name=\"u:object_r:build_bootimage_prop:s0\" dev=\"tmpfs\" ino=169 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:build_bootimage_prop:s0 tclass=file permissive=0 app=com.xiaomi.xmsf"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "cgroup_v2",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2825.968324] type=1400 audit(1793883412.044:55392): avc:  denied  { search } for  comm=\"df\" name=\"/\" dev=\"cgroup2\" ino=1 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.miui.cleanmaster"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "default_android_hwservice",
+      "class": "hwservice_manager",
+      "permissions": [
+        "find"
+      ],
+      "evidence": "11-05 20:35:36.956  1210  1210 I auditd  : avc:  denied  { find } for interface=vendor.xiaomi.hw.touchfeature::ITouchFeature sid=u:r:platform_app_36:s0:c512,c768 pid=31555 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:default_android_hwservice:s0 tclass=hwservice_manager permissive=0"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "migt_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 1559.795780] type=1400 audit(1793882145.872:40336): avc:  denied  { search } for  comm=\"RenderThread\" name=\"migt\" dev=\"dm-78\" ino=568 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:migt_file:s0 tclass=dir permissive=0 app=com.miui.personalassistant"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "migt_file",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2305.251762] type=1400 audit(1793882891.328:50410): avc:  denied  { read } for  comm=\"RenderThread\" name=\"migt\" dev=\"dm-78\" ino=13246 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:migt_file:s0 tclass=file permissive=0 app=com.android.camera"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "proc_net_tcp_udp",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2825.924846] type=1400 audit(1793883412.000:55389): avc:  denied  { read } for  comm=\"TuringFdCore_90\" name=\"tcp\" dev=\"proc\" ino=4026532034 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:proc_net_tcp_udp:s0 tclass=file permissive=0 app=com.miui.cleanmaster"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "proc_pid_max",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2446.505325] type=1400 audit(1793883032.580:51777): avc:  denied  { read } for  comm=\"ps\" name=\"pid_max\" dev=\"proc\" ino=358877 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:proc_pid_max:s0 tclass=file permissive=0 app=com.xiaomi.market"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "proc_version",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2825.953149] type=1400 audit(1793883412.028:55391): avc:  denied  { read } for  comm=\"TuringFdCore_90\" name=\"version\" dev=\"proc\" ino=4026532013 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=com.miui.cleanmaster"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "system_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[  750.020577] type=1400 audit(1793881336.096:29747): avc:  denied  { read } for  comm=\"id.fileexplorer\" name=\"system\" dev=\"dm-78\" ino=146 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:system_data_file:s0 tclass=dir permissive=0 app=com.android.fileexplorer"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "vendor_frc_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  492.923188] type=1400 audit(1793880994.695:28121): avc:  denied  { read } for  comm=\"SDKScheduler\" name=\"u:object_r:vendor_frc_prop:s0\" dev=\"tmpfs\" ino=645 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:vendor_frc_prop:s0 tclass=file permissive=0 app=com.android.camera"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "vendor_mm_mi_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  502.078422] type=1400 audit(1793881003.851:28204): avc:  denied  { read } for  comm=\"ForkJoinPool-4-\" name=\"u:object_r:vendor_mm_mi_prop:s0\" dev=\"tmpfs\" ino=685 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:vendor_mm_mi_prop:s0 tclass=file permissive=0 app=com.android.camera"
+    },
+    {
+      "source": "platform_app_36",
+      "target": "vendor_turbosched_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  717.750003] type=1400 audit(1793881303.824:29705): avc:  denied  { read } for  comm=\".xiaomi.account\" name=\"u:object_r:vendor_turbosched_prop:s0\" dev=\"tmpfs\" ino=802 scontext=u:r:platform_app_36:s0:c512,c768 tcontext=u:object_r:vendor_turbosched_prop:s0 tclass=file permissive=0 app=com.xiaomi.account"
+    },
+    {
+      "source": "priv_app",
+      "target": "mcd_data_file",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2331.131545] type=1400 audit(1793882917.208:50413): avc:  denied  { read } for  comm=\"viders.calendar\" name=\"fs\" dev=\"dm-78\" ino=569 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:mcd_data_file:s0 tclass=file permissive=1 app=com.android.providers.calendar"
+    },
+    {
+      "source": "priv_app",
+      "target": "privapp_data_file",
+      "class": "dir",
+      "permissions": [
+        "add_name",
+        "create",
+        "getattr",
+        "open",
+        "read",
+        "remove_name",
+        "search",
+        "write"
+      ],
+      "evidence": "[  512.648321] type=1400 audit(1793881014.419:28233): avc:  denied  { search } for  comm=\"binder:6255_5\" name=\"com.android.htmlviewer\" dev=\"dm-78\" ino=5021 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:privapp_data_file:s0:c512,c768 tclass=dir permissive=1 app=com.android.htmlviewer"
+    },
+    {
+      "source": "priv_app",
+      "target": "privapp_data_file",
+      "class": "file",
+      "permissions": [
+        "append",
+        "create",
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "rename",
+        "setattr",
+        "unlink"
+      ],
+      "evidence": "[  512.648935] type=1400 audit(1793881014.423:28234): avc:  denied  { lock } for  comm=\"binder:6255_5\" path=\"/data/user_de/0/com.android.htmlviewer/databases/cloud_all_data.db\" dev=\"dm-78\" ino=7707 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:privapp_data_file:s0:c512,c768 tclass=file permissive=1 app=com.android.htmlviewer"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "aac_drc_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  917.346901] type=1400 audit(1793881503.420:31849): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:aac_drc_prop:s0\" dev=\"tmpfs\" ino=124 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:aac_drc_prop:s0 tclass=file permissive=1 app=org.lunaris.dolby"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "ab_update_gki_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1786.955086] type=1400 audit(1793882373.032:45433): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:ab_update_gki_prop:s0\" dev=\"tmpfs\" ino=126 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:ab_update_gki_prop:s0 tclass=file permissive=1 app=com.oneplus.gallery"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "abreuse_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2853.880406] type=1400 audit(1793883439.956:55704): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:abreuse_prop:s0\" dev=\"tmpfs\" ino=127 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:abreuse_prop:s0 tclass=file permissive=1 app=com.android.contacts"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "adaptive_haptics_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2853.880827] type=1400 audit(1793883439.956:55707): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:adaptive_haptics_prop:s0\" dev=\"tmpfs\" ino=128 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:adaptive_haptics_prop:s0 tclass=file permissive=1 app=com.android.contacts"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "adb_timeout_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2853.880899] type=1400 audit(1793883439.956:55710): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:adb_timeout_prop:s0\" dev=\"tmpfs\" ino=129 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:adb_timeout_prop:s0 tclass=file permissive=1 app=com.android.contacts"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "data_log_stability_file",
+      "class": "dir",
+      "permissions": [
+        "add_name",
+        "getattr",
+        "open",
+        "read",
+        "search",
+        "write"
+      ],
+      "evidence": "[ 1784.217896] type=1400 audit(1793882370.292:45384): avc:  denied  { search } for  comm=\"pool-20-thread-\" name=\"stability\" dev=\"dm-78\" ino=560 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:data_log_stability_file:s0 tclass=dir permissive=1 app=com.oneplus.gallery"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "data_log_stability_file",
+      "class": "file",
+      "permissions": [
+        "create",
+        "getattr",
+        "map",
+        "open",
+        "read",
+        "write"
+      ],
+      "evidence": "[ 1784.218795] type=1400 audit(1793882370.296:45389): avc:  denied  { create } for  comm=\"pool-20-thread-\" name=\"2026-11-05-20-39-30-298_com.oneplus.gallery_19733.trace.tmp\" scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:data_log_stability_file:s0:c512,c768 tclass=file permissive=1 app=com.oneplus.gallery"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "migt_file",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  922.358201] type=1400 audit(1793881508.432:35097): avc:  denied  { read } for  comm=\"RenderThread\" name=\"migt\" dev=\"dm-78\" ino=13246 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:migt_file:s0 tclass=file permissive=1 app=com.finshell.wallet"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "privapp_data_file",
+      "class": "dir",
+      "permissions": [
+        "add_name",
+        "create",
+        "getattr",
+        "open",
+        "read",
+        "remove_name",
+        "search",
+        "setattr",
+        "write"
+      ],
+      "evidence": "[  509.533340] type=1400 audit(1793881011.303:28227): avc:  denied  { search } for  comm=\"skExecuteThread\" name=\"com.unionpay.tsmservice\" dev=\"dm-78\" ino=8370 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:privapp_data_file:s0:c512,c768 tclass=dir permissive=1 app=com.unionpay.tsmservice"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "privapp_data_file",
+      "class": "file",
+      "permissions": [
+        "append",
+        "create",
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "rename",
+        "setattr",
+        "unlink"
+      ],
+      "evidence": "[  509.390955] type=1400 audit(1793881011.159:28226): avc:  denied  { lock } for  comm=\"CPU-Task-Thread\" path=\"/data/data/com.finshell.wallet/databases/common-shm\" dev=\"dm-78\" ino=10119 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:privapp_data_file:s0:c512,c768 tclass=file permissive=1 app=com.finshell.wallet"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "system_app_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "evidence": "[  926.046187] SELinux: avc:  denied  { find } for pid=4917 uid=10098 name=miui.contentcatcher.ContentCatcherService scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:system_app_service:s0 tclass=service_manager permissive=1"
+    },
+    {
+      "source": "priv_app_36",
+      "target": "vendor_file",
+      "class": "dir",
+      "permissions": [
+        "watch"
+      ],
+      "evidence": "[ 1767.397511] type=1400 audit(1793882353.472:45328): avc:  denied  { watch } for  comm=\"apsRoutine\" path=\"/odm/lib/rfsa/adsp\" dev=\"dm-22\" ino=49937125 scontext=u:r:priv_app_36:s0:c512,c768 tcontext=u:object_r:vendor_file:s0 tclass=dir permissive=1 app=com.oplus.camera"
+    },
+    {
+      "source": "surfaceflinger",
+      "target": "vendor_hal_display_color_aidl_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "evidence": "[ 1101.060447] SELinux: avc:  denied  { find } for pid=2384 uid=1000 name=vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:vendor_hal_display_color_aidl_service:s0 tclass=service_manager permissive=0"
+    },
+    {
+      "source": "system_app",
+      "target": "aac_drc_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1543.094858] type=1400 audit(1793882129.164:38898): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:aac_drc_prop:s0\" dev=\"tmpfs\" ino=124 scontext=u:r:system_app:s0 tcontext=u:object_r:aac_drc_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "system_app",
+      "target": "ab_update_gki_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1543.094936] type=1400 audit(1793882129.164:38901): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:ab_update_gki_prop:s0\" dev=\"tmpfs\" ino=126 scontext=u:r:system_app:s0 tcontext=u:object_r:ab_update_gki_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "system_app",
+      "target": "abreuse_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 1543.094974] type=1400 audit(1793882129.164:38904): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:abreuse_prop:s0\" dev=\"tmpfs\" ino=127 scontext=u:r:system_app:s0 tcontext=u:object_r:abreuse_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "system_app",
+      "target": "adb_timeout_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2375.788022] type=1400 audit(1793882961.864:50419): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:adb_timeout_prop:s0\" dev=\"tmpfs\" ino=129 scontext=u:r:system_app:s0 tcontext=u:object_r:adb_timeout_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "system_app",
+      "target": "adbd_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2375.788125] type=1400 audit(1793882961.864:50422): avc:  denied  { open } for  comm=\"RenderThread\" path=\"/dev/__properties__/u:object_r:adbd_prop:s0\" dev=\"tmpfs\" ino=131 scontext=u:r:system_app:s0 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "system_app",
+      "target": "vendor_turbosched_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  518.089641] type=1400 audit(1793881019.859:28238): avc:  denied  { open } for  comm=\"ndroid.settings\" path=\"/dev/__properties__/u:object_r:vendor_turbosched_prop:s0\" dev=\"tmpfs\" ino=802 scontext=u:r:system_app:s0 tcontext=u:object_r:vendor_turbosched_prop:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "system_server",
+      "target": "artd",
+      "class": "process",
+      "permissions": [
+        "setsched"
+      ],
+      "evidence": "[  760.101658] type=1400 audit(1793881346.176:31388): avc:  denied  { setsched } for  comm=\"MiuiArtPolicy\" scontext=u:r:system_server:s0 tcontext=u:r:artd:s0 tclass=process permissive=1"
+    },
+    {
+      "source": "theme",
+      "target": "vendor_turbosched_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2040.159564] type=1400 audit(1793882626.236:50404): avc:  denied  { read } for  comm=\"id.thememanager\" name=\"u:object_r:vendor_turbosched_prop:s0\" dev=\"tmpfs\" ino=802 scontext=u:r:theme:s0:c512,c768 tcontext=u:object_r:vendor_turbosched_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "theme",
+      "target": "vendor_ultrasonic_fp_compat_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2411.225556] type=1400 audit(1793882997.300:51767): avc:  denied  { read } for  comm=\"binder:28096_1\" name=\"u:object_r:vendor_ultrasonic_fp_compat_prop:s0\" dev=\"tmpfs\" ino=803 scontext=u:r:theme:s0:c512,c768 tcontext=u:object_r:vendor_ultrasonic_fp_compat_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "updater",
+      "target": "mcd_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2814.829951] type=1400 audit(1793883400.904:55384): avc:  denied  { search } for  comm=\"android.updater\" name=\"mcd\" dev=\"dm-78\" ino=566 scontext=u:r:updater:s0:c512,c768 tcontext=u:object_r:mcd_data_file:s0 tclass=dir permissive=0"
+    },
+    {
+      "source": "updater",
+      "target": "vendor_cpuid_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2814.904053] type=1400 audit(1793883400.980:55386): avc:  denied  { read } for  comm=\"Thread-9\" name=\"u:object_r:vendor_cpuid_prop:s0\" dev=\"tmpfs\" ino=596 scontext=u:r:updater:s0:c512,c768 tcontext=u:object_r:vendor_cpuid_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "updater",
+      "target": "vendor_turbosched_prop",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2814.863621] type=1400 audit(1793883400.940:55385): avc:  denied  { read } for  comm=\"android.updater\" name=\"u:object_r:vendor_turbosched_prop:s0\" dev=\"tmpfs\" ino=802 scontext=u:r:updater:s0:c512,c768 tcontext=u:object_r:vendor_turbosched_prop:s0 tclass=file permissive=0"
+    },
+    {
+      "source": "vendor_hal_usb_qti",
+      "target": "vendor_sysfs_qcom_battery",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[  718.418602] type=1400 audit(1793881304.496:29706): avc:  denied  { search } for  comm=\"android.hardwar\" name=\"qcom-battery\" dev=\"sysfs\" ino=181481 scontext=u:r:vendor_hal_usb_qti:s0 tcontext=u:object_r:vendor_sysfs_qcom_battery:s0 tclass=dir permissive=1"
+    },
+    {
+      "source": "vendor_hal_usb_qti",
+      "target": "vendor_sysfs_qcom_battery",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[  718.418659] type=1400 audit(1793881304.496:29707): avc:  denied  { read } for  comm=\"android.hardwar\" name=\"moisture_detection_status\" dev=\"sysfs\" ino=181484 scontext=u:r:vendor_hal_usb_qti:s0 tcontext=u:object_r:vendor_sysfs_qcom_battery:s0 tclass=file permissive=1"
+    },
+    {
+      "source": "vendor_qti_init_shell",
+      "target": "vendor_debugfs_bt_tracing",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2458.561320] type=1400 audit(1793883044.636:51803): avc:  denied  { search } for  comm=\"sh\" name=\"hsuart\" dev=\"tracefs\" ino=5099 scontext=u:r:vendor_qti_init_shell:s0 tcontext=u:object_r:vendor_debugfs_bt_tracing:s0 tclass=dir permissive=0"
+    },
+    {
+      "source": "vendor_qti_poweroffalarm_app",
+      "target": "hyperos_cust_feature_resolve_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "evidence": "[ 2332.210744] SELinux: avc:  denied  { find } for pid=26376 uid=10256 name=HyperOSCustFeatureResolve scontext=u:r:vendor_qti_poweroffalarm_app:s0:c0,c257,c512,c768 tcontext=u:object_r:hyperos_cust_feature_resolve_service:s0 tclass=service_manager permissive=0"
+    },
+    {
+      "source": "vendor_qti_poweroffalarm_app",
+      "target": "mcd_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2332.212620] type=1400 audit(1793882918.288:50418): avc:  denied  { search } for  comm=\"i.poweroffalarm\" name=\"mcd\" dev=\"dm-78\" ino=566 scontext=u:r:vendor_qti_poweroffalarm_app:s0:c0,c257,c512,c768 tcontext=u:object_r:mcd_data_file:s0 tclass=dir permissive=0 app=com.qualcomm.qti.poweroffalarm"
+    },
+    {
+      "source": "vendor_wlc_app",
+      "target": "mcd_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[  754.137982] type=1400 audit(1793881340.212:29761): avc:  denied  { search } for  comm=\"kloadclassifier\" name=\"mcd\" dev=\"dm-78\" ino=566 scontext=u:r:vendor_wlc_app:s0:c8,c257,c512,c768 tcontext=u:object_r:mcd_data_file:s0 tclass=dir permissive=0 app=com.qualcomm.qti.workloadclassifier"
+    },
+    {
+      "source": "vendor_wlc_app",
+      "target": "mcd_data_file",
+      "class": "file",
+      "permissions": [
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "evidence": "[ 2455.235460] type=1400 audit(1793883041.308:51782): avc:  denied  { read } for  comm=\"kloadclassifier\" name=\"fs\" dev=\"dm-78\" ino=569 scontext=u:r:vendor_wlc_app:s0:c8,c257,c512,c768 tcontext=u:object_r:mcd_data_file:s0 tclass=file permissive=0 app=com.qualcomm.qti.workloadclassifier"
+    },
+    {
+      "source": "vendor_xpanprovider_app",
+      "target": "mcd_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2384.714639] type=1400 audit(1793882970.792:51760): avc:  denied  { search } for  comm=\".bluetooth.xpan\" name=\"mcd\" dev=\"dm-78\" ino=566 scontext=u:r:vendor_xpanprovider_app:s0:c246,c256,c512,c768 tcontext=u:object_r:mcd_data_file:s0 tclass=dir permissive=0 app=vendor.qti.bluetooth.xpan"
+    },
+    {
+      "source": "vold",
+      "target": "mnt_product_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "ioctl",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 1234.611032] type=1400 audit(1793881820.684:38769): avc:  denied  { read } for  comm=\"binder:1239_5\" name=\"vm-persist\" dev=\"tmpfs\" ino=51 scontext=u:r:vold:s0 tcontext=u:object_r:mnt_product_file:s0 tclass=dir permissive=0"
+    },
+    {
+      "source": "vold",
+      "target": "oppo_block_device",
+      "class": "blk_file",
+      "permissions": [
+        "getattr"
+      ],
+      "evidence": "[ 1234.574591] type=1400 audit(1793881820.640:38765): avc:  denied  { getattr } for  comm=\"binder:1239_5\" path=\"/dev/block/sdf3\" dev=\"tmpfs\" ino=33 scontext=u:r:vold:s0 tcontext=u:object_r:oppo_block_device:s0 tclass=blk_file permissive=0"
+    },
+    {
+      "source": "vold",
+      "target": "temp_apk_data_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 2446.971507] type=1400 audit(1793883033.048:51778): avc:  denied  { search } for  comm=\"binder:1239_3\" name=\"download\" dev=\"dm-78\" ino=33526 scontext=u:r:vold:s0 tcontext=u:object_r:temp_apk_data_file:s0 tclass=dir permissive=0"
+    },
+    {
+      "source": "vold",
+      "target": "vendor_qmcs_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "ioctl",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 1234.611115] type=1400 audit(1793881820.684:38770): avc:  denied  { open } for  comm=\"binder:1239_5\" path=\"/mnt/vendor/qmcs\" dev=\"sde24\" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:vendor_qmcs_file:s0 tclass=dir permissive=0"
+    },
+    {
+      "source": "vold",
+      "target": "vendor_spunvm_file",
+      "class": "dir",
+      "permissions": [
+        "getattr",
+        "ioctl",
+        "open",
+        "read",
+        "search"
+      ],
+      "evidence": "[ 1234.611168] type=1400 audit(1793881820.684:38771): avc:  denied  { read } for  comm=\"binder:1239_5\" name=\"/\" dev=\"sde82\" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:vendor_spunvm_file:s0 tclass=dir permissive=0"
+    }
+  ],
+  "runtime_limitation": "Provided evidence is a DSU hot policy test; permanent policy next boot has not been tested."
+}

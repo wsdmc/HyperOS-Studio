@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "runtime_build_id": "op13-rust-runtime-20261117-zstd-guest-10",
+  "selected_source": "/mnt/e/MIO/out/OnePlus13-HyperOS4-Rust-Desktop/source",
+  "changed_source_files": [
+    "guest/cache-tests/benchmark_cache_batch.py",
+    "guest/cache-tests/make_patch.py",
+    "guest/cache-tests/original_boot_cache.py",
+    "guest/cache-tests/smoke_integration.py",
+    "guest/cache-tests/test_cache_batch.py",
+    "guest/cache_batch_diagnose.py",
+    "guest/dolby_migration.py",
+    "guest/guest.py",
+    "guest/runtime-build-id",
+    "port/devices/oneplus13/log_repairs/boot_cache.py",
+    "port/devices/oneplus13/log_repairs/boot_cache.sh",
+    "port/devices/oneplus13/log_repairs/cache_batch_metadata.py"
+  ],
+  "incremental_staging": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/reports/windows-cache-optimization-20261117/source-update-final",
+  "incremental_is_full_backup": false,
+  "original_full_USB_archive_accessed": false,
+  "original_frozen_windows_root_written": false,
+  "sources_match_incremental": true
+}

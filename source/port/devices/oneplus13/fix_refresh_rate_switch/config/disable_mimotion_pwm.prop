@@ -1,0 +1,2 @@
+# Xiaomi Adaptive refresh rate Pro toggles Xiaomi mode20 DC/PWM.
+ro.display.enable_pwm_switch=false

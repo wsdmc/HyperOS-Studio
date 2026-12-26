@@ -1,0 +1,31 @@
+{
+    "status":  "built_and_signed",
+    "package":  "com.miui.packageinstaller",
+    "namespace":  "com.panl.installer",
+    "version_code":  2147483647,
+    "version_name":  "3.7.43",
+    "bytes":  22221773,
+    "apk":  "E:\\MIO\\OnePlus13-HyperOS4-work\\research\\installer-resolution-20261111\\pui-miui-out\\PUIInstaller-MIUI-3.7.43-2147483647.apk",
+    "source_revision":  "e5fead755034271eb28d1772d57bd8e34d1a4d8c",
+    "source_changes":  [
+                           "composeApp/build.gradle.kts: applicationId=com.miui.packageinstaller, versionCode=2147483647, explanatory comments"
+                       ],
+    "build_exit":  0,
+    "build_tasks":  46,
+    "signing":  "public AOSP testkey, v1/v2/v3",
+    "signature_verify_exit":  0,
+    "alignment_16k_exit":  0,
+    "install_activity":  "com.panl.installer.ui.InstallActivity",
+    "install_activity_exported":  "true",
+    "install_actions":  [
+                            "android.content.pm.action.CONFIRM_INSTALL",
+                            "android.intent.action.INSTALL_PACKAGE",
+                            "android.intent.action.SEND",
+                            "android.intent.action.VIEW"
+                        ],
+    "device_operations":  "none",
+    "rom_or_shared_port_changes":  "Windows/WSL module assets and source evidence synchronized; no project or IMG changes",
+    "runtime_validation":  "pending coordinator",
+    "build_duration_seconds":  19,
+    "build_task_summary":  "9 executed, 37 up-to-date"
+}

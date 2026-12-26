@@ -1,0 +1,54 @@
+{
+  "scope": "Only audited semantic ABI contracts are enforced. Vendor exports are resolved dynamically via .dynsym and verified with Capstone disassembly; QSH methods are checked against finite semantic contracts. No fixed virtual addresses or raw hex byte strings are frozen.",
+  "qsh_path": "vendor/lib64/sensors.qsh.so",
+  "guards": [
+    {
+      "path": "vendor/lib64/libutils.so",
+      "kind": "clock_boottime",
+      "symbol": "_ZN7android19elapsedRealtimeNanoEv",
+      "callee_plt": "clock_gettime",
+      "clock_id": 7,
+      "ns_per_sec": 1000000000,
+      "purpose": "elapsedRealtimeNano CLOCK_BOOTTIME"
+    },
+    {
+      "path": "vendor/lib64/vendor.oplus.hardware.cwb-V2-ndk.so",
+      "kind": "binder_transact",
+      "purpose": "CWB register/unregister transactions",
+      "methods": [
+        {
+          "symbol": "_ZN4aidl6vendor5oplus8hardware3cwb12BpCwbService16registerCallbackERKNSt3__110shared_ptrINS3_12ICwbCallbackEEEPNS3_5ErrorE",
+          "transact_code": 6,
+          "transact_flags": 268435456
+        },
+        {
+          "symbol": "_ZN4aidl6vendor5oplus8hardware3cwb12BpCwbService18unregisterCallbackERKNSt3__110shared_ptrINS3_12ICwbCallbackEEEPNS3_5ErrorE",
+          "transact_code": 7,
+          "transact_flags": 268435456
+        },
+        {
+          "symbol": "_ZN4aidl6vendor5oplus8hardware3cwb12BpCwbService11getCwbValueEiRKNS3_4RectEPNSt3__16vectorIiNS8_9allocatorIiEEEEPNS3_5ErrorE",
+          "transact_code": 11,
+          "transact_flags": 268435456
+        },
+        {
+          "symbol": "_ZN4aidl6vendor5oplus8hardware3cwb12BpCwbService19getInterfaceVersionEPi",
+          "transact_code": 16777215,
+          "transact_flags": 268435456
+        }
+      ]
+    },
+    {
+      "path": "vendor/lib64/vendor.oplus.hardware.cwb-V2-ndk.so",
+      "kind": "binder_transact",
+      "purpose": "CWB availability callback",
+      "methods": [
+        {
+          "symbol": "_ZN4aidl6vendor5oplus8hardware3cwb13BpCwbCallback24onAvailableStatusChangedEb",
+          "transact_code": 1,
+          "transact_flags": 268435457
+        }
+      ]
+    }
+  ]
+}

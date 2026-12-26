@@ -1,0 +1,1 @@
+.class public Lcom/xiaomi/mxbluetoothsdk/service/MxBluetoothService;

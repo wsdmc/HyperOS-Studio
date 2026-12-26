@@ -1,0 +1,11 @@
+{
+  "states": {
+    "smali/miui/util/ITouchFeature.smali": "already_applied"
+  },
+  "state": "ok",
+  "changed_dex": [],
+  "previous_entries": [],
+  "cumulative_entries": [],
+  "device_tested": false,
+  "behavior": "fresh transport/listByInterface; EMPTY may mean ACL denial; no cache; unknown and registered legacy use original call; AIDL preserved"
+}

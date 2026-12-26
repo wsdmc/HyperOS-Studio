@@ -1,0 +1,679 @@
+{
+  "status": "selected_phases_completed_after_continuation",
+  "execution_kind": "resumed_pipeline",
+  "record": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11",
+  "project": "/root/oneplus13-hyperos4-work/project",
+  "original": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/root/oneplus13-hyperos4-work/port/devices/oneplus13/entry.py",
+      "apply",
+      "--project",
+      "/root/oneplus13-hyperos4-work/project",
+      "--record",
+      "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11",
+      "--all",
+      "--references",
+      "--log-repairs-experiment",
+      "framework-ui-logs",
+      "--log-repairs-experiment",
+      "touchfeature-framework",
+      "--log-repairs-record",
+      "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11",
+      "--native-kernel-release",
+      "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k"
+    ],
+    "apply_exit_code": 1,
+    "apply_log": "/mnt/e/MIO/OnePlus13-HyperOS4-work/research/log-repairs-final-integration-20261108/full-apply-r11.log",
+    "started_at": "2026-11-09T10:51:58.794706+08:00",
+    "finished_at": "2026-11-09T11:05:57.213883+08:00"
+  },
+  "original_module_rows": [
+    {
+      "module": "common/merge_mi_ext",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.35,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__merge_mi_ext-20261109-105158-0.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/merge_mi_ext"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_pangu",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.2,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_pangu-20261109-105159-1.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_pangu"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fuck_oplus_hybridzram",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.22,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fuck_oplus_hybridzram-20261109-105159-2.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fuck_oplus_hybridzram"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/disable_mi_vulkan",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.21,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__disable_mi_vulkan-20261109-105159-3.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/disable_mi_vulkan"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/disable_odm_imports",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.21,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__disable_odm_imports-20261109-105159-4.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/disable_odm_imports"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_sn",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.24,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_sn-20261109-105200-5.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_sn"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_launcher",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.26,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_launcher-20261109-105200-6.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_launcher"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_device_identity",
+      "group": "base",
+      "exit_code": 0,
+      "seconds": 0.52,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_device_identity-20261109-105200-7.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_device_identity"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/coloros_display",
+      "group": "display",
+      "exit_code": 0,
+      "seconds": 2.18,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__coloros_display-20261109-105201-8.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/coloros_display"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_boot_refresh_rate",
+      "group": "display",
+      "exit_code": 0,
+      "seconds": 9.87,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_boot_refresh_rate-20261109-105203-9.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_boot_refresh_rate"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "tools/apk_patcher.sh finalize",
+      "group": "display",
+      "exit_code": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/settings-finalize-20261109-105213-10.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+        "finalize",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/op13-settings-gnha8d9e"
+      ],
+      "before_module": "devices/oneplus13/fix_refresh_rate_switch",
+      "temporary_session_removed_on_exit": true,
+      "new_signature": false
+    },
+    {
+      "module": "devices/oneplus13/fix_refresh_rate_switch",
+      "group": "display",
+      "exit_code": 0,
+      "seconds": 0.24,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__fix_refresh_rate_switch-20261109-105213-11.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/fix_refresh_rate_switch"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "features/fix_oplus_ltpo",
+      "group": "display",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__fix_oplus_ltpo-20261109-105213-12.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/fix_oplus_ltpo"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_mi_account",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 3.18,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_mi_account-20261109-105215-13.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_mi_account"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_face_unlock",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 10.15,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_face_unlock-20261109-105218-14.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_face_unlock"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "tools/apk_patcher.sh finalize",
+      "group": "services",
+      "exit_code": 0,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/settings-finalize-20261109-105228-15.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/tools/apk_patcher.sh",
+        "finalize",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/op13-settings-k5vj1jw4"
+      ],
+      "before_module": "features/fix_nci_nfc",
+      "temporary_session_removed_on_exit": true,
+      "new_signature": false
+    },
+    {
+      "module": "features/fix_nci_nfc",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 0.28,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__fix_nci_nfc-20261109-105228-16.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/fix_nci_nfc"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_wechat_safe_mode",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 0.34,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_wechat_safe_mode-20261109-105228-17.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_wechat_safe_mode"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_modem_xts",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 3.29,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_modem_xts-20261109-105229-18.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_modem_xts"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_mtp",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 0.22,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_mtp-20261109-105232-19.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_mtp"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_mi_mtp_kill_self",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 6.72,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_mi_mtp_kill_self-20261109-105232-20.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_mi_mtp_kill_self"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "features/fuck_audio_appname",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 0.68,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__fuck_audio_appname-20261109-105239-21.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/fuck_audio_appname"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "features/enable_linear_motor_only",
+      "group": "services",
+      "exit_code": 0,
+      "seconds": 0.23,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__enable_linear_motor_only-20261109-105240-22.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/enable_linear_motor_only"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "features/enable_linear_motor_only",
+      "group": "runtime",
+      "exit_code": 0,
+      "seconds": 0.24,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__enable_linear_motor_only-20261109-105241-23.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/enable_linear_motor_only"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "devices/oneplus13/runtime_repairs",
+      "group": "runtime",
+      "exit_code": 0,
+      "seconds": 6.33,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__runtime_repairs-20261109-105241-24.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/runtime_repairs"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "devices/oneplus13/voice_wakeup",
+      "group": "voice",
+      "exit_code": 0,
+      "seconds": 4.27,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__voice_wakeup-20261109-105544-25.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/voice_wakeup"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "features/oplus_displayfeature_bridge",
+      "group": "display-stack",
+      "exit_code": 0,
+      "seconds": 129.87,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__oplus_displayfeature_bridge-20261109-105548-26.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/oplus_displayfeature_bridge"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "devices/oneplus13/scheduler_native",
+      "group": "scheduler",
+      "exit_code": 0,
+      "seconds": 14.74,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__scheduler_native-20261109-105758-27.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/scheduler_native"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "devices/oneplus13/camera_c17",
+      "group": "camera",
+      "exit_code": 0,
+      "seconds": 19.95,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__camera_c17-20261109-105813-28.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/camera_c17"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "devices/oneplus13/xiaomi_camera",
+      "group": "xiaomi-camera",
+      "exit_code": 0,
+      "seconds": 4.79,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__xiaomi_camera-20261109-105833-29.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/xiaomi_camera"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "features/dolby_native",
+      "group": "dolby",
+      "exit_code": 0,
+      "seconds": 2.67,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__dolby_native-20261109-105838-30.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/dolby_native"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "features/cos_wallet_native",
+      "group": "wallet",
+      "exit_code": 0,
+      "seconds": 177.03,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/features__cos_wallet_native-20261109-105840-31.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "features/cos_wallet_native"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/privacy_cloud_patch",
+      "group": "privacy",
+      "exit_code": 0,
+      "seconds": 2.33,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__privacy_cloud_patch-20261109-110137-32.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/privacy_cloud_patch"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "devices/oneplus13/native_runtime",
+      "group": "native-runtime",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__native_runtime-20261109-110140-33.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/native_runtime"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "devices/oneplus13/log_repairs",
+      "group": "log-repairs",
+      "exit_code": 0,
+      "seconds": 140.43,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/devices__oneplus13__log_repairs-20261109-110140-34.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "devices/oneplus13/log_repairs"
+      ],
+      "automatic_backup_created": false
+    },
+    {
+      "module": "common/fix_vendor_avc",
+      "group": "upstream-policy",
+      "exit_code": 1,
+      "seconds": 115.19,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_vendor_avc-20261109-110401-35.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_vendor_avc"
+      ],
+      "automatic_backup_created": false
+    }
+  ],
+  "original_failures": [
+    {
+      "row_index": 35,
+      "row": {
+        "module": "common/fix_vendor_avc",
+        "group": "upstream-policy",
+        "exit_code": 1,
+        "seconds": 115.19,
+        "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_vendor_avc-20261109-110401-35.log",
+        "command": [
+          "bash",
+          "/root/oneplus13-hyperos4-work/port/port_main.sh",
+          "--project-dir",
+          "/root/oneplus13-hyperos4-work/project",
+          "common/fix_vendor_avc"
+        ],
+        "automatic_backup_created": false
+      }
+    }
+  ],
+  "prior_completed_phases": [
+    "base",
+    "display",
+    "services",
+    "runtime",
+    "native",
+    "voice",
+    "display-stack",
+    "scheduler",
+    "camera",
+    "xiaomi-camera",
+    "dolby",
+    "wallet",
+    "privacy",
+    "native-runtime",
+    "log-repairs"
+  ],
+  "native_runtime_binding": {
+    "path": "/tmp/op13-native-runtime-rzhh16on/output/preflight.json",
+    "mtime_ns": 1794193300607502838
+  },
+  "native_kernel_release": "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k",
+  "steps": [
+    {
+      "phase": "upstream-policy",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+        "upstream-policy",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--port",
+        "/root/oneplus13-hyperos4-work/port",
+        "--record-dir",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime"
+      ],
+      "started_at": "2026-11-09T11:20:22.964690+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-09T11:24:11.450488+08:00"
+    },
+    {
+      "phase": "policy",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/policy_merge.py",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--record",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy",
+        "--runtime-record",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime",
+        "--native-policy",
+        "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/selected-native-policy.cil",
+        "--include-reference-sources"
+      ],
+      "started_at": "2026-11-09T11:24:11.472482+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-09T11:30:59.782922+08:00"
+    }
+  ],
+  "phone_operations": false,
+  "new_backups": false,
+  "image_readback_or_hash": false,
+  "recovered_runtime_row": {
+    "row_index": 36,
+    "row": {
+      "module": "common/fix_vendor_avc",
+      "group": "upstream-policy",
+      "exit_code": 0,
+      "seconds": 228.42,
+      "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_vendor_avc-20261109-112023-36.log",
+      "command": [
+        "bash",
+        "/root/oneplus13-hyperos4-work/port/port_main.sh",
+        "--project-dir",
+        "/root/oneplus13-hyperos4-work/project",
+        "common/fix_vendor_avc"
+      ],
+      "automatic_backup_created": false
+    }
+  },
+  "pipeline_completion_exit_code": 0,
+  "finished_at": "2026-11-09T11:30:59.784114+08:00"
+}

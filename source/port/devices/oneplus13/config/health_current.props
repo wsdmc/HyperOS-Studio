@@ -1,0 +1,4 @@
+# Verified OnePlus 13 ColorOS 17 battery/current_now contract.
+HEALTH_CURRENT_PROFILE=oplus-ma-discharge-positive-v1
+HEALTH_CURRENT_INPUT_UNIT=mA
+HEALTH_CURRENT_INPUT_SIGN=discharge-positive

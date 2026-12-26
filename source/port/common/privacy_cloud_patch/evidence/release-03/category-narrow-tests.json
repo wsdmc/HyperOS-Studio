@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "name": "invalidation-acquires-unrelated-work",
+      "passed": true
+    },
+    {
+      "name": "invalidation-new-database-table",
+      "passed": true
+    },
+    {
+      "name": "cache-hit-schedules-refresh-before-return",
+      "passed": true
+    },
+    {
+      "name": "download-config-module-changed",
+      "passed": true
+    },
+    {
+      "name": "download-config-new-side-effect",
+      "passed": true
+    },
+    {
+      "name": "scheduler-lock-inverted",
+      "passed": true
+    },
+    {
+      "name": "scheduler-queues-twice",
+      "passed": true
+    },
+    {
+      "name": "thumbnail-user-close-branch-inverted",
+      "passed": true
+    },
+    {
+      "name": "thumbnail-enable-becomes-disable",
+      "passed": true
+    },
+    {
+      "name": "thumbnail-categories-expanded",
+      "passed": true
+    },
+    {
+      "name": "thumbnail-category-read-format-changed",
+      "passed": true
+    },
+    {
+      "name": "invalidation-new-caller-rejected",
+      "passed": true
+    },
+    {
+      "name": "invalidation-preserves-db-publishes-before-one-schedule",
+      "passed": true
+    },
+    {
+      "name": "thumbnail-no-inventory-transport-or-upload-success",
+      "passed": true
+    },
+    {
+      "name": "empty-cache-retains-existing-setting",
+      "passed": true
+    },
+    {
+      "name": "malformed-cache-retains-existing-setting",
+      "passed": true
+    },
+    {
+      "name": "only-original-categories-optout-and-alias-applied",
+      "passed": true
+    },
+    {
+      "name": "unknown-new-app-not-fabricated",
+      "passed": true
+    },
+    {
+      "name": "repeated-local-application-idempotent-settings",
+      "passed": true
+    },
+    {
+      "name": "four-method-fixture-apply-and-full-state-replay",
+      "passed": true
+    },
+    {
+      "name": "witness-state-tamper-rejected-without-writes",
+      "passed": true
+    }
+  ],
+  "changed_methods": 4,
+  "preserved_exact_witnesses": 20,
+  "source_tree_modified": false,
+  "runtime_verified": false,
+  "fixture": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\category-extension\\narrow-fixture-r54sq5hg"
+}

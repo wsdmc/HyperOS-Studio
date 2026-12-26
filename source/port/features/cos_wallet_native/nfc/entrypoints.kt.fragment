@@ -1,0 +1,56 @@
+        private val runtime = NfcRuntime()
+        private var policyRef: FixedWalletPolicy? = null
+        @JvmStatic fun route(value: Int): Int = if (value == STALE_XIAOMI_ESE_ROUTE) ONEPLUS13_ESE_NFCEE_ID else value
+        @JvmStatic fun isoRoute(value: Int): Int { if (routingOriginalIsoDep == null) routingOriginalIsoDep=value; return route(value) }
+        @JvmStatic fun offHostRoute(value: Int): Int { if (routingOriginalOffHost == null) routingOriginalOffHost=value; return route(value) }
+        @JvmStatic fun felicaRoute(value: Int): Int { if (routingOriginalFelica == null) routingOriginalFelica=value; return route(value) }
+        @JvmStatic fun routes(value: ByteArray?): ByteArray {
+            if (value == null || value.isEmpty()) return byteArrayOf(ONEPLUS13_ESE_NFCEE_ID.toByte())
+            for (i in value.indices) if ((value[i].toInt() and 255) == 1) value[i]=ONEPLUS13_ESE_NFCEE_ID.toByte()
+            return value
+        }
+        @JvmStatic fun routingReady(value: Any) {
+            routingManagerRef=value; routingEse=ONEPLUS13_ESE_NFCEE_ID; routingCompatEnabled=true
+            if(routingOriginalIsoDep==null) routingOriginalIsoDep=Reflect.getIntField(value,"mDefaultIsoDepRoute")
+            if(routingOriginalOffHost==null) routingOriginalOffHost=Reflect.getIntField(value,"mDefaultOffHostRoute")
+            if(routingOriginalFelica==null) routingOriginalFelica=Reflect.getIntField(value,"mDefaultFelicaRoute")
+            runtime.patchOfficialEseIdentity(value); runtime.patchOfficialRoutingObjects(true)
+        }
+        @JvmStatic fun cardReady(value: Any) { cardEmulationManagerRef=value; runtime.patchCachedEseRouteArray(value); runtime.patchOfficialRoutingObjects(true) }
+        @JvmStatic fun aidReady(value: Any) { aidRoutingManagerRef=value; runtime.patchCachedEseRouteArray(value); runtime.patchOfficialRoutingObjects(true) }
+        @JvmStatic fun routingChanged() { runtime.patchOfficialRoutingObjects(true) }
+        @JvmStatic fun serviceReady(value: Any) {
+            try { runtime.installNfcBridgeIfReady(value,value.javaClass.classLoader!!) }
+            catch (failure: Throwable) { NativeLog.log("NFC native bridge unavailable: $failure") }
+        }
+        @JvmStatic fun applicationReady(value: Context) {
+            routingContextRef=value
+            val type=Reflect.findClass("com.android.nfc.NfcService",value.classLoader)
+            val service=Reflect.getStaticObjectField(type,"sService") ?: return
+            serviceReady(service)
+        }
+        @JvmStatic fun policyEvent() { policyRef?.schedule("native_service_callback") }
+        @JvmStatic fun tagPreferenceEvent(user:Int, pkg:String?, result:Int):Int {
+            if(result==0 && user==0 && pkg in FixedWalletPolicy.TAG_PREFERENCES) policyRef?.schedule("tag_preference_changed")
+            return result
+        }
+        @JvmStatic fun parsedApdu(value: Any) { runtime.applyFinShellOffHostSecureElement(value) }
+        @JvmStatic fun offHost(value: Any): String? {
+            val current=Reflect.callMethod(value,"getOffHostSecureElement") as? String
+            if(!current.isNullOrBlank() || !runtime.isFinShellOffHostService(value)) return current
+            val context=runtime.currentApplicationContext() ?: return current
+            return if(runtime.isEmbeddedSecureElementConfigured(context)) OFF_HOST_ESE_NAME else current
+        }
+        @JvmStatic fun chooser(value: Any, intent:Intent, result:Boolean):Boolean {
+            if(result) return true
+            val component=intent.component ?: return false
+            if(component.packageName!=NFC_PACKAGE || !component.className.endsWith(".TechListChooserActivity")) return false
+            return try {
+                val root=Reflect.getObjectField(value,"rootIntent") as Intent
+                val context=Reflect.getObjectField(value,"context") as Context
+                root.putExtra("launchIntent",intent)
+                val current=Reflect.getStaticObjectField(Reflect.findClass("android.os.UserHandle",null),"CURRENT")
+                Reflect.callMethod(context,"startActivityAsUser",root,current)
+                true
+            } catch(failure:Throwable) { NativeLog.log("NFC chooser fallback failed: $failure"); false }
+        }

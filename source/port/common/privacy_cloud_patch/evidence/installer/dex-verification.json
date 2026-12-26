@@ -1,0 +1,1231 @@
+{
+  "status": "targeted-dex-static-passed",
+  "apk": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\candidate.apk",
+  "states": [
+    "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\session\\decoded\\.privacy-installer-state.json"
+  ],
+  "method_count": 13,
+  "exact_method_comparisons": 13,
+  "runtime_verified": false,
+  "art_verifier_executed": false,
+  "digest_performed": false,
+  "limits": [
+    "Only recorded changed methods and witnesses are inspected.",
+    "No complete register type-flow, class resolution, monitor or runtime lifecycle proof.",
+    "Original APK signing validity and installation are outside this verifier."
+  ],
+  "methods": [
+    {
+      "identity": "Lcom/android/packageinstaller/job/AppSecuritySyncWorker$a;->a()V",
+      "rules": [
+        "installer_inventory_schedule"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\android\\packageinstaller\\job\\AppSecuritySyncWorker$a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/android/packageinstaller/job/AppSecuritySyncWorker;->r(Lx3/d;)Ljava/lang/Object;",
+      "rules": [
+        "installer_inventory_existing_work"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 3,
+      "code_bytes": 10,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "invoke-static",
+          "length": 6,
+          "text": "Landroidx/work/c$a;->a()Landroidx/work/c$a;",
+          "registers": [],
+          "references": [
+            "Landroidx/work/c$a;->a()Landroidx/work/c$a;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 8,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\android\\packageinstaller\\job\\AppSecuritySyncWorker.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/android/packageinstaller/AppActiveReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "rules": [
+        "installer_active_receiver"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 3,
+      "incoming_words": 3,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\android\\packageinstaller\\AppActiveReceiver.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/android/packageinstaller/AppActiveStatService;->onHandleIntent(Landroid/content/Intent;)V",
+      "rules": [
+        "installer_active_service"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 2,
+      "incoming_words": 2,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\android\\packageinstaller\\AppActiveStatService.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/android/packageinstaller/AppActiveStatService$a;->d()V",
+      "rules": [
+        "installer_active_history_dispatch"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\android\\packageinstaller\\AppActiveStatService$a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/packageInstaller/util/a;->f(Lcom/miui/packageInstaller/CallingPackage;Lcom/miui/packageInstaller/model/ApkInfo;ZLk2/h;)V",
+      "rules": [
+        "installer_avl_enqueue"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 5,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\miui\\packageInstaller\\util\\a.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/packageInstaller/e;->c(Landroid/content/Context;Lcom/miui/packageInstaller/CallingPackage;ILcom/miui/packageInstaller/model/ApkInfo;Ljava/util/HashMap;Lx3/d;)Ljava/lang/Object;",
+      "rules": [
+        "installer_cloud_request"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 8,
+      "incoming_words": 7,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 6,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "sget-object",
+          "length": 4,
+          "text": "v0, Lcom/miui/packageInstaller/model/CloudResult$OtherError;->INSTANCE Lcom/miui/packageInstaller/model/CloudResult$OtherError;",
+          "registers": [
+            0
+          ],
+          "references": [
+            "Lcom/miui/packageInstaller/model/CloudResult$OtherError;->INSTANCE Lcom/miui/packageInstaller/model/CloudResult$OtherError;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\miui\\packageInstaller\\e.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lc2/c;->l(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lx3/d;)Ljava/lang/Object;",
+      "rules": [
+        "installer_layout_coroutine"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 9,
+      "incoming_words": 8,
+      "outgoing_words": 0,
+      "instruction_count": 2,
+      "code_bytes": 4,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const/4",
+          "length": 2,
+          "text": "v0, 0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 2,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\c2\\c.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lc2/c;->j(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lc2/a;)V",
+      "rules": [
+        "installer_layout_callback"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 10,
+      "incoming_words": 8,
+      "outgoing_words": 2,
+      "instruction_count": 6,
+      "code_bytes": 26,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "invoke-static",
+          "length": 6,
+          "text": "Ly2/S;->b()Ly2/S;",
+          "registers": [],
+          "references": [
+            "Ly2/S;->b()Ly2/S;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 6,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 8,
+          "name": "new-instance",
+          "length": 4,
+          "text": "v1, Lc2/d;",
+          "registers": [
+            1
+          ],
+          "references": [
+            "Lc2/d;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 12,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v1, v9, Lc2/d;-><init>(Lc2/a;)V",
+          "registers": [
+            1,
+            9
+          ],
+          "references": [
+            "Lc2/d;-><init>(Lc2/a;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 18,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v0, v1, Ly2/S;->e(Ljava/lang/Runnable;)V",
+          "registers": [
+            0,
+            1
+          ],
+          "references": [
+            "Ly2/S;->e(Ljava/lang/Runnable;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 24,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\c2\\c.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/packageInstaller/InstallProgressParentActivity;->A2()V",
+      "rules": [
+        "installer_xsof_record_creation"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 1,
+      "incoming_words": 1,
+      "outgoing_words": 0,
+      "instruction_count": 1,
+      "code_bytes": 2,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\miui\\packageInstaller\\InstallProgressParentActivity.smali",
+      "errors": []
+    },
+    {
+      "identity": "Ls2/b;->F(Lcom/miui/packageInstaller/model/ApkInfo;)LJ2/b;",
+      "rules": [
+        "installer_unavailable_card_factory"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 5,
+      "incoming_words": 2,
+      "outgoing_words": 3,
+      "instruction_count": 7,
+      "code_bytes": 28,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "new-instance",
+          "length": 4,
+          "text": "v0, Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject;",
+          "registers": [
+            0
+          ],
+          "references": [
+            "Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v3, Ls2/c;->f()Landroid/content/Context;",
+          "registers": [
+            3
+          ],
+          "references": [
+            "Ls2/c;->f()Landroid/content/Context;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 10,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v1",
+          "registers": [
+            1
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 12,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v3, Ls2/c;->e()LI2/d;",
+          "registers": [
+            3
+          ],
+          "references": [
+            "Ls2/c;->e()LI2/d;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 18,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v2",
+          "registers": [
+            2
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 20,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v0, v1, v2, Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject;-><init>(Landroid/content/Context; LI2/d;)V",
+          "registers": [
+            0,
+            1,
+            2
+          ],
+          "references": [
+            "Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject;-><init>(Landroid/content/Context; LI2/d;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 26,
+          "name": "return-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\s2\\b.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject;->E(Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject$ViewHolder;)V",
+      "rules": [
+        "installer_unavailable_card_binding"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 8,
+      "incoming_words": 2,
+      "outgoing_words": 2,
+      "instruction_count": 29,
+      "code_bytes": 116,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "if-eqz",
+          "length": 4,
+          "text": "v7, +039h",
+          "registers": [
+            7
+          ],
+          "references": [],
+          "branch": 114
+        },
+        {
+          "offset": 4,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v7, Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject$ViewHolder;->getRetryButton()Landroid/view/View;",
+          "registers": [
+            7
+          ],
+          "references": [
+            "Lcom/miui/packageInstaller/ui/listcomponets/NetworkErrorObject$ViewHolder;->getRetryButton()Landroid/view/View;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 10,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v0",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 12,
+          "name": "if-eqz",
+          "length": 4,
+          "text": "v0, +033h",
+          "registers": [
+            0
+          ],
+          "references": [],
+          "branch": 114
+        },
+        {
+          "offset": 16,
+          "name": "const/16",
+          "length": 4,
+          "text": "v1, 8",
+          "registers": [
+            1
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 20,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v0, v1, Landroid/view/View;->setVisibility(I)V",
+          "registers": [
+            0,
+            1
+          ],
+          "references": [
+            "Landroid/view/View;->setVisibility(I)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 26,
+          "name": "const/4",
+          "length": 2,
+          "text": "v1, 0",
+          "registers": [
+            1
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 28,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v0, v1, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+          "registers": [
+            0,
+            1
+          ],
+          "references": [
+            "Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 34,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v0, Landroid/view/View;->getParent()Landroid/view/ViewParent;",
+          "registers": [
+            0
+          ],
+          "references": [
+            "Landroid/view/View;->getParent()Landroid/view/ViewParent;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 40,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v1",
+          "registers": [
+            1
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 42,
+          "name": "instance-of",
+          "length": 4,
+          "text": "v2, v1, Landroid/view/ViewGroup;",
+          "registers": [
+            2,
+            1
+          ],
+          "references": [
+            "Landroid/view/ViewGroup;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 46,
+          "name": "if-eqz",
+          "length": 4,
+          "text": "v2, +022h",
+          "registers": [
+            2
+          ],
+          "references": [],
+          "branch": 114
+        },
+        {
+          "offset": 50,
+          "name": "check-cast",
+          "length": 4,
+          "text": "v1, Landroid/view/ViewGroup;",
+          "registers": [
+            1
+          ],
+          "references": [
+            "Landroid/view/ViewGroup;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 54,
+          "name": "const-string",
+          "length": 4,
+          "text": "v5, \"云端检查已停用，无法提供云端安全结论\"",
+          "registers": [
+            5
+          ],
+          "references": [
+            "云端检查已停用，无法提供云端安全结论"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 58,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v1, v5, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V",
+          "registers": [
+            1,
+            5
+          ],
+          "references": [
+            "Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 64,
+          "name": "const/4",
+          "length": 2,
+          "text": "v2, 0",
+          "registers": [
+            2
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 66,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v1, Landroid/view/ViewGroup;->getChildCount()I",
+          "registers": [
+            1
+          ],
+          "references": [
+            "Landroid/view/ViewGroup;->getChildCount()I"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 72,
+          "name": "move-result",
+          "length": 2,
+          "text": "v3",
+          "registers": [
+            3
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 74,
+          "name": "if-ge",
+          "length": 4,
+          "text": "v2, v3, +014h",
+          "registers": [
+            2,
+            3
+          ],
+          "references": [],
+          "branch": 114
+        },
+        {
+          "offset": 78,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v1, v2, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;",
+          "registers": [
+            1,
+            2
+          ],
+          "references": [
+            "Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 84,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v4",
+          "registers": [
+            4
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 86,
+          "name": "if-eq",
+          "length": 4,
+          "text": "v4, v0, +00bh",
+          "registers": [
+            4,
+            0
+          ],
+          "references": [],
+          "branch": 108
+        },
+        {
+          "offset": 90,
+          "name": "instance-of",
+          "length": 4,
+          "text": "v7, v4, Landroid/widget/TextView;",
+          "registers": [
+            7,
+            4
+          ],
+          "references": [
+            "Landroid/widget/TextView;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 94,
+          "name": "if-eqz",
+          "length": 4,
+          "text": "v7, +007h",
+          "registers": [
+            7
+          ],
+          "references": [],
+          "branch": 108
+        },
+        {
+          "offset": 98,
+          "name": "check-cast",
+          "length": 4,
+          "text": "v4, Landroid/widget/TextView;",
+          "registers": [
+            4
+          ],
+          "references": [
+            "Landroid/widget/TextView;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 102,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v4, v5, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V",
+          "registers": [
+            4,
+            5
+          ],
+          "references": [
+            "Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 108,
+          "name": "add-int/lit8",
+          "length": 4,
+          "text": "v2, v2, 1",
+          "registers": [
+            2,
+            2
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 112,
+          "name": "goto",
+          "length": 2,
+          "text": "-13h",
+          "registers": [],
+          "references": [],
+          "branch": 74
+        },
+        {
+          "offset": 114,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\com\\miui\\packageInstaller\\ui\\listcomponets\\NetworkErrorObject.smali",
+      "errors": []
+    },
+    {
+      "identity": "Lt2/r;->b2(Lt2/r;Landroid/view/View;)V",
+      "rules": [
+        "installer_offline_dialog_message"
+      ],
+      "witness": false,
+      "full_recorded_method_matches": true,
+      "registers": 6,
+      "incoming_words": 2,
+      "outgoing_words": 5,
+      "instruction_count": 26,
+      "code_bytes": 114,
+      "try_blocks": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "name": "const-string",
+          "length": 4,
+          "text": "v5, \"this$0\"",
+          "registers": [
+            5
+          ],
+          "references": [
+            "this$0"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 4,
+          "name": "invoke-static",
+          "length": 6,
+          "text": "v4, v5, LH3/m;->f(Ljava/lang/Object; Ljava/lang/String;)V",
+          "registers": [
+            4,
+            5
+          ],
+          "references": [
+            "LH3/m;->f(Ljava/lang/Object; Ljava/lang/String;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 10,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v4, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;",
+          "registers": [
+            4
+          ],
+          "references": [
+            "Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 16,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v5",
+          "registers": [
+            5
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 18,
+          "name": "if-nez",
+          "length": 4,
+          "text": "v5, +003h",
+          "registers": [
+            5
+          ],
+          "references": [],
+          "branch": 24
+        },
+        {
+          "offset": 22,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 24,
+          "name": "new-instance",
+          "length": 4,
+          "text": "v0, Le2/b;",
+          "registers": [
+            0
+          ],
+          "references": [
+            "Le2/b;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 28,
+          "name": "const-string",
+          "length": 4,
+          "text": "v1, \"button\"",
+          "registers": [
+            1
+          ],
+          "references": [
+            "button"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 32,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v4, Lq2/c;->A0()Ld2/b;",
+          "registers": [
+            4
+          ],
+          "references": [
+            "Lq2/c;->A0()Ld2/b;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 38,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v2",
+          "registers": [
+            2
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 40,
+          "name": "const-string",
+          "length": 4,
+          "text": "v3, \"install_btn\"",
+          "registers": [
+            3
+          ],
+          "references": [
+            "install_btn"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 44,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v0, v3, v1, v2, Le2/b;-><init>(Ljava/lang/String; Ljava/lang/String; Ld2/a;)V",
+          "registers": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "references": [
+            "Le2/b;-><init>(Ljava/lang/String; Ljava/lang/String; Ld2/a;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 50,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v0, Le2/f;->d()Z",
+          "registers": [
+            0
+          ],
+          "references": [
+            "Le2/f;->d()Z"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 56,
+          "name": "new-instance",
+          "length": 4,
+          "text": "v0, Lr2/C;",
+          "registers": [
+            0
+          ],
+          "references": [
+            "Lr2/C;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 60,
+          "name": "sget",
+          "length": 4,
+          "text": "v1, LK2/k;->p2 I",
+          "registers": [
+            1
+          ],
+          "references": [
+            "LK2/k;->p2 I"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 64,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v4, v1, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;",
+          "registers": [
+            4,
+            1
+          ],
+          "references": [
+            "Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 70,
+          "name": "move-result-object",
+          "length": 2,
+          "text": "v1",
+          "registers": [
+            1
+          ],
+          "references": [],
+          "branch": null
+        },
+        {
+          "offset": 72,
+          "name": "const-string",
+          "length": 4,
+          "text": "v2, \"云端检查已停用，无法提供云端安全结论。继续操作仍需完成系统原有的安装授权与验证，请确认应用来源可信。\"",
+          "registers": [
+            2
+          ],
+          "references": [
+            "云端检查已停用，无法提供云端安全结论。继续操作仍需完成系统原有的安装授权与验证，请确认应用来源可信。"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 76,
+          "name": "sget-object",
+          "length": 4,
+          "text": "v3, Lr2/C$b;->b Lr2/C$b;",
+          "registers": [
+            3
+          ],
+          "references": [
+            "Lr2/C$b;->b Lr2/C$b;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 80,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v0, v5, v1, v2, v3, Lr2/C;-><init>(Landroid/content/Context; Ljava/lang/CharSequence; Ljava/lang/CharSequence; Lr2/C$b;)V",
+          "registers": [
+            0,
+            5,
+            1,
+            2,
+            3
+          ],
+          "references": [
+            "Lr2/C;-><init>(Landroid/content/Context; Ljava/lang/CharSequence; Ljava/lang/CharSequence; Lr2/C$b;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 86,
+          "name": "new-instance",
+          "length": 4,
+          "text": "v5, Lt2/e;",
+          "registers": [
+            5
+          ],
+          "references": [
+            "Lt2/e;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 90,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v5, v4, Lt2/e;-><init>(Lt2/r;)V",
+          "registers": [
+            5,
+            4
+          ],
+          "references": [
+            "Lt2/e;-><init>(Lt2/r;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 96,
+          "name": "new-instance",
+          "length": 4,
+          "text": "v1, Lt2/f;",
+          "registers": [
+            1
+          ],
+          "references": [
+            "Lt2/f;"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 100,
+          "name": "invoke-direct",
+          "length": 6,
+          "text": "v1, v4, Lt2/f;-><init>(Lt2/r;)V",
+          "registers": [
+            1,
+            4
+          ],
+          "references": [
+            "Lt2/f;-><init>(Lt2/r;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 106,
+          "name": "invoke-virtual",
+          "length": 6,
+          "text": "v0, v5, v1, Lr2/C;->e(Landroid/content/DialogInterface$OnClickListener; Landroid/content/DialogInterface$OnClickListener;)V",
+          "registers": [
+            0,
+            5,
+            1
+          ],
+          "references": [
+            "Lr2/C;->e(Landroid/content/DialogInterface$OnClickListener; Landroid/content/DialogInterface$OnClickListener;)V"
+          ],
+          "branch": null
+        },
+        {
+          "offset": 112,
+          "name": "return-void",
+          "length": 2,
+          "text": "",
+          "registers": [],
+          "references": [],
+          "branch": null
+        }
+      ],
+      "disassembly": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-03\\installer\\dex-check\\disassembled\\classes.dex\\t2\\r.smali",
+      "errors": []
+    }
+  ]
+}

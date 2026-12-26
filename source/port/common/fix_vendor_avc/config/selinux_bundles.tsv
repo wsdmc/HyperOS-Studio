@@ -1,0 +1,16 @@
+# Only complete OP13 installed bundles; prior CIL additions retained.
+fix_mi_account	common/fix_mi_account	config/selinux_bundle.tsv
+fix_nci_nfc	features/fix_nci_nfc	config/selinux_bundle.tsv
+oplus_displayfeature_bridge	features/oplus_displayfeature_bridge	config/selinux_bundle.tsv
+fix_ultrasonic_fingerprint	features/fix_ultrasonic_fingerprint	config/selinux_bundle.tsv
+fix_oplus_avc	common/fix_oplus_avc	config/selinux_bundle.tsv
+coloros_display	common/coloros_display	config/selinux_bundle.tsv
+dolby_native	features/dolby_native	config/selinux_bundle.tsv
+camera_c17	devices/oneplus13/camera_c17	config/selinux_bundle.tsv
+cos_wallet_native	features/cos_wallet_native	config/selinux_bundle.tsv
+scheduler_native	devices/oneplus13/scheduler_native	config/selinux_bundle.tsv
+op13_millet	devices/oneplus13/native_runtime/millet	config/selinux_bundle.tsv
+op13_board_temp	devices/oneplus13/native_runtime/board	config/selinux_bundle.tsv
+op13_log_repairs	devices/oneplus13/log_repairs	config/selinux_bundle.tsv
+oplus_tango_bridge	features/oplus_tango_bridge	config/selinux_bundle.tsv
+op13_ssr_shell_temp	devices/oneplus13/ssr_shell_temp	config/selinux_bundle.tsv

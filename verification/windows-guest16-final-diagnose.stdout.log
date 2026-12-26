@@ -1,0 +1,329 @@
+Rust 离线引擎 v0.1.0 · 环境诊断 · G:\HyperOS-Studio-validation-20261119\diagnose-final-delivery
+阶段: runtime
+展开离线资源: initrd.gz · 1.2 MiB
+展开离线资源: licenses/Apache-2.0.txt · 0.0 MiB
+展开离线资源: licenses/GPL-2.txt · 0.0 MiB
+展开离线资源: licenses/LGPL-2.txt · 0.0 MiB
+展开离线资源: licenses/QEMU-UTF8-RESOURCE-NOTICE.txt · 0.0 MiB
+展开离线资源: licenses/e2fsprogs-copyright.txt · 0.0 MiB
+展开离线资源: licenses/openssl-copyright.txt · 0.0 MiB
+展开离线资源: licenses/ripgrep-copyright.txt · 0.0 MiB
+展开离线资源: manifest.json · 0.0 MiB
+展开离线资源: qemu/COPYING · 0.0 MiB
+展开离线资源: qemu/COPYING.LIB · 0.0 MiB
+展开离线资源: qemu/SDL2.dll · 2.3 MiB
+展开离线资源: qemu/SDL2_image.dll · 0.1 MiB
+展开离线资源: qemu/brlapi-0.8.dll · 0.1 MiB
+展开离线资源: qemu/libLerc.dll · 0.8 MiB
+展开离线资源: qemu/libSvtAv1Enc-4.dll · 7.2 MiB
+展开离线资源: qemu/libaom.dll · 9.0 MiB
+展开离线资源: qemu/libatk-1.0-0.dll · 0.2 MiB
+展开离线资源: qemu/libavif-16.dll · 0.3 MiB
+展开离线资源: qemu/libbrotlicommon.dll · 0.1 MiB
+展开离线资源: qemu/libbrotlidec.dll · 0.1 MiB
+展开离线资源: qemu/libbrotlienc.dll · 0.8 MiB
+展开离线资源: qemu/libbz2-1.dll · 0.1 MiB
+展开离线资源: qemu/libcacard-0.dll · 0.1 MiB
+展开离线资源: qemu/libcairo-2.dll · 1.2 MiB
+展开离线资源: qemu/libcairo-gobject-2.dll · 0.0 MiB
+展开离线资源: qemu/libcapstone.dll · 7.7 MiB
+展开离线资源: qemu/libcrypto-3-x64.dll · 5.2 MiB
+展开离线资源: qemu/libcurl-4.dll · 1.2 MiB
+展开离线资源: qemu/libdatrie-1.dll · 0.0 MiB
+展开离线资源: qemu/libdav1d-7.dll · 1.8 MiB
+展开离线资源: qemu/libdb-6.2.dll · 1.5 MiB
+展开离线资源: qemu/libdeflate.dll · 0.1 MiB
+展开离线资源: qemu/libepoxy-0.dll · 1.7 MiB
+展开离线资源: qemu/libexpat-1.dll · 0.2 MiB
+展开离线资源: qemu/libfdt-1.dll · 0.0 MiB
+展开离线资源: qemu/libffi-8.dll · 0.0 MiB
+展开离线资源: qemu/libfontconfig-1.dll · 0.5 MiB
+展开离线资源: qemu/libfreetype-6.dll · 0.8 MiB
+展开离线资源: qemu/libfribidi-0.dll · 0.1 MiB
+展开离线资源: qemu/libgcc_s_seh-1.dll · 0.1 MiB
+展开离线资源: qemu/libgdk-3-0.dll · 1.3 MiB
+展开离线资源: qemu/libgdk_pixbuf-2.0-0.dll · 0.3 MiB
+展开离线资源: qemu/libgio-2.0-0.dll · 1.8 MiB
+展开离线资源: qemu/libglib-2.0-0.dll · 1.5 MiB
+展开离线资源: qemu/libgmodule-2.0-0.dll · 0.0 MiB
+展开离线资源: qemu/libgmp-10.dll · 0.6 MiB
+展开离线资源: qemu/libgnutls-30.dll · 2.2 MiB
+展开离线资源: qemu/libgobject-2.0-0.dll · 0.3 MiB
+展开离线资源: qemu/libgraphite2.dll · 0.2 MiB
+展开离线资源: qemu/libgstapp-1.0-0.dll · 0.1 MiB
+展开离线资源: qemu/libgstbase-1.0-0.dll · 0.5 MiB
+展开离线资源: qemu/libgstreamer-1.0-0.dll · 1.4 MiB
+展开离线资源: qemu/libgtk-3-0.dll · 6.8 MiB
+展开离线资源: qemu/libharfbuzz-0.dll · 1.5 MiB
+展开离线资源: qemu/libhogweed-7.dll · 0.3 MiB
+展开离线资源: qemu/libhwy.dll · 0.1 MiB
+展开离线资源: qemu/libiconv-2.dll · 1.1 MiB
+展开离线资源: qemu/libidn2-0.dll · 0.2 MiB
+展开离线资源: qemu/libintl-8.dll · 0.3 MiB
+展开离线资源: qemu/libjack64.dll · 0.3 MiB
+展开离线资源: qemu/libjbig-0.dll · 0.1 MiB
+展开离线资源: qemu/libjpeg-8.dll · 0.9 MiB
+展开离线资源: qemu/libjxl.dll · 5.9 MiB
+展开离线资源: qemu/libjxl_cms.dll · 0.1 MiB
+展开离线资源: qemu/liblcms2-2.dll · 0.4 MiB
+展开离线资源: qemu/liblz4.dll · 0.2 MiB
+展开离线资源: qemu/liblzma-5.dll · 0.2 MiB
+展开离线资源: qemu/liblzo2-2.dll · 0.1 MiB
+展开离线资源: qemu/libncursesw6.dll · 0.5 MiB
+展开离线资源: qemu/libnettle-9.dll · 0.3 MiB
+展开离线资源: qemu/libnfs-16.dll · 0.3 MiB
+展开离线资源: qemu/libnspr4.dll · 0.3 MiB
+展开离线资源: qemu/libopus-0.dll · 0.5 MiB
+展开离线资源: qemu/liborc-0.4-0.dll · 0.5 MiB
+展开离线资源: qemu/libp11-kit-0.dll · 1.5 MiB
+展开离线资源: qemu/libpango-1.0-0.dll · 0.4 MiB
+展开离线资源: qemu/libpangocairo-1.0-0.dll · 0.1 MiB
+展开离线资源: qemu/libpangoft2-1.0-0.dll · 0.1 MiB
+展开离线资源: qemu/libpangowin32-1.0-0.dll · 0.1 MiB
+展开离线资源: qemu/libpcre2-8-0.dll · 0.7 MiB
+展开离线资源: qemu/libpixman-1-0.dll · 0.7 MiB
+展开离线资源: qemu/libplc4.dll · 0.0 MiB
+展开离线资源: qemu/libplds4.dll · 0.0 MiB
+展开离线资源: qemu/libpng16-16.dll · 0.3 MiB
+展开离线资源: qemu/libpsl-5.dll · 0.1 MiB
+展开离线资源: qemu/librav1e.dll · 3.4 MiB
+展开离线资源: qemu/libsasl2-3.dll · 0.2 MiB
+展开离线资源: qemu/libsharpyuv-0.dll · 0.1 MiB
+展开离线资源: qemu/libslirp-0.dll · 0.2 MiB
+展开离线资源: qemu/libsnappy.dll · 0.1 MiB
+展开离线资源: qemu/libspice-server-1.dll · 1.1 MiB
+展开离线资源: qemu/libssh.dll · 0.6 MiB
+展开离线资源: qemu/libssh2-1.dll · 0.3 MiB
+展开离线资源: qemu/libssl-3-x64.dll · 0.9 MiB
+展开离线资源: qemu/libssp-0.dll · 0.0 MiB
+展开离线资源: qemu/libstdc++-6.dll · 2.5 MiB
+展开离线资源: qemu/libsystre-0.dll · 0.0 MiB
+展开离线资源: qemu/libtasn1-6.dll · 0.1 MiB
+展开离线资源: qemu/libthai-0.dll · 0.1 MiB
+展开离线资源: qemu/libtiff-6.dll · 0.6 MiB
+展开离线资源: qemu/libtre-5.dll · 0.1 MiB
+展开离线资源: qemu/libu2f-emu-0.dll · 0.1 MiB
+展开离线资源: qemu/libunistring-5.dll · 2.1 MiB
+展开离线资源: qemu/libusb-1.0.dll · 0.2 MiB
+展开离线资源: qemu/libusbredirparser-1.dll · 0.1 MiB
+展开离线资源: qemu/libvirglrenderer-1.dll · 0.8 MiB
+展开离线资源: qemu/libwebp-7.dll · 0.7 MiB
+展开离线资源: qemu/libwebpdemux-2.dll · 0.0 MiB
+展开离线资源: qemu/libwinpthread-1.dll · 0.1 MiB
+展开离线资源: qemu/libyuv.dll · 1.0 MiB
+展开离线资源: qemu/libzstd.dll · 1.2 MiB
+展开离线资源: qemu/nss3.dll · 1.3 MiB
+展开离线资源: qemu/nssutil3.dll · 0.2 MiB
+展开离线资源: qemu/qemu-img.exe · 1.8 MiB
+展开离线资源: qemu/qemu-system-x86_64.exe · 24.3 MiB
+展开离线资源: qemu/share/QEMU,cgthree.bin · 0.0 MiB
+展开离线资源: qemu/share/QEMU,tcx.bin · 0.0 MiB
+展开离线资源: qemu/share/ast27x0_bootrom.bin · 0.0 MiB
+展开离线资源: qemu/share/bios-256k.bin · 0.2 MiB
+展开离线资源: qemu/share/bios-microvm.bin · 0.1 MiB
+展开离线资源: qemu/share/bios.bin · 0.1 MiB
+展开离线资源: qemu/share/dtb/bamboo.dtb · 0.0 MiB
+展开离线资源: qemu/share/dtb/canyonlands.dtb · 0.0 MiB
+展开离线资源: qemu/share/dtb/pegasos1.dtb · 0.0 MiB
+展开离线资源: qemu/share/dtb/pegasos2.dtb · 0.0 MiB
+展开离线资源: qemu/share/dtb/petalogix-ml605.dtb · 0.0 MiB
+展开离线资源: qemu/share/dtb/petalogix-s3adsp1800.dtb · 0.0 MiB
+展开离线资源: qemu/share/edk2-aarch64-code.fd · 64.0 MiB
+展开离线资源: qemu/share/edk2-arm-code.fd · 64.0 MiB
+展开离线资源: qemu/share/edk2-arm-vars.fd · 64.0 MiB
+展开离线资源: qemu/share/edk2-i386-code.fd · 3.5 MiB
+展开离线资源: qemu/share/edk2-i386-secure-code.fd · 3.5 MiB
+展开离线资源: qemu/share/edk2-i386-vars.fd · 0.5 MiB
+展开离线资源: qemu/share/edk2-licenses.txt · 0.0 MiB
+展开离线资源: qemu/share/edk2-loongarch64-code.fd · 16.0 MiB
+展开离线资源: qemu/share/edk2-loongarch64-vars.fd · 16.0 MiB
+展开离线资源: qemu/share/edk2-riscv-code.fd · 32.0 MiB
+展开离线资源: qemu/share/edk2-riscv-vars.fd · 32.0 MiB
+展开离线资源: qemu/share/edk2-x86_64-code.fd · 3.5 MiB
+展开离线资源: qemu/share/edk2-x86_64-secure-code.fd · 3.5 MiB
+展开离线资源: qemu/share/efi-e1000.rom · 0.2 MiB
+展开离线资源: qemu/share/efi-e1000e.rom · 0.2 MiB
+展开离线资源: qemu/share/efi-eepro100.rom · 0.2 MiB
+展开离线资源: qemu/share/efi-ne2k_pci.rom · 0.2 MiB
+展开离线资源: qemu/share/efi-pcnet.rom · 0.2 MiB
+展开离线资源: qemu/share/efi-rtl8139.rom · 0.2 MiB
+展开离线资源: qemu/share/efi-virtio.rom · 0.2 MiB
+展开离线资源: qemu/share/efi-vmxnet3.rom · 0.1 MiB
+展开离线资源: qemu/share/firmware/50-edk2-i386-secure.json · 0.0 MiB
+展开离线资源: qemu/share/firmware/50-edk2-x86_64-secure.json · 0.0 MiB
+展开离线资源: qemu/share/firmware/60-edk2-aarch64.json · 0.0 MiB
+展开离线资源: qemu/share/firmware/60-edk2-arm.json · 0.0 MiB
+展开离线资源: qemu/share/firmware/60-edk2-i386.json · 0.0 MiB
+展开离线资源: qemu/share/firmware/60-edk2-loongarch64.json · 0.0 MiB
+展开离线资源: qemu/share/firmware/60-edk2-riscv64.json · 0.0 MiB
+展开离线资源: qemu/share/firmware/60-edk2-x86_64.json · 0.0 MiB
+展开离线资源: qemu/share/hppa-firmware.img · 0.6 MiB
+展开离线资源: qemu/share/hppa-firmware64.img · 0.6 MiB
+展开离线资源: qemu/share/keymaps/ar · 0.0 MiB
+展开离线资源: qemu/share/keymaps/bepo · 0.0 MiB
+展开离线资源: qemu/share/keymaps/cz · 0.0 MiB
+展开离线资源: qemu/share/keymaps/da · 0.0 MiB
+展开离线资源: qemu/share/keymaps/de · 0.0 MiB
+展开离线资源: qemu/share/keymaps/de-ch · 0.0 MiB
+展开离线资源: qemu/share/keymaps/en-gb · 0.0 MiB
+展开离线资源: qemu/share/keymaps/en-us · 0.0 MiB
+展开离线资源: qemu/share/keymaps/es · 0.0 MiB
+展开离线资源: qemu/share/keymaps/et · 0.0 MiB
+展开离线资源: qemu/share/keymaps/fi · 0.0 MiB
+展开离线资源: qemu/share/keymaps/fo · 0.0 MiB
+展开离线资源: qemu/share/keymaps/fr · 0.0 MiB
+展开离线资源: qemu/share/keymaps/fr-be · 0.0 MiB
+展开离线资源: qemu/share/keymaps/fr-ca · 0.0 MiB
+展开离线资源: qemu/share/keymaps/fr-ch · 0.0 MiB
+展开离线资源: qemu/share/keymaps/hr · 0.0 MiB
+展开离线资源: qemu/share/keymaps/hu · 0.0 MiB
+展开离线资源: qemu/share/keymaps/is · 0.0 MiB
+展开离线资源: qemu/share/keymaps/it · 0.0 MiB
+展开离线资源: qemu/share/keymaps/ja · 0.0 MiB
+展开离线资源: qemu/share/keymaps/lt · 0.0 MiB
+展开离线资源: qemu/share/keymaps/lv · 0.0 MiB
+展开离线资源: qemu/share/keymaps/mk · 0.0 MiB
+展开离线资源: qemu/share/keymaps/nl · 0.0 MiB
+展开离线资源: qemu/share/keymaps/no · 0.0 MiB
+展开离线资源: qemu/share/keymaps/pl · 0.0 MiB
+展开离线资源: qemu/share/keymaps/pt · 0.0 MiB
+展开离线资源: qemu/share/keymaps/pt-br · 0.0 MiB
+展开离线资源: qemu/share/keymaps/ru · 0.0 MiB
+展开离线资源: qemu/share/keymaps/sl · 0.0 MiB
+展开离线资源: qemu/share/keymaps/sv · 0.0 MiB
+展开离线资源: qemu/share/keymaps/th · 0.0 MiB
+展开离线资源: qemu/share/keymaps/tr · 0.0 MiB
+展开离线资源: qemu/share/kvmvapic.bin · 0.0 MiB
+展开离线资源: qemu/share/linuxboot_dma.bin · 0.0 MiB
+展开离线资源: qemu/share/multiboot_dma.bin · 0.0 MiB
+展开离线资源: qemu/share/npcm7xx_bootrom.bin · 0.0 MiB
+展开离线资源: qemu/share/npcm8xx_bootrom.bin · 0.0 MiB
+展开离线资源: qemu/share/openbios-ppc · 0.6 MiB
+展开离线资源: qemu/share/openbios-sparc32 · 0.4 MiB
+展开离线资源: qemu/share/openbios-sparc64 · 1.5 MiB
+展开离线资源: qemu/share/opensbi-riscv32-generic-fw_dynamic.bin · 0.3 MiB
+展开离线资源: qemu/share/opensbi-riscv64-generic-fw_dynamic.bin · 0.3 MiB
+展开离线资源: qemu/share/palcode-clipper · 0.1 MiB
+展开离线资源: qemu/share/pnv-pnor.bin · 0.1 MiB
+展开离线资源: qemu/share/pvh.bin · 0.0 MiB
+展开离线资源: qemu/share/pxe-e1000.rom · 0.1 MiB
+展开离线资源: qemu/share/pxe-eepro100.rom · 0.1 MiB
+展开离线资源: qemu/share/pxe-ne2k_pci.rom · 0.1 MiB
+展开离线资源: qemu/share/pxe-pcnet.rom · 0.1 MiB
+展开离线资源: qemu/share/pxe-rtl8139.rom · 0.1 MiB
+展开离线资源: qemu/share/pxe-virtio.rom · 0.1 MiB
+展开离线资源: qemu/share/qboot.rom · 0.1 MiB
+展开离线资源: qemu/share/qemu-nsis.bmp · 0.1 MiB
+展开离线资源: qemu/share/qemu_vga.ndrv · 0.0 MiB
+展开离线资源: qemu/share/s390-ccw.img · 0.1 MiB
+展开离线资源: qemu/share/skiboot.lid · 2.5 MiB
+展开离线资源: qemu/share/slof.bin · 1.0 MiB
+展开离线资源: qemu/share/trace-events-all · 0.6 MiB
+展开离线资源: qemu/share/u-boot-sam460.bin · 0.5 MiB
+展开离线资源: qemu/share/u-boot.e500 · 0.4 MiB
+展开离线资源: qemu/share/vgabios-ati.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios-bochs-display.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios-cirrus.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios-qxl.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios-ramfb.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios-stdvga.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios-virtio.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios-vmware.bin · 0.0 MiB
+展开离线资源: qemu/share/vgabios.bin · 0.0 MiB
+展开离线资源: qemu/share/vof-nvram.bin · 0.0 MiB
+展开离线资源: qemu/share/vof.bin · 0.0 MiB
+展开离线资源: qemu/zlib1.dll · 0.1 MiB
+展开离线资源: rootfs.squashfs · 1932.3 MiB
+展开离线资源: vmlinuz · 16.5 MiB
+空间: 已占用 0.00 GiB · 预计还需 2.00 GiB · 可回收 0.00 GiB
+启动最小 Linux (whpx) · 4096 MiB / 4 CPU
+空间: 已占用 0.00 GiB · 预计还需 0.00 GiB · 可回收 0.00 GiB
+最小 Linux 已准备，工具与界面均离线运行。
+阶段: diagnose
+阶段 diagnose · running
+Python 3.14.4
+diagnostic-0 退出码 0 · 0.0秒
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-26.04.4-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-26.04.4-Ubuntu, mixed mode, sharing)
+diagnostic-1 退出码 0 · 0.2秒
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/work/cache/java-home -Djava.io.tmpdir=/work/tmp
+javac 21.0.12.1
+diagnostic-2 退出码 0 · 0.4秒
+GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)
+Copyright (C) 2025 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+
+This is free software; you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+diagnostic-3 退出码 0 · 0.0秒
+mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+diagnostic-4 退出码 0 · 0.1秒
+qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+diagnostic-5 退出码 0 · 0.0秒
+patchelf 0.18.0
+diagnostic-6 退出码 0 · 0.0秒
+rsync  version 3.4.1  protocol version 32
+Copyright (C) 1996-2025 by Andrew Tridgell, Wayne Davison, and others.
+Web site: https://rsync.samba.org/
+Capabilities:
+    64-bit files, 64-bit inums, 64-bit timestamps, 64-bit long ints,
+    socketpairs, symlinks, symtimes, hardlinks, hardlink-specials,
+    hardlink-symlinks, IPv6, atimes, batchfiles, inplace, append, ACLs,
+    xattrs, optional secluded-args, iconv, prealloc, stop-at, no crtimes
+Optimizations:
+    SIMD-roll, no asm-roll, openssl-crypto, no asm-MD5
+Checksum list:
+    xxh128 xxh3 xxh64 (xxhash) md5 md4 sha1 none
+Compress list:
+    zstd lz4 zlibx zlib none
+Daemon auth list:
+    sha512 sha256 sha1 md5 md4
+
+rsync comes with ABSOLUTELY NO WARRANTY.  This is free software, and you
+are welcome to redistribute it under certain conditions.  See the GNU
+General Public Licence for details.
+diagnostic-7 退出码 0 · 0.1秒
+debugfs 1.47.2 (1-Jan-2025)
+	Using EXT2FS Library version 1.47.2
+diagnostic-8 退出码 0 · 0.0秒
+Python runtime dependencies OK
+diagnostic-python-packages 退出码 0 · 0.6秒
+空间: 已占用 0.00 GiB · 预计还需 0.00 GiB · 可回收 0.00 GiB
+{"phases": ["base", "display", "services", "runtime", "tango", "native", "voice", "display-stack", "scheduler", "camera", "xiaomi-camera", "dolby", "wallet", "privacy", "native-runtime", "health", "log-repairs", "usb", "upstream-policy", "policy"], "groups": {"base": ["common/merge_mi_ext", "common/fix_pangu", "common/fuck_oplus_hybridzram", "common/disable_mi_vulkan", "common/disable_odm_imports", "common/fix_sn", "common/fix_launcher", "common/fix_device_identity"], "display": ["common/coloros_display", "common/fix_boot_refresh_rate", "devices/oneplus13/fix_refresh_rate_switch", "features/fix_oplus_ltpo"], "display-stack": ["features/oplus_displayfeature_bridge"], "services": ["common/fix_mi_account", "common/fix_face_unlock", "features/fix_nci_nfc", "common/fix_wechat_safe_mode", "common/fix_modem_xts", "features/fuck_audio_appname", "features/enable_linear_motor_only"], "usb": ["common/fix_mtp", "common/fix_mi_mtp_kill_self"], "runtime": ["common/qcrilmsgtunnel", "features/enable_linear_motor_only", "devices/oneplus13/runtime_repairs"], "tango": ["features/oplus_tango_bridge"], "scheduler": ["devices/oneplus13/scheduler_native"], "voice": ["devices/oneplus13/voice_wakeup"], "camera": ["devices/oneplus13/camera_c17"], "xiaomi-camera": ["devices/oneplus13/xiaomi_camera"], "dolby": ["features/dolby_native"], "wallet": ["features/cos_wallet_native"], "privacy": ["common/privacy_cloud_patch", "common/pui_package_installer", "common/disable_privapp_allowlist"], "native-runtime": ["devices/oneplus13/native_runtime"], "health": ["features/fix_oplus_health_current"], "log-repairs": ["devices/oneplus13/log_repairs"], "upstream-policy": ["common/fix_vendor_avc"]}, "log_experiments": ["framework-ui-logs"]}
+diagnostic-framework-inventory 退出码 0 · 0.3秒
+{"event": "cache_diagnostic_phase_started", "phase": "tests"}
+{"event": "cache_diagnostic_phase_completed", "phase": "tests", "exit_code": 0, "seconds": 0.25585}
+{"event": "cache_diagnostic_phase_started", "phase": "smoke"}
+{"event": "cache_diagnostic_phase_completed", "phase": "smoke", "exit_code": 0, "seconds": 0.345696}
+{"event": "cache_batch_diagnostic_passed", "runtime_build_id": "op13-rust-runtime-20261119-zstd-guest-16", "test_groups": 15, "integration_checks": 5, "benchmark_requested": false, "fixtures_cleaned": true}
+diagnostic-cache-batch 退出码 0 · 0.8秒
+Bash descriptor paths OK
+diagnostic-shell 退出码 0 · 0.0秒
+mkfs.erofs 1.9
+Processing / ...
+Processing file ...
+Processing link ...
+Build completed.
+
+------
+Filesystem UUID: 3cc88df6-3aa8-4cf0-87f8-392aa4ac5b4b
+Filesystem total blocks: 1 (of 4096-byte blocks)
+Filesystem total inodes: 3
+Filesystem total metadata blocks: 1
+Filesystem total deduplicated bytes (of source files): 0
+diagnostic-erofs 退出码 0 · 0.1秒
+阶段: diagnose
+阶段 diagnose · completed
+阶段: cleanup
+阶段 cleanup · running
+阶段: cleanup
+阶段 cleanup · completed
+空间: 已占用 0.01 GiB · 预计还需 0.00 GiB · 可回收 0.00 GiB
+阶段: cleanup
+已清理本作业临时盘 0.00 GiB，IMG与日志已保留。
+内置环境诊断已通过 · G:\HyperOS-Studio-validation-20261119\diagnose-final-delivery
+离线环境诊断完成，输出位于 G:\HyperOS-Studio-validation-20261119\diagnose-final-delivery

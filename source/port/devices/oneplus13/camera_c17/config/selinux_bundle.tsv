@@ -1,0 +1,5 @@
+# Camera native-init delta; camera rule source is reused by final Maga phase.
+require	project	system/system/etc/init/camera-c17.rc
+require	project	system/system/etc/camera-c17/grant-oplus-camera-permissions.sh
+require	project	system/system/lib64/libop13tag.so
+policy_generator	vendor_policy	generate_policy.py

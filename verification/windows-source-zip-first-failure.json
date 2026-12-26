@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "output": "G:/\u81ea\u52a8\u505a\u5305/HyperOS Studio Windows complete source repaired 20261119.zip",
+  "failure": "ZIP does not support timestamps before 1980",
+  "repair": "Use ZipInfo.from_file strict_timestamps=False, clamping only ZIP date headers",
+  "source_metadata_written": false,
+  "runtime_or_rom_changed": false,
+  "fixture": "verification/windows-source-zip-timestamp-fixture.json"
+}

@@ -1,0 +1,10 @@
+# Current Xiaomi18 Pro Max release; stock libraries retained; sourced from daemon RC and ELF dependencies
+missing	bin/idmanager
+missing	bin/mtd
+missing	etc/init/vendor.xiaomi.hardware.aidl.mtdservice-service.rc
+missing	etc/init/vendor.xiaomi.hardware.idmanager_qcom.rc
+missing	etc/vintf/manifest/manifest_vendor.xiaomi.hardware.aidl.mtdservice.xml
+missing	etc/vintf/manifest/vendor.xiaomi.hardware.idmanager.xml
+missing	lib64/libidprovision.so
+missing	lib64/libmt.so
+missing	lib64/libsecid.so

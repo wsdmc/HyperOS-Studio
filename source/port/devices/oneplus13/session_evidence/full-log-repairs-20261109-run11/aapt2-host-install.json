@@ -1,0 +1,14 @@
+{
+  "source": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.13.2-14304508/aapt2-8.13.2-14304508-linux.jar",
+  "version": "Android Asset Packaging Tool (aapt) 2.20-14304508",
+  "path": "/root/oneplus13-hyperos4-work/tools/aapt2-8.13.2-14304508/aapt2",
+  "path_link": "/usr/local/bin/aapt2",
+  "exit_code": 0,
+  "reason": "r5 xiaomi-camera APK identity preflight missing host aapt2",
+  "installed_at": "2026-11-09T08:11:36.438655+08:00",
+  "phone_operations": false,
+  "identity_inspection": {
+    "exit_code": 0,
+    "package_line": "package: name='com.android.camera' versionCode='680022300' versionName='6.8.002230.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+  }
+}

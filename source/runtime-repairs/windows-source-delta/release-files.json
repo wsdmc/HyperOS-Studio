@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "scope": "port",
+      "relative": "features/oplus_displayfeature_bridge/native_stack/elf/patch.py",
+      "action": "modify",
+      "mode": "0644"
+    },
+    {
+      "scope": "port",
+      "relative": "features/oplus_displayfeature_bridge/native_stack/elf/test_patch.py",
+      "action": "modify",
+      "mode": "0644"
+    },
+    {
+      "scope": "port",
+      "relative": "features/oplus_displayfeature_bridge/native_stack/elf/test_bti.py",
+      "action": "modify",
+      "mode": "0644"
+    },
+    {
+      "scope": "port",
+      "relative": "features/oplus_displayfeature_bridge/native_stack/native_fusion/cwb_migration.py",
+      "action": "modify",
+      "mode": "0644"
+    }
+  ]
+}

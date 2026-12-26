@@ -1,0 +1,367 @@
+{
+    "schema":  1,
+    "status":  "blocked",
+    "recorded_at":  "2026-11-19T11:05:02.0654013Z",
+    "authorization":  "New explicit user instruction: retain only final Linux program/source tar, Windows program EXE and Windows complete source ZIP within G:/自动做包; delete all other versions and documents only inside this directory",
+    "scope_root":  "G:\\自动做包",
+    "scope_excludes_previously_blocked_validation_cache_img_e_candidate_debug":  true,
+    "reviewed_inventory_path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-studio-repair-20261119\\usb-old-versions-cleanup-inventory-20261119.json",
+    "keep":  [
+                 {
+                     "name":  "HyperOS Studio Windows repaired 20261119.exe",
+                     "path":  "G:\\自动做包\\HyperOS Studio Windows repaired 20261119.exe",
+                     "bytes":  2545472763,
+                     "preserved":  true
+                 },
+                 {
+                     "name":  "HyperOS Studio Windows complete source repaired 20261119.zip",
+                     "path":  "G:\\自动做包\\HyperOS Studio Windows complete source repaired 20261119.zip",
+                     "bytes":  4275749262,
+                     "preserved":  true
+                 },
+                 {
+                     "name":  "HyperOS Studio Linux repaired 20261119.tar.zst",
+                     "path":  "G:\\自动做包\\HyperOS Studio Linux repaired 20261119.tar.zst",
+                     "bytes":  2231944705,
+                     "preserved":  true
+                 }
+             ],
+    "entries":  [
+                    {
+                        "path":  "G:\\自动做包\\OnePlus13_HyperOS4_Linux_20261117_optimized",
+                        "directory":  true,
+                        "reviewed_logical_bytes":  11922922478,
+                        "exists":  false,
+                        "current_logical_bytes":  null,
+                        "removed_by_this_agent":  false,
+                        "observation":  "absent_after_rejected_attempt; actor unknown"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS-Studio-交付与耗时-20261118",
+                        "directory":  true,
+                        "reviewed_logical_bytes":  296652,
+                        "exists":  false,
+                        "current_logical_bytes":  null,
+                        "removed_by_this_agent":  false,
+                        "observation":  "absent_after_rejected_attempt; actor unknown"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS-Studio-history-20261119-ota-repair",
+                        "directory":  true,
+                        "reviewed_logical_bytes":  18988017705,
+                        "exists":  false,
+                        "current_logical_bytes":  null,
+                        "removed_by_this_agent":  false,
+                        "observation":  "absent_after_rejected_attempt; actor unknown"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\交付说明-20261117.md",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  3410,
+                        "exists":  true,
+                        "current_logical_bytes":  3410,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\交付验收-20261117.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  6781,
+                        "exists":  true,
+                        "current_logical_bytes":  6781,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\清理与WSL压缩-20261117.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  24708,
+                        "exists":  true,
+                        "current_logical_bytes":  24708,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\交付验收-UI修正-20261118.md",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  1666,
+                        "exists":  true,
+                        "current_logical_bytes":  1666,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS Studio Windows 20261118 OTA fix.exe",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  2545407994,
+                        "exists":  true,
+                        "current_logical_bytes":  2545407994,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS Studio Linux 20261118 OTA fix.tar.zst",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  2225465221,
+                        "exists":  true,
+                        "current_logical_bytes":  2225465221,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS Studio Windows complete source 20261118 OTA fix.zip",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  4226758813,
+                        "exists":  true,
+                        "current_logical_bytes":  4226758813,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS Studio Windows 20261119.exe",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  2106685760,
+                        "exists":  true,
+                        "current_logical_bytes":  2106685760,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS Studio Linux 20261119.tar.zst",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  2230666527,
+                        "exists":  true,
+                        "current_logical_bytes":  2230666527,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\HyperOS Studio Windows complete source 20261119.zip",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  3789128749,
+                        "exists":  true,
+                        "current_logical_bytes":  3789128749,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\Linux修复交付说明-20261119.md",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  1833,
+                        "exists":  true,
+                        "current_logical_bytes":  1833,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\Linux构建输出清理-20261119.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  2897,
+                        "exists":  true,
+                        "current_logical_bytes":  2897,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\Windows完整构建验收-20261119.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  10293,
+                        "exists":  true,
+                        "current_logical_bytes":  10293,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\Windows构建结果-20261119.md",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  1439,
+                        "exists":  true,
+                        "current_logical_bytes":  1439,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\Windows相机修复验收-20261119.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  15487,
+                        "exists":  true,
+                        "current_logical_bytes":  15487,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\Windows构建输出清理-20261119.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  5171,
+                        "exists":  true,
+                        "current_logical_bytes":  5171,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\WSL工具更新验收-20261119.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  5116,
+                        "exists":  true,
+                        "current_logical_bytes":  5116,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    },
+                    {
+                        "path":  "G:\\自动做包\\G盘临时清理-20261119.json",
+                        "directory":  false,
+                        "reviewed_logical_bytes":  5890,
+                        "exists":  true,
+                        "current_logical_bytes":  5890,
+                        "removed_by_this_agent":  false,
+                        "observation":  "present; this agent deletion was rejected before execution"
+                    }
+                ],
+    "reviewed_ordinary_file_bytes_to_release":  48035434590,
+    "current_old_ordinary_file_bytes_present":  17124197755,
+    "reviewed_bytes_of_paths_now_absent":  30911236835,
+    "bytes_released_by_this_agent":  0,
+    "removed_by_this_agent":  false,
+    "post_rejection_external_state_changes_observed":  true,
+    "external_change_actor":  "unknown; must not attribute absent paths to this rejected command",
+    "current_direct_child_count":  21,
+    "current_exact_three_ordinary_files":  false,
+    "current_direct_children":  [
+                                    {
+                                        "Name":  "交付说明-20261117.md",
+                                        "PSIsContainer":  false,
+                                        "Length":  3410
+                                    },
+                                    {
+                                        "Name":  "交付验收-20261117.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  6781
+                                    },
+                                    {
+                                        "Name":  "清理与WSL压缩-20261117.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  24708
+                                    },
+                                    {
+                                        "Name":  "交付验收-UI修正-20261118.md",
+                                        "PSIsContainer":  false,
+                                        "Length":  1666
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Windows 20261118 OTA fix.exe",
+                                        "PSIsContainer":  false,
+                                        "Length":  2545407994
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Linux 20261118 OTA fix.tar.zst",
+                                        "PSIsContainer":  false,
+                                        "Length":  2225465221
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Windows complete source 20261118 OTA fix.zip",
+                                        "PSIsContainer":  false,
+                                        "Length":  4226758813
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Windows 20261119.exe",
+                                        "PSIsContainer":  false,
+                                        "Length":  2106685760
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Linux 20261119.tar.zst",
+                                        "PSIsContainer":  false,
+                                        "Length":  2230666527
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Windows complete source 20261119.zip",
+                                        "PSIsContainer":  false,
+                                        "Length":  3789128749
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Linux repaired 20261119.tar.zst",
+                                        "PSIsContainer":  false,
+                                        "Length":  2231944705
+                                    },
+                                    {
+                                        "Name":  "Linux修复交付说明-20261119.md",
+                                        "PSIsContainer":  false,
+                                        "Length":  1833
+                                    },
+                                    {
+                                        "Name":  "Linux构建输出清理-20261119.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  2897
+                                    },
+                                    {
+                                        "Name":  "Windows完整构建验收-20261119.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  10293
+                                    },
+                                    {
+                                        "Name":  "Windows构建结果-20261119.md",
+                                        "PSIsContainer":  false,
+                                        "Length":  1439
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Windows repaired 20261119.exe",
+                                        "PSIsContainer":  false,
+                                        "Length":  2545472763
+                                    },
+                                    {
+                                        "Name":  "Windows相机修复验收-20261119.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  15487
+                                    },
+                                    {
+                                        "Name":  "Windows构建输出清理-20261119.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  5171
+                                    },
+                                    {
+                                        "Name":  "HyperOS Studio Windows complete source repaired 20261119.zip",
+                                        "PSIsContainer":  false,
+                                        "Length":  4275749262
+                                    },
+                                    {
+                                        "Name":  "WSL工具更新验收-20261119.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  5116
+                                    },
+                                    {
+                                        "Name":  "G盘临时清理-20261119.json",
+                                        "PSIsContainer":  false,
+                                        "Length":  5890
+                                    }
+                                ],
+    "final_source_archive":  {
+                                 "central_directory_inventory_audit_exit_code":  0,
+                                 "seconds":  255.906,
+                                 "members":  29813,
+                                 "bytes":  4275749262,
+                                 "exit_code":  0
+                             },
+    "space_snapshot":  [
+                           {
+                               "free_bytes":  28086738944,
+                               "drive":  "E",
+                               "used_bytes":  484023410688
+                           },
+                           {
+                               "free_bytes":  182192308224,
+                               "drive":  "G",
+                               "used_bytes":  329867591680
+                           }
+                       ],
+    "deletion_attempt":  {
+                             "exit_code":  null,
+                             "action":  "Remove-Item -LiteralPath exact reviewed 21 old direct children of G:/自动做包; recurse only three reviewed directories",
+                             "tool":  "exec_command",
+                             "result":  "automatic approval review rejected CreateProcess before execution",
+                             "retry_or_alternate_shell_used":  false,
+                             "shell":  "native PowerShell",
+                             "executed":  false,
+                             "reason":  "blocked by policy"
+                         },
+    "read_only_snapshot_exit_code":  0,
+    "receipt_only_on_e_drive":  true
+}

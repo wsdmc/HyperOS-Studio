@@ -1,0 +1,3 @@
+# 一加 13 组合流程为目标 NXP NFC 栈选择的碰一下分享（MiTouch）兼容开关。
+ro.vendor.nfc.mitouch=1
+ro.vendor.nfc.mitouch.version=3.1

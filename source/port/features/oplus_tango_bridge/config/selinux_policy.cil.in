@@ -1,0 +1,3 @@
+; Fixed-purpose static helper: preserve init's existing property/binfmt rights.
+; Exact file label init_exec; same-domain exec needs execute_no_trans.
+(allow init init_exec (file (execute_no_trans)))

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "build_id": "op13-rust-runtime-20261211-zstd-guest-26",
+  "exit_code": 0,
+  "host": "completed",
+  "guest": "completed",
+  "accelerator": "whpx",
+  "guest_cache_check": "passed",
+  "guest_kernel": "7.0.0-43-generic",
+  "input_bytes": 0,
+  "input_requests": 0,
+  "full_rom": false,
+  "phone": false
+}

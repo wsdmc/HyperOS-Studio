@@ -1,0 +1,20 @@
+{
+  "record": "/root/oneplus13-hyperos4-work/audit-records/property-context-r9-repair-20261109",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+    "upstream-policy",
+    "--project",
+    "/root/oneplus13-hyperos4-work/project",
+    "--port",
+    "/root/oneplus13-hyperos4-work/port",
+    "--record-dir",
+    "/root/oneplus13-hyperos4-work/audit-records/property-context-r9-repair-20261109"
+  ],
+  "exit_code": 0,
+  "seconds": 213.84,
+  "finished_at": "2026-11-09T10:12:35.516433+08:00",
+  "full_pipeline_still_required": true,
+  "phone_operations": false
+}

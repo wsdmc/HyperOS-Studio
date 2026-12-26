@@ -1,0 +1,77 @@
+"""Reject unsafe install carriers or incomplete recorded ABI evidence."""
+from pathlib import Path
+import json
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from inspect_module import inspect
+
+
+def safe(path):
+    absolute = Path(path).absolute()
+    if any(item.is_symlink() for item in (absolute, *absolute.parents)):
+        raise ValueError('Symlink install component: ' + str(path))
+    if absolute.is_file() and absolute.stat().st_nlink != 1:
+        raise ValueError('Hardlinked install carrier: ' + str(path))
+
+
+def main():
+    project, contexts, fsconfig = map(Path, sys.argv[1:])
+    module = Path(__file__).resolve().parent
+    root = module.parent
+    for path in (project, contexts, fsconfig, module):
+        safe(path)
+    for path in (contexts, fsconfig):
+        if not path.is_file():
+            raise ValueError('Required current metadata missing')
+    status = json.loads((root / 'status.json').read_text(encoding='utf-8'))
+    if status.get('integration_allowed') is not True:
+        raise ValueError('Millet candidate remains on review hold')
+    candidate = root / 'artifacts-original-zip/millet_core.ko'
+    inspection = json.loads((root / 'artifacts-original-zip/module-inspection.json').read_text(encoding='utf-8'))
+    current = inspect(candidate)
+    if current['size'] != inspection['size'] or current['versions'] != inspection['versions'] or current['modinfo'] != inspection['modinfo']:
+        raise ValueError('Original ZIP candidate no longer matches recorded inspection')
+    if candidate.read_bytes() != (root / 'millet_core.ko').read_bytes():
+        raise ValueError('Original ZIP candidate bytes differ from the previously inspected original')
+    abi = json.loads((root / 'stock-abi-comparison.json').read_text(encoding='utf-8'))
+    layout = json.loads((root / 'live-layout-expanded-comparison.json').read_text(encoding='utf-8'))
+    if inspection['undefined_without_version'] or not inspection['versions'].get('module_layout'):
+        raise ValueError('Millet candidate version records incomplete')
+    if not abi['crc_evidence_complete'] or not abi['vermagic_feature_tail_matches_all_stock']:
+        raise ValueError('Millet observed stock ABI incomplete')
+    if not layout['candidate_fields_match']:
+        raise ValueError('Millet selected private fields lack matching evidence')
+    if abi['basic_modversions'] != current['version_count'] or any(
+        item['candidate_crc'] != current['versions'].get(item['symbol']) for item in abi['comparisons']):
+        raise ValueError('CRC comparison does not describe the install candidate')
+    live = json.loads((root / 'runtime/original-zip-insmod.json').read_text(encoding='utf-8'))
+    ports = json.loads((root / 'runtime/original-zip-ports-check-01.json').read_text(encoding='utf-8'))
+    if live['exit_code'] != 0 or ports['exit_code'] != 0 or 'binder_registry=1' not in ports['stdout']:
+        raise ValueError('Original ZIP candidate lacks successful recorded load and registration')
+    targets = {
+        'system/system/op13-compat/millet_core.ko': candidate,
+        'system/system/op13-compat/load_millet.sh': module / 'load.sh',
+        'system/system/etc/init/init.op13_millet.rc': module / 'config/init.op13_millet.rc',
+    }
+    for rel in ('system/system', 'system/system/etc/init'):
+        path = project / rel
+        safe(path)
+        if not path.is_dir():
+            raise ValueError('Inner system tree missing')
+    for rel, source in targets.items():
+        target = project / rel
+        safe(target)
+        safe(source)
+        if not source.is_file():
+            raise ValueError('Required source missing: ' + str(source))
+        if target.exists() and (not target.is_file() or target.read_bytes() != source.read_bytes()):
+            raise ValueError('Conflicting existing target: ' + str(target))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, KeyError) as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(1)

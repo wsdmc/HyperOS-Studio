@@ -1,0 +1,5 @@
+require	project	vendor/bin/scheduler-uniperf-r1
+require	project	system_ext/bin/scheduler-moded
+require	project	system_ext/framework/op13-scheduler-observer.jar
+require	project	system_ext/priv-app/FrameworksUtilsSysService/FrameworksUtilsSysService.apk
+policy_generator	vendor_policy	policy/generate.py

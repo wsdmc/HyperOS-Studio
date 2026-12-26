@@ -1,0 +1,9 @@
+{
+  "status": "interrupted_for_user_steering",
+  "exit_code": 1,
+  "writer_pid": 15876,
+  "output": "G:/\u81ea\u52a8\u505a\u5305/HyperOS Studio Windows complete source repaired 20261119.zip",
+  "reason": "User requested deleting accepted images and refreshing WSL tools; archive stopped to include corrected final documentation and receipts",
+  "existing_deliveries_untouched": true,
+  "runtime_manifest_unchanged": true
+}

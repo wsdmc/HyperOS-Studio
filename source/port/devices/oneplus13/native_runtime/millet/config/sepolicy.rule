@@ -1,0 +1,2 @@
+allow millet millet netlink_socket { getopt setopt }
+permissive millet

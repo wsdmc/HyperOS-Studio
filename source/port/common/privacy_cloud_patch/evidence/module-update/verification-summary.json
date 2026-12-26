@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "full_suite": {
+    "tests_run": 63,
+    "duration_seconds": 539.920,
+    "exit_code": 0,
+    "report": "test-results.json",
+    "candidate_scripts_unchanged_during_run": true
+  },
+  "test_harness_cleanup_followup": {
+    "change": "Only the two concurrent-test Popen calls gained start_new_session=True; their failure cleanup now kills each explicitly created process group.",
+    "test": "test_update.UpdateTests.test_post_mount_concurrent_with_gate_release_rearms",
+    "tests_run": 1,
+    "duration_seconds": 16.101,
+    "exit_code": 0,
+    "candidate_changed": false,
+    "full_suite_not_repeated": true
+  },
+  "shellcheck": {
+    "dialect": "busybox",
+    "exit_code": 0,
+    "scope": "candidate/customize.sh, post-fs-data.sh, post-mount.sh, update-lib.sh and their sourced lib.sh"
+  },
+  "byte_comparisons": {
+    "all_eight_candidate_shells_equal_tested_shells_report": true,
+    "public_module_template_seven_shells_equal_old_022_zip": true,
+    "digests_computed": false
+  },
+  "test_limits": {
+    "real_predecessor_and_original_apk_byte_counts_used_for_full_success_case": true,
+    "other_fixture_apk_sizes_explicitly_synthetic": true,
+    "real_shell_awk_stat_cmp_file_moves_flock": true,
+    "android_package_manager_selinux_xattrs_are_fixtures": true,
+    "device_operations_performed": false,
+    "device_install_or_next_boot_verified": false
+  },
+  "prior_failures": [
+    {
+      "record": "TEST-INCIDENT.md",
+      "status": "WSL BusyBox restored exactly from installed-version package; fixture symlink writes corrected and independently reviewed."
+    },
+    {
+      "record": "test-timeout-run.json",
+      "status": "Earlier full run stopped after 11 passes and one PC fixture preparation timeout; not release evidence."
+    }
+  ]
+}

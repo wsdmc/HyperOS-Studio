@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "runtime_build_id": "op13-rust-runtime-20261211-zstd-guest-26",
+  "previous_job_id": "op13-rust-runtime-20261208-zstd-guest-25",
+  "exit_code": 1,
+  "reason": "running EXE rejected previous job before starting a guest",
+  "real_rom": false
+}

@@ -1,0 +1,34 @@
+{
+    "observed_at":  "2026-11-09T09:23:58.844456+08:00",
+    "ordinary_launch":  "wsl -d Ubuntu-26.04 -u root --exec simple read hung since ~09:19",
+    "workaround":  [
+                       "wsl.exe",
+                       "--system",
+                       "-u",
+                       "root",
+                       "--exec",
+                       "nsenter",
+                       "-t",
+                       "2",
+                       "-m",
+                       "-u",
+                       "-i",
+                       "-n",
+                       "-p",
+                       "--",
+                       "/usr/bin/python3",
+                       "-B"
+                   ],
+    "verified":  "Existing Ubuntu mount/process namespaces; source and ROM project readable; systemctl no jobs",
+    "system_vm_load":  "0.01 0.20 0.15 when sampled",
+    "user_manually_operating_wsl":  false,
+    "actions":  "No shutdown, termination, compaction, mount, VHDX changes or service restarts",
+    "limits":  "Root cause not yet established; observed ordinary-launch init IPC wait and repeated earlier distro unmount/mount events; no disk corruption conclusion",
+    "followup":  {
+                     "checked_at":  "2026-11-09T09:59:22.4828305+08:00",
+                     "namespace_probe":  "Successful again during r9 wallet; a later standalone probe timed out with Wsl/Service/0x8007274c",
+                     "build_status":  "Existing full-pipeline process continued through wallet, privacy, native-runtime and all 12 log repairs",
+                     "prior_kernel_observation":  "Previous observer recorded an order:7 allocation failure in hvs_probe/vmbus_alloc_ring when launching a new client; root cause not established",
+                     "action":  "Keep current build running; no WSL shutdown/restart, service restart, compaction or phone operation"
+                 }
+}

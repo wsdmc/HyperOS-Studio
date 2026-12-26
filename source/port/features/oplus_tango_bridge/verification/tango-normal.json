@@ -1,0 +1,1066 @@
+{
+  "policy": "/root/oneplus13-hyperos4-work/ota-4.0.0.29-20261110/pipeline-r1/policy-tango-postfs-20261111/normal.policy",
+  "dump_exit_code": 0,
+  "init_permissive": false,
+  "checks": [
+    {
+      "target": "init_exec",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "map",
+        "execute",
+        "execute_no_trans"
+      ],
+      "effective_permissions": [
+        "entrypoint",
+        "execute",
+        "execute_no_trans",
+        "getattr",
+        "map",
+        "open",
+        "read"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 64442,
+          "rule": "(allow init init_exec (file (read getattr map execute open execute_no_trans entrypoint)))"
+        },
+        {
+          "line": 68508,
+          "rule": "(allow init system_file_type (file (read getattr open)))"
+        }
+      ]
+    },
+    {
+      "target": "init",
+      "class": "process",
+      "required": [
+        "setexec",
+        "setfscreate",
+        "fork",
+        "sigchld"
+      ],
+      "effective_permissions": [
+        "execmem",
+        "fork",
+        "getattr",
+        "getcap",
+        "getpgid",
+        "getsched",
+        "getsession",
+        "setcap",
+        "setexec",
+        "setfscreate",
+        "setpgid",
+        "setrlimit",
+        "setsched",
+        "setsockcreate",
+        "sigchld",
+        "sigkill",
+        "signal",
+        "signull",
+        "sigstop"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22553,
+          "rule": "(allow domain init (process (sigchld)))"
+        },
+        {
+          "line": 63346,
+          "rule": "(allow init domain (process (sigkill signal getpgid)))"
+        },
+        {
+          "line": 67711,
+          "rule": "(allow init self (process (fork sigchld sigkill sigstop signull signal getsched setsched getsession getpgid setpgid getcap setcap getattr setexec setfscreate setrlimit execmem setsockcreate)))"
+        }
+      ]
+    },
+    {
+      "target": "init",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "write"
+      ],
+      "effective_permissions": [
+        "append",
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 63344,
+          "rule": "(allow init domain (file (ioctl read getattr lock map open watch watch_reads)))"
+        },
+        {
+          "line": 67703,
+          "rule": "(allow init self (file (ioctl read write getattr lock append map open watch watch_reads)))"
+        }
+      ]
+    },
+    {
+      "target": "init",
+      "class": "dir",
+      "required": [
+        "search"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "ioctl",
+        "lock",
+        "open",
+        "read",
+        "search",
+        "watch",
+        "watch_reads"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 63343,
+          "rule": "(allow init domain (dir (ioctl read getattr lock open watch watch_reads search)))"
+        },
+        {
+          "line": 67700,
+          "rule": "(allow init self (dir (ioctl read getattr lock open watch watch_reads search)))"
+        }
+      ]
+    },
+    {
+      "target": "init",
+      "class": "capability",
+      "required": [
+        "sys_admin",
+        "chown",
+        "fowner",
+        "setuid",
+        "setgid",
+        "dac_override"
+      ],
+      "effective_permissions": [
+        "audit_write",
+        "chown",
+        "dac_override",
+        "dac_read_search",
+        "fowner",
+        "fsetid",
+        "kill",
+        "mknod",
+        "net_admin",
+        "net_raw",
+        "setgid",
+        "setpcap",
+        "setuid",
+        "sys_admin",
+        "sys_boot",
+        "sys_chroot",
+        "sys_module",
+        "sys_rawio",
+        "sys_resource",
+        "sys_time"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 67698,
+          "rule": "(allow init self (capability (chown dac_override dac_read_search fowner fsetid kill setgid setuid setpcap net_admin net_raw sys_module sys_rawio sys_chroot sys_admin sys_boot sys_resource sys_time mknod audit_write)))"
+        }
+      ]
+    },
+    {
+      "target": "build_prop",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "write",
+        "map"
+      ],
+      "effective_permissions": [
+        "append",
+        "create",
+        "getattr",
+        "map",
+        "open",
+        "read",
+        "relabelto",
+        "rename",
+        "setattr",
+        "unlink",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22459,
+          "rule": "(allow domain build_prop (file (read getattr map open)))"
+        },
+        {
+          "line": 67431,
+          "rule": "(allow init property_type (file (read write create getattr setattr relabelto append map unlink rename open)))"
+        }
+      ]
+    },
+    {
+      "target": "vendor_mi_32bit_prop",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "write",
+        "map"
+      ],
+      "effective_permissions": [
+        "append",
+        "create",
+        "getattr",
+        "map",
+        "open",
+        "read",
+        "relabelto",
+        "rename",
+        "setattr",
+        "unlink",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 67431,
+          "rule": "(allow init property_type (file (read write create getattr setattr relabelto append map unlink rename open)))"
+        }
+      ]
+    },
+    {
+      "target": "vendor_mi_32bit_prop",
+      "class": "property_service",
+      "required": [
+        "set"
+      ],
+      "effective_permissions": [
+        "set"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 67432,
+          "rule": "(allow init property_type (property_service (set)))"
+        }
+      ]
+    },
+    {
+      "target": "properties_device",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "write",
+        "map"
+      ],
+      "effective_permissions": [
+        "append",
+        "create",
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "rename",
+        "setattr",
+        "unlink",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 67409,
+          "rule": "(allow init properties_device (file (ioctl read write create getattr setattr lock append map unlink rename open watch watch_reads)))"
+        }
+      ]
+    },
+    {
+      "target": "properties_device",
+      "class": "dir",
+      "required": [
+        "search",
+        "getattr",
+        "open",
+        "read"
+      ],
+      "effective_permissions": [
+        "add_name",
+        "create",
+        "getattr",
+        "ioctl",
+        "lock",
+        "open",
+        "read",
+        "relabelto",
+        "remove_name",
+        "rename",
+        "reparent",
+        "rmdir",
+        "search",
+        "setattr",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22631,
+          "rule": "(allow domain properties_device (dir (getattr search)))"
+        },
+        {
+          "line": 63276,
+          "rule": "(allow init dev_type (dir (ioctl read write create getattr setattr lock rename open watch watch_reads add_name remove_name reparent search rmdir)))"
+        },
+        {
+          "line": 67408,
+          "rule": "(allow init properties_device (dir (relabelto)))"
+        }
+      ]
+    },
+    {
+      "target": "property_info",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "map"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "relabelto",
+        "watch",
+        "watch_reads"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22634,
+          "rule": "(allow domain property_info (file (ioctl read getattr lock map open watch watch_reads)))"
+        },
+        {
+          "line": 67423,
+          "rule": "(allow init property_info (file (relabelto)))"
+        }
+      ]
+    },
+    {
+      "target": "binfmt_miscfs",
+      "class": "filesystem",
+      "required": [
+        "mount",
+        "getattr"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "mount",
+        "quotaget",
+        "quotamod",
+        "relabelfrom",
+        "remount",
+        "unmount",
+        "watch"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22504,
+          "rule": "(allow domain fs_type (filesystem (getattr)))"
+        },
+        {
+          "line": 62633,
+          "rule": "(allow init binfmt_miscfs (filesystem (mount remount unmount getattr relabelfrom quotamod quotaget watch)))"
+        }
+      ]
+    },
+    {
+      "target": "binfmt_miscfs",
+      "class": "dir",
+      "required": [
+        "search",
+        "getattr"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "open",
+        "read",
+        "search",
+        "setattr"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22503,
+          "rule": "(allow domain fs_type (dir (getattr)))"
+        },
+        {
+          "line": 62631,
+          "rule": "(allow init binfmt_miscfs (dir (read setattr open search)))"
+        }
+      ]
+    },
+    {
+      "target": "binfmt_miscfs",
+      "class": "file",
+      "required": [
+        "open",
+        "write",
+        "getattr"
+      ],
+      "effective_permissions": [
+        "append",
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "setattr",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 62632,
+          "rule": "(allow init binfmt_miscfs (file (ioctl read write getattr setattr lock append map open watch watch_reads)))"
+        }
+      ]
+    },
+    {
+      "target": "proc",
+      "class": "dir",
+      "required": [
+        "mounton",
+        "search"
+      ],
+      "effective_permissions": [
+        "add_name",
+        "getattr",
+        "ioctl",
+        "lock",
+        "mounton",
+        "open",
+        "read",
+        "search",
+        "setattr",
+        "watch",
+        "watch_reads"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22503,
+          "rule": "(allow domain fs_type (dir (getattr)))"
+        },
+        {
+          "line": 22617,
+          "rule": "(allow domain proc (dir (ioctl read getattr lock open watch watch_reads search)))"
+        },
+        {
+          "line": 66984,
+          "rule": "(allow init proc (dir (read setattr mounton open add_name search)))"
+        }
+      ]
+    },
+    {
+      "target": "proc",
+      "class": "filesystem",
+      "required": [
+        "getattr"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "mount",
+        "quotaget",
+        "quotamod",
+        "relabelfrom",
+        "remount",
+        "unmount",
+        "watch"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22504,
+          "rule": "(allow domain fs_type (filesystem (getattr)))"
+        },
+        {
+          "line": 66986,
+          "rule": "(allow init proc (filesystem (mount remount unmount getattr relabelfrom quotamod quotaget watch)))"
+        }
+      ]
+    },
+    {
+      "target": "proc",
+      "class": "lnk_file",
+      "required": [
+        "read"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "read"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22618,
+          "rule": "(allow domain proc (lnk_file (read getattr)))"
+        }
+      ]
+    },
+    {
+      "target": "system_data_root_file",
+      "class": "dir",
+      "required": [
+        "create",
+        "add_name",
+        "search",
+        "open",
+        "read",
+        "write",
+        "getattr",
+        "setattr",
+        "relabelfrom",
+        "relabelto"
+      ],
+      "effective_permissions": [
+        "add_name",
+        "create",
+        "getattr",
+        "ioctl",
+        "mounton",
+        "open",
+        "read",
+        "relabelfrom",
+        "relabelto",
+        "remove_name",
+        "rmdir",
+        "search",
+        "setattr",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22676,
+          "rule": "(allow domain system_data_root_file (dir (getattr search)))"
+        },
+        {
+          "line": 68486,
+          "rule": "(allow init system_data_root_file (dir (ioctl read write create getattr setattr relabelfrom relabelto mounton open add_name remove_name search rmdir)))"
+        }
+      ]
+    },
+    {
+      "target": "system_data_file",
+      "class": "dir",
+      "required": [
+        "create",
+        "add_name",
+        "search",
+        "open",
+        "read",
+        "write",
+        "getattr",
+        "setattr",
+        "relabelfrom",
+        "relabelto"
+      ],
+      "effective_permissions": [
+        "add_name",
+        "create",
+        "getattr",
+        "ioctl",
+        "mounton",
+        "open",
+        "read",
+        "relabelfrom",
+        "relabelto",
+        "remove_name",
+        "rmdir",
+        "search",
+        "setattr",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 18298,
+          "rule": "(allow coredomain system_data_file (dir (getattr)))"
+        },
+        {
+          "line": 22675,
+          "rule": "(allow domain system_data_file (dir (search)))"
+        },
+        {
+          "line": 68479,
+          "rule": "(allow init system_data_file (dir (ioctl read write create getattr setattr relabelfrom relabelto mounton open add_name remove_name search rmdir)))"
+        }
+      ]
+    },
+    {
+      "target": "file_contexts_file",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "map"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "mounton",
+        "open",
+        "read",
+        "watch",
+        "watch_reads"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 63541,
+          "rule": "(allow init file_contexts_file (file (ioctl read getattr lock map mounton open watch watch_reads)))"
+        },
+        {
+          "line": 68508,
+          "rule": "(allow init system_file_type (file (read getattr open)))"
+        }
+      ]
+    },
+    {
+      "target": "selinuxfs",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "write"
+      ],
+      "effective_permissions": [
+        "append",
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "setattr",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22645,
+          "rule": "(allow domain selinuxfs (file (getattr)))"
+        },
+        {
+          "line": 67717,
+          "rule": "(allow init selinuxfs (file (ioctl read write getattr setattr lock append map open watch watch_reads)))"
+        }
+      ]
+    },
+    {
+      "target": "selinuxfs",
+      "class": "dir",
+      "required": [
+        "search"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "ioctl",
+        "lock",
+        "open",
+        "read",
+        "search",
+        "setattr",
+        "watch",
+        "watch_reads"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22503,
+          "rule": "(allow domain fs_type (dir (getattr)))"
+        },
+        {
+          "line": 22644,
+          "rule": "(allow domain selinuxfs (dir (search)))"
+        },
+        {
+          "line": 67716,
+          "rule": "(allow init selinuxfs (dir (ioctl read getattr setattr lock open watch watch_reads search)))"
+        }
+      ]
+    },
+    {
+      "target": "device",
+      "class": "dir",
+      "required": [
+        "search"
+      ],
+      "effective_permissions": [
+        "add_name",
+        "create",
+        "getattr",
+        "ioctl",
+        "lock",
+        "mounton",
+        "open",
+        "read",
+        "relabelto",
+        "remove_name",
+        "rename",
+        "reparent",
+        "rmdir",
+        "search",
+        "setattr",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22474,
+          "rule": "(allow domain device (dir (search)))"
+        },
+        {
+          "line": 22503,
+          "rule": "(allow domain fs_type (dir (getattr)))"
+        },
+        {
+          "line": 63276,
+          "rule": "(allow init dev_type (dir (ioctl read write create getattr setattr lock rename open watch watch_reads add_name remove_name reparent search rmdir)))"
+        },
+        {
+          "line": 63279,
+          "rule": "(allow init device (dir (read setattr relabelto mounton open search)))"
+        }
+      ]
+    },
+    {
+      "target": "system_file",
+      "class": "dir",
+      "required": [
+        "search"
+      ],
+      "effective_permissions": [
+        "getattr",
+        "ioctl",
+        "lock",
+        "mounton",
+        "open",
+        "read",
+        "search",
+        "watch",
+        "watch_reads"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22678,
+          "rule": "(allow domain system_file (dir (ioctl read getattr lock open watch watch_reads search)))"
+        },
+        {
+          "line": 68503,
+          "rule": "(allow init system_file (dir (ioctl read getattr lock mounton open watch watch_reads search)))"
+        },
+        {
+          "line": 68507,
+          "rule": "(allow init system_file_type (dir (read getattr open search)))"
+        }
+      ]
+    },
+    {
+      "target": "system_lib_file",
+      "class": "file",
+      "required": [
+        "read",
+        "open",
+        "execute"
+      ],
+      "effective_permissions": [
+        "execute",
+        "getattr",
+        "map",
+        "mounton",
+        "open",
+        "read"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22682,
+          "rule": "(allow domain system_lib_file (file (read getattr map execute open)))"
+        },
+        {
+          "line": 68508,
+          "rule": "(allow init system_file_type (file (read getattr open)))"
+        },
+        {
+          "line": 68518,
+          "rule": "(allow init system_lib_file (file (mounton)))"
+        }
+      ]
+    },
+    {
+      "target": "null_device",
+      "class": "chr_file",
+      "required": [
+        "read",
+        "open",
+        "getattr",
+        "write"
+      ],
+      "effective_permissions": [
+        "append",
+        "getattr",
+        "ioctl",
+        "lock",
+        "map",
+        "open",
+        "read",
+        "relabelto",
+        "setattr",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22580,
+          "rule": "(allow domain null_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))"
+        },
+        {
+          "line": 65429,
+          "rule": "(allow init null_device (chr_file (read setattr relabelto open)))"
+        }
+      ]
+    },
+    {
+      "target": "tango32_device",
+      "class": "chr_file",
+      "required": [
+        "setattr"
+      ],
+      "effective_permissions": [
+        "setattr"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 68609,
+          "rule": "(allow init tango32_device (chr_file (setattr)))"
+        }
+      ]
+    },
+    {
+      "target": "socket_device",
+      "class": "dir",
+      "required": [
+        "search"
+      ],
+      "effective_permissions": [
+        "add_name",
+        "create",
+        "getattr",
+        "ioctl",
+        "lock",
+        "open",
+        "read",
+        "relabelto",
+        "remove_name",
+        "rename",
+        "reparent",
+        "rmdir",
+        "search",
+        "setattr",
+        "watch",
+        "watch_reads",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 22650,
+          "rule": "(allow domain socket_device (dir (ioctl read getattr lock open watch watch_reads search)))"
+        },
+        {
+          "line": 63276,
+          "rule": "(allow init dev_type (dir (ioctl read write create getattr setattr lock rename open watch watch_reads add_name remove_name reparent search rmdir)))"
+        },
+        {
+          "line": 67892,
+          "rule": "(allow init socket_device (dir (relabelto)))"
+        }
+      ]
+    },
+    {
+      "target": "zygote_socket",
+      "class": "sock_file",
+      "required": [
+        "getattr"
+      ],
+      "effective_permissions": [
+        "create",
+        "getattr",
+        "open",
+        "read",
+        "relabelfrom",
+        "relabelto",
+        "setattr",
+        "unlink"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 71822,
+          "rule": "(allow init zygote_socket (sock_file (read create getattr setattr relabelfrom relabelto unlink open)))"
+        }
+      ]
+    },
+    {
+      "target": "property_socket",
+      "class": "sock_file",
+      "required": [
+        "write"
+      ],
+      "effective_permissions": [
+        "create",
+        "getattr",
+        "open",
+        "read",
+        "relabelfrom",
+        "relabelto",
+        "setattr",
+        "unlink",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 67430,
+          "rule": "(allow init property_socket (sock_file (read write create getattr setattr relabelfrom relabelto unlink open)))"
+        }
+      ]
+    },
+    {
+      "target": "init",
+      "class": "unix_stream_socket",
+      "required": [
+        "create",
+        "connect",
+        "connectto",
+        "read",
+        "write",
+        "getopt",
+        "setopt",
+        "shutdown"
+      ],
+      "effective_permissions": [
+        "accept",
+        "append",
+        "bind",
+        "connect",
+        "connectto",
+        "create",
+        "getattr",
+        "getopt",
+        "ioctl",
+        "listen",
+        "lock",
+        "map",
+        "read",
+        "setattr",
+        "setopt",
+        "shutdown",
+        "write"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 63348,
+          "rule": "(allow init domain (unix_stream_socket (create bind setopt)))"
+        },
+        {
+          "line": 67715,
+          "rule": "(allow init self (unix_stream_socket (ioctl read write create getattr setattr lock append map bind connect listen accept getopt setopt shutdown connectto)))"
+        }
+      ]
+    },
+    {
+      "target": "ctl_default_prop",
+      "class": "property_service",
+      "required": [
+        "set"
+      ],
+      "effective_permissions": [
+        "set"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 67432,
+          "rule": "(allow init property_type (property_service (set)))"
+        }
+      ]
+    },
+    {
+      "target": "ctl_start_prop",
+      "class": "property_service",
+      "required": [
+        "set"
+      ],
+      "effective_permissions": [
+        "set"
+      ],
+      "missing": [],
+      "evidence": [
+        {
+          "line": 67432,
+          "rule": "(allow init property_type (property_service (set)))"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

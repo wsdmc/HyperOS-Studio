@@ -1,0 +1,93 @@
+{
+    "schema":  1,
+    "status":  "completed",
+    "recorded_at":  "2026-11-19T10:54:24.809284+00:00",
+    "installed_directory":  "/opt/hyperos-studio",
+    "frozen_bundle_directory":  "/home/wsdmc/op13-linux-build/ota-kernel-20261118/linux-source/HyperOS-Studio-Linux",
+    "runtime_build_id":  "op13-linux-native-20261119-07",
+    "host_revision":  "cleanup-acknowledged-policy-workspace-20261119",
+    "runtime_marker":  "op13-linux-native-20261119-07",
+    "manifest_byte_equal":  true,
+    "host_executable":  {
+                            "installed":  "/opt/hyperos-studio/hyperos-studio",
+                            "bundle":  "/home/wsdmc/op13-linux-build/ota-kernel-20261118/linux-source/HyperOS-Studio-Linux/op13-desktop",
+                            "bytes":  45396032,
+                            "byte_equal":  true
+                        },
+    "files":  [
+                  {
+                      "relative_path":  "runtime/native-launcher.py",
+                      "bytes":  9152,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/opt/op13/runtime-build-id",
+                      "bytes":  30,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/opt/op13/guest.py",
+                      "bytes":  86956,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/opt/op13/dolby_migration.py",
+                      "bytes":  11975,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/opt/op13/pipeline_adapter.py",
+                      "bytes":  14908,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/root/oneplus13-hyperos4-work/port/devices/oneplus13/camera_c17/install.py",
+                      "bytes":  25869,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/root/oneplus13-hyperos4-work/port/devices/oneplus13/camera_c17/engine/property_lists.py",
+                      "bytes":  458,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/root/oneplus13-hyperos4-work/port/devices/oneplus13/policy_merge.py",
+                      "bytes":  21270,
+                      "byte_equal":  true
+                  },
+                  {
+                      "relative_path":  "runtime/root/root/oneplus13-hyperos4-work/port/devices/oneplus13/pack_partitions.py",
+                      "bytes":  20470,
+                      "byte_equal":  true
+                  }
+              ],
+    "deployment_action":  "already_updated_and_verified; installed host, native tools and actual desktop/CLI launcher all bind to final native07 bundle; no redeploy or ROM rebuild needed",
+    "verification":  "read-only direct byte comparison of manifest, host, native launcher, active marker and seven changed runtime tools",
+    "full_rom_job_id":  "op13-1795067445-731cb00e3fca",
+    "full_rom_acceptance":  "verification/full-rom-repair-20261119/ACCEPTANCE.json",
+    "full_rom_worker_exit_code":  0,
+    "cleanup_cli_exit_code":  0,
+    "rom_rebuilt":  false,
+    "images_read_or_hashed":  false,
+    "exit_code":  0,
+    "actual_user_launcher":  {
+                                 "verified_at":  "2026-11-19T10:56:46.091163+00:00",
+                                 "status":  "passed",
+                                 "entry_chain":  [
+                                                     "/usr/share/applications/hyperos-studio.desktop",
+                                                     "/usr/local/bin/hyperos-studio",
+                                                     "/opt/hyperos-studio/libexec/hyperos-studio-launch.py",
+                                                     "/opt/hyperos-studio/libexec/hyperos-studio-root.py",
+                                                     "/opt/hyperos-studio/hyperos-studio"
+                                                 ],
+                                 "installed_runtime":  "/opt/hyperos-studio/runtime",
+                                 "launcher_and_privileged_helper_byte_equal_to_bundle":  true,
+                                 "legacy_user_directory":  "/home/wsdmc/HyperOS-Studio",
+                                 "legacy_user_directory_children":  [
+                                                                        "output"
+                                                                    ],
+                                 "legacy_stale_launcher_found":  false,
+                                 "ordinary_user_cli_help_exit_code":  0,
+                                 "rom_job_started":  false
+                             }
+}

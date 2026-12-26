@@ -1,0 +1,11 @@
+# Dolby feature owns deltas; common/fix_vendor_avc performs policy merge.
+require	project	system/system/etc/init/00-dolby-native.rc
+require	project	system_ext/bin/hw/dolbycodecservice
+require	project	system_ext/bin/hw/vendor.dolby.dms.service
+require	project	system_ext/priv-app/LunarisDolby/LunarisDolby.apk
+require	project	vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
+policy_generator	vendor_policy	generate_policy.py
+contexts	vendor_file_contexts	config/file_contexts
+contexts	precompiled_file_contexts	config/file_contexts
+contexts	vendor_service_contexts	config/service_contexts
+contexts	precompiled_service_contexts	config/service_contexts

@@ -1,0 +1,21 @@
+{
+  "PANEL": 0,
+  "TOUCH_INPUT": "touchpanel",
+  "TOUCH_SCAN": 62,
+  "SLIDER_INPUT": "hall_tri_state_key",
+  "SLIDER_SCAN": 61,
+  "SLIDER_PATH": "/proc/tristatekey/tri_state",
+  "ENABLE_NODE": 1,
+  "MASK_NODE": 21,
+  "COORD_NODE": 2,
+  "DOUBLE_GESTURE": 1,
+  "SINGLE_GESTURE": 16,
+  "DOUBLE_ENABLE": "1",
+  "SINGLE_ENABLE": "1",
+  "DOUBLE_MASK": "2",
+  "SINGLE_MASK": "65536",
+  "PICKUP_TYPE": 22,
+  "MOVEMENT_TYPE": 33171026,
+  "FOD_INPUT": "op13_fod_bridge",
+  "FOD_SCAN": 63
+}

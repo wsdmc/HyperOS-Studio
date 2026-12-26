@@ -1,0 +1,115 @@
+{
+  "kind": "current property bundles applied only in memory; no ROM writes",
+  "bundles": [
+    {
+      "name": "fix_mi_account",
+      "target": "vendor_property_contexts",
+      "path": "common/fix_mi_account/config/mtd_property_contexts",
+      "selectors": 24,
+      "verified": true
+    },
+    {
+      "name": "fix_mi_account",
+      "target": "vendor_property_contexts",
+      "path": "common/fix_mi_account/config/idmanager_property_contexts",
+      "selectors": 7,
+      "verified": true
+    },
+    {
+      "name": "fix_nci_nfc",
+      "target": "vendor_property_contexts",
+      "path": "features/fix_nci_nfc/config/nfc_property_contexts",
+      "selectors": 1,
+      "verified": true
+    },
+    {
+      "name": "oplus_displayfeature_bridge",
+      "target": "vendor_property_contexts",
+      "path": "features/oplus_displayfeature_bridge/config/display_property_contexts",
+      "selectors": 10,
+      "verified": true
+    },
+    {
+      "name": "fix_ultrasonic_fingerprint",
+      "target": "vendor_property_contexts",
+      "path": "features/fix_ultrasonic_fingerprint/config/fingerprint_property_contexts",
+      "selectors": 24,
+      "verified": true
+    },
+    {
+      "name": "coloros_display",
+      "target": "vendor_property_contexts",
+      "path": "common/coloros_display/config/display_property_contexts",
+      "selectors": 14,
+      "verified": true
+    },
+    {
+      "name": "fix_mi_account",
+      "target": "precompiled_property_contexts",
+      "path": "common/fix_mi_account/config/mtd_property_contexts",
+      "selectors": 24,
+      "verified": true
+    },
+    {
+      "name": "fix_mi_account",
+      "target": "precompiled_property_contexts",
+      "path": "common/fix_mi_account/config/idmanager_property_contexts",
+      "selectors": 7,
+      "verified": true
+    },
+    {
+      "name": "fix_nci_nfc",
+      "target": "precompiled_property_contexts",
+      "path": "features/fix_nci_nfc/config/nfc_property_contexts",
+      "selectors": 1,
+      "verified": true
+    },
+    {
+      "name": "oplus_displayfeature_bridge",
+      "target": "precompiled_property_contexts",
+      "path": "features/oplus_displayfeature_bridge/config/display_property_contexts",
+      "selectors": 10,
+      "verified": true
+    },
+    {
+      "name": "fix_ultrasonic_fingerprint",
+      "target": "precompiled_property_contexts",
+      "path": "features/fix_ultrasonic_fingerprint/config/fingerprint_property_contexts",
+      "selectors": 24,
+      "verified": true
+    },
+    {
+      "name": "coloros_display",
+      "target": "precompiled_property_contexts",
+      "path": "common/coloros_display/config/display_property_contexts",
+      "selectors": 14,
+      "verified": true
+    }
+  ],
+  "targets": [
+    {
+      "path": "vendor/etc/selinux/vendor_property_contexts",
+      "bundles": 6,
+      "qcrild_before": [
+        "persist.radio.oplus.qcrild_start u:object_r:radio_prop:s0"
+      ],
+      "qcrild_after": [
+        "persist.radio.oplus.qcrild_start u:object_r:radio_prop:s0"
+      ],
+      "all_selected_bundles_verified": true
+    },
+    {
+      "path": "odm/etc/selinux/precompiled_property_contexts",
+      "bundles": 6,
+      "qcrild_before": [
+        "persist.radio.oplus.qcrild_start u:object_r:radio_prop:s0",
+        "persist.radio.oplus.qcrild_start u:object_r:radio_control_prop:s0 exact int"
+      ],
+      "qcrild_after": [
+        "persist.radio.oplus.qcrild_start u:object_r:radio_prop:s0",
+        "persist.radio.oplus.qcrild_start u:object_r:radio_control_prop:s0 exact int"
+      ],
+      "all_selected_bundles_verified": true
+    }
+  ]
+}

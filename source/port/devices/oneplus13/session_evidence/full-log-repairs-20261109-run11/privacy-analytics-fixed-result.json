@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "command": [
+    "bash",
+    "/root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/build_one.sh",
+    "/root/oneplus13-hyperos4-work/port",
+    "analytics",
+    "/root/oneplus13-hyperos4-work/project/product/app/AnalyticsCore/AnalyticsCore.apk",
+    "/root/oneplus13-hyperos4-work/audit-records/privacy-analytics-fixed-20261109-093323",
+    "/root/oneplus13-hyperos4-work/port/host_tools/apktool_3.0.3.jar",
+    "/root/oneplus13-hyperos4-work/port/host_tools/sdk-build-tools/zipalign",
+    "/root/oneplus13-hyperos4-work/.project-privacy-cloud-record/run-20261109-092604-1031-1794187564390541589/analytics-migration-method-evidence.json"
+  ],
+  "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-analytics-fixed-20261109-093323",
+  "project_written": false
+}

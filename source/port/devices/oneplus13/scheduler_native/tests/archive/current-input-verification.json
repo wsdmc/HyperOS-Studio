@@ -1,0 +1,27 @@
+{
+  "jar_targets_and_helpers_match_device_tested_r6": true,
+  "jar_repeat": {
+    "status": "already-patched",
+    "methods": [
+      "adjustBrightnessByPowerSaveMode",
+      "adjustBrightnessByThermal",
+      "adjustBrightnessByBattery",
+      "adjustBrightnessToPeak",
+      "getCurrentHdrMaxBrightness",
+      "adjustBrightnessByOpr",
+      "applyWhitelistBrightnessCapForManual"
+    ],
+    "helper_count": 3
+  },
+  "apk_repeat": {
+    "status": "already-patched",
+    "class": "Llh/h;",
+    "methods": [
+      "a(Landroid/content/Context;)V",
+      "b(Landroid/content/Context;)V",
+      "c(Landroid/content/Context;Lmh/f;)V"
+    ],
+    "match": "strings + signatures + caller/callee + 60 Hz; structural no-op detection on repeat",
+    "hardcoded_obfuscated_names": false
+  }
+}

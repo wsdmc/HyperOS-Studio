@@ -1,0 +1,3 @@
+/odm/bin/hw/vendor\.oplus\.micharge-bridge u:object_r:hal_micharge_default_exec:s0
+/odm/etc/init/vendor\.oplus\.micharge-bridge\.rc u:object_r:vendor_configs_file:s0
+/odm/etc/vintf/manifest/vendor\.oplus\.micharge-bridge\.xml u:object_r:vendor_configs_file:s0

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "owner": "op13-rust-desktop",
+  "runtime_build_id": "op13-rust-runtime-20261116-zstd-guest-08",
+  "host": {
+    "path": "E:/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-ui/validation/host-release-final-05/op13-desktop.exe",
+    "bytes": 23395328
+  },
+  "minimum_release_tests": 26,
+  "patch_versions": {
+    "dolby": "1.0.7; code d571f82b175c98646b55e2eee347dc6f919f6932; fixed payload 92ac0f96c01cd5775631124b4fe11bed1df22616"
+  },
+  "dolby": {
+    "code_version": "1.0.7",
+    "commit": "d571f82b175c98646b55e2eee347dc6f919f6932",
+    "payload_commit": "92ac0f96c01cd5775631124b4fe11bed1df22616",
+    "runtime_build_id": "op13-rust-runtime-20261116-zstd-guest-07"
+  },
+  "records": [
+    {
+      "name": "dolby",
+      "phase": "dolby",
+      "original_path": "records/entry/phases/dolby/attempt-{attempt}/runtime/dolby-native/result.json",
+      "equals": {
+        "/mode": "applied",
+        "/upstream_commit": "d571f82b175c98646b55e2eee347dc6f919f6932",
+        "/sources/commit": "d571f82b175c98646b55e2eee347dc6f919f6932",
+        "/sources/payload_commit": "92ac0f96c01cd5775631124b4fe11bed1df22616",
+        "/policy_compiled_by_this_module": false,
+        "/automatic_backups_created": false
+      }
+    }
+  ]
+}

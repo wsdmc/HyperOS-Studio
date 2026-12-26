@@ -1,0 +1,34 @@
+# OnePlus 13 (SM8750) subsystem-restart (Wi-Fi / Remoteproc) non-panic recovery,
+# post-boot oplus_chg_v2 -524 log silence, and zero-idle-power shell-temp daemon.
+
+on post-fs-data
+    setprop persist.vendor.ssr.restart_level ALL_ENABLE
+
+on boot
+    setprop persist.vendor.ssr.restart_level ALL_ENABLE
+    write /sys/kernel/dload/dload_mode mini
+    write /sys/kernel/dload/emmc_dload 1
+    write /sys/devices/platform/soc/b0000000.qcom,cnss-peach/recovery 1
+    write /sys/class/remoteproc/remoteproc0/coredump enabled
+    write /sys/class/remoteproc/remoteproc0/recovery enabled
+    write /sys/class/remoteproc/remoteproc1/coredump enabled
+    write /sys/class/remoteproc/remoteproc1/recovery enabled
+    write /sys/class/remoteproc/remoteproc2/coredump enabled
+    write /sys/class/remoteproc/remoteproc2/recovery enabled
+    write /sys/class/remoteproc/remoteproc3/coredump enabled
+    write /sys/class/remoteproc/remoteproc3/recovery enabled
+    write /sys/class/remoteproc/remoteproc4/coredump enabled
+    write /sys/class/remoteproc/remoteproc4/recovery enabled
+
+on property:sys.boot_completed=1
+    setprop persist.vendor.ssr.restart_level ALL_ENABLE
+    write /sys/devices/platform/soc/b0000000.qcom,cnss-peach/recovery 1
+    write /sys/module/oplus_chg_v2/parameters/oplus_log_level 0
+    start op13_shell_tempd
+
+service op13_shell_tempd /vendor/bin/op13_shell_tempd
+    class late_start
+    user root
+    group root system
+    disabled
+    seclabel u:r:op13_shell_tempd:s0

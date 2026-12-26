@@ -1,0 +1,278 @@
+{
+  "status": "passed",
+  "tests_run": 63,
+  "duration_seconds": 539.92,
+  "device_operations": false,
+  "digest_performed": false,
+  "test_environment": "Debian WSL; chroot; BusyBox ash/awk plus real stat/cmp/flock; Android command fixtures",
+  "fixture_sizes": "One complete success case uses real predecessor/base byte counts; other cases use small explicitly synthetic APK sizes.",
+  "tested_shells": {
+    "action.sh": "#!/system/bin/sh\nMODDIR=${0%/*}\n# shellcheck source=lib.sh\n. \"$MODDIR/lib.sh\"\nHP_ID=$(hp_prop \"$MODDIR/module.prop\" id)\nprintf '%s\\n' 'HyperOS privacy test: local diagnostics only'\nprintf 'Install mount mode: %s\\n' \"$(cat \"$MODDIR/installed-mount-mode\" 2>/dev/null)\"\nif [ -f \"$MODDIR/boot-check.txt\" ]; then\n  printf 'Pre-mount check: %s\\n' \"$(cat \"$MODDIR/boot-check.txt\")\"\nelse\n  printf '%s\\n' 'Pre-mount check: unavailable (legacy mode or not booted yet)'\nfi\nif grep -qx \"$HP_ID\" /dev/mountify_logs/modules 2>/dev/null; then\n  printf '%s\\n' 'Mountify reports this module copied during this boot.'\nelse\n  printf '%s\\n' 'Mountify copy evidence unavailable for this module.'\nfi\nif hp_properties_match \"$MODDIR/installed-rom.properties\"; then\n  printf '%s\\n' 'Observed installation ROM properties: match'\nelse\n  printf '%s\\n' 'Observed installation ROM properties: CHANGED; disable before upgrading/rebuilding.'\nfi\nhp_tab=$(printf '\\t')\nwhile IFS=\"$hp_tab\" read -r hp_name hp_pkg _hp_old hp_new hp_path _hp_old_size hp_new_size _hp_rel || [ -n \"$hp_name\" ]; do\n  printf '\\n%s (%s)\\n' \"$hp_name\" \"$hp_pkg\"\n  if ! hp_package_path \"$hp_pkg\"; then\n    printf '%s\\n' 'Current codePath: unsupported, unavailable, updated in /data/app, or split APK.'\n    continue\n  fi\n  printf 'Current codePath: %s\\n' \"$HP_REAL\"\n  if hp_current_version \"$hp_pkg\"; then\n    printf 'Package versionCode: %s; payload expects %s\\n' \"$HP_VERSION\" \"$hp_new\"\n  else\n    printf '%s\\n' 'Package versionCode: unavailable'\n  fi\n  printf 'Visible APK bytes: %s; payload bytes: %s\\n' \"$(stat -c %s \"$HP_REAL\" 2>/dev/null)\" \"$hp_new_size\"\n  printf 'Covering mount: %s\\n' \"$(hp_mount_description \"$HP_REAL\")\"\n  [ \"$HP_REAL\" = \"$hp_path\" ] || printf '%s\\n' 'WARNING: codePath differs from the installed mapping.'\ndone < \"$MODDIR/installed-targets.tsv\"\nprintf '\\n%s\\n' 'Versions, sizes and mount records do not prove that cloud uploads stopped.'\nprintf '%s\\n' 'No process stop, data removal, package disable, network request or firewall change was performed.'\n",
+    "customize.sh": "#!/system/bin/sh\n# Sourced by KernelSU after normal extraction. One supported active predecessor.\n# shellcheck shell=ash\n# The && chains intentionally reject any failed prerequisite.\n# shellcheck disable=SC2034,SC2015\nSKIPUNZIP=0\nMODULE_HOT_INSTALL_REQUEST=false\nMODULE_HOT_RUN_SCRIPT=\nexport LC_ALL=C\nREPLACE=\nREMOVE=\n\n[ \"$KSU\" = true ] || abort \"KernelSU is required.\"\n[ \"$BOOTMODE\" = true ] || abort \"Install from the running KernelSU manager.\"\n[ \"$KSU_RUNTIME_MODE\" != late-load ] || abort \"Late-load mode is unsupported.\"\n[ \"$MODPATH\" = /data/adb/modules_update/hyperos_privacy_cloud_test ] ||\n  abort \"Only normal KernelSU staging is supported.\"\n[ \"$(readlink -f \"$MODPATH\")\" = \"$MODPATH\" ] && [ ! -L \"$MODPATH\" ] ||\n  abort \"Staging directory is not canonical.\"\n\n# Only the new, PC-packaged helpers are executed. Never source active scripts.\nfor hp_helper in lib.sh update-lib.sh; do\n  [ -f \"$MODPATH/$hp_helper\" ] && [ ! -L \"$MODPATH/$hp_helper\" ] &&\n    [ \"$(readlink -f \"$MODPATH/$hp_helper\")\" = \"$MODPATH/$hp_helper\" ] &&\n    [ \"$(stat -c %h \"$MODPATH/$hp_helper\")\" = 1 ] ||\n      abort \"Unsafe packaged helper: $hp_helper.\"\ndone\n# shellcheck source=lib.sh\n. \"$MODPATH/lib.sh\"\n# shellcheck source=update-lib.sh\n. \"$MODPATH/update-lib.sh\"\nHP_ID=hyperos_privacy_cloud_test\nHP_ACTIVE=/data/adb/modules/hyperos_privacy_cloud_test\nHP_PRIOR=$MODPATH/payload/update-from\nhp_u_prop_shape \"$MODPATH/module.prop\" &&\n  [ \"$(hp_prop \"$MODPATH/module.prop\" id)\" = \"$HP_ID\" ] &&\n  [ \"$(hp_prop \"$MODPATH/module.prop\" version)\" = 0.3.0-device ] &&\n  [ \"$(hp_prop \"$MODPATH/module.prop\" versionCode)\" = 5 ] ||\n    abort \"This candidate only supports release 0.3.0-device/versionCode 5.\"\nfor hp_leaf in system product system_ext vendor odm mi_ext system.prop metamount.sh .ksu_hot_install \\\n    installed-targets.tsv installed-rom.properties installed-build-properties.tsv installed-mount-mode; do\n  ! hp_u_exists \"$MODPATH/$hp_leaf\" || abort \"Unexpected staged state: $hp_leaf.\"\ndone\nhp_u_directory \"$MODPATH/payload\" && hp_u_directory \"$HP_PRIOR\" ||\n  abort \"Payload/predecessor directory is not canonical.\"\nhp_u_mountify_ready ||\n  abort \"Self-update requires enabled Mountify in metamodule mode.\"\ncommand -v flock >/dev/null 2>&1 ||\n  abort \"flock is required for the pre-mount/post-mount guard.\"\nhp_u_getattrs \"$MODPATH\" >/dev/null ||\n  abort \"Directory overlay attributes cannot be read.\"\nif hp_u_exists \"$MODPATH/payload/rom.properties\"; then\n  hp_u_properties_shape \"$MODPATH/payload/rom.properties\" no &&\n    hp_properties_match \"$MODPATH/payload/rom.properties\" ||\n      abort \"ROM properties do not match this build.\"\nfi\n\n# Mountify needs real module/system partition directories. Same installer\n# override as the prior release; no live mount or hot-install operation.\nhandle_partition() { return 0; }\numask 077\nhp_plan=$MODPATH/.update-plan.tsv\n! hp_u_exists \"$hp_plan\" || abort \"Unexpected update plan.\"\nhp_u_prepare_update \"$HP_ACTIVE\" \"$HP_PRIOR\" \"$hp_plan\" ||\n  abort \"Self-update blocked: $HP_UPDATE_ERROR.\"\n\n# Preserve the exact original boot/diagnostic baseline, never recapture current\n# overlay metadata as an original. Only these small required records are copied.\nfor hp_leaf in installed-rom.properties installed-build-properties.tsv; do\n  cp \"$HP_ACTIVE/$hp_leaf\" \"$MODPATH/$hp_leaf\" &&\n    cmp -s \"$HP_ACTIVE/$hp_leaf\" \"$MODPATH/$hp_leaf\" ||\n      abort \"Cannot preserve original baseline: $hp_leaf.\"\ndone\nprintf '%s\\n' metamodule > \"$MODPATH/installed-mount-mode\" ||\n  abort \"Cannot record Mountify mode.\"\ntouch \"$MODPATH/skip_mount\" \"$MODPATH/skip_mountify\" ||\n  abort \"Cannot arm the boot guard.\"\n\nhp_tab=$(printf '\\t')\nwhile IFS=\"$hp_tab\" read -r hp_name hp_pkg hp_old hp_new hp_path hp_old_size hp_new_size hp_rel || [ -n \"$hp_name\" ]; do\n  hp_source=$MODPATH/payload/$hp_name.apk\n  hp_destination=$MODPATH/$hp_rel\n  mkdir -p \"${hp_destination%/*}\" || abort \"Cannot prepare APK destination.\"\n  mv \"$hp_source\" \"$hp_destination\" && chmod 0644 \"$hp_destination\" &&\n    chown 0:0 \"$hp_destination\" ||\n      abort \"Cannot stage $hp_name.\"\n  # Contexts only: the visible bytes for the four old apps are old overlays.\n  # They are never treated as source APKs or saved as next-boot baselines.\n  chcon --reference=\"$hp_path\" \"$hp_destination\" ||\n    abort \"Cannot retain APK context for $hp_name.\"\n  chcon --reference=\"${hp_path%/*}\" \"${hp_destination%/*}\" ||\n    abort \"Cannot retain directory context for $hp_name.\"\ndone < \"$hp_plan\"\n\nfind \"$MODPATH/system\" -type d | while IFS= read -r hp_dir; do\n  hp_suffix=${hp_dir#\"$MODPATH/system\"}\n  hp_reference=/system$hp_suffix\n  case \"$hp_suffix\" in\n    /product|/product/*|/system_ext|/system_ext/*|/vendor|/vendor/*|/odm|/odm/*|/mi_ext|/mi_ext/*)\n      hp_reference=$hp_suffix ;;\n  esac\n  chmod 0755 \"$hp_dir\" && chown 0:0 \"$hp_dir\" || exit 1\n  [ -d \"$hp_reference\" ] && chcon --reference=\"$hp_reference\" \"$hp_dir\" || exit 1\ndone || abort \"Cannot prepare module directory labels.\"\n\nmv \"$hp_plan\" \"$MODPATH/installed-targets.tsv\" ||\n  abort \"Cannot commit installed target metadata.\"\nhp_u_tree_ok \"$MODPATH\" \"$MODPATH/installed-targets.tsv\" ||\n  abort \"Staged system tree is outside the target manifest.\"\nhp_u_pair_shape \"$MODPATH/payload/targets.tsv\" \"$MODPATH/installed-targets.tsv\" ||\n  abort \"Staged target metadata differs from the payload manifest.\"\n# Repeat only the state checks that could invalidate the transaction while\n# staging was in progress. Active module files are never mutated here.\nhp_u_active_metadata \"$HP_ACTIVE\" \"$HP_PRIOR\" &&\n  hp_u_visible_active \"$HP_ACTIVE\" \"$HP_PRIOR\" ||\n    abort \"Active module changed during staging: $HP_UPDATE_ERROR.\"\nhp_package_path com.miui.packageinstaller &&\n  hp_is_system_package com.miui.packageinstaller &&\n  hp_current_version com.miui.packageinstaller ||\n    abort \"Installer state changed during staging.\"\nhp_expected_path=$(awk -F '\\t' '$1==\"installer\" {print $5}' \"$MODPATH/installed-targets.tsv\")\nhp_expected_version=$(awk -F '\\t' '$1==\"installer\" {print $3}' \"$MODPATH/installed-targets.tsv\")\nhp_expected_size=$(awk -F '\\t' '$1==\"installer\" {print $6}' \"$MODPATH/installed-targets.tsv\")\n[ \"$HP_REAL\" = \"$hp_expected_path\" ] && [ \"$HP_VERSION\" = \"$hp_expected_version\" ] &&\n  [ \"$(stat -c %s \"$HP_REAL\")\" = \"$hp_expected_size\" ] ||\n    abort \"Installer original changed during staging.\"\nfor hp_leaf in installed-rom.properties installed-build-properties.tsv; do\n  cmp -s \"$HP_ACTIVE/$hp_leaf\" \"$MODPATH/$hp_leaf\" ||\n    abort \"Original baseline changed during staging.\"\ndone\nchmod 0700 \"$MODPATH\"/*.sh &&\n  chmod 0600 \"$MODPATH/installed-targets.tsv\" \"$MODPATH/installed-rom.properties\" \\\n    \"$MODPATH/installed-build-properties.tsv\" \"$MODPATH/installed-mount-mode\" ||\n      abort \"Cannot protect installed metadata.\"\nui_print \"Verified active 0.2.2 payloads and preserved all four original APK baselines.\"\nui_print \"Verified installer against its original version, path and byte count.\"\nui_print \"Staged 0.3.0 only; the next boot must pass the original-file gate.\"\nui_print \"Do not reinstall this one-hop update while an update is pending.\"\n",
+    "lib.sh": "#!/system/bin/sh\n# Local helpers. This file performs no actions when sourced.\n# Output variables are intentionally consumed by the scripts sourcing this file.\n# shellcheck disable=SC2034\n\nhp_prop() {\n  awk -v wanted=\"$2\" 'index($0,\"=\") { k=substr($0,1,index($0,\"=\")-1); if(k==wanted) { print substr($0,index($0,\"=\")+1); exit } }' \"$1\"\n}\n\nhp_decimal() {\n  case \"$1\" in ''|0*|*[!0-9]*) return 1 ;; esac\n  [ \"${#1}\" -le 15 ] || return 1\n  [ \"$1\" -gt 0 ] 2>/dev/null\n}\n\nhp_path_ok() {\n  case \"$1\" in\n    *[!a-zA-Z0-9_./@+=-]*|*//*|*/../*|*/./*|*/..|*/.) return 1 ;;\n  esac\n  case \"$1\" in\n    /system/*.apk|/product/*.apk|/system_ext/*.apk|/vendor/*.apk|/odm/*.apk|/mi_ext/*.apk) return 0 ;;\n  esac\n  return 1\n}\n\nhp_package_path() {\n  # Keep the complete pm output private; reject errors, splits and multiple paths.\n  hp_pm_output=$(timeout 15 /system/bin/pm path \"$1\" 2>/dev/null) || return 1\n  printf '%s\\n' \"$hp_pm_output\" |\n    awk 'NR!=1 || !/^package:/ || /\\r/ {bad=1} END {exit (bad || NR!=1)}' || return 1\n  HP_PATH=$(printf '%s\\n' \"$hp_pm_output\" | sed -n 's/^package://p')\n  hp_path_ok \"$HP_PATH\" || return 1\n  HP_REAL=$(readlink -f \"$HP_PATH\") || return 1\n  hp_path_ok \"$HP_REAL\" && [ -f \"$HP_REAL\" ]\n}\n\nhp_current_version() {\n  # Filter in memory: do not retain or print a dumpsys report.\n  hp_dump_output=$(timeout 15 /system/bin/dumpsys package \"$1\" 2>/dev/null) || return 1\n  HP_VERSION=$(printf '%s\\n' \"$hp_dump_output\" |\n    awk '/^[[:space:]]*versionCode=/ {\n      sub(/^[[:space:]]*versionCode=/,\"\"); sub(/[[:space:]].*/,\"\"); value=$0; n++\n    } END {if(n!=1) exit 1; print value}') || return 1\n  hp_dump_output=\n  hp_decimal \"$HP_VERSION\"\n}\n\nhp_is_system_package() {\n  hp_system_output=$(timeout 15 /system/bin/pm list packages -s \"$1\" 2>/dev/null) || return 1\n  printf '%s\\n' \"$hp_system_output\" | grep -Fxq \"package:$1\"\n}\n\nhp_allowed_path() {\n  hp_saved_ifs=$IFS\n  IFS=,\n  for hp_allowed in $1; do\n    hp_path_ok \"$hp_allowed\" || { IFS=$hp_saved_ifs; return 1; }\n    hp_allowed_real=$(readlink -f \"$hp_allowed\" 2>/dev/null)\n    if [ \"$HP_PATH\" = \"$hp_allowed\" ] || { [ -n \"$hp_allowed_real\" ] && [ \"$HP_REAL\" = \"$hp_allowed_real\" ]; }; then\n      IFS=$hp_saved_ifs\n      return 0\n    fi\n  done\n  IFS=$hp_saved_ifs\n  return 1\n}\n\nhp_mountify_script() {\n  HP_MOUNTIFY=/data/adb/modules/mountify\n  [ -f \"$HP_MOUNTIFY/module.prop\" ] || return 1\n  [ ! -f \"$HP_MOUNTIFY/disable\" ] && [ ! -f \"$HP_MOUNTIFY/remove\" ] || return 1\n  if [ -f \"$HP_MOUNTIFY/metamount.sh\" ]; then\n    [ \"$(readlink -f /data/adb/metamodule 2>/dev/null)\" = \"$HP_MOUNTIFY\" ] || return 1\n    HP_MOUNT_SCRIPT=$HP_MOUNTIFY/metamount.sh\n    HP_MOUNT_MODE=metamodule\n  elif [ -f \"$HP_MOUNTIFY/post-fs-data.sh\" ]; then\n    HP_MOUNT_SCRIPT=$HP_MOUNTIFY/post-fs-data.sh\n    HP_MOUNT_MODE=legacy\n  else\n    return 1\n  fi\n  # Require the system hierarchy used by the inspected upstream implementation.\n  grep -q 'BASE_DIR=.*modules/.*MODULE_ID.*/system' \"$HP_MOUNT_SCRIPT\" || return 1\n  grep -q 'controlled_depth' \"$HP_MOUNT_SCRIPT\" || return 1\n}\n\nhp_mountify_target() {\n  # Read the data-only multiline targets string; never execute the other module.\n  awk -v target=\"$1\" '\n    /^targets=\"/ {inside=1; sub(/^targets=\"/,\"\")}\n    inside {ended=($0 ~ /\"$/); sub(/\"$/,\"\"); if($0==target) found=1; if(ended) inside=0}\n    END {exit !found}' \"$HP_MOUNT_SCRIPT\"\n}\n\nhp_map_path() {\n  # Inputs are canonical absolute paths; Mountify consumes module/system/*.\n  case \"$1\" in\n    /system/*) HP_REL=system/${1#/system/} ;;\n    /product/*|/system_ext/*|/vendor/*|/odm/*|/mi_ext/*)\n      hp_partition=${1#/}; hp_partition=${hp_partition%%/*}\n      hp_mountify_target \"$hp_partition\" || return 1\n      HP_REL=system/${1#/} ;;\n    *) return 1 ;;\n  esac\n  # APK paths must reside below an existing directory supported by Mountify.\n  hp_parent=${1%/*}\n  [ -d \"$hp_parent\" ]\n}\n\nhp_mountify_selection() {\n  hp_config=/data/adb/mountify/config.sh\n  HP_SELECTION=2\n  if [ -f \"$hp_config\" ]; then\n    HP_SELECTION=$(awk '/^[[:space:]]*mountify_mounts[[:space:]]*=/ {\n      sub(/#.*/,\"\"); sub(/^[^=]*=/,\"\"); gsub(/[[:space:]\"\\047]/,\"\"); value=$0\n    } END{print value}' \"$hp_config\")\n  fi\n  case \"$HP_SELECTION\" in\n    2) return 0 ;;\n    1) [ -f /data/adb/mountify/modules.txt ] &&\n       awk -v id=\"$HP_ID\" '{sub(/#.*/,\"\"); if($1==id) found=1} END{exit !found}' /data/adb/mountify/modules.txt ;;\n    *) return 1 ;;\n  esac\n}\n\nhp_properties_match() {\n  HP_PROPERTY_ERROR=\n  [ -f \"$1\" ] || return 0\n  while IFS= read -r hp_line || [ -n \"$hp_line\" ]; do\n    case \"$hp_line\" in ''|'#'*) continue ;; esac\n    case \"$hp_line\" in *=*) ;; *) HP_PROPERTY_ERROR=invalid-properties; return 1 ;; esac\n    hp_key=${hp_line%%=*}; hp_expected=${hp_line#*=}\n    # Only explicit ROM identity/version properties are accepted, never serials.\n    case \"$hp_key\" in\n      ro.build.fingerprint|ro.build.version.incremental|ro.build.version.sdk|ro.system.build.fingerprint|ro.system.build.version.incremental|ro.product.build.fingerprint|ro.product.build.version.incremental) ;;\n      *) HP_PROPERTY_ERROR=invalid-property-name; return 1 ;;\n    esac\n    [ -n \"$hp_expected\" ] || { HP_PROPERTY_ERROR=empty-property; return 1; }\n    hp_value=$(/system/bin/getprop \"$hp_key\") || return 1\n    [ \"$hp_value\" = \"$hp_expected\" ] || { HP_PROPERTY_ERROR=$hp_key; return 1; }\n  done < \"$1\"\n}\n\nhp_build_property_file_ok() {\n  case \"$1\" in\n    /system/build.prop|/system/system/build.prop|/system/etc/prop.default|/product/build.prop|/system_ext/build.prop|/mi_ext/build.prop) return 0 ;;\n  esac\n  return 1\n}\n\nhp_capture_build_properties() {\n  : > \"$1\"\n  for hp_file in /system/build.prop /system/system/build.prop /system/etc/prop.default /product/build.prop /system_ext/build.prop /mi_ext/build.prop; do\n    if [ ! -f \"$hp_file\" ] || [ ! -r \"$hp_file\" ]; then continue; fi\n    for hp_key in ro.build.fingerprint ro.build.version.incremental ro.build.version.sdk ro.system.build.fingerprint ro.system.build.version.incremental ro.product.build.fingerprint ro.product.build.version.incremental; do\n      hp_value=$(hp_prop \"$hp_file\" \"$hp_key\")\n      [ -n \"$hp_value\" ] && printf '%s\\t%s\\t%s\\n' \"$hp_file\" \"$hp_key\" \"$hp_value\" >> \"$1\"\n    done\n  done\n  return 0\n}\n\nhp_build_properties_match() {\n  [ -f \"$1\" ] || return 1\n  # Empty metadata means no usable build file existed at install: APK gate only.\n  hp_build_tab=$(printf '\\t')\n  while IFS=\"$hp_build_tab\" read -r hp_file hp_key hp_expected || [ -n \"$hp_file\" ]; do\n    hp_build_property_file_ok \"$hp_file\" || return 1\n    [ -r \"$hp_file\" ] || return 1\n    [ \"$(hp_prop \"$hp_file\" \"$hp_key\")\" = \"$hp_expected\" ] || return 1\n  done < \"$1\"\n}\n\nhp_targets_shape_ok() {\n  awk -F '\\t' '\n    NF!=8 || /\\r/ {exit 1}\n    $1==\"\" || $2==\"\" || $3==\"\" || $4==\"\" || $5==\"\" || $6==\"\" || $7==\"\" || $8==\"\" {exit 1}\n    seen_id[$1]++ || seen_pkg[$2]++ {exit 1}\n    END {if(NR<1 || NR>5) exit 1}' \"$1\"\n}\n\nhp_conflicting_module() {\n  HP_CONFLICT=\n  for hp_other in /data/adb/modules/* /data/adb/modules_update/*; do\n    [ -d \"$hp_other\" ] || continue\n    [ \"${hp_other##*/}\" = \"$HP_ID\" ] && continue\n    if [ -f \"$hp_other/disable\" ] || [ -f \"$hp_other/remove\" ]; then continue; fi\n    if [ -e \"$hp_other/$1\" ]; then\n      HP_CONFLICT=${hp_other##*/}\n      return 0\n    fi\n  done\n  return 1\n}\n\nhp_mount_description() {\n  # Report only the covering mountpoint/fstype, not lowerdir or other mounts.\n  awk -v path=\"$1\" '\n    ($2==path || index(path,$2\"/\")==1) && length($2)>best {best=length($2); mp=$2; fs=$3}\n    END {if(best) print mp\" [\"fs\"]\"; else print \"unavailable\"}' /proc/mounts\n}\n",
+    "post-fs-data.sh": "#!/system/bin/sh\n# shellcheck shell=ash\n# shellcheck disable=SC2015\nMODDIR=${0%/*}\nexport LC_ALL=C\n# shellcheck source=lib.sh\n. \"$MODDIR/lib.sh\"\n# shellcheck source=update-lib.sh\n. \"$MODDIR/update-lib.sh\"\numask 077\n\nhp_boot_fail() {\n  printf 'blocked: %s\\n' \"$1\" > \"$MODDIR/boot-check.txt\"\n  exit 0\n}\n# The prearmed guards remain set until this script completes its checks.\ntouch \"$MODDIR/skip_mount\" \"$MODDIR/skip_mountify\" || exit 0\n[ \"$MODDIR\" = /data/adb/modules/hyperos_privacy_cloud_test ] &&\n  hp_u_directory \"$MODDIR\" || hp_boot_fail module-directory-invalid\nhp_u_regular \"$MODDIR/installed-mount-mode\" &&\n  [ \"$(cat \"$MODDIR/installed-mount-mode\")\" = metamodule ] ||\n    hp_boot_fail mount-mode-invalid\nhp_u_gate_state || hp_boot_fail gate-lock-unavailable\nprintf '%s\\n' pending > \"$MODDIR/boot-check.txt\" || exit 0\n\n# Binder/PackageManager is not available here. Validate original pre-Mountify\n# file view, original byte counts, paths and inherited build-file properties.\nhp_u_boot_validate || hp_boot_fail \"$HP_UPDATE_ERROR\"\n\n# KSU can continue after its script deadline without killing this process.\n# A shared lock + /dev marker stops a late check from undoing post-mount rearm.\n(\n  flock -x -n 9 || hp_boot_fail gate-lock-busy\n  ! hp_u_exists \"$HP_GATE_STATE/closed\" || hp_boot_fail mount-window-closed\n  ! hp_u_exists /dev/mountify_single_instance || hp_boot_fail mountify-already-started\n  printf '%s\\n' passed-original-path-size-and-build-file-properties > \"$MODDIR/boot-check.txt\" ||\n    exit 0\n  rm -f \"$MODDIR/skip_mount\" \"$MODDIR/skip_mountify\"\n) 9>\"$HP_GATE_STATE/lock\"\nexit 0\n",
+    "post-mount.sh": "#!/system/bin/sh\n# shellcheck shell=ash\nMODDIR=${0%/*}\nexport LC_ALL=C\n# shellcheck source=lib.sh\n. \"$MODDIR/lib.sh\"\n# shellcheck source=update-lib.sh\n. \"$MODDIR/update-lib.sh\"\numask 077\n# Rearm immediately, then repeat under the same lock as the gate release.\n# The /dev marker lasts for this boot and never permits a late release.\ntouch \"$MODDIR/skip_mount\" \"$MODDIR/skip_mountify\" || exit 0\nhp_u_gate_state || exit 0\n(\n  flock -x 9 || exit 0\n  : > \"$HP_GATE_STATE/closed\" || exit 0\n  touch \"$MODDIR/skip_mount\" \"$MODDIR/skip_mountify\"\n) 9>\"$HP_GATE_STATE/lock\"\nexit 0\n",
+    "service.sh": "#!/system/bin/sh\nMODDIR=${0%/*}\n# Collect once after Android reports boot complete; never stop/start applications.\nhp_wait=0\nwhile [ \"$(/system/bin/getprop sys.boot_completed)\" != 1 ] && [ \"$hp_wait\" -lt 60 ]; do\n  sleep 2\n  hp_wait=$((hp_wait + 1))\ndone\numask 077\nsh \"$MODDIR/action.sh\" > \"$MODDIR/last-diagnostic.txt\" 2>&1\n",
+    "uninstall.sh": "#!/system/bin/sh\n# All module state is inside the module directory. KernelSU removes it.\n# Reboot removal is managed by KernelSU/Mountify; no live unmount or app mutation.\nexit 0\n",
+    "update-lib.sh": "#!/system/bin/sh\n# shellcheck shell=ash\n# The && chains intentionally fail if any prerequisite fails.\n# Output variables are consumed by scripts that source this helper.\n# shellcheck disable=SC2015,SC2034,SC2153\n# One-hop 0.2.2-device/v4 -> 0.3.0-device update helpers. No actions on source.\n# APK/signing production stays on the PC; no APK bytes are rewritten here.\n\nhp_u_exists() { [ -e \"$1\" ] || [ -L \"$1\" ]; }\n\nhp_u_regular() {\n  [ -f \"$1\" ] && [ -r \"$1\" ] && [ ! -L \"$1\" ] &&\n    [ \"$(readlink -f \"$1\")\" = \"$1\" ] &&\n    [ \"$(stat -c %h \"$1\")\" = 1 ]\n}\n\nhp_u_directory() {\n  [ -d \"$1\" ] && [ ! -L \"$1\" ] && [ \"$(readlink -f \"$1\")\" = \"$1\" ]\n}\n\nhp_u_error() { HP_UPDATE_ERROR=$1; return 1; }\n\nhp_u_text() {\n  # BusyBox awk treats a NUL regex as empty and strips NUL input. Check bytes\n  # before parsing. Metadata is bounded; no temporary copies/digests are made.\n  local size clean\n  hp_u_regular \"$1\" || return 1\n  size=$(stat -c %s \"$1\") || return 1\n  [ \"$size\" -le 65536 ] || return 1\n  clean=$(LC_ALL=C tr -d '\\000' < \"$1\" && printf .) || return 1\n  clean=${clean%.}\n  [ \"${#clean}\" -eq \"$size\" ] 2>/dev/null\n}\n\nhp_u_mountify_ready() {\n  local marker\n  hp_mountify_script && [ \"$HP_MOUNT_MODE\" = metamodule ] && hp_mountify_selection || return 1\n  hp_u_directory \"$HP_MOUNTIFY\" || return 1\n  for marker in disable remove update; do\n    ! hp_u_exists \"$HP_MOUNTIFY/$marker\" || return 1\n  done\n  ! hp_u_exists /data/adb/modules_update/mountify\n}\n\nhp_u_prop_shape() {\n  hp_u_text \"$1\" || return 1\n  awk '\n    /\\r/ {bad=1}\n    /^$/ {next}\n    !/^[a-zA-Z][a-zA-Z0-9_]*=.+$/ {bad=1}\n    {\n      k=substr($0,1,index($0,\"=\")-1)\n      if(seen[k]++) bad=1\n    }\n    END {exit (bad || seen[\"id\"]!=1 || seen[\"version\"]!=1 || seen[\"versionCode\"]!=1)}\n  ' \"$1\"\n}\n\nhp_u_targets_shape() {\n  # prior = four old payload rows; payload = five new payload rows;\n  # installed4/installed5 = canonical device rows. Joins use string prefixes\n  # to avoid awk numeric-string coercion.\n  hp_u_text \"$1\" || return 1\n  awk -F '\\t' -v kind=\"$2\" '\n    function decimal(v) {return v ~ /^[1-9][0-9]*$/ && length(v)<=15}\n    function apk(p) {\n      return p ~ /^\\/(system|product|system_ext|vendor|odm|mi_ext)\\/[a-zA-Z0-9_.\\/@+=-]+\\.apk$/ &&\n        p !~ /\\/\\// && p !~ /\\/\\.\\.?\\// && p !~ /\\/\\.\\.?$/\n    }\n    function pkg(id) {\n      if(id==\"guard\") return \"com.miui.guardprovider\"\n      if(id==\"security\") return \"com.miui.securitycenter\"\n      if(id==\"systemhelper\") return \"com.mobiletools.systemhelper\"\n      if(id==\"msa\") return \"com.miui.systemAdSolution\"\n      if(id==\"installer\") return \"com.miui.packageinstaller\"\n      return \"\"\n    }\n    NF!=8 || /\\r/ {bad=1; next}\n    {\n      if(pkg($1)==\"\" || pkg($1)!=$2 || id[$1]++ || package[$2]++) bad=1\n      if(!decimal($3) || length($3)>10 || $3+0>2147483647 ||\n         \"v\"$4!=\"v2147483647\" || !decimal($6) || !decimal($7)) bad=1\n      if(kind==\"prior\" || kind==\"payload\") {\n        if($8!=\"payload/\"$1\".apk\") bad=1\n        n=split($5,paths,\",\")\n        if(n<1 || n>8) bad=1\n        for(i=1;i<=n;i++) if(!apk(paths[i]) || allow[paths[i]]++) bad=1\n      } else {\n        if(!apk($5) || source[$5]++ || destination[$8]++) bad=1\n        if(index($5,\"/system/\")==1) rel=substr($5,2)\n        else rel=\"system\" $5\n        if($8!=rel) bad=1\n      }\n    }\n    END {\n      four=(kind==\"prior\" || kind==\"installed4\")\n      want=four?4:5\n      if(NR!=want || id[\"guard\"]!=1 || id[\"security\"]!=1 ||\n         id[\"systemhelper\"]!=1 || id[\"msa\"]!=1 || id[\"installer\"]!=(four?0:1)) bad=1\n      exit bad\n    }\n  ' \"$1\"\n}\n\nhp_u_pair_shape() {\n  # Match every field shared between a PC payload row and an installed row.\n  awk -F '\\t' '\n    NR==FNR {p[$1]=$2; ov[$1]=$3; nv[$1]=$4; os[$1]=$6; ns[$1]=$7; n++; next}\n    {\n      if(!($1 in p) || seen[$1]++ || \"x\"$2!=\"x\"p[$1] ||\n         \"x\"$3!=\"x\"ov[$1] || \"x\"$4!=\"x\"nv[$1] ||\n         \"x\"$6!=\"x\"os[$1] || \"x\"$7!=\"x\"ns[$1]) bad=1\n      m++\n    }\n    END {exit (bad || n!=m)}\n  ' \"$1\" \"$2\"\n}\n\nhp_u_base_link() {\n  # New APKs are built from originals, never the currently visible patched APK.\n  # SecurityCenter legitimately has MAX as its original version.\n  awk -F '\\t' '\n    NR==FNR {p[$1]=$2; ov[$1]=$3; os[$1]=$6; n++; next}\n    $1 in p {\n      if(seen[$1]++ || \"x\"$2!=\"x\"p[$1] || \"x\"$3!=\"x\"ov[$1] ||\n         \"x\"$6!=\"x\"os[$1]) bad=1\n      m++\n    }\n    END {exit (bad || n!=4 || m!=4)}\n  ' \"$1\" \"$2\"\n}\n\nhp_u_properties_shape() {\n  hp_u_text \"$1\" && [ -s \"$1\" ] || return 1\n  awk -F '\\t' -v build=\"$2\" '\n    function key(k) {\n      return k==\"ro.build.fingerprint\" || k==\"ro.build.version.incremental\" ||\n        k==\"ro.build.version.sdk\" || k==\"ro.system.build.fingerprint\" ||\n        k==\"ro.system.build.version.incremental\" || k==\"ro.product.build.fingerprint\" ||\n        k==\"ro.product.build.version.incremental\"\n    }\n    function file(p) {\n      return p==\"/system/build.prop\" || p==\"/system/system/build.prop\" ||\n        p==\"/system/etc/prop.default\" || p==\"/product/build.prop\" ||\n        p==\"/system_ext/build.prop\" || p==\"/mi_ext/build.prop\"\n    }\n    /\\r/ {bad=1}\n    {\n      if(build==\"yes\") {\n        if(NF!=3 || !file($1) || !key($2) || $3==\"\" || seen[$1 SUBSEP $2]++) bad=1\n      } else {\n        e=index($0,\"=\"); k=substr($0,1,e-1); v=substr($0,e+1)\n        if(!e || !key(k) || v==\"\" || seen[k]++) bad=1\n      }\n    }\n    END {exit (bad || NR<1 || NR>(build==\"yes\"?42:7))}\n  ' \"$1\"\n}\n\nhp_u_build_baseline_complete() {\n  # Compare the old capture's key coverage to the same fixed capture procedure,\n  # without rewriting the baseline from the current view. A truncated metadata\n  # file must not silently shrink the original boot gate.\n  local root=$1 file key value count=0 rows\n  for file in /system/build.prop /system/system/build.prop /system/etc/prop.default \\\n      /product/build.prop /system_ext/build.prop /mi_ext/build.prop; do\n    if [ ! -f \"$file\" ] || [ ! -r \"$file\" ]; then continue; fi\n    for key in ro.build.fingerprint ro.build.version.incremental ro.build.version.sdk \\\n        ro.system.build.fingerprint ro.system.build.version.incremental \\\n        ro.product.build.fingerprint ro.product.build.version.incremental; do\n      value=$(hp_prop \"$file\" \"$key\") || return 1\n      [ -n \"$value\" ] || continue\n      awk -F '\\t' -v file=\"$file\" -v key=\"$key\" '$1==file && $2==key {found=1} END {exit !found}' \\\n        \"$root/installed-build-properties.tsv\" || return 1\n      count=$((count + 1))\n    done\n  done\n  rows=$(awk 'END {print NR}' \"$root/installed-build-properties.tsv\") || return 1\n  [ \"$rows\" = \"$count\" ]\n}\n\nhp_u_baseline_complete() {\n  local root=$1 key value count=0 rows\n  hp_u_build_baseline_complete \"$root\" || return 1\n  for key in ro.build.fingerprint ro.build.version.incremental ro.build.version.sdk \\\n      ro.system.build.fingerprint ro.product.build.fingerprint; do\n    value=$(/system/bin/getprop \"$key\") || return 1\n    [ -n \"$value\" ] || continue\n    [ \"$(hp_prop \"$root/installed-rom.properties\" \"$key\")\" = \"$value\" ] || return 1\n    count=$((count + 1))\n  done\n  rows=$(awk 'END {print NR}' \"$root/installed-rom.properties\") || return 1\n  [ \"$rows\" = \"$count\" ]\n}\n\nhp_u_tree_ok() {\n  local root=$1 manifest=$2 listing node rel\n  hp_u_directory \"$root/system\" && hp_u_plain_directory \"$root/system\" || return 1\n  listing=$(find \"$root/system\" -mindepth 1) || return 1\n  [ -n \"$listing\" ] || return 1\n  while IFS= read -r node; do\n    rel=${node#\"$root/\"}\n    if hp_u_directory \"$node\"; then\n      hp_u_plain_directory \"$node\" || return 1\n      awk -F '\\t' -v prefix=\"$rel/\" '\n        index($8,prefix)==1 {found=1} END {exit !found}\n      ' \"$manifest\" || return 1\n    elif hp_u_regular \"$node\"; then\n      awk -F '\\t' -v path=\"$rel\" '$8==path {found=1} END {exit !found}' \"$manifest\" || return 1\n    else\n      return 1\n    fi\n  done <<EOF\n$listing\nEOF\n}\n\nhp_u_getattrs() {\n  if [ -x /system/bin/getfattr ]; then\n    /system/bin/getfattr -d \"$1\" 2>/dev/null\n  else\n    /system/bin/toybox getfattr -d \"$1\" 2>/dev/null\n  fi\n}\n\nhp_u_plain_directory() {\n  local attrs\n  attrs=$(hp_u_getattrs \"$1\") || return 1\n  # Match Mountify semantics: any opaque attribute is a replace directory.\n  ! printf '%s\\n' \"$attrs\" | grep -Eq '(trusted|user)\\.overlay\\.(opaque|redirect)'\n}\n\nhp_u_aliases_ok() {\n  local root=$1 leaf\n  for leaf in product system_ext vendor odm; do\n    if hp_u_exists \"$root/$leaf\"; then\n      [ -L \"$root/$leaf\" ] && [ \"$(readlink \"$root/$leaf\")\" = \"./system/$leaf\" ] &&\n        [ \"$(readlink -f \"$root/$leaf\")\" = \"$root/system/$leaf\" ] &&\n        hp_u_directory \"$root/system/$leaf\" || return 1\n    fi\n  done\n  for leaf in mi_ext system.prop metamount.sh; do\n    ! hp_u_exists \"$root/$leaf\" || return 1\n  done\n}\n\nhp_u_conflict() {\n  # Disabled/removed markers do not undo current mounts. Include those modules.\n  # Recognize ordinary KSU partition aliases, reject unsafe parent links,\n  # ancestor .replace, non-directory parents and competing target entries.\n  local rel=$1 other variants variant prefix node real\n  HP_CONFLICT=\n  for other in /data/adb/modules/* /data/adb/modules_update/*; do\n    hp_u_exists \"$other\" || continue\n    [ \"${other##*/}\" = \"$HP_ID\" ] && continue\n    if ! hp_u_directory \"$other\"; then HP_CONFLICT=$other; return 0; fi\n    variants=$rel\n    case \"$rel\" in\n      system/product/*|system/system_ext/*|system/vendor/*|system/odm/*|system/mi_ext/*)\n        variants=\"$rel ${rel#system/}\" ;;\n    esac\n    for variant in $variants; do\n      if hp_u_exists \"$other/$variant\"; then HP_CONFLICT=$other; return 0; fi\n      prefix=${variant%/*}\n      while [ -n \"$prefix\" ]; do\n        node=$other/$prefix\n        if hp_u_exists \"$node/.replace\"; then HP_CONFLICT=$other; return 0; fi\n        if hp_u_exists \"$node\"; then\n          real=$(readlink -f \"$node\") || { HP_CONFLICT=$other; return 0; }\n          case \"$real\" in \"$other\"/*) ;; *) HP_CONFLICT=$other; return 0 ;; esac\n          [ -d \"$node\" ] || { HP_CONFLICT=$other; return 0; }\n          hp_u_plain_directory \"$node\" || { HP_CONFLICT=$other; return 0; }\n        fi\n        case \"$prefix\" in */*) prefix=${prefix%/*} ;; *) prefix= ;; esac\n      done\n    done\n  done\n  return 1\n}\n\nhp_u_active_metadata() {\n  local active=$1 prior=$2 leaf\n  hp_u_directory \"$active\" || { hp_u_error active-directory-invalid; return 1; }\n  for leaf in update disable remove .ksu_hot_install; do\n    ! hp_u_exists \"$active/$leaf\" || { hp_u_error \"active-$leaf-present\"; return 1; }\n  done\n  hp_u_prop_shape \"$prior/module.prop\" &&\n    hp_u_prop_shape \"$active/module.prop\" &&\n    [ \"$(hp_prop \"$prior/module.prop\" id)\" = \"$HP_ID\" ] &&\n    [ \"$(hp_prop \"$prior/module.prop\" version)\" = 0.2.2-device ] &&\n    [ \"$(hp_prop \"$prior/module.prop\" versionCode)\" = 4 ] &&\n    cmp -s \"$prior/module.prop\" \"$active/module.prop\" ||\n      { hp_u_error predecessor-identity-mismatch; return 1; }\n  hp_u_targets_shape \"$prior/targets.tsv\" prior &&\n    hp_u_targets_shape \"$active/payload/targets.tsv\" prior &&\n    cmp -s \"$prior/targets.tsv\" \"$active/payload/targets.tsv\" &&\n    hp_u_targets_shape \"$active/installed-targets.tsv\" installed4 &&\n    hp_u_pair_shape \"$prior/targets.tsv\" \"$active/installed-targets.tsv\" ||\n      { hp_u_error predecessor-manifest-mismatch; return 1; }\n  hp_u_regular \"$active/installed-mount-mode\" &&\n    [ \"$(cat \"$active/installed-mount-mode\")\" = metamodule ] &&\n    hp_u_regular \"$active/boot-check.txt\" &&\n    [ \"$(cat \"$active/boot-check.txt\")\" = passed-original-path-size-and-build-file-properties ] ||\n      { hp_u_error predecessor-boot-not-verified; return 1; }\n  hp_u_properties_shape \"$active/installed-rom.properties\" no &&\n    hp_u_properties_shape \"$active/installed-build-properties.tsv\" yes &&\n    hp_properties_match \"$active/installed-rom.properties\" &&\n    hp_build_properties_match \"$active/installed-build-properties.tsv\" &&\n    hp_u_baseline_complete \"$active\" ||\n      { hp_u_error predecessor-baseline-unavailable-or-changed; return 1; }\n  hp_u_tree_ok \"$active\" \"$active/installed-targets.tsv\" ||\n    { hp_u_error predecessor-system-tree-invalid; return 1; }\n  hp_u_aliases_ok \"$active\" || { hp_u_error predecessor-extra-mount-content; return 1; }\n}\n\nhp_u_visible_active() {\n  local active=$1 prior=$2 tab name pkg old new path old_size new_size rel allowed\n  tab=$(printf '\\t')\n  while IFS=\"$tab\" read -r name pkg old new path old_size new_size rel || [ -n \"$name\" ]; do\n    hp_package_path \"$pkg\" && hp_is_system_package \"$pkg\" &&\n      [ \"$HP_REAL\" = \"$path\" ] && hp_current_version \"$pkg\" &&\n      [ \"$HP_VERSION\" = \"$new\" ] ||\n        { hp_u_error \"$name-active-package-mismatch\"; return 1; }\n    allowed=$(awk -F '\\t' -v id=\"$name\" '$1==id {print $5}' \"$prior/targets.tsv\")\n    hp_allowed_path \"$allowed\" && hp_map_path \"$path\" && [ \"$HP_REL\" = \"$rel\" ] ||\n      { hp_u_error \"$name-active-path-mismatch\"; return 1; }\n    hp_u_regular \"$active/$rel\" &&\n      [ \"$(stat -c %s \"$active/$rel\")\" = \"$new_size\" ] &&\n      [ \"$(stat -c %s \"$path\")\" = \"$new_size\" ] &&\n      cmp -s \"$path\" \"$active/$rel\" ||\n        { hp_u_error \"$name-visible-not-active-payload\"; return 1; }\n    ! hp_u_conflict \"$rel\" || { hp_u_error \"$name-other-module-conflict\"; return 1; }\n  done < \"$active/installed-targets.tsv\"\n}\n\nhp_u_prepare_update() {\n  local active=$1 prior=$2 plan=$3 tab name pkg old new allowed old_size new_size payload old_path old_rel\n  hp_u_active_metadata \"$active\" \"$prior\" || return 1\n  hp_u_targets_shape \"$MODPATH/payload/targets.tsv\" payload &&\n    hp_u_base_link \"$prior/targets.tsv\" \"$MODPATH/payload/targets.tsv\" ||\n      { hp_u_error new-manifest-does-not-preserve-original-base; return 1; }\n  hp_u_visible_active \"$active\" \"$prior\" || return 1\n  : > \"$plan\" || { hp_u_error cannot-create-update-plan; return 1; }\n  tab=$(printf '\\t')\n  while IFS=\"$tab\" read -r name pkg old new allowed old_size new_size payload || [ -n \"$name\" ]; do\n    hp_u_regular \"$MODPATH/$payload\" &&\n      [ \"$(stat -c %s \"$MODPATH/$payload\")\" = \"$new_size\" ] ||\n        { hp_u_error \"$name-new-payload-invalid\"; return 1; }\n    hp_package_path \"$pkg\" && hp_is_system_package \"$pkg\" &&\n      hp_allowed_path \"$allowed\" && hp_current_version \"$pkg\" &&\n      hp_map_path \"$HP_REAL\" ||\n        { hp_u_error \"$name-package-or-path-invalid\"; return 1; }\n    if [ \"$name\" = installer ]; then\n      [ \"$HP_VERSION\" = \"$old\" ] && [ \"$(stat -c %s \"$HP_REAL\")\" = \"$old_size\" ] ||\n        { hp_u_error installer-original-version-or-size-mismatch; return 1; }\n    else\n      old_path=$(awk -F '\\t' -v id=\"$name\" '$1==id {print $5}' \"$active/installed-targets.tsv\")\n      old_rel=$(awk -F '\\t' -v id=\"$name\" '$1==id {print $8}' \"$active/installed-targets.tsv\")\n      [ \"$HP_REAL\" = \"$old_path\" ] && [ \"$HP_REL\" = \"$old_rel\" ] &&\n        [ \"$HP_VERSION\" = \"$new\" ] && cmp -s \"$HP_REAL\" \"$active/$old_rel\" ||\n          { hp_u_error \"$name-active-view-changed\"; return 1; }\n    fi\n    ! hp_u_conflict \"$HP_REL\" || { hp_u_error \"$name-other-module-conflict\"; return 1; }\n    printf '%s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n' \\\n      \"$name\" \"$pkg\" \"$old\" \"$new\" \"$HP_REAL\" \"$old_size\" \"$new_size\" \"$HP_REL\" >> \"$plan\" ||\n        { hp_u_error cannot-write-update-plan; return 1; }\n  done < \"$MODPATH/payload/targets.tsv\"\n  hp_u_targets_shape \"$plan\" installed5 ||\n    { hp_u_error duplicate-or-invalid-resolved-paths; return 1; }\n}\n\nhp_u_original_mount() {\n  # Pre-Mountify APKs must not be from an earlier overlay/tmpfs mount.\n  # This view check is not raw-partition or cryptographic attestation.\n  awk -v path=\"$1\" '\n    ($5==\"/\" || $5==path || index(path,$5\"/\")==1) {\n      if(length($5)>best) {best=length($5); count=0; fs=\"\"}\n      if(length($5)==best) {\n        count++\n        for(i=7;i<=NF;i++) if($i==\"-\") {fs=$(i+1); break}\n      }\n    }\n    END {exit (!best || count!=1 || fs==\"\" || fs==\"overlay\" || fs==\"tmpfs\" || fs==\"ramfs\")}\n  ' /proc/self/mountinfo\n}\n\nhp_u_boot_validate() {\n  local tab name pkg old new path old_size new_size rel allowed\n  HP_ID=hyperos_privacy_cloud_test\n  hp_u_mountify_ready ||\n    { hp_u_error mountify-unavailable-or-changed; return 1; }\n  ! hp_u_exists /dev/mountify_single_instance ||\n    { hp_u_error mountify-already-started; return 1; }\n  hp_u_properties_shape \"$MODDIR/installed-build-properties.tsv\" yes &&\n    hp_build_properties_match \"$MODDIR/installed-build-properties.tsv\" &&\n    hp_u_build_baseline_complete \"$MODDIR\" ||\n      { hp_u_error original-build-properties-changed; return 1; }\n  hp_u_targets_shape \"$MODDIR/payload/targets.tsv\" payload &&\n    hp_u_targets_shape \"$MODDIR/installed-targets.tsv\" installed5 &&\n    hp_u_pair_shape \"$MODDIR/payload/targets.tsv\" \"$MODDIR/installed-targets.tsv\" &&\n    hp_u_tree_ok \"$MODDIR\" \"$MODDIR/installed-targets.tsv\" &&\n    hp_u_aliases_ok \"$MODDIR\" ||\n      { hp_u_error metadata-or-payload-tree-invalid; return 1; }\n  tab=$(printf '\\t')\n  while IFS=\"$tab\" read -r name pkg old new path old_size new_size rel || [ -n \"$name\" ]; do\n    [ -f \"$path\" ] && [ \"$(readlink -f \"$path\")\" = \"$path\" ] &&\n      hp_map_path \"$path\" && [ \"$HP_REL\" = \"$rel\" ] ||\n        { hp_u_error \"$name-original-path-changed\"; return 1; }\n    HP_PATH=$path\n    HP_REAL=$path\n    allowed=$(awk -F '\\t' -v id=\"$name\" '$1==id {print $5}' \"$MODDIR/payload/targets.tsv\")\n    hp_allowed_path \"$allowed\" && hp_u_original_mount \"$path\" ||\n      { hp_u_error \"$name-original-view-unavailable\"; return 1; }\n    [ \"$(stat -c %s \"$path\")\" = \"$old_size\" ] ||\n      { hp_u_error \"$name-source-size-changed\"; return 1; }\n    hp_u_regular \"$MODDIR/$rel\" && [ \"$(stat -c %s \"$MODDIR/$rel\")\" = \"$new_size\" ] ||\n      { hp_u_error \"$name-payload-size-changed\"; return 1; }\n    ! hp_u_conflict \"$rel\" || { hp_u_error \"$name-other-module-conflict\"; return 1; }\n  done < \"$MODDIR/installed-targets.tsv\"\n}\n\nhp_u_gate_state() {\n  # /dev is recreated each boot. Both scripts share an FD lock and never\n  # unlink its inode while another script could still hold it.\n  HP_GATE_STATE=/dev/hyperos_privacy_cloud_test-gate\n  if ! hp_u_exists \"$HP_GATE_STATE\"; then\n    mkdir -m 0700 \"$HP_GATE_STATE\" 2>/dev/null || :\n  fi\n  hp_u_directory \"$HP_GATE_STATE\" || return 1\n  if hp_u_exists \"$HP_GATE_STATE/lock\"; then hp_u_regular \"$HP_GATE_STATE/lock\" || return 1; fi\n  command -v flock >/dev/null 2>&1\n}\n"
+  },
+  "cases": [
+    {
+      "test": "__main__.UpdateTests.test_active_bad_partition_alias",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_active_metadata_symlink",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_active_opaque_directory",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_active_payload_hardlink",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_active_replace_marker",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_analytics_not_allowed",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_already_mountify_started",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_changed_properties",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_old_visible_overlay_bytes_block",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_overlay_mount_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_payload_drift",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_source_drift",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_stacked_mounts_reverse_order_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_stacked_same_mountpoint_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_truncated_baseline",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_boot_uses_original_not_previous_overlay_size",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_changed_build_baseline",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_crlf_metadata",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_dash_and_busybox_awk_success",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_data_app_update",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_directory_attributes_unreadable",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_disabled_directory_marker",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_duplicate_new_profile",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_duplicate_predecessor_property",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_duplicate_version_lines",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_empty_build_baseline_not_recaptured",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_extra_active_apk",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_failed_stage_copy_does_not_mutate_active",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_final_row_without_lf",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_fixture_host_write_guards",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_installed_base_written_as_overlay_size",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_installer_in_overlay_directory_still_checks_original",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_legacy_mount_mode",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_missing_active",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_missing_old_profile",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_mountify_disabled_directory_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_mountify_pending_update_rejected",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_new_guard_max_cannot_replace_true_source_version",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_new_installer_size_mismatch",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_new_installer_version_mismatch",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_new_security_base_written_as_overlay_size",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_nul_metadata",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_one_hop_success_exact_base_and_arbitrary_new_sizes",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_other_disabled_module_still_conflicts",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_other_opaque_ancestor",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_other_partition_alias_conflicts",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_other_replace_ancestor",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_pending_even_if_apks_equal",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_pm_unexpected_output",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_post_mount_concurrent_with_gate_release_rearms",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_post_mount_then_late_gate_cannot_clear_guards",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_previous_boot_blocked",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_prior_manifest_altered",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_removed_dangling_marker",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_source_helper_symlink_rejected_before_execution",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_split_package",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_system_pm_failure_after_valid_output",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_timeout_after_valid_version_line",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_truncated_build_baseline_not_recaptured",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_unknown_property",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_visible_same_size_changed_bytes",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_visible_wrong_version",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.UpdateTests.test_wrong_predecessor_version",
+      "status": "passed"
+    }
+  ],
+  "limits": [
+    "No APK execution, PackageManager acceptance, SELinux label or network behavior validation.",
+    "Boot original view gate retains original path/size/build-property contract; no original hash/signature claim.",
+    "Source APK and Signing Block/META-INF preservation remain the independent PC packaging contract."
+  ]
+}

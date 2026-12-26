@@ -1,0 +1,21 @@
+{
+    "version":  "202404",
+    "targets":  [
+                    {
+                        "path":  "vendor/etc/selinux/vendor_property_contexts",
+                        "equal":  false,
+                        "diff":  "--- vendor/etc/selinux/vendor_property_contexts\n+++ repatch\n@@ -1328,3 +1328,5 @@\n # BEGIN common/selinux_merge imported mi_vendor entries\n vendor.qc2.log.msg u:object_r:vendor_video_qcom_prop:s0\n # END common/selinux_merge imported mi_vendor entries\n+persist.vendor.disable_idle_fps u:object_r:vendor_display_prop:s0 exact\n+persist.vendor.disable_idle_fps.threshold u:object_r:vendor_display_prop:s0 exact\n"
+                    },
+                    {
+                        "path":  "odm/etc/selinux/precompiled_property_contexts",
+                        "error":  "property_contexts 存在覆盖受控前缀的更具体冲突条目：persist.vendor.mi_sf.dynamic.log（前缀 persist.vendor.mi_sf.）"
+                    }
+                ],
+    "followup":  {
+                     "odm_initial_probe":  "The initial standalone ODM probe omitted system_ext/product split policy and was incomplete; its label-contract exception was not an actual pipeline failure",
+                     "odm_complete_split_probe":  "With current plat, versioned, system_ext and product CIL, ODM also differed only by the same two missing exact assignments",
+                     "root_cause":  "Generic path metadata merge keyed only by property name and removed exact assignments sharing a name with legacy prefix",
+                     "repair":  "Property bundle merge now uses the existing SELinux name+exact/prefix key; pre-install strict validation added for vendor and ODM",
+                     "actual_upstream_validation":  "property-context-validation-result.json; exit 0; 213.84 seconds"
+                 }
+}

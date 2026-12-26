@@ -1,0 +1,101 @@
+{
+  "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\build-device-021\\security\\session\\decoded",
+  "started_utc": "2026-11-07T10:50:46.998317+00:00",
+  "new_profiles": [
+    {
+      "profile": "category",
+      "changes": 4,
+      "witnesses": 20
+    },
+    {
+      "profile": "risk",
+      "changes": 9,
+      "witnesses": 31
+    },
+    {
+      "profile": "engine",
+      "changes": 2,
+      "witnesses": 29
+    },
+    {
+      "profile": "sign",
+      "changes": 1,
+      "witnesses": 35
+    }
+  ],
+  "replays": [
+    {
+      "profile": "security",
+      "status": "passed",
+      "changes": 6,
+      "notes_checked": true,
+      "witnesses_checked": false
+    },
+    {
+      "profile": "onetrack",
+      "status": "passed",
+      "changes": 9,
+      "notes_checked": false,
+      "witnesses_checked": false
+    },
+    {
+      "profile": "xsof",
+      "status": "passed",
+      "changes": 41,
+      "notes_checked": false,
+      "witnesses_checked": false
+    },
+    {
+      "profile": "scan_scheduling",
+      "status": "passed",
+      "changes": 15,
+      "notes_checked": true,
+      "witnesses_checked": false
+    },
+    {
+      "profile": "category",
+      "status": "passed",
+      "changes": 4,
+      "notes_checked": true,
+      "witnesses_checked": true
+    },
+    {
+      "profile": "risk",
+      "status": "passed",
+      "changes": 9,
+      "notes_checked": true,
+      "witnesses_checked": true
+    },
+    {
+      "profile": "engine",
+      "status": "passed",
+      "changes": 2,
+      "notes_checked": true,
+      "witnesses_checked": true
+    },
+    {
+      "profile": "sign",
+      "status": "passed",
+      "changes": 1,
+      "notes_checked": true,
+      "witnesses_checked": true
+    }
+  ],
+  "errors": [],
+  "read_only_source": true,
+  "art_verifier_executed": false,
+  "runtime_verified": false,
+  "digest_performed": false,
+  "initial_classes": 33002,
+  "initial_methods": 209448,
+  "completion": {
+    "changes": 28,
+    "witnesses": 27,
+    "tested_fixture_outputs_exact": true
+  },
+  "status": "passed",
+  "total_changed_or_added_methods": 115,
+  "final_classes": 33005,
+  "final_methods": 209469,
+  "limits": "Real semantic builders over a complete read-only source plus in-memory patches; file apply/replay and actual DEX checks are separate. No Android/ART, device, networking or signature test."
+}

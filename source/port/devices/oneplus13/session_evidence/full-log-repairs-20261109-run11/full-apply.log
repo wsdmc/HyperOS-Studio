@@ -1,0 +1,522 @@
+{
+  "schema": 1,
+  "root": "/root/oneplus13-hyperos4-work/project",
+  "mode": "apply",
+  "files": [
+    {
+      "path": "system/system/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    },
+    {
+      "path": "system_ext/etc/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    },
+    {
+      "path": "product/etc/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    },
+    {
+      "path": "vendor/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    },
+    {
+      "path": "odm/etc/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    },
+    {
+      "path": "odm/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    }
+  ],
+  "changed_files": [],
+  "property_files_written": false,
+  "all_candidates_validated": true,
+  "imports_preserved": true,
+  "automatic_backups_created": false,
+  "hashes_computed": false
+}
+Applying common/merge_mi_ext
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/merge_mi_ext
+> 合并 mi_ext 分区
+> 来源：原包 mi_ext；目标：真实 product、system_ext、system 分区路径
+> 
+> SKIP: mi_ext 分区不存在，按已完成合并的工作树补齐运行时兼容
+> ✅ CustFeatureResolve 启用属性已迁移到 product
+> ✅ 已建立 /mi_ext/product -> /product 兼容路径
+> ✅ mi_ext product 兼容路径元数据已同步
+Applying common/fix_pangu
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_pangu
+> 合并 product/pangu/system 到 system 分区
+> 
+> SKIP: product/pangu/system 不存在，可能已完成合并
+Applying common/fuck_oplus_hybridzram
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fuck_oplus_hybridzram
+> 已隐藏 vendor_dlkm 的 zram/zsmalloc，回退到 system_dlkm 版本
+> 已幂等屏蔽 Oplus zram/swap 优化模块
+> 处理完成
+Applying common/disable_mi_vulkan
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/disable_mi_vulkan
+> 禁用小米 8 Elite 的 Vulkan 特性（不禁用可能卡在首屏）
+> 
+> SKIP: persist.sys.enhance_vkpipelinecache.enable 已禁用
+Applying common/disable_odm_imports
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/disable_odm_imports
+> 禁用 ODM 外部 build.prop 导入
+> 
+> SKIP: import /odm/etc/${ro.boot.prjname}/build.prop 已禁用
+> SKIP: import /mnt/vendor/my_manifest/build.prop 已禁用
+! WARN: 属性导入不存在，跳过：odm/etc/build.prop 中的 import /odm/etc/${ro.boot.prjname}/build.prop
+! WARN: 属性导入不存在，跳过：odm/etc/build.prop 中的 import /mnt/vendor/my_manifest/build.prop
+> 处理完成
+Applying common/fix_sn
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_sn
+> 补齐 Xiaomi 电话 SN 展示 fallback
+> 仅在 Xiaomi PSNO 为空时，将目标 ro.serialno 复制到 Phone SN 字段
+> 
+> ✅ 已登记 Phone SN 展示 fallback；仅冷启动 DSU 后可验证
+Applying common/fix_launcher
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_launcher
+> 修复系统桌面启动配置
+> 
+> 处理完成
+Applying common/fix_device_identity
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_device_identity
+> 写入原包设备标识：Xiaomi 18 Pro Max（madrid）
+> 
+> 基础身份来源：mi_odm/etc/build.prop
+> ✅ 已写入：Xiaomi 18 Pro Max（M154FF）
+> 处理完成
+Applying common/coloros_display
+> ✅ Dolby fallback：odm/etc/dolby_vision.cfg
+> ✅ Dolby fallback：vendor/etc/dolby_vision.cfg
+> ✅ Dolby fallback：odm/vendor/etc/dolby_vision.cfg
+> ✅ Dolby fallback：vendor/persist/display/dolby_vision.cfg
+> SKIP: 保留现有 FusionLight profile 与 metadata
+> SKIP: 保留现有 product display overlay 与 metadata
+> ✅ 已从底包同步 6 个 display_id 配置到 product
+> ✅ 目标 Display ID：4630946756802996883（来源：display_id_4630946756802996883.xml）
+> ✅ product/vendor displayconfig 与 contexts/fsconfig 已同步
+> ✅ 已按底包现有 schema 接入 Dolby visual fallback（不含 Dolby 音频）
+> ✅ CWB AIDL、VINTF 与 32/64 位原生库继续直接采用底包 odm/vendor 文件
+> 处理完成
+Applying common/fix_boot_refresh_rate
+I: Baksmaling classes9.dex...
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+[*] SKIP：calculateHeightFromWidth(I)I 已补丁
+> ✅ 底包显示平台：sun（target.version=6）
+> ✅ 自动识别刷新率：120、90、60Hz
+> ✅ 已自动生成并合并 4 项刷新率属性：odm/etc/build.prop
+> ✅ 已更新：product/etc/device_features/madrid.xml
+> ✅ 底包分辨率：面板 1440x3168；可切换宽度 1440、1080
+> ✅ Settings 高度计算：优先匹配 supported mode 的真实宽高
+> 处理完成
+Applying devices/oneplus13/fix_refresh_rate_switch
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/fix_refresh_rate_switch
+OnePlus13 switch: supported rates [120, 90, 60]; no 144/165Hz/DC exclusion; original donor DC capability retained
+> 已关闭小米自适应刷新率 Pro；保留智能刷新率及原有调光能力声明
+Applying features/fix_oplus_ltpo
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/fix_oplus_ltpo
+> 修正 MI SurfaceFlinger 与 Oplus ADFR LTPO 链路
+> 补齐 ODM property contexts、automode 与 VRR/self-refresh 配置
+> 注意：不替换面板/HWC 实现，不猜写 idle 1/55Hz 数值；仅对已校验的 Apollo 路径做定点适配
+> 
+> ✅ 已启用 vendor VRR config 与 HAL self-refresh
+> ✅ 已保持 MI LTPO 关闭，写入 Oplus ADFR 与 MI-SF automode 开关
+> ✅ 已生成 /odm/etc/selinux/odm_property_contexts 并补齐 ODM metadata
+! WARN: 未设置 OPLUS_ADFR_RUS_XML_FILE，跳过 OnePlus ADFR RUS loader
+> 处理完成
+Applying common/fix_mi_account
+> 
+> 方案来自 DNA 群 @夜陌、皮神，本人仅负责插件整合
+> 从小米原包分区动态提取资源，不使用模块内二进制载荷
+> mi_odm、mi_vendor 仅作为来源，最终目标保持 odm、vendor 真实分区名
+> 
+> 开始处理：mi_odm → odm
+> ✅ mi_odm → odm 文件、contexts 与 fsconfig 已合并
+> 开始处理：mi_vendor → vendor
+> ✅ mi_vendor → vendor 文件、contexts 与 fsconfig 已合并
+> ✅ Xiaomi Fido、支付与 MiKeyBag 执行标签已恢复到原包独立域
+> ✅ 已整理 mtd 独立域策略与 contexts bundle，交由下游 common/fix_vendor_avc 统一合并
+> 处理完成
+Applying common/fix_face_unlock
+I: Baksmaling classes9.dex...
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+{"state": "already_patched", "callback": "smali_classes3/com/android/settings/faceunlock/MiuiNormalCameraMultiFaceInput$NewMultiFaceEnrollFragment$9.smali", "synthetic_class_number_fixed": false, "fixed_dex_number": false}
+[*] 已登记人脸目标 DEX 修改，等待统一回编译
+> SKIP: 路径不存在：system_ext/priv-app/Settings/oat
+> SKIP: support_face_unlock_region_dom 已包含 ALL
+> SKIP: support_tee_face_unlock 已为 true
+> ✅ Settings 已同步标准 FaceManager 的录入启动、实时进度与 remaining=0 完成回调
+> SKIP: vendor 人脸硬件特性声明已是当前原包版本
+> 处理完成
+Applying features/fix_nci_nfc
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/fix_nci_nfc
+> 适配 NXP NFC 系统应用、属性与 SELinux 服务契约
+> 来源：补丁内置 NXP/Xiaomi NFC APK、目标设备流程显式配置；目标：原包 system、底包 odm
+> 
+! WARN: 待替换的 NFC APK 不存在，跳过 APK 子步骤：system/system/app/Nfc_st/Nfc_st.apk
+! WARN: 未提供目标设备 NFC 属性配置（NFC_PROPERTIES_FILE），跳过属性写入
+> ✅ 已登记 NXP NFC 最小 SELinux bundle，交由 common/fix_vendor_avc 统一合并
+> 处理完成
+Applying common/fix_wechat_safe_mode
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_wechat_safe_mode
+> 修复微信安全模式
+> 
+> SKIP: 路径不存在：odm/framework/androidx.camera.extensions.impl.fake.jar
+> 处理完成
+Applying common/fix_modem_xts
+[*] 反编译 TeleService.apk
+I: Using Apktool 3.0.3 on TeleService.apk with 8 threads
+I: Copying raw resources.arsc...
+I: Baksmaling classes2.dex...
+I: Baksmaling classes.dex...
+I: Copying raw AndroidManifest.xml...
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+[*] SKIP：XTS 查询、支持判断与屏幕状态 OEM Hook 均已补丁，APK 对齐正常
+> SKIP: 路径不存在：system/system/priv-app/TeleService/oat
+> 处理完成
+Applying common/fix_mtp
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/fix_mtp
+> 修复 MTP USB 配置
+> 使用  init.usb.configfs.rc 中的底包配置
+> 
+> ✅ 已从 init.usb.configfs.rc 替换 system/system/etc/init/hw/init.usb.configfs.rc
+> 处理完成
+Applying common/fix_mi_mtp_kill_self
+I: Copying unknown files...
+DownloadProvider boot guard: already-patched
+DownloadProvider 已有完整防自杀补丁及最大版本号，保持 APK 原样。
+> SKIP: 路径不存在：system/system/priv-app/MtpService/MtpService.apk.fsv_meta
+> SKIP: 路径不存在：system/system/priv-app/MtpService/MtpService.apk.prof
+> SKIP: 路径不存在：system/system/priv-app/MtpService/MtpService.apk.prof.fsv_meta
+> SKIP: 路径不存在：system/system/priv-app/MtpService/oat
+> SKIP: 路径不存在：system/system/priv-app/DownloadProvider/DownloadProvider.apk.fsv_meta
+> SKIP: 路径不存在：system/system/priv-app/DownloadProvider/DownloadProvider.apk.prof
+> SKIP: 路径不存在：system/system/priv-app/DownloadProvider/DownloadProvider.apk.prof.fsv_meta
+> SKIP: 路径不存在：system/system/priv-app/DownloadProvider/oat
+> MTP 进程隔离与 DownloadProvider 防自杀处理完成
+Applying features/fuck_audio_appname
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/fuck_audio_appname
+> 阻止 HyperOS audio policy 向 Oplus HAL 下发 appname 遥测参数
+> 仅 NOP 两个 system_ext ARM64 库内已确认的 8 个 setParameters 调用点
+> 
+> SKIP: 已是目标状态：system_ext/lib64/libaudiopolicymanagerimpl.so
+> SKIP: 已是目标状态：system_ext/lib64/libmiaudiopolicymanager.so
+> 未修改 32 位库、路由/音量控制与 SELinux 策略
+> 处理完成
+Applying features/enable_linear_motor_only
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/enable_linear_motor_only
+> Only enable sys.haptic.motor=linear; preserve native vibrator HAL and effect configuration
+Applying features/enable_linear_motor_only
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/enable_linear_motor_only
+> Only enable sys.haptic.motor=linear; preserve native vibrator HAL and effect configuration
+Applying devices/oneplus13/runtime_repairs
+OP13 runtime: identity
+OP13 runtime: density
+OP13 runtime: fingerprint
+OP13 runtime: brightness
+OP13 runtime: light
+OP13 runtime: fstab
+OP13 runtime: kernel
+OP13 runtime: jar
+OP13 runtime: battery
+OP13 runtime: padding
+Runtime repairs complete; 2 changed paths. Policy handled by the ordered merge stage.
+> OnePlus 13 runtime repairs applied; no IMG or phone writes.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+decode-Settings
+replay-fix_boot_refresh_rate
+decode-SystemUI
+decode-miui-services
+replay-runtime-jar
+decode-miui-framework
+decode-services
+decode-CloudBackup
+decode-resources-CloudBackup
+decode-IFAA
+decode-resources-IFAA
+decode-FindDevice
+decode-SecurityCore
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+I: Using Apktool 3.0.3 on helper.jar with 8 threads
+I: Baksmaling classes.dex...
+I: Copying original files...
+I: Copying unknown files...
+finalize-Settings
+finalize-SystemUI
+finalize-miui-services
+finalize-miui-framework
+finalize-services
+finalize-CloudBackup
+finalize-IFAA
+finalize-FindDevice
+finalize-SecurityCore
+resolve-device-features
+install-Settings
+install-SystemUI
+install-miui-services
+install-miui-framework
+install-services
+install-CloudBackup
+install-IFAA
+install-FindDevice
+install-SecurityCore
+install-cloud-permissions
+install-device-features-madrid
+install-keylayouts
+install-tristate-actions
+install-fixko
+install-oplus_micharge_bridge
+install-oplus_mi_haptics
+install-display-corners
+{
+  "schema": 1,
+  "root": "/root/oneplus13-hyperos4-work/project",
+  "mode": "apply",
+  "files": [
+    {
+      "path": "vendor/build.prop",
+      "status": "unchanged",
+      "removed": [],
+      "duplicate_keys": []
+    }
+  ],
+  "changed_files": [],
+  "property_files_written": false,
+  "all_candidates_validated": true,
+  "imports_preserved": true,
+  "automatic_backups_created": false,
+  "hashes_computed": false
+}
+Applying devices/oneplus13/voice_wakeup
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/voice_wakeup
+> 语音唤醒候选及分区 metadata 已准备，写入固定应用/模型和当前 ROM 修补结果
+> 语音唤醒模块已写入；保留当前 ROM 的其余配置，结果记录于 voice-wakeup-manifest.json
+> 已移除：config/.voice-wakeup.8hP4M1
+Applying features/oplus_displayfeature_bridge
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: features/oplus_displayfeature_bridge
+> 从本次 ROM 现场 patch 完整显示链，构建 HAL/STC/CWB
+显示修复：build-runtime
+显示修复：patch-current-java
+显示原生插件：installed_pending_policy；记录 /root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/display-stack/20261109-105548/result.json
+> 显示组件已写入真实分区；SELinux 由后续 bundle/Maga 阶段合并
+Applying devices/oneplus13/scheduler_native
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/scheduler_native
+> 准备原生 CPU/GPU/DDR 调度、模式和当前 APK/JAR 补丁
+Prepared native scheduler payload and current-input patches
+Scheduler metadata and service/seapp preflight passed
+Native files and full module property manifest recorded
+> 原生调度载荷和属性已写入；SELinux 由框架 bundle + Maga 专用工具统一合并编译
+Applying devices/oneplus13/camera_c17
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/camera_c17
+Generated 346 files from selected ROMs and original tool materials: /root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/camera-c17/op13-camera-build-AjjP0yK2/payload.zip
+Generated native grants for 6 packages on SDK 37
+Applied 350 files; 38 properties in 4 build.prop files.
+> 相机 native/HAL 已按本次原包处理，兼容应用按用户指定素材复用；继续运行杜比和统一 policy 阶段。
+Applying devices/oneplus13/xiaomi_camera
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/xiaomi_camera
+> 小米相机 r59 已接入，旧编译缓存按白名单清理
+> 已移除：config/.xiaomi-camera.1m0iTZ
+Applying features/dolby_native
+音效配置：vendor/etc/audio/sku_kera/audio_effects_config_stub.xml
+音效配置：vendor/etc/audio/sku_sun/audio_effects_config.xml
+音效配置：vendor/etc/audio/sku_sun/audio_effects_config_stub.xml
+音效配置：vendor/etc/audio/sku_tuna/audio_effects_config.xml
+音效配置：vendor/etc/audio/sku_tuna/audio_effects_config_stub.xml
+音效配置：odm/etc/audio_effects_config.xml
+解码器配置：vendor/etc/media_codecs_c2_audio.xml
+保留内核动态 VINTF 链接（离线无法展开）：odm/etc/vintf/manifest/network_manifest.xml -> //proc/oplusManifest/network_manifest
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+已应用：0 个文件变化；策略交由框架统一合并。
+> 杜比文件与配置已处理；SELinux 由统一 bundle/final-policy 阶段合并
+Applying features/cos_wallet_native
+    "config/system_file_contexts",
+    "config/system_fs_config",
+    "config/system_ext_file_contexts",
+    "config/system_ext_fs_config",
+    "config/product_file_contexts",
+    "config/product_fs_config"
+  ],
+  "applied": true,
+  "new_signature": false,
+  "automatic_backups_created": false
+}
+> 钱包文件与 metadata 已处理；SELinux 继续由 bundle/Maga 阶段合并
+Applying common/privacy_cloud_patch
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: common/privacy_cloud_patch
+> 语义定位隐私云分支；所有候选构建通过后再替换工作树
+UNCHANGED: guard
+UNCHANGED: security
+UNCHANGED: systemhelper
+UNCHANGED: analytics
+UNCHANGED: msa
+UNCHANGED: installer
+{"status": "project-apk-replacements-completed", "profiles": ["guard", "security", "systemhelper", "analytics", "msa", "installer"], "missing": []}
+> 隐私云分支已写工作树；versionCode=2147483647，原签名材料流程保持；真机待验证
+Applying devices/oneplus13/native_runtime
+> 识别底包设备：PJZ110（代号：OP5D0D）
+> 识别原包设备：Xiaomi 18 Pro Max（代号：madrid）
+> APPLY: devices/oneplus13/native_runtime
+{"status": "prepared", "selected": ["millet", "board"], "skipped": [], "kernel": {"kind": "explicit_current_release", "release": "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k", "limit": "Caller selected previously verified kernel; no runtime retest or complete stock CRC proof"}, "protocol": "31", "target_partition": "system", "board_kcfi_type_ids": {"board_sensor_temp_show": "0xdf43c25c", "board_sensor_charge_temp_show": "0xdf43c25c", "init_module": "0x36b1c5a6", "cleanup_module": "0xa540670c"}, "runtime_validation": "Previously verified original normal insmod on recorded 6.6.118 kernel; new ROM boot not tested", "policy": "Full CIL including proc/sysfs genfscon; early native then registry bundle, original Maga and Xiaomi secilc"}
+> 已集成所选原版 Millet/固定 30℃ 模块、原始 postboot loader 和完整 CIL/genfscon
+Applying devices/oneplus13/log_repairs
+> DONE: native-rendering-logs
+> APPLY: systemui-clock-logs
+> DONE: systemui-clock-logs
+> APPLY: charger-max-w-power
+> DONE: charger-max-w-power
+> APPLY: touchfeature-powerkeeper
+> DONE: touchfeature-powerkeeper
+> APPLY: mishare-interconnect
+> DONE: mishare-interconnect
+> APPLY: mxbluetooth-lifecycle
+> DONE: mxbluetooth-lifecycle
+> 12项自动补丁完成；最终策略由现有policy流程继续处理
+Applying common/fix_vendor_avc
+vendor_property_contexts: 新增 1 条，底包优先跳过 7 条冲突，跳过 10 条目标 policy 不含类型的来源条目
+vendor_seapp_contexts: 新增 0 条，底包优先跳过 0 条冲突，跳过 10 条目标 policy 不含类型的来源条目
+vendor_service_contexts: 新增 0 条，底包优先跳过 1 条冲突，跳过 29 条目标 policy 不含类型的来源条目
+vendor_tee_service_contexts: 缺少一侧文件，跳过
+vndservice_contexts: 新增 0 条，底包优先跳过 0 条冲突，跳过 2 条目标 policy 不含类型的来源条目
+杜比策略片段：312 条目标适配扩展，交由统一合并器去重。
+调度原生策略片段已生成，交由现有 bundle/Maga 合并与编译。
+vendor policy: 新增 5 条，底包优先跳过 0 条 genfscon 冲突，合并 37 个 typeattributeset
+vendor policy: 新增 5 条，底包优先跳过 0 条 genfscon 冲突，合并 37 个 typeattributeset
+! SELinux context 未唯一应用或标签不一致：persist.radio.oplus.qcrild_start（/root/oneplus13-hyperos4-work/project/config/.fix_vendor_avc_precompiled_property_contexts.8yLj4D）
+! FAIL: common/fix_vendor_avc
+! 共有 1 个补丁失败，已继续执行后续补丁
+Recorded failure; stopping dependent modules.
+Traceback (most recent call last):
+  File "/root/oneplus13-hyperos4-work/port/devices/oneplus13/entry.py", line 141, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/root/oneplus13-hyperos4-work/port/devices/oneplus13/entry.py", line 136, in main
+    subprocess.run(cmd,check=True,env=env)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py', 'upstream-policy', '--project', '/root/oneplus13-hyperos4-work/project', '--port', '/root/oneplus13-hyperos4-work/port', '--record-dir', '/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime']' returned non-zero exit status 1.

@@ -1,0 +1,75 @@
+[
+  {
+    "case": "changed",
+    "passed": true,
+    "production_unchanged": true,
+    "planned_removals": [
+      "system/system/framework/arm64/services.odex"
+    ],
+    "planned_copies": [
+      "system/system/framework/services.jar",
+      "config/system_file_contexts",
+      "config/system_fs_config"
+    ]
+  },
+  {
+    "case": "already-patched-with-stale",
+    "passed": true,
+    "production_unchanged": true,
+    "planned_removals": [
+      "system/system/framework/arm64/services.odex"
+    ],
+    "planned_copies": [
+      "config/system_file_contexts",
+      "config/system_fs_config"
+    ]
+  },
+  {
+    "case": "already-patched-no-stale",
+    "passed": true,
+    "production_unchanged": true,
+    "planned_removals": [],
+    "planned_copies": []
+  },
+  {
+    "case": "ownership",
+    "passed": true,
+    "production_unchanged": true,
+    "planned_removals": [
+      "system/system/framework/arm64/services.odex"
+    ],
+    "planned_copies": [
+      "system/system/framework/services.jar",
+      "config/system_file_contexts",
+      "config/system_fs_config"
+    ]
+  },
+  {
+    "case": "failure-no-project-write",
+    "passed": true
+  },
+  {
+    "case": "rollback-original-keeps-oat",
+    "passed": true,
+    "production_unchanged": true,
+    "planned_removals": [],
+    "planned_copies": []
+  },
+  {
+    "case": "rollback-removed-cleans-oat",
+    "passed": true,
+    "production_unchanged": true,
+    "planned_removals": [
+      "system/system/framework/arm64/services.odex"
+    ],
+    "planned_copies": [
+      "system/system/framework/services.jar",
+      "config/system_file_contexts",
+      "config/system_fs_config"
+    ]
+  },
+  {
+    "case": "escaping-symlink-reject",
+    "passed": true
+  }
+]

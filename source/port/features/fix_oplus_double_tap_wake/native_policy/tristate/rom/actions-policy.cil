@@ -1,0 +1,89 @@
+; ROM action bridge. Only system_server may reach its abstract socket;
+; bridge C additionally requires SO_PEERCRED uid 1000 and fixed request fields.
+; User explicitly authorized permissive for this dedicated action domain only.
+; Keep concrete rules for auditing and a possible later enforcing conversion.
+; No app-domain access, /dev/input or generic sysfs write allow is added.
+(type oplus_tristate_actions)
+(typepermissive oplus_tristate_actions)
+(typeattributeset domain (oplus_tristate_actions))
+(typeattributeset coredomain (oplus_tristate_actions))
+(type oplus_tristate_actions_exec)
+(typeattributeset file_type (oplus_tristate_actions_exec))
+(typeattributeset exec_type (oplus_tristate_actions_exec))
+(typeattributeset system_file_type (oplus_tristate_actions_exec))
+(type oplus_tristate_data_file)
+(typeattributeset file_type (oplus_tristate_data_file))
+(typeattributeset data_file_type (oplus_tristate_data_file))
+(typeattributeset core_data_file_type (oplus_tristate_data_file))
+
+; exec checks the caller's file access before entering the permissive service
+; domain. init stays enforcing and needs access to this specific executable.
+(allow init oplus_tristate_actions_exec (file (read open getattr map execute)))
+(allow init oplus_tristate_actions (process (transition siginh rlimitinh noatsecure)))
+(allow oplus_tristate_actions init (process (sigchld)))
+(typetransition init oplus_tristate_actions_exec process oplus_tristate_actions)
+(allow oplus_tristate_actions oplus_tristate_actions_exec (file (read open getattr map execute entrypoint)))
+(allow oplus_tristate_actions self (process (fork sigchld signal sigkill signull setpgid)))
+(allow oplus_tristate_actions self (fd (use)))
+(allow oplus_tristate_actions self (fifo_file (read write getattr ioctl)))
+(allow oplus_tristate_actions init (fd (use)))
+(allow oplus_tristate_actions kmsg_device (chr_file (write open getattr)))
+(allow oplus_tristate_actions null_device (chr_file (read write open getattr)))
+
+; Current ROM labels cmd/dumpsys/service and wrappers as system_file. Shell and
+; toybox have separate labels; no copies or relabels of the ROM's tools are made.
+(allow oplus_tristate_actions system_file (dir (search getattr)))
+(allow oplus_tristate_actions system_file (file (read open getattr map execute execute_no_trans)))
+(allow oplus_tristate_actions system_file (lnk_file (read getattr)))
+(allow oplus_tristate_actions shell_exec (file (read open getattr map execute execute_no_trans)))
+(allow oplus_tristate_actions toolbox_exec (file (read open getattr map execute execute_no_trans)))
+(allow oplus_tristate_actions system_lib_file (file (read open getattr map execute)))
+(allow oplus_tristate_actions system_bootstrap_lib_file (file (read open getattr map execute)))
+(allow oplus_tristate_actions system_linker_exec (file (read open getattr map execute)))
+(allow oplus_tristate_actions system_linker_config_file (file (read open getattr map)))
+(allow oplus_tristate_actions apex_mnt_dir (dir (search getattr)))
+(allow oplus_tristate_actions apex_mnt_dir (lnk_file (read getattr)))
+(allow oplus_tristate_actions rootfs (dir (search getattr)))
+(allow oplus_tristate_actions device (dir (search getattr)))
+(allow oplus_tristate_actions tmpfs (dir (search getattr)))
+(allow oplus_tristate_actions tmpfs (lnk_file (read getattr)))
+(allow oplus_tristate_actions properties_device (dir (search getattr)))
+(allow oplus_tristate_actions system_prop (file (read open getattr map)))
+
+; init creates and labels the directory. C only creates missing owner-only
+; templates with a temporary file/linkat; it preserves the user's existing files.
+(allow init oplus_tristate_data_file (dir (create search open read write add_name remove_name getattr setattr relabelto)))
+(allow init oplus_tristate_data_file (file (read open getattr setattr relabelto)))
+(allow oplus_tristate_actions system_data_root_file (dir (search getattr)))
+(allow oplus_tristate_actions system_data_file (dir (search getattr)))
+(allow oplus_tristate_actions oplus_tristate_data_file (dir (search open read write add_name remove_name getattr)))
+(allow oplus_tristate_actions oplus_tristate_data_file (file (open read write create link unlink getattr)))
+
+(allow oplus_tristate_actions self (unix_stream_socket (create bind listen accept connect read write getattr getopt setopt shutdown)))
+(allow system_server oplus_tristate_actions (unix_stream_socket (connectto)))
+(allow system_server self (unix_stream_socket (create connect read write getattr getopt setopt shutdown)))
+
+; am/pm/cmd/input/svc and dumpsys operate through current Android Binder APIs.
+(allow oplus_tristate_actions binder_device (chr_file (read write open getattr ioctl map)))
+(allow oplus_tristate_actions servicemanager (binder (call transfer)))
+(allow servicemanager oplus_tristate_actions (binder (transfer)))
+(allow servicemanager oplus_tristate_actions (dir (search)))
+(allow servicemanager oplus_tristate_actions (file (read open)))
+(allow servicemanager oplus_tristate_actions (process (getattr)))
+(allow oplus_tristate_actions system_server (binder (call transfer)))
+(allow system_server oplus_tristate_actions (binder (call transfer)))
+(allow oplus_tristate_actions system_server (fd (use)))
+(allow system_server oplus_tristate_actions (fd (use)))
+(allow oplus_tristate_actions self (unix_dgram_socket (create connect write getattr getopt setopt)))
+(allow oplus_tristate_actions logd (unix_dgram_socket (sendto)))
+(allow oplus_tristate_actions logdw_socket (sock_file (write)))
+
+; Verified live: /sys/devices/virtual/oplus_chg/battery/mmi_charging_enable is
+; vendor_sysfs_usb_supply (root 0644). The existing label also covers other
+; charger supply files; actions.sh only selects the exact charging-enable node.
+; Torch nodes use generic sysfs and are intentionally handled by Java instead.
+(allow oplus_tristate_actions sysfs (dir (search getattr)))
+(allow oplus_tristate_actions sysfs (lnk_file (read getattr)))
+(allow oplus_tristate_actions vendor_sysfs_usb_supply (dir (search getattr)))
+(allow oplus_tristate_actions vendor_sysfs_usb_supply (lnk_file (read getattr)))
+(allow oplus_tristate_actions vendor_sysfs_usb_supply (file (open read write getattr)))

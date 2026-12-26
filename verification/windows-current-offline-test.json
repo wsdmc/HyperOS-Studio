@@ -1,0 +1,41 @@
+{
+    "completed_at":  "2026-12-11T09:34:57.5234583Z",
+    "action":  "Test",
+    "vendor_crates":  440,
+    "runtime_build_id":  "op13-rust-runtime-20261211-zstd-guest-26",
+    "offline":  true,
+    "output":  "E:\\MIO\\HyperOS-Studio-work\\win-test-guest26",
+    "commands":  [
+                     {
+                         "executable":  "E:\\MIO\\HyperOS-Studio-work\\studio-src\\offline-build\\rust-toolchain\\bin\\rustc.exe",
+                         "arguments":  [
+                                           "--version",
+                                           "--verbose"
+                                       ],
+                         "exit_code":  0,
+                         "waited_for_process":  false
+                     },
+                     {
+                         "executable":  "E:\\MIO\\HyperOS-Studio-work\\studio-src\\offline-build\\rust-toolchain\\bin\\cargo.exe",
+                         "arguments":  [
+                                           "--version"
+                                       ],
+                         "exit_code":  0,
+                         "waited_for_process":  false
+                     },
+                     {
+                         "executable":  "E:\\MIO\\HyperOS-Studio-work\\studio-src\\offline-build\\rust-toolchain\\bin\\cargo.exe",
+                         "arguments":  [
+                                           "test",
+                                           "--release",
+                                           "--locked",
+                                           "--offline",
+                                           "--target",
+                                           "x86_64-pc-windows-gnu"
+                                       ],
+                         "exit_code":  0,
+                         "waited_for_process":  false
+                     }
+                 ],
+    "byte_identical_rebuild_claimed":  false
+}

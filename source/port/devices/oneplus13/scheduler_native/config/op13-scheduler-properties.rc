@@ -1,0 +1,4 @@
+# Module properties were applied every boot. Persistent storage can override
+# build.prop defaults, so restore the same requested UI flag after it loads.
+on property:ro.persistent_properties.ready=true
+    setprop persist.sys.power_mode_support true

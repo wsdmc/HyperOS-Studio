@@ -1,0 +1,87 @@
+{
+  "review_date": "2026-11-15",
+  "scope": "host contribution tests; no device runtime result",
+  "reader": {
+    "command": "./build_helpers.ps1",
+    "exit_code": 0,
+    "result": "BatterySampleTest: 40 assertions passed",
+    "source": "tests/BatterySampleTest.java",
+    "tested_code": "helpers-src/org/oneplus13/port/securityui/BatteryPageDisplay.java: private Sample.read(String,String,String)",
+    "coverage": [
+      "missing nodes",
+      "fixed micro-unit conversion at low, zero and negative values",
+      "malformed values",
+      "actual remaining-capacity fallback",
+      "relative charge_counter excluded",
+      "positive/negative/zero dual-cell power",
+      "single-cell power unavailable",
+      "date and vendor-unit display"
+    ]
+  },
+  "semantic": {
+    "command": "python -B ./tests/test_security_battery_ui.py",
+    "exit_code": 0,
+    "result": "Ran 25 tests in 10.872s; OK",
+    "source": "tests/test_security_battery_ui.py",
+    "fixture": "source-fixture: 29 focused classes from the reviewed current APK",
+    "coverage": [
+      "apply and reapply without writes",
+      "embedded evidence collect/write/read/replay with removed sidecar and migrated DEX/labels/debug",
+      "parameter register aliases",
+      "coherent reviewed private method rename; field identity changes require review",
+      "actual consent/sidebar loader/score initialization preserved",
+      "missing and ambiguous anchors rejected",
+      "root and recursive callee side effects rejected",
+      "unknown external same-prototype owner or method rejected",
+      "known owner missing/inherited member remains fully literal",
+      "branch/register allocation/permutation/wide/range operand changes rejected",
+      "unrecorded patched input rejected",
+      "generated helper and witness tampering rejected",
+      "all 150 field identities/declarations stay literal",
+      "same-type field substitution rejected before writes",
+      "field substitution with new unreviewed writer rejected before writes",
+      "coherent field/field-owner renaming rejected"
+    ]
+  },
+  "plan": {
+    "semantic_roots": 42,
+    "reviewed_methods": 130,
+    "reviewed_field_declarations": 150,
+    "public_api_witnesses": 11,
+    "changes": 59,
+    "unchanged_witnesses": 125,
+    "generated_classes": 5
+  },
+  "integration": "Full APK rebuild, original signature-material preservation, versionCode and existing privacy compatibility are verified by the parent integration. No claim is made here.",
+  "field_hardening": {
+    "status": "passed",
+    "old_contract_accepted_reviewed_fixture": true,
+    "contract_method_changes_only_field_identity_normalization": true,
+    "literal_field_identities": 150,
+    "reviewed_methods": 130,
+    "target_output_unchanged": 59,
+    "witnesses_unchanged": 125,
+    "field_policy": "literal-owner-name-type",
+    "stock_code_changed_by_hardening": false,
+    "no_rom_or_plugin_writes": true,
+    "full_stock": {
+      "source": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\hyperprivacy-0.9.8-audit\\nonime-integration\\decoded\\security",
+      "classes": 33002,
+      "methods": 209448,
+      "changes": 59,
+      "witnesses": 125,
+      "target_outputs_and_witnesses_equal_pre_hardening": true,
+      "elapsed_seconds": 22.398
+    },
+    "semantic_tests": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 10.872,
+      "new_field_substitution_rejected": true,
+      "unreviewed_writer_substitution_rejected": true,
+      "coherent_method_rename_supported": true,
+      "all_field_identities_literal": true
+    }
+  }
+}

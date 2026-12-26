@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-08",
+  "task": "vendor-interfaces/perf-interfaces",
+  "status": "powerkeeper_38_tests_and_independent_recognition_review_passed_runtime_pending_framework_hold",
+  "environment": "Ubuntu-26.04; Debian root inputs and sessions lost; E-drive candidates historical",
+  "portable_entry": "module/touchfeature-apply.sh",
+  "registration_fragment": "registration.fragment.json",
+  "portable_tests": {
+    "behavior": 22,
+    "entry": 9,
+    "verifier": 7,
+    "exit_code": 0,
+    "real_public_cli_two_rounds": [
+      0,
+      0
+    ],
+    "evidence": "../evidence/touch-ubuntu-two-rounds.json"
+  },
+  "framework_publication": "hold_actual_boot_artifact_lifecycle",
+  "current_input_manifest": "../../coordinator/current-inputs-ubuntu-20261108/manifest.json",
+  "production_modified": false,
+  "runtime_tested": false,
+  "sla": {
+    "owner": "coordinator/sla",
+    "status": "review_hold_by_coordinator",
+    "local_old_prototype": "obsolete_do_not_install"
+  },
+  "touchfeature": {
+    "state": "offline_validated_independent_review_passed_not_device_tested",
+    "targets": [
+      "system_ext/framework/miui-framework.jar",
+      "system_ext/app/PowerKeeper/PowerKeeper.apk"
+    ],
+    "artifacts": [
+      "artifacts/miui-framework.jar",
+      "artifacts/PowerKeeper.apk"
+    ],
+    "builder": "module/build_touch.sh",
+    "transform": "module/touch_hidl.py",
+    "behavior": "fresh transport3/listByInterface5 optional HIDL guard; no negative cache; EMPTY may mean ACL denial; unknown or registered legacy preserves original getService; AIDL and functional methods preserved",
+    "build_exit_codes": [
+      0,
+      0
+    ],
+    "reopen_exit_codes": [
+      0,
+      0
+    ],
+    "verification": [
+      "evidence/verify-framework.json",
+      "evidence/verify-powerkeeper.json"
+    ],
+    "zip_changed_entries": [
+      "classes.dex"
+    ],
+    "tests": {
+      "command": "python -B -m unittest discover -s tests -p test_touch_hidl.py -v",
+      "count": 22,
+      "exit_code": 0
+    },
+    "runtime_cost_unmeasured": "extra manager JNI INFO and Binder queries; per-interface canGet ACL denial may add AVC; no CPU/log improvement claimed",
+    "runtime_dependency": "coordinator must verify per-caller manager ACL, actual service paths and original supported/unsupported function behavior"
+  },
+  "perf_major18": {
+    "state": "unresolved_real_kernel_capability_mismatch",
+    "confidence": "high_semantic_attribution",
+    "patch_built": false,
+    "evidence": "evidence/perf-misys.json",
+    "reason": "Xiaomi AIFF nodes absent from ColorOS17/current resource map; no equivalent backend proven"
+  },
+  "misys": {
+    "state": "preserve_user_intentionally_created_current_implementation",
+    "observation_scope": "historical_camera_lookup_failure_only",
+    "caller": "com.android.camera PID5062 uid10152",
+    "interface": "vendor.xiaomi.hardware.misys.common.IMiSysImpl/default",
+    "evidence": "runtime-20261108/a.txt:14378,14398",
+    "patch_built": false
+  },
+  "safety_checks": {
+    "shellcheck": 0,
+    "shell_syntax": 0,
+    "python_ast": 0,
+    "git": "export_without_git_no_diff_check_claimed",
+    "hashes_backups_img_device_operations": false
+  },
+  "handoff": "HANDOFF.md",
+  "touchfeature_review": {
+    "state": "independent_pass",
+    "cases_rejected": 7,
+    "owner_tests": {
+      "behavior_and_recognition": 22,
+      "entry": 9,
+      "verifier": 7,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "evidence": "../evidence/touch-recognition-review.json",
+    "current_generated_smali_unchanged": true,
+    "shared_registration": "coordinator_integrated_isolated_repair_modules_json_shared_port_unchanged"
+  }
+}

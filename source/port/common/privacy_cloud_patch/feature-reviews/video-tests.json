@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "suite": "security-video-features",
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "elapsed_seconds": 2.969,
+  "source_methods": 52,
+  "targets": 13,
+  "witnesses": 39,
+  "runtime_verified": false,
+  "execution_scope": "Bounded actual-smali branch interpreter with modeled call returns; Apktool 3.0.3 assembly and fresh decode. No phone/native execution.",
+  "failure_details": []
+}

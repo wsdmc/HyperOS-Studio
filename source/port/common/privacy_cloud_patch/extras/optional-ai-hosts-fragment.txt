@@ -1,0 +1,4 @@
+# Optional fragment only. Append to your existing hosts rules if deliberately used.
+# Do not put system/etc/hosts in the APK module: Mountify skips such modules.
+0.0.0.0 detection-aigc.engine.miui.com
+:: detection-aigc.engine.miui.com

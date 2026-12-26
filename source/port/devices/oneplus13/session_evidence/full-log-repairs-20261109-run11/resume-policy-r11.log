@@ -1,0 +1,22 @@
+Applying common/fix_vendor_avc
+> SKIP: 路径不存在：odm/etc/selinux/precompiled_sepolicy_debug.plat_sepolicy_and_mapping.sha256
+> SKIP: 路径不存在：odm/etc/selinux/precompiled_sepolicy_debug.product_sepolicy_and_mapping.sha256
+> SKIP: 路径不存在：odm/etc/selinux/precompiled_sepolicy_debug.system_ext_sepolicy_and_mapping.sha256
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+> ✅ 已把 DisplayFeature SELinux 片段交由统一入口合并
+> ✅ 已统一消费 SELinux bundle：fix_mi_account fix_nci_nfc oplus_displayfeature_bridge fix_ultrasonic_fingerprint fix_oplus_avc coloros_display dolby_native camera_c17 cos_wallet_native scheduler_native op13_millet op13_board_temp op13_log_repairs
+> ✅ 已完成 vendor 来源策略与证据规则的统一合并
+> ✅ 已精确重标 MI-SF/DFPS 属性并同步 vendor/ODM 早期 contexts
+> ✅ 已移除 stale ODM precompiled sepolicy，使开机重新合成 split CIL
+Maga source: 00-current-native
+Maga source: 01-xiaomi-release
+Maga source: 02-c16-hyperos4
+Maga source: 03-dna-origin
+Maga source: 04-camera-rule
+Maga source: 05-companion-rule
+Maga source: 06-runtime-delta
+调度原生策略片段已生成，交由现有 bundle/Maga 合并与编译。
+Original Maga policy installed; temporary source/target snapshots will be removed.

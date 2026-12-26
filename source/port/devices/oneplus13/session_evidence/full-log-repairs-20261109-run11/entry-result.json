@@ -1,0 +1,35 @@
+{
+  "status": "selected_phases_completed",
+  "phases": [
+    "base",
+    "display",
+    "services",
+    "runtime",
+    "native",
+    "voice",
+    "display-stack",
+    "scheduler",
+    "camera",
+    "xiaomi-camera",
+    "dolby",
+    "wallet",
+    "privacy",
+    "native-runtime",
+    "log-repairs",
+    "upstream-policy",
+    "policy"
+  ],
+  "project": "/root/oneplus13-hyperos4-work/project",
+  "log_repairs_experiments": [
+    "framework-ui-logs",
+    "touchfeature-framework"
+  ],
+  "native_runtime_record": "/tmp/op13-native-runtime-rzhh16on/output",
+  "log_repairs_record": "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11",
+  "execution_kind": "resumed_pipeline",
+  "original_apply_exit_code": 1,
+  "pipeline_completion_exit_code": 0,
+  "continuation_record": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/continuation/result.json",
+  "automatic_backups_created": false,
+  "image_packed": false
+}

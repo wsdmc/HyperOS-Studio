@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "build_id": "op13-rust-runtime-20261211-zstd-guest-26",
+  "parent": "op13-rust-runtime-20261208-zstd-guest-25",
+  "exe_bytes": 2711107279,
+  "actual_compiled_PE_bytes": 40534528,
+  "compiled_host_equals_embedded_PE": true,
+  "old_host_reused": false,
+  "other_resources_byte_equal": 233,
+  "runtime_items": 235,
+  "squashfs_bytes": 2191749120,
+  "changed_runtime_members_reopened": 6,
+  "unchanged_clock_settings_commit_compared": 12,
+  "removed_files_absent": 0,
+  "removed_trees_absent": [],
+  "resume_compatible_builds": [],
+  "migration": {
+    "status": "passed",
+    "tests": 31,
+    "checks": 69
+  },
+  "active_phase_count": 20,
+  "full_rom": false,
+  "phone": false
+}

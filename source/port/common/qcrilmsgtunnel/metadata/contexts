@@ -1,0 +1,6 @@
+/system_ext/priv-app/qcrilmsgtunnel u:object_r:system_file:s0
+/system_ext/priv-app/qcrilmsgtunnel/oat u:object_r:system_file:s0
+/system_ext/priv-app/qcrilmsgtunnel/oat/arm64 u:object_r:system_file:s0
+/system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel\.apk u:object_r:system_file:s0
+/system_ext/priv-app/qcrilmsgtunnel/oat/arm64/qcrilmsgtunnel\.odex u:object_r:system_file:s0
+/system_ext/priv-app/qcrilmsgtunnel/oat/arm64/qcrilmsgtunnel\.vdex u:object_r:system_file:s0

@@ -1,0 +1,22 @@
+{
+  "runtime_build_id": "op13-rust-runtime-20261117-zstd-guest-10",
+  "changed_files": [
+    "root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/boot_cache.py",
+    "root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/boot_cache.sh",
+    "root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/cache_batch_metadata.py",
+    "opt/op13/guest.py",
+    "opt/op13/runtime-build-id",
+    "opt/op13/dolby_migration.py",
+    "opt/op13/cache_batch_diagnose.py",
+    "opt/op13/cache-tests/test_cache_batch.py",
+    "opt/op13/cache-tests/make_patch.py",
+    "opt/op13/cache-tests/smoke_integration.py",
+    "opt/op13/cache-tests/benchmark_cache_batch.py",
+    "opt/op13/cache-tests/original_boot_cache.py"
+  ],
+  "source_root_written": false,
+  "private_mount_namespace": true,
+  "cache_test_groups": 15,
+  "full_synthetic_integration_checks": 5,
+  "dolby_exact_new_identity_accepted": true
+}

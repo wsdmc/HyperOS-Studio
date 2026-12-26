@@ -1,0 +1,27 @@
+package local.mio.wallet.system;
+import android.content.pm.PackageManager;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.os.Binder;
+import android.util.Base64;
+import java.util.Arrays;
+public final class WalletSigners {
+ private static final byte[] FIN=Base64.decode("@FIN@",Base64.DEFAULT);
+ private static final byte[] TAS=Base64.decode("@TAS@",Base64.DEFAULT);
+ public static boolean allowed(PackageManager pm,String name) {
+  byte[] expected="com.finshell.wallet".equals(name)?FIN:"com.heytap.tas".equals(name)?TAS:null;
+  if(expected==null||pm==null)return false;
+  try {
+   PackageInfo p=pm.getPackageInfo(name,PackageManager.GET_SIGNING_CERTIFICATES);
+   if(p.applicationInfo==null||p.applicationInfo.uid!=Binder.getCallingUid()||p.signingInfo==null)return false;
+   Signature[] signatures=p.signingInfo.hasMultipleSigners()?p.signingInfo.getApkContentsSigners():p.signingInfo.getSigningCertificateHistory();
+   if(signatures==null)return false;
+   if(p.signingInfo.hasMultipleSigners()) {
+    for(Signature s:signatures)if(!Arrays.equals(expected,s.toByteArray()))return false;
+    return signatures.length>0;
+   }
+   for(Signature s:signatures)if(Arrays.equals(expected,s.toByteArray()))return true;
+  }catch(PackageManager.NameNotFoundException|RuntimeException e){return false;}
+  return false;
+ }
+}

@@ -1,0 +1,10 @@
+on post-fs-data
+    mkdir /data/system/oplus-tristate 0700 root root
+    restorecon_recursive /data/system/oplus-tristate
+
+service oplus-tristate-actions /system/bin/oplus-tristate-actions /system/etc/oplus-tristate
+    class late_start
+    user root
+    group root
+    seclabel u:r:oplus_tristate_actions:s0
+    stdio_to_kmsg

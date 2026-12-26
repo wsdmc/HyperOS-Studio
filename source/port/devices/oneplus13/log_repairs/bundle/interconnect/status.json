@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-08",
+  "timezone": "Asia/Shanghai",
+  "status": "offline_build_apply_export_and_independent_review_passed",
+  "coordinator": "01a1b9ab-3e9c-7860-aef9-2d3aedd01391",
+  "phone_access": false,
+  "production_modified": false,
+  "image_operations": false,
+  "environment": {
+    "distribution": "Ubuntu-26.04",
+    "root_uname_exit": 0,
+    "old_debian_linux_paths_valid": false,
+    "public_tools": "coordinator_confirmed_tools_ready",
+    "current_inputs": "coordinator/current-inputs-ubuntu-20261108/manifest.json; current DSU root read-only pull exit0",
+    "current_input_paths": [
+      "coordinator/current-inputs-ubuntu-20261108/product/priv-app/MIShare/MIShare.apk",
+      "coordinator/current-inputs-ubuntu-20261108/product/app/MiLinkOS4Cn/MiLinkOS4Cn.apk"
+    ]
+  },
+  "tasks": {
+    "tapdata": {
+      "directory": "tapdata",
+      "state": "initializer_consumer_field_delta_frozen_review_passed",
+      "ubuntu_tests": 21,
+      "negative_field_cases": 20,
+      "evidence": "tapdata/evidence/icon-field-role-tests-ubuntu-r2.json",
+      "independent_review": "coordinator/evidence/mishare-review/tap-field-delta-selected-tests-r2.json"
+    },
+    "nfc_lyra": {
+      "directory": "nfc_lyra",
+      "state": "logger_graph_and_declaration_flags_independent_review_passed",
+      "current_decode_evidence": "evidence/mishare-current-open-ubuntu-r1.json",
+      "mitouch_ubuntu_tests": 33,
+      "additional_flags_tests": 2,
+      "flags_negative_cases": 7,
+      "flags_evidence": "nfc_lyra/evidence/ubuntu-logger-flags-r1/verification.json",
+      "current_logger_graph_methods": 40,
+      "current_logger_graph_classes": 11,
+      "evidence": "nfc_lyra/evidence/ubuntu-logger-r1/verification.json",
+      "remaining_blocker": null,
+      "lyra_patch": false,
+      "independent_flags_review": "coordinator/evidence/mishare-review/logger-flags-probes-ubuntu-r2.json"
+    },
+    "mxbluetooth": {
+      "directory": "mxbluetooth",
+      "state": "ubuntu_current_build_two_apply_export_passed",
+      "java_tests": 12,
+      "smali_tests": 9,
+      "semantic_tests": 11,
+      "source_checks": 24,
+      "apply_exits": [
+        0,
+        0
+      ],
+      "current_candidate": "artifacts/mxbluetooth-ubuntu-r1-max/MiLinkOS4Cn.apk",
+      "evidence": "mxbluetooth/evidence/ubuntu-current-build-summary.json",
+      "apply_evidence": "evidence/mxbluetooth-apply-ubuntu-r1/result.json",
+      "device_validated": false
+    },
+    "publish": {
+      "state": "source_frozen_ubuntu_independent_review_tests_passed",
+      "ubuntu_review_fixture_tests": 6,
+      "evidence": "coordinator/evidence/mishare-review/publish-tests-ubuntu-resume-r2.json"
+    },
+    "version_code": {
+      "state": "implemented_ubuntu_current_input_tests_passed",
+      "value": 2147483647,
+      "versionName_preserved": true,
+      "manifest_data_bytes_modified": 4,
+      "tests_passed": 18,
+      "evidence": "evidence/ubuntu-current-version-tests.json"
+    }
+  },
+  "historical_mishare": {
+    "candidate": "artifacts/combined-current-r1/MIShare.apk",
+    "build_exit": 0,
+    "fresh_reopen_idempotent": true,
+    "isolated_apply_exits": [
+      0,
+      0
+    ],
+    "certifies_current_revision": false
+  },
+  "current_candidates": {
+    "mishare": "artifacts/mishare-ubuntu-r1-max/MIShare.apk",
+    "mxbluetooth": "artifacts/mxbluetooth-ubuntu-r1-max/MiLinkOS4Cn.apk"
+  },
+  "current_mishare": {
+    "build_exit": 0,
+    "fresh_reopen_idempotent": true,
+    "combined_tests": 3,
+    "apply_exits": [
+      0,
+      0
+    ],
+    "apply_evidence": "evidence/mishare-apply-ubuntu-r1-max/result.json",
+    "archive_version_evidence": "evidence/mishare-ubuntu-version-code-archive.json",
+    "source_unchanged": true,
+    "device_validated": false
+  },
+  "module_registration_fragment": "module/registration.json",
+  "registration_state": "eligible_after_independent_offline_review",
+  "models": {
+    "active_subagents": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "old_agents_stopped": true
+  },
+  "device_validation": "not_performed",
+  "pending": [
+    "coordinator integration/registration and device validation"
+  ],
+  "independent_final_artifact_review": {
+    "accepted_by_reviewer_message": true,
+    "current_input_source_original_export_equality": true,
+    "independent_transaction_copies": true,
+    "signing_block_and_non_target_zip_preserved": true,
+    "manifest_four_bytes_max_and_fresh": true,
+    "two_apply_rounds_each": true,
+    "source_logger_sharing_blocker_closed": true,
+    "evidence": "coordinator/evidence/mishare-review/final-artifact-review-ubuntu-r2.json",
+    "all_source_blockers_closed": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "os4_root": "/mnt/e/MIO/XiaoMi-Release",
+  "donor_root": "/mnt/e/MIO/OnePlus13-ColorOS17",
+  "compatibility_apk_jar_reuse": "Explicitly accepted by user on 2026-11-05; retain provided 10 unique carriers",
+  "untouched_os4_required": true
+}

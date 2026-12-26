@@ -1,0 +1,13 @@
+﻿{
+    "success":  true,
+    "final_executable":  "E:\\HyperOS Studio Windows optimized 20261117.exe",
+    "final_candidate_retained":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\rust-desktop-ui\\runtime-candidate-cache-final",
+    "intermediate_guest09_executable_and_resources_removed":  true,
+    "intermediate_manifest_licenses_sources_and_benchmark_evidence_retained":  true,
+    "final_diagnostic_extracted_cache_removed":  true,
+    "E_free_before":  104697430016,
+    "E_free_after":  111774412800,
+    "observed_E_free_increase":  7076982784,
+    "source_tools_ROM_user_backups_retained":  true,
+    "external_G_accessed":  false
+}

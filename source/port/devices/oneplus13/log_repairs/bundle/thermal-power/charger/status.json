@@ -1,0 +1,61 @@
+{
+  "status": "review_hold",
+  "stage": "ubuntu_offline_validated_pending_final_independent_review",
+  "root_cause_confidence": "high for max_w_power repeated ENOENT probe; broader ChargerInfo unresolved",
+  "target_partition": "odm",
+  "target_file": "odm/bin/hw/vendor.oplus.hardware.charger-V12-service",
+  "entry": "module/apply.sh",
+  "candidate": "artifacts-ubuntu-review-fixed/vendor.oplus.hardware.charger-V12-service",
+  "current_input": "/mnt/e/MIO/OnePlus13-ColorOS17/odm/bin/hw/vendor.oplus.hardware.charger-V12-service",
+  "scope": "/sys/class/oplus_chg/wireless/max_w_power ENOENT only",
+  "backoff_ns": 1000000000,
+  "first_probe_preserved": true,
+  "successful_value_cache": false,
+  "permanent_unsupported_cache": false,
+  "standard_online_battery_unchanged": true,
+  "singlehyper_early_skip": false,
+  "bridge_modified": false,
+  "heavy_build_serialized": true,
+  "production_or_phone_written": false,
+  "device_verified": false,
+  "unresolved": [
+    "Other ChargerInfo repeated Update/logs",
+    "SingleHyper capability configuration mismatch",
+    "Other wireless powerbank missing nodes",
+    "Device charging presentation, hotplug and CPU comparison"
+  ],
+  "integration_allowed": false,
+  "review_findings": "Nine CFG/layout and three PLT/registration fail-open cases closed. Parent independent review confirmed all 12 rejected, baseline accepted; candidate remains held for final review.",
+  "historical_tests_before_review": {
+    "current_candidate_build_exit": 0,
+    "host_behavior_exit": 0,
+    "real_elf_locator_rebase_reorder_zero_multi_unknown_idempotent_coexist_exit": 0,
+    "arm64_qemu_selector_parameters_result_pac_stack_exit": 0,
+    "isolated_apply_twice_missing_target_exit": 0,
+    "bash_syntax_shellcheck_exit": 0,
+    "carrier_scope_and_independent_inode_exit": 0
+  },
+  "repair_status": "partial",
+  "blocked_historical_candidate": "artifacts/vendor.oplus.hardware.charger-V12-service",
+  "tests": {
+    "fresh_ubuntu_current_candidate_build_exit": 0,
+    "host_behavior_exit": 0,
+    "locator_rebase_dynamic_reorder_zero_multi_unknown_idempotent_coexist_exit": 0,
+    "apply_twice_missing_target_exit": 0,
+    "bash_syntax_shellcheck_exit": 0,
+    "carrier_scope_independent_inode_exit": 0,
+    "file_alias_symlink_hardlink_rejection_exit": 0,
+    "review_cfg_layout_negatives_count": 27,
+    "review_cfg_layout_all_rejected": true,
+    "binding_negatives_count": 25,
+    "binding_all_rejected": true,
+    "arm64_qemu_initial_compile_exit": 1,
+    "arm64_qemu_final_exit": 0,
+    "arm64_qemu_final_result": "name/path/backup/sret/deleter, cached/original, capability, PAC/stack PASS"
+  },
+  "concurrency": "Atomic deadline state, not single-flight. Later in-flight miss can republish one second relative to that miss.",
+  "pending": [
+    "Parent final independent review",
+    "Device validation"
+  ]
+}

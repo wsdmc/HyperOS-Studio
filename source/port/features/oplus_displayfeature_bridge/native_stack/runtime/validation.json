@@ -1,0 +1,269 @@
+{
+  "scope": "offline Android build and host regressions; no phone operation",
+  "actual_project": "/root/oneplus13-hyperos4-work/project",
+  "actual_coloros": "/mnt/e/MIO/OnePlus13-ColorOS17",
+  "test_commands": [
+    {
+      "command": [
+        "/tmp/display-runtime-integration-20261106/tests/test_pulse_request"
+      ],
+      "exit": 0,
+      "stdout": "PASS 14 Panel201 request protocol checks; no DMA/frame prerequisite\n"
+    },
+    {
+      "command": [
+        "/tmp/display-runtime-integration-20261106/tests/test_plugin"
+      ],
+      "exit": 0,
+      "stdout": "PASS 70 integrated plugin/control/property/restore/publication-race checks\n"
+    },
+    {
+      "command": [
+        "/tmp/display-runtime-integration-20261106/tests/test_seed_regression"
+      ],
+      "exit": 0,
+      "stdout": "PASS 126 actual receiver/socket -> ProcessOps -> worker -> controlled PanelFeature4 checks\n"
+    },
+    {
+      "command": [
+        "/tmp/display-runtime-integration-20261106/tests/test_aidl_batch"
+      ],
+      "exit": 0,
+      "stdout": "AIDL adapter: RAW-first split, asymmetric alias lux, whole-RAW collision, converter/tag rejection, pending cache and bounded eviction passed\n"
+    },
+    {
+      "command": [
+        "/tmp/display-runtime-integration-20261106/tests/test_aidl_runtime"
+      ],
+      "exit": 0,
+      "stdout": "AIDL runtime+ownership+pipeline: real96-byte conversion, alias-first paired rewrite, exact replay, missing-RAW split, managed dual ownership, stale reconnect,3-interval bounded cadence, stopped/outlier/invalid stream and display re-entry passed\n"
+    },
+    {
+      "command": [
+        "/tmp/display-runtime-integration-20261106/tests/test_integration"
+      ],
+      "exit": 0,
+      "stdout": "CWB runtime + worker + hook: lazy calibration wait permits nonblocking host loss; blocked tx11 display/availability/death and host expiry prevent tx8 feedback\n"
+    },
+    {
+      "command": [
+        "/tmp/display-runtime-integration-20261106/tests/test_positive_worker"
+      ],
+      "exit": 0,
+      "stdout": "Positive full AIDL session passed: real runtime+managed ownership+worker+feedback format/write count+record+sequence match+compensation+RAW/alias commit; only Binder transports replaced\n"
+    }
+  ],
+  "android_builds": [
+    {
+      "command": [
+        "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-mbranch-protection=standard",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-shared",
+        "-Wl,--no-undefined",
+        "-Wl,--build-id=none",
+        "-Wl,-z,max-page-size=16384",
+        "-ffile-prefix-map=/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime=display-runtime",
+        "-ffile-prefix-map=/tmp/display-runtime-integration-20261106=build",
+        "-Wno-invalid-offsetof",
+        "-Wno-misleading-indentation",
+        "-D_LIBCPP_ABI_NAMESPACE=__1",
+        "-nostdlib++",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-hal",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-plugin",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-protocol",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/video-lut",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/seed",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/flicker",
+        "-I/tmp/display-runtime-integration-20261106/generated",
+        "-Os",
+        "-DOP13_STC_CANDIDATE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-Wl,-soname,displayfeature.default.so",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-hal/displayfeature_bridge.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color/expert_color.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color/stc_assets.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color/stc_control.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color/stc_wire.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color/stc_socket.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-protocol/color_validate_v2.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-protocol/color_socket_v2.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-hal/color_relay_v2.cpp",
+        "/root/oneplus13-hyperos4-work/project/vendor/lib64/libc++.so",
+        "/root/oneplus13-hyperos4-work/project/system/system/lib64/libbinder_ndk.so",
+        "/root/oneplus13-hyperos4-work/project/vendor/lib64/libbinder.so",
+        "/root/oneplus13-hyperos4-work/project/vendor/lib64/libutils.so",
+        "/root/oneplus13-hyperos4-work/project/vendor/lib64/libsdm-disp-vndapis.so",
+        "-llog",
+        "-ldl",
+        "-lm",
+        "-o",
+        "/tmp/display-runtime-integration-20261106/artifacts/displayfeature.toolbox-v04.so"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-mbranch-protection=standard",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-shared",
+        "-Wl,--no-undefined",
+        "-Wl,--build-id=none",
+        "-Wl,-z,max-page-size=16384",
+        "-ffile-prefix-map=/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime=display-runtime",
+        "-ffile-prefix-map=/tmp/display-runtime-integration-20261106=build",
+        "-Wno-invalid-offsetof",
+        "-Wno-misleading-indentation",
+        "-D_LIBCPP_ABI_NAMESPACE=__1",
+        "-nostdlib++",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-hal",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-plugin",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-protocol",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/video-lut",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/seed",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/flicker",
+        "-I/tmp/display-runtime-integration-20261106/generated",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-flto",
+        "-fsanitize=cfi",
+        "-fsanitize-cfi-cross-dso",
+        "-Wl,-soname,libop13_stc_candidate.so",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color/stc_assets.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/color/stc_control.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-protocol/color_receiver_v2.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-protocol/color_validate_v2.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-protocol/color_socket_v2.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/native-plugin/stc_plugin.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/seed/stc_observer.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/seed/seed_stock_dispatcher.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/seed/seed_integrated_worker.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/toolbox_control.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/toolbox_assets.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/toolbox/video-lut/video_lut.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/seed/seed_panel_ndk.cpp",
+        "/root/oneplus13-hyperos4-work/project/vendor/lib64/libc++.so",
+        "/root/oneplus13-hyperos4-work/project/system/system/lib64/libbinder_ndk.so",
+        "-ldl",
+        "-lm",
+        "-o",
+        "/tmp/display-runtime-integration-20261106/artifacts/libop13_stc_toolbox_v04.so"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/root/oneplus13-hyperos4-work/tools/android-ndk-r25c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-mbranch-protection=standard",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-shared",
+        "-Wl,--no-undefined",
+        "-Wl,--build-id=none",
+        "-Wl,-z,max-page-size=16384",
+        "-ffile-prefix-map=/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime=display-runtime",
+        "-ffile-prefix-map=/tmp/display-runtime-integration-20261106=build",
+        "-O2",
+        "-static-libstdc++",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/core",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2",
+        "-I/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core",
+        "-I/tmp/display-runtime-integration-20261106/generated",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_core.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_screenoff.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_cct.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_lux_filter.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_raw_event.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/core/cwb_region_queue.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_event_pipeline.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_batch.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_hidl_batch.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/core/cwb_hook_api.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/core/cwb_aidl_batch.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/diagnostics.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/core/cwb_worker.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_worker_api.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/runtime.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/runtime_jni.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v3/hook/aidl_ownership.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/profile_identity.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/service_observer.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_aidl.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_binder_death.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_sensor_aidl.cpp",
+        "/mnt/e/MIO/OnePlus13-HyperOS4-work/automation/OnePlus13-Port-Script/features/oplus_displayfeature_bridge/native_stack/runtime/src/cwb-v2/core/cwb_sensor_protocol.cpp",
+        "/tmp/display-runtime-integration-20261106/generated/cjson.o",
+        "/root/oneplus13-hyperos4-work/project/system/system/lib64/libbinder_ndk.so",
+        "-llog",
+        "-lm",
+        "-o",
+        "/tmp/display-runtime-integration-20261106/artifacts/libop13_cwb_runtime_v3.so"
+      ],
+      "exit": 0
+    }
+  ],
+  "input_guard_tests": {
+    "command": "python3 -B test_build.py",
+    "tests": 6,
+    "exit": 0
+  },
+  "profile_numeric_equality": {
+    "profile.inc": 2234,
+    "screenoff_profile.inc": 27,
+    "cct_profile.inc": 76,
+    "cct_windows.inc": 100
+  },
+  "factory_luts_exact_equal_to_tested_inputs": true,
+  "source_changes_only": [
+    "src/color/stc_abi.h include",
+    "src/cwb-v2/service_observer.cpp include",
+    "src/cwb-v3/runtime_jni.cpp include"
+  ],
+  "reproducible_different_output_directories": [
+    {
+      "file": "libop13_cwb_runtime_v3.so",
+      "bytes": 2716072,
+      "equal": true
+    },
+    {
+      "file": "libop13_stc_toolbox_v04.so",
+      "bytes": 985568,
+      "equal": true
+    },
+    {
+      "file": "displayfeature.toolbox-v04.so",
+      "bytes": 63008,
+      "equal": true
+    }
+  ],
+  "hashes_computed": false
+}

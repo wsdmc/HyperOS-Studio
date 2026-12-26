@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "scope": "Existing port framework and current isolated inputs; no tools or private keys are shipped in the source ZIP",
+  "platform": "Linux with Python 3.10+ and Bash; validated host Ubuntu-26.04 WSL2",
+  "python_packages": [
+    {
+      "import": "capstone",
+      "distribution": "capstone",
+      "observed_version": "5.0.7",
+      "modules": [
+        "native-rendering-logs"
+      ]
+    },
+    {
+      "import": "elftools",
+      "distribution": "pyelftools",
+      "observed_version": "0.32",
+      "modules": [
+        "native-rendering-logs"
+      ]
+    }
+  ],
+  "port_relative_files": [
+    {
+      "path": "tools/tools.sh",
+      "purpose": "init_port_env, identity/profile detection, metadata and safe file operations"
+    },
+    {
+      "path": "tools/toolchain.sh",
+      "purpose": "Existing APKTool and zipalign resolution for retained APK/JAR modules; no APEX or NDK resolution"
+    },
+    {
+      "path": "tools/partition_metadata.py",
+      "purpose": "Existing profile validation and exact stale-file metadata cleanup"
+    },
+    {
+      "path": "tools/apk_patcher.sh",
+      "purpose": "Current APK/JAR open/finalize/reopen, selected DEX and archive contract"
+    },
+    {
+      "path": "tools/apk_signing_block.py",
+      "purpose": "Existing original signing material workflow; no new signer"
+    },
+    {
+      "path": "tools/native_smali.py",
+      "purpose": "Current Smali control flow and MiLink Java helper compilation"
+    },
+    {
+      "path": "devices/oneplus13/voice_wakeup/native/pal_elf.py",
+      "purpose": "Native rendering ELF reader; imports capstone and elftools"
+    },
+    {
+      "path": "host_tools/apktool_3.0.3.jar",
+      "purpose": "native_smali.build_helpers reads this exact port-relative APKTool path"
+    },
+    {
+      "path": "host_tools/android-build-tools/d8",
+      "purpose": "Default D8 path for helper; configurable using PORT_D8"
+    },
+    {
+      "path": "host_tools/android-sdk37/android.jar",
+      "purpose": "Default Android API classpath for helper; configurable using PORT_ANDROID_JAR"
+    }
+  ],
+  "resolved_tools": [
+    {
+      "name": "apktool",
+      "resolver": "tools/toolchain.sh with port/local.properties; current version 3.0.3"
+    },
+    {
+      "name": "zipalign",
+      "resolver": "tools/toolchain.sh with port/local.properties; restored location host_tools/sdk-build-tools/zipalign"
+    }
+  ],
+  "path_commands": [
+    "python3",
+    "bash",
+    "flock",
+    "java",
+    "javac",
+    "zip",
+    "unzip",
+    "cmp",
+    "cp",
+    "mv",
+    "rm",
+    "mkdir",
+    "mktemp",
+    "chmod",
+    "chown",
+    "date",
+    "find",
+    "sort",
+    "awk",
+    "sed",
+    "head",
+    "tail",
+    "wc"
+  ],
+  "verification_only_commands": [
+    "shellcheck",
+    "rg"
+  ],
+  "input_contract": {
+    "current_project": "Existing isolated final partition tree, not an old candidate or decoded cache",
+    "system_layout": "system/system/... corresponds to device /system/...",
+    "metadata": "Use get_part_contexts_path/get_part_fsconfig_path. DNA_config profile has priority over config. Include current system/system_ext/product/vendor/odm metadata and applicable mi_ext/mi_product metadata.",
+    "identity": "Current source/base build.prop files and the port-recognized original base identity file when needed; pass --base-identity-file. Source feature XML remains under product/etc/device_features/<detected code>.xml if required by the existing environment.",
+    "read_only_additional_target": "sidebar-lifecycle consumes current system/system/framework/framework.jar to prove the WindowManager registry API; it does not patch that framework archive.",
+    "archives_and_libraries": "Active targets are listed under modules in repair_modules.json. Withdrawn HAL/APEX/charger/TouchFeature code does not execute. Defaults manifest inventory may still read PowerKeeper only to identify com.miui.daemon; it does not decode or patch PowerKeeper.",
+    "records": "Fresh record directory separate from port/project; independent regular files, no source/output link aliases; adapter paths omit whitespace, quotes and backslashes."
+  },
+  "policy_external_pipeline": {
+    "existing_provider": "devices/oneplus13/scheduler_native/policy/postboot-audit.cil",
+    "existing_registry": "common/fix_vendor_avc/config/selinux_bundles.tsv",
+    "integration": "The existing scheduler provider already supplies logd to bluetooth_prop file getattr/map/open/read. Preserve it and do not register this grant twice. If that provider is absent, explicitly register the shipped policy resource via the existing bundle loader.",
+    "compiler": "Existing policy_merge.py -> Maga -> Xiaomi secilc; original rules/providers remain external",
+    "historical_neverallow_check": false,
+    "direct_policy_apply": false
+  },
+  "withdrawal": "2026-11-09 selective withdrawal: audio-hal, audio-apex, charger-max-w-power, touchfeature-powerkeeper and touchfeature-framework experiment. Native-rendering still requires capstone/pyelftools; retained archive dependencies remain."
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "released",
+  "job_id": "op13-1795067445-731cb00e3fca",
+  "runtime_build_id": "op13-linux-native-20261119-07",
+  "started_utc": "2026-11-19T09:58:54.501601+00:00",
+  "reason": "User explicitly requested releasing completed Linux ROM outputs while retaining source/program/inputs/evidence",
+  "images": [
+    {
+      "partition": "system",
+      "path": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/out/images/system.img",
+      "bytes": 1208483840,
+      "allocated_bytes": 1208487936,
+      "device": 2096,
+      "inode": 657516,
+      "mtime_ns": 1795079695873245882,
+      "nlink": 1,
+      "status": "removed"
+    },
+    {
+      "partition": "system_ext",
+      "path": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/out/images/system_ext.img",
+      "bytes": 1524178944,
+      "allocated_bytes": 1524183040,
+      "device": 2096,
+      "inode": 657517,
+      "mtime_ns": 1795079719125238044,
+      "nlink": 1,
+      "status": "removed"
+    },
+    {
+      "partition": "product",
+      "path": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/out/images/product.img",
+      "bytes": 5938180096,
+      "allocated_bytes": 5938184192,
+      "device": 2096,
+      "inode": 657521,
+      "mtime_ns": 1795079822285200955,
+      "nlink": 1,
+      "status": "removed"
+    },
+    {
+      "partition": "vendor",
+      "path": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/out/images/vendor.img",
+      "bytes": 659369984,
+      "allocated_bytes": 659374080,
+      "device": 2096,
+      "inode": 657523,
+      "mtime_ns": 1795079835941192277,
+      "nlink": 1,
+      "status": "removed"
+    },
+    {
+      "partition": "odm",
+      "path": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/out/images/odm.img",
+      "bytes": 2584653824,
+      "allocated_bytes": 2584657920,
+      "device": 2096,
+      "inode": 657578,
+      "mtime_ns": 1795079877409184404,
+      "nlink": 1,
+      "status": "removed"
+    }
+  ],
+  "total_bytes": 11914866688,
+  "allocated_bytes_released": 11914887168,
+  "wsl_free_before_bytes": 861658357760,
+  "historical_acceptance_unchanged": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/hyperos-studio-repair-20261119/linux-full-rom-acceptance.json",
+  "software_source_program_archive": "G:\\自动做包\\HyperOS Studio Linux repaired 20261119.tar.zst",
+  "software_archive_bytes": 2231944705,
+  "software_archive_metadata_verified": true,
+  "job_history_preserved": true,
+  "host_trim": false,
+  "wsl_shutdown": false,
+  "vhd_compact": false,
+  "hashes_calculated": false,
+  "image_content_readback": false,
+  "rejected_candidate_debug_untouched": true,
+  "finished_utc": "2026-11-19T09:58:54.571824+00:00",
+  "receipt": "/home/wsdmc/HyperOS-Studio/output/OP13-repair-20261119/linux-output-release-20261119.json",
+  "wsl_free_after_bytes": 873573240832,
+  "wsl_free_increase_bytes": 11914883072
+}

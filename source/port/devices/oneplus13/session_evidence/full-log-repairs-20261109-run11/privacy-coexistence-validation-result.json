@@ -1,0 +1,202 @@
+{
+  "status": "passed",
+  "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+        "privacy",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--port",
+        "/root/oneplus13-hyperos4-work/port",
+        "--record-dir",
+        "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/privacy"
+      ],
+      "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-1.log",
+      "exit_code": 0,
+      "seconds": 1.66
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/ui-logs/sidebar/module/build.py",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--port",
+        "/root/oneplus13-hyperos4-work/port",
+        "--record",
+        "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/sidebar-check"
+      ],
+      "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-2.log",
+      "exit_code": 0,
+      "seconds": 6.25
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/common/privacy_cloud_patch/build_project.py",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--port",
+        "/root/oneplus13-hyperos4-work/port",
+        "--record",
+        "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/fresh-registry",
+        "--apktool",
+        "/root/oneplus13-hyperos4-work/port/host_tools/apktool_3.0.3.jar",
+        "--zipalign",
+        "/root/oneplus13-hyperos4-work/port/host_tools/sdk-build-tools/zipalign",
+        "--fresh-decode"
+      ],
+      "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-3.log",
+      "exit_code": 0,
+      "seconds": 291.57
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+        "privacy",
+        "--project",
+        "/root/oneplus13-hyperos4-work/project",
+        "--port",
+        "/root/oneplus13-hyperos4-work/port",
+        "--record-dir",
+        "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/privacy-repeat"
+      ],
+      "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094052/step-4.log",
+      "exit_code": 0,
+      "seconds": 1.7
+    }
+  ],
+  "scope": "Actual current-project privacy and downstream sidebar coexistence; full pipeline follows",
+  "phone_operations": false,
+  "image_operations": false,
+  "previous_attempts": [
+    {
+      "status": "failed",
+      "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-092601",
+      "commands": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+            "privacy",
+            "--project",
+            "/root/oneplus13-hyperos4-work/project",
+            "--port",
+            "/root/oneplus13-hyperos4-work/port",
+            "--record-dir",
+            "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-092601/privacy"
+          ],
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-092601/step-1.log",
+          "exit_code": 1,
+          "seconds": 266.35
+        }
+      ],
+      "scope": "Actual current-project privacy and downstream sidebar coexistence; full pipeline follows",
+      "phone_operations": false,
+      "image_operations": false
+    },
+    {
+      "status": "failed",
+      "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-093330",
+      "commands": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+            "privacy",
+            "--project",
+            "/root/oneplus13-hyperos4-work/project",
+            "--port",
+            "/root/oneplus13-hyperos4-work/port",
+            "--record-dir",
+            "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-093330/privacy"
+          ],
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-093330/step-1.log",
+          "exit_code": 0,
+          "seconds": 322.9
+        },
+        {
+          "command": [
+            "python3",
+            "-B",
+            "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+            "log-repairs",
+            "--module",
+            "devices/oneplus13/log_repairs/bundle/ui-logs/sidebar/module",
+            "--project",
+            "/root/oneplus13-hyperos4-work/project",
+            "--port",
+            "/root/oneplus13-hyperos4-work/port",
+            "--record-dir",
+            "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-093330/sidebar-check"
+          ],
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-093330/step-2.log",
+          "exit_code": 1,
+          "seconds": 0.24
+        }
+      ],
+      "scope": "Actual current-project privacy and downstream sidebar coexistence; full pipeline follows",
+      "phone_operations": false,
+      "image_operations": false
+    },
+    {
+      "status": "failed",
+      "record": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094005",
+      "commands": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+            "privacy",
+            "--project",
+            "/root/oneplus13-hyperos4-work/project",
+            "--port",
+            "/root/oneplus13-hyperos4-work/port",
+            "--record-dir",
+            "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094005/privacy"
+          ],
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094005/step-1.log",
+          "exit_code": 0,
+          "seconds": 1.65
+        },
+        {
+          "command": [
+            "python3",
+            "-B",
+            "/root/oneplus13-hyperos4-work/port/devices/oneplus13/log_repairs/bundle/run_repairs.py",
+            "apply",
+            "--module",
+            "sidebar-lifecycle",
+            "--project",
+            "/root/oneplus13-hyperos4-work/project",
+            "--port",
+            "/root/oneplus13-hyperos4-work/port",
+            "--record-dir",
+            "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094005/sidebar-check",
+            "--base-identity-file",
+            "/root/oneplus13-hyperos4-work/port/devices/oneplus13/sources/hardware/base-identity-original.prop"
+          ],
+          "log": "/root/oneplus13-hyperos4-work/audit-records/privacy-coexistence-20261109-094005/step-2.log",
+          "exit_code": 1,
+          "seconds": 0.05
+        }
+      ],
+      "scope": "Actual current-project privacy and downstream sidebar coexistence; full pipeline follows",
+      "phone_operations": false,
+      "image_operations": false
+    }
+  ],
+  "sidebar_preserved": true,
+  "completed_at": "2026-11-09T09:45:53.555835+08:00"
+}

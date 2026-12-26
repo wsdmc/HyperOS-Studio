@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Maga-King/COS-WALLET-FIX",
+  "commit": "2c2d5bb9acb1847d30bc98f401e8e4707acaa829",
+  "license": "MIT",
+  "files": [
+    "HookEntry.kt",
+    "FixedWalletPolicy.kt"
+  ],
+  "purpose": "Text source only, no APK/JAR/DEX"
+}

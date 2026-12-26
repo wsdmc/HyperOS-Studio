@@ -1,0 +1,16 @@
+{
+  "state": "PASS",
+  "fresh_stock_build": "/root/oneplus13-hyperos4-work/audit-records/audio-apex-stock-transition-20261109/build.waynp9i2/build-result.json",
+  "repeat_build": "/root/oneplus13-hyperos4-work/audit-records/audio-apex-stock-transition-20261109/build.xnjp8s6z/build-result.json",
+  "first_build_exit": 0,
+  "repeat_exit": 0,
+  "first_key_transition": true,
+  "repeat_rewrote_input": false,
+  "jni_changed_bytes": 14,
+  "outer_signing_materials_preserved": true,
+  "phone_operations": false,
+  "production_written": false,
+  "repeat_reused_first_candidate_as_next_input": true,
+  "repeat_validation_scope": "Second semantic build reads its current input APEX payload; no standalone output-payload verification or partition IMG readback.",
+  "partition_image_readback": false
+}

@@ -1,0 +1,36 @@
+{
+  "sources": [
+    "common/fix_vendor_avc/apply.sh",
+    "common/fix_vendor_avc/patch_vendor_avc_policy.py",
+    "common/fix_vendor_avc/test_patch_vendor_avc_policy.py"
+  ],
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "/root/oneplus13-hyperos4-work/port/common/fix_vendor_avc/apply.sh"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "shellcheck",
+        "/root/oneplus13-hyperos4-work/port/common/fix_vendor_avc/apply.sh"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/root/oneplus13-hyperos4-work/port/common/fix_vendor_avc/test_patch_vendor_avc_policy.py"
+      ],
+      "exit_code": 0,
+      "output": "patch_vendor_avc_policy tests passed\n"
+    }
+  ],
+  "phone_operations": false
+}

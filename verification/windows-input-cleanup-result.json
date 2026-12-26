@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "status": "blocked",
+  "target": "E:/MIO/HyperOS-Studio-validation-20261119/inputs",
+  "removed": false,
+  "retained_allocated_bytes": 30391619976,
+  "reason": "Automatic approval review rejected CreateProcess before the exact native PowerShell Remove-Item command ran: blocked by policy",
+  "actual_full_build_exit_code": 0,
+  "source_archive_status": "completed_and_audited",
+  "source_program_and_original_rom_preserved": true,
+  "alternate_shell_or_method_retry": false
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-11",
+  "patch": "op13-tango-native-abi-filter-v1",
+  "offline_tests": 18,
+  "offline_result": "passed",
+  "shell_syntax": "passed",
+  "current_input": "/root/oneplus13-hyperos4-work/research/tango-sim-abi-20261111/session/decoded/smali_classes3/com/android/server/pm/PackageAbiHelperImpl.smali",
+  "simulated_baksmali_roundtrip": "passed: comments removed and labels regenerated",
+  "actual_jar_build": "main-session responsibility",
+  "phone_candidate_validation": "main-session responsibility",
+  "production_files_changed": false,
+  "phone_operated": false,
+  "hashes_calculated": false,
+  "img_files_accessed": false
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "framework",
+  "class": "Landroid/view/View;",
+  "changed_entries": [],
+  "sites": [
+    {
+      "method": "setMiCustomSurfaceColorType(I)V",
+      "prefix": "setMiCustomSurfaceColorType not update, type:",
+      "calls": 1,
+      "state": "already_patched"
+    },
+    {
+      "method": "setMiGlass([F)V",
+      "prefix": "setMiGlass params not updated",
+      "calls": 1,
+      "state": "already_patched"
+    },
+    {
+      "method": "setMiGlassBlurRadius(II)V",
+      "prefix": "setMiGlassBlurRadius not update, small:",
+      "calls": 1,
+      "state": "already_patched"
+    },
+    {
+      "method": "setMiGlassClip(FFFF)V",
+      "prefix": "setMiGlassClip not update:",
+      "calls": 1,
+      "state": "already_patched"
+    },
+    {
+      "method": "setMiGlassSdfMaxSize(FF)V",
+      "prefix": "setMiGlassSdfMaxSize not update, width:",
+      "calls": 1,
+      "state": "already_patched"
+    },
+    {
+      "method": "setMiViewMaterialType(I)V",
+      "prefix": "setMiViewMaterialType not update,",
+      "calls": 1,
+      "state": "already_patched"
+    }
+  ]
+}

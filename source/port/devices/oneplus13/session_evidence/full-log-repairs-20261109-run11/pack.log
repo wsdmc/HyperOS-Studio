@@ -1,0 +1,21 @@
+Applying Android metadata: system
+Building system with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+system: 1195933696 bytes; mkfs.erofs exit 0.
+Applying Android metadata: system_ext
+Building system_ext with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+system_ext: 1522278400 bytes; mkfs.erofs exit 0.
+Applying Android metadata: product
+Building product with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+product: 5948448768 bytes; mkfs.erofs exit 0.
+Applying Android metadata: vendor
+Building vendor with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+vendor: 662126592 bytes; mkfs.erofs exit 0.
+Applying Android metadata: odm
+Building odm with mkfs.erofs (erofs-utils) 1.9
+available compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd
+odm: 2588827648 bytes; mkfs.erofs exit 0.
+All five SELinux-merged EROFS images built. Delivery records saved; stopping without image validation.

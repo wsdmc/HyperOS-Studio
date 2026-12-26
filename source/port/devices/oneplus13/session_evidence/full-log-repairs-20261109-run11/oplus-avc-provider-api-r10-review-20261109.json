@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-09",
+  "status": "provider-and-managed-migration-reviewed-PASS-parent-runtime-passed-upstream-and-maga-00-current-native-01-in-progress",
+  "failure_evidence": "Parent reported r10 normal vendor line70006 and debug line81310 first fail: system_app_202504 hal_bluetooth_default binder call; selected-symbol audit found only three obsolete domain symbols across nine rules undefined.",
+  "source_origin": {
+    "provider": "common/fix_oplus_avc/config/selinux_policy.cil.in",
+    "old_lines": [
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      70,
+      77,
+      81
+    ],
+    "bundle": "common/fix_oplus_avc/config/selinux_bundle.tsv:5 policy vendor_policy config/selinux_policy.cil.in",
+    "writer": "common/fix_vendor_avc gathers registered provider fragment then shared merge_policy_fragments installs complete managed policy",
+    "legacy_contract": "common/fix_oplus_avc/apply.sh:243-261 and test_contract.py:88-106 previously enforced those fixed 202504 statements",
+    "bundled_reference_search": "Exact first failed rule had zero matches in devices/oneplus13/sources/policy; exact match existed in provider/apply/test only",
+    "original_evidence": "Provider comments/README attribute rules to OnePlus15 Enforcing DSU AVC; original source evidence suffix202504 retained as documentation, not required target ABI"
+  },
+  "versioned_rule_inventory": {
+    "system_app": {
+      "count": 5,
+      "targets": [
+        "hal_bluetooth_default",
+        "hal_bootctl_default",
+        "hal_contexthub_default",
+        "vendor_hal_gatekeeper_qti",
+        "vendor_hal_gnss_qti"
+      ],
+      "class": "binder",
+      "permissions": [
+        "call"
+      ]
+    },
+    "shell": {
+      "count": 2,
+      "rules": [
+        "vendor_hal_perf_default binder call",
+        "zygote unix_stream_socket getopt"
+      ]
+    },
+    "vendor_init": {
+      "count": 2,
+      "targets": [
+        "radio_prop",
+        "config_prop"
+      ],
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ]
+    }
+  },
+  "current_abi_resolution": "Existing common/fix_oplus_avc api_version reads current vendor/etc/selinux/plat_sepolicy_vers.txt and validates digits; provider uses shared ${API_VERSION} only, expanded by common/fix_vendor_avc/shared selinux_merge according to that target ABI.",
+  "current_symbols_preflight": "Before any contexts change, require typeattribute declarations system_app_${api_version}, shell_${api_version}, vendor_init_${api_version} in current vendor plat_pub_versioned.cil; missing or wrong-version declarations fail.",
+  "reference_declarations": "coloros17 plat_pub_versioned.cil declares shell_202404:4639 system_app_202404:4675 vendor_init_202404:4771",
+  "files_changed": [
+    "common/fix_oplus_avc/apply.sh",
+    "common/fix_oplus_avc/config/selinux_policy.cil.in",
+    "common/fix_oplus_avc/test_contract.py",
+    "common/fix_oplus_avc/README.md"
+  ],
+  "permission_change": false,
+  "tests": {
+    "contract_functions": 6,
+    "result": "PASS",
+    "shared_template_and_merge_versions": [
+      "202404",
+      "202504"
+    ],
+    "merge_repeat": "idempotent",
+    "native_bash_preflight": "both versions pass; each missing domain and wrong ABI exit1",
+    "bash_n": "PASS Git Bash",
+    "python_ast_utf8_lf_whitespace": "PASS",
+    "shellcheck": "PASS for both module scripts on Linux, recorded in oplus-avc-abi-source-checks.json; not rerun by independent reviewer",
+    "git_diff_check": "Windows exported framework has no .git; equivalent whitespace/conflict marker checks passed"
+  },
+  "old_managed_residual": "Resolved by parent-owned migrate_policy.py and common/fix_vendor_avc temporary-source integration: only old complete provider template shapes inside the current unified managed block are remapped before shared merge. No whole managed block or rule is discarded; unrelated rules remain for compiler validation.",
+  "maga_assessment": "Do not indiscriminately delete rules or globally remap target suffixes. This failure originates in provider-emitted incorrect target ABI. Correct new templates plus exact provider-owned managed migration before Maga addresses the identified issue while preserving original Maga source mapping semantics.",
+  "build_performed": false,
+  "wsl_commands": false,
+  "project_mutated": false,
+  "source_files_mutated": "Only four provider files assigned by parent; no shared merger, original bundled references, parent migration helper or vendor apply edits.",
+  "migration_independent_review": {
+    "verdict": "PASS-current-provider-three-symbol-nine-rule-scope",
+    "source_files_read": [
+      "common/fix_oplus_avc/migrate_policy.py",
+      "common/fix_oplus_avc/test_migrate_policy.py",
+      "common/fix_vendor_avc/apply.sh"
+    ],
+    "reviewer_source_writes": false,
+    "independently_executed_tests": "Seven Windows python -B migration tests passed; no repeat on this report update",
+    "additional_pure_memory_check": "old managed block -> migrate -> shared merge -> repeated shared merge passed; owned old symbol removed only by replacement with current symbol, permissions preserved; unknown old rule outside block, platform_app_36, header/footer preserved",
+    "shape_matching": "Template expanded to a sentinel; complete token counts and every fixed token must match. Only API placeholder positions change.",
+    "rule_scope": "Current unified managed block only; shared marker validation precedes mutation. Old exact provider-shaped rules outside it fail. Unknown shapes remain unchanged for final compiler.",
+    "declaration_contract": "Current required public ABI attributes must be declared before migration.",
+    "deletion_semantics": "No rule or whole managed body deleted. Old matching rules retain targets/classes/permissions and replace only versioned source tokens.",
+    "temporary_source_flow": "Bundle-active guard applies before fragment generation. Normal reads effective source and writes reconcile candidate; debug reads/writes reconcile copy. effective_vendor_policy then points to migrated normal reconcile path; both generation and idempotence loops read migrated normal/debug views.",
+    "scope_limits": [
+      "The current three-domain restriction is expressed by the trusted provider template, which contains only system_app/shell/vendor_init across nine rules; helper does not separately hardcode those domain names.",
+      "Inline comments inside a CIL expression are not ignored by shared tokenize_cil and may keep a shape from matching; current actual nine source lines have no such comments, so unsupported forms remain for compiler validation."
+    ]
+  },
+  "parent_recorded_linux_validation": {
+    "evidence_file": "review/oplus-avc-abi-source-checks.json",
+    "command_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "results": "Linux ShellCheck, six provider contract functions, seven migration tests passed",
+    "actual_input_memory_checks": [
+      {
+        "path": "vendor/etc/selinux/vendor_sepolicy.cil",
+        "owned_rules_remapped": 9,
+        "repeat_unchanged": true,
+        "project_written": false
+      },
+      {
+        "path": "vendor/etc/selinux/vendor_sepolicy_debug.cil",
+        "owned_rules_remapped": 9,
+        "repeat_unchanged": true,
+        "project_written": false
+      }
+    ],
+    "independently_read_evidence": true,
+    "commands_rerun_during_report_update": false
+  },
+  "parent_runtime_progress_at_report_update": {
+    "source": "Parent message at report update; runtime logs not independently reread",
+    "completed": [
+      "actual upstream repair",
+      "Maga 00-current-native"
+    ],
+    "current_stage": "01-xiaomi-release",
+    "all_reference_stages_complete": false,
+    "final_rom_build_complete": false
+  }
+}

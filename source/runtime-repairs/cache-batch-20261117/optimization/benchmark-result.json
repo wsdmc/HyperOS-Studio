@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "metadata_reference": "/opt/hyperos-studio/runtime/root/root/oneplus13-hyperos4-work/port/tools/partition_metadata.py",
+  "platform": {
+    "sys_platform": "linux",
+    "python": "3.14.4",
+    "scratch_location": "/mnt/e/MIO/OnePlus13-HyperOS4-work/isolated-research/rust-desktop-linux/optimizations/cache-batch-20261117",
+    "filesystem": "Windows-mounted /mnt/e under WSL"
+  },
+  "synthetic": {
+    "removals": 1699,
+    "retained_rows_per_file": 3000,
+    "input_metadata_bytes": {
+      "contexts": 357663,
+      "fsconfig": 347844
+    },
+    "source_ROM_read": false
+  },
+  "preflight_filter": {
+    "original_seconds": 4.517706,
+    "batch_seconds": 0.037703,
+    "speedup": 119.82
+  },
+  "metadata_read_filter_write": {
+    "original_repeated_seconds": 202.560965,
+    "batch_seconds": 9.640775,
+    "speedup": 21.01,
+    "original_excludes_subprocess_startup": true,
+    "batch_includes_plan_path_validation": true
+  },
+  "generated_path_deletion_seconds": 103.302794,
+  "equivalent_final_metadata_bytes": true,
+  "scope_limit": "Synthetic single-partition metadata only; full ROM and Windows guest runtime not executed",
+  "fixtures_cleaned": true,
+  "initial_batch_metadata_seconds_before_parent_cache": 172.212125,
+  "original_baseline_reused_for_identical_fixture_bytes": true
+}

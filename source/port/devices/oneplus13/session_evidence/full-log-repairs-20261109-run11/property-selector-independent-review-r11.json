@@ -1,0 +1,22 @@
+{
+  "review": "independent source review of r11 property selector verification repair",
+  "reviewed_files": [
+    "common/fix_vendor_avc/apply.sh",
+    "common/fix_vendor_avc/patch_vendor_avc_policy.py",
+    "common/fix_vendor_avc/test_patch_vendor_avc_policy.py"
+  ],
+  "conclusions": {
+    "property_verification": "Expected property name+selector has exactly one complete context_value assignment, retains opposite selector",
+    "prevalidation": "Uses same parser and validates property labels declared in actual selected policies",
+    "ownership": "Same target/name/selector across owners rejected, different selectors allowed",
+    "call_sites": "All three bundle verification call sites and prevalidation pass logical target",
+    "non_property": "Existing non-property matching behavior retained",
+    "evidence": "property-selector-verification-r11.json records all current 12 target/bundle combinations and exact qcrild preservation"
+  },
+  "remaining_review_action": null,
+  "rom_modified": false,
+  "tests_not_repeated": "Existing actual tests and in-memory validation reused",
+  "registry_test_and_documentation": "Synchronized Linux/Windows; both registry tests passed; property selectors/ownership and non-property escaped paths covered.",
+  "status": "independent_review_passed",
+  "reviewed_at": "2026-11-09T11:16:35.065711+08:00"
+}

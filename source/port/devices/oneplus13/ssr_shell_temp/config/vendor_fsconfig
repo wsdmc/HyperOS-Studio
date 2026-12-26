@@ -1,0 +1,2 @@
+vendor/bin/op13_shell_tempd 0 2000 0755
+vendor/etc/init/init.op13_ssr_chg.rc 0 0 0644

@@ -1,0 +1,6 @@
+{
+  "mi": "/mnt/e/MIO/XiaoMi-Release/vendor/lib64/vendor.hardware.vibratorfeature.IVibratorExt-V1-ndk.so",
+  "op": "/root/oneplus13-hyperos4-work/project/odm/lib64/vendor.oplus.hardware.oplusvibrator-V2-ndk.so",
+  "rt": "/root/oneplus13-hyperos4-work/project/odm/lib64/vendor.aac.hardware.richtap.vibrator-V2-ndk.so",
+  "base": "/root/oneplus13-hyperos4-work/project/odm/lib64/android.hardware.vibrator-V2-ndk.so"
+}

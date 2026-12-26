@@ -1,0 +1,41 @@
+# HyperOS Studio
+
+双击 `HyperOS Studio.exe` 打开界面。Rust GUI 和 CLI 共用构建引擎；构建组件已嵌入 EXE，运行不需要安装 WSL、Python、Java 或联网下载工具。
+
+选择**已经解包**的一加 ColorOS17 和小米 HyperOS 4 目录，再选择独立的输出目录。两份来源应保留原分区结构和 metadata；不要选择 ZIP。底包需要 `system`、`system_ext`、`product`、`vendor`、`odm`、`my_product`；小米需要 `system`、`system_ext`、`product`、`vendor`、`odm`、`mi_ext`、`mi_product`。`system/system/...` 两层目录保持原样；支持 `DNA_config` 和 `config`，两者同时存在时优先 `DNA_config`。
+
+右上角打开“外观与壁纸”：首屏提供“全景跟随”和“光照范围”两条全宽滑杆，数值可单独输入，滑杆轨道使用当前主题色。可选择云境、月白、深紫、纯黑、极光、玫瑰、琥珀、深海八套主题，每套都支持浅色、深色和跟随系统。八套主题各自保存浅色与深色壁纸，共 16 个独立槽；可设置 PNG/JPG 图片或视频，拖动预览裁切、缩放。每套主题旁的恢复按钮会恢复该主题的两份内置背景和裁切；恢复当前主题时回到推荐明暗，跟随系统模式会继续保留。模糊、玻璃折射、透明度、鼠标高光、全景动效和界面缩放可独立调整。
+
+开启“界面动效”后，全景跟随按已保存的裁切预留移动余量，裁切到图片边缘也能双向移动；跟随数值设为 0 即关闭。预览显示同样的全景跟随与完整玻璃效果，并限制在预览区域内；拖动裁切时暂时停止跟随。
+
+鼠标高光直接跟随真实鼠标位置，在玻璃轮廓内柔和扩散。“光照范围”同时调节玻璃面的散射柔光和动态亮边，可设 1–150 逻辑像素，默认半强度半径 110；调整范围保留高光位置与圆角轮廓。鼠标离开窗口后，高光停在最后位置并逐渐熄灭；重新移入即跟随鼠标。点“恢复光照默认”可恢复范围、高度、强度和粗糙度。纯黑主题的深色背景为真正的黑色。设置保存到 `%LOCALAPPDATA%/OnePlus13-HyperOS4/ui.json`。视频使用 Windows 媒体解码器，可用编码取决于系统；最小化暂停，恢复窗口后继续播放。壁纸选择器不支持 GIF。
+
+目录选择按钮在窄窗口中完整显示，输入区滚动条始终可见并留有独立空间；紧凑布局减少空白，保留目录设置、任务状态与日志的可用空间。
+
+内置标志由用户原 GIF 的 27 帧进行 waifu2x CUnet 2 倍超分和 8 路旋转/镜像推理，再生成适配显示缩放的 20 种尺寸、七页 atlas。动画保留原来的每帧 100 ms、2.7 秒循环，没有插帧；原 GIF 保持不变。运行 EXE 使用已生成的 PNG 资产，无需下载模型。来源、工具条款及验证范围见 [标志超分报告]({{LOGO_REPORT_LINK}})。
+
+MPKG 支持声明为普通图片或视频的项目；不支持 Wallpaper Engine scene、web、application 或脚本项目，也不会把预览图当成完整壁纸。官方 scene 样本验证了容器结构；图片、视频 MPKG 播放采用独立测试包。图片、视频、裁切、MPKG 与媒体重启验收属于历史 final08，本轮未重新执行这些媒体验收，见 [RESULTS.md](RESULTS.md)。鼠标光效使用中性点光、倒角法线及 GGX/Fresnel 物理近似；实际实现没有使用光线追踪或 vivo 原厂渲染器。
+
+首次启动从 EXE 展开版本缓存，之后复用。程序、缓存、输入和输出目录应相互独立。缓存可以留在本地供下次构建使用，成功后自动删除本次工作盘，保留五个 IMG 和日志。
+
+```powershell
+& '.\HyperOS Studio.exe' inventory
+& '.\HyperOS Studio.exe' diagnose --out 'D:\HyperOS\诊断输出' --cache 'D:\HyperOS\组件缓存'
+& '.\HyperOS Studio.exe' estimate --base 'D:\ROM\ColorOS17' --donor 'D:\ROM\HyperOS4'
+& '.\HyperOS Studio.exe' build --base 'D:\ROM\ColorOS17' --donor 'D:\ROM\HyperOS4' --out 'D:\HyperOS\构建输出' --cache 'D:\HyperOS\组件缓存'
+& '.\HyperOS Studio.exe' resume --out 'D:\HyperOS\构建输出' --cache 'D:\HyperOS\组件缓存'
+```
+
+底包缺少原厂 KO 时，需要在高级设置或 `--kernel-release` 填写已确认的**该底包实际内核 release**。本次输入使用 `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`，不要套用到其它底包。`--memory-mb`、`--cpus` 和 `--accelerator auto|whpx|tcg` 可调整运行资源；CLI 按 `Ctrl+C` 取消，GUI 提供取消按钮。
+
+五个 IMG 位于 `输出/out/images/`。`job.json` 记录状态与完整传输字节，`terminal.log` 是可读日志，`events.jsonl` 和 `space-host.jsonl` 记录阶段与实际空间，`export-paths.jsonl` 把 Linux 记录路径映射到 `records/files/`，适配 Windows 的大小写、非法字符和长路径。每个 IMG 上传成功、宿主返回 ACK 后才回收 guest 临时镜像。失败或取消保留归属明确的工作盘，恢复需要原输入和同一版本；版本迁移仅接受 manifest 明确允许的兼容路径。`--keep-work` 保留成功工程；`cleanup --out '<输出目录>'` 只清理本工具已经成功的作业。
+
+当前宿主为 {{HOST}}，运行组件为 `op13-rust-runtime-20261116-zstd-guest-08`。{{APP_RESULT}} 当前 UI 的构建、封包和实际界面证据位于 `{{EVIDENCE_PREFIX}}/`，精选源码同步见 [同步清单](evidence/reports/ui-delivery-sync-result.json)。`source/app/` 保存 {{HOST}} 宿主、玻璃依赖和七页标志资产；[重建说明](source/REBUILD.md) 记录开发依赖及重建方法。Cargo 缓存、工具链、ROM 输入和运行组件没有再复制到源码树。
+
+{{PORTABLE_RESULT}}
+
+{{HISTORICAL_UI_RESULT}}
+
+完整真实 ROM 的二十阶段、最终策略、五个 EROFS IMG、传输 ACK 和清理成功记录由历史 final05/guest08 构建完成，见 [RESULTS.md](RESULTS.md)、[DELIVERY.json](DELIVERY.json) 和 `evidence/rom/`。本轮更新宿主 UI，继续使用既有标志超分资产；没有重跑 ROM，原有镜像及其实际执行来源继续使用历史记录。空间统计包含作业盘和已导出 IMG，40 GB 只是优化参考，不是固定门槛。
+
+`licenses/` 保留原许可证和已取得的对应源码；`{{SCREENSHOT_PREFIX}}/` 为本轮精选实际渲染截图。历史报告保留当时的 pending 与旧版本说明，当前 UI 结论以本轮实际证据为准。真机启动、硬件功能和手机 SELinux 运行状态需另行实测。程序不操作手机，本次只交付分区 IMG，不生成刷写脚本、super 或新的回滚镜像。本轮没有新的关机授权，也不安排关机。

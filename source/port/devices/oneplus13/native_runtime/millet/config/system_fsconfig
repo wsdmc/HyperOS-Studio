@@ -1,0 +1,4 @@
+system/system/op13-compat 0 0 0755
+system/system/op13-compat/millet_core.ko 0 0 0644
+system/system/op13-compat/load_millet.sh 0 0 0644
+system/system/etc/init/init.op13_millet.rc 0 0 0644

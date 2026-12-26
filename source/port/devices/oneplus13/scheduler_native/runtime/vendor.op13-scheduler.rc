@@ -1,0 +1,7 @@
+service op13-uniperf /vendor/bin/scheduler-uniperf-r1 --serve --instance default --system-local --qcom --experimental-cpu-fallback --lock /data/vendor/op13_scheduler/daemon.lock --power-mode-file /data/system/op13_scheduler/requested-mode
+    class late_start
+    user root
+    group root
+    seclabel u:r:hal_uniperf_default:s0
+    disabled
+    oneshot

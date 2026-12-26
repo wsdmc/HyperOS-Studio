@@ -1,0 +1,246 @@
+{
+  "status": "passed",
+  "candidate": "positive-03",
+  "checks": [
+    "first application and byte-stable full replay",
+    "new run exactly equals compiled positive-03 state",
+    "exactly seven existing methods change and 21 methods are added",
+    "all other methods and original class fields/metadata preserved",
+    "complete added/changed methods and 27 witnesses recorded without shadow records",
+    "real competing J1 callback included and preserved; cached constructor/probe selects intended callback",
+    "wrong-manifest",
+    "zero-optimize-anchor",
+    "ambiguous-optimize-anchor",
+    "ambiguous-config-worker-anchor",
+    "ambiguous-cached-entry-anchor",
+    "missing-virus-disable-prerequisite",
+    "missing-honest-optimization-prerequisite",
+    "optimize-register-shape-changed",
+    "predict-register-shape-changed",
+    "cached-register-shape-changed",
+    "cached-probe-argument-changed",
+    "cached-probe-entry-detached",
+    "worker-null-branch-changed",
+    "worker-exception-region-changed",
+    "generated-class-without-state",
+    "manager-helper-without-state",
+    "output-method-tamper",
+    "generated-field-tamper",
+    "original-field-tamper",
+    "generated-class-visibility-tamper",
+    "unrecorded-method-added-to-helper",
+    "witness-body-tamper",
+    "cached-entry-witness-tamper",
+    "malformed-json-state",
+    "non-object-state",
+    "state-profile-mismatch",
+    "state-version-mismatch",
+    "state-changes-not-list",
+    "state-duplicate-method",
+    "state-missing-added-method",
+    "state-shadow-records",
+    "state-notes-tamper",
+    "state-witness-not-list",
+    "state-original-method-tamper",
+    "state-original-class-tamper",
+    "state-output-class-tamper",
+    "state-unsafe-output-path",
+    "state-on-unpatched-output",
+    "new-full-tree-anchor-on-replay",
+    "renamed cached callback/probe/wrapper first application and replay"
+  ],
+  "existing_changes": [
+    "Lcom/miui/securityscan/MainFragment$e0;->c()V",
+    "Lcom/miui/securityscan/scanner/k;->m()V",
+    "Lcom/miui/securityscan/scanner/k;->v(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k;->w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k;->x(ZLcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/m$a;->run()V",
+    "Lfk/t;->c(Landroid/content/Context;)Ljava/lang/String;"
+  ],
+  "added_methods": [
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;-><init>(Lcom/miui/securityscan/scanner/k;ILcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->enqueue(Landroid/os/Handler;Ljava/lang/Runnable;Z)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->run()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;->scope(Ljava/lang/String;)Ljava/lang/String;",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;-><init>(Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionProgress;->run()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;-><init>(Lcom/miui/securityscan/scanner/k;ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->a(IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->b(Ljava/util/List;I)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->c()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->current()Z",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->d()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->deliver(ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->failed()V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->post(ILjava/util/List;IILjava/lang/Object;)V",
+    "Lcom/miui/securityscan/scanner/PrivacyLocalCompletionWorker;->run()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalBegin()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalCancelNow()V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalLaunch(ZLcom/miui/securityscan/scanner/k$n;Lcom/miui/securityscan/scanner/k$p;)V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalOptimizeNow(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V",
+    "Lcom/miui/securityscan/scanner/k;->privacyLocalPredictNow(Lqj/i;Lcom/miui/securityscan/scanner/k$n;)V"
+  ],
+  "witnesses": 27,
+  "source_classes": 14,
+  "rejections": [
+    {
+      "check": "wrong-manifest",
+      "reason": "Wrong manifest package for local completion"
+    },
+    {
+      "check": "zero-optimize-anchor",
+      "reason": "local-optimize-start: expected exactly 1 candidate, found 0: "
+    },
+    {
+      "check": "ambiguous-optimize-anchor",
+      "reason": "local-optimize-start: expected exactly 1 candidate, found 2: LAdditionalReviewedAnchor;->w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V, Lcom/miui/securityscan/scanner/k;->w(Lcom/miui/securityscan/scanner/k$l;Lqj/i;Lqj/c;Lcom/miui/securityscan/scanner/k$n;)V"
+    },
+    {
+      "check": "ambiguous-config-worker-anchor",
+      "reason": "local-config-worker: expected exactly 1 candidate, found 2: LAdditionalReviewedAnchor;->run()V, Lcom/miui/securityscan/scanner/m$a;->run()V"
+    },
+    {
+      "check": "ambiguous-cached-entry-anchor",
+      "reason": "cached-home-entry: expected exactly 1 candidate, found 2: LAdditionalReviewedAnchor;->a3()V, Lcom/miui/securityscan/MainFragment;->a3()V"
+    },
+    {
+      "check": "missing-virus-disable-prerequisite",
+      "reason": "Apply scan-scheduling first; homepage virus callback shape changed"
+    },
+    {
+      "check": "missing-honest-optimization-prerequisite",
+      "reason": "existing-excluded-virus-continuation: expected exactly 1 candidate, found 0: "
+    },
+    {
+      "check": "optimize-register-shape-changed",
+      "reason": "Optimize register declaration changed"
+    },
+    {
+      "check": "predict-register-shape-changed",
+      "reason": "Predict register declaration changed"
+    },
+    {
+      "check": "cached-register-shape-changed",
+      "reason": "Cached callback register declaration changed"
+    },
+    {
+      "check": "cached-probe-argument-changed",
+      "reason": "Cached callback construction and probe argument: expected one, found 0"
+    },
+    {
+      "check": "cached-probe-entry-detached",
+      "reason": "cached-home-entry: expected exactly 1 candidate, found 0: "
+    },
+    {
+      "check": "worker-null-branch-changed",
+      "reason": "Local null-list branch changed"
+    },
+    {
+      "check": "worker-exception-region-changed",
+      "reason": "Local worker exception range changed"
+    },
+    {
+      "check": "generated-class-without-state",
+      "reason": "Generated completion class already present without state: Lcom/miui/securityscan/scanner/PrivacyLocalCompletionDispatch;"
+    },
+    {
+      "check": "manager-helper-without-state",
+      "reason": "Generated manager method exists without state"
+    },
+    {
+      "check": "output-method-tamper",
+      "reason": "Completion full class differs: smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali"
+    },
+    {
+      "check": "generated-field-tamper",
+      "reason": "Completion full class differs: smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali"
+    },
+    {
+      "check": "original-field-tamper",
+      "reason": "Completion full class differs: smali_classes3/com/miui/securityscan/scanner/k.smali"
+    },
+    {
+      "check": "generated-class-visibility-tamper",
+      "reason": "Completion full class differs: smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionDispatch.smali"
+    },
+    {
+      "check": "unrecorded-method-added-to-helper",
+      "reason": "Completion full class differs: smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali"
+    },
+    {
+      "check": "witness-body-tamper",
+      "reason": "Completion state no longer matches full semantic plan"
+    },
+    {
+      "check": "cached-entry-witness-tamper",
+      "reason": "Completion state no longer matches full semantic plan"
+    },
+    {
+      "check": "malformed-json-state",
+      "reason": "Invalid completion state: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    },
+    {
+      "check": "non-object-state",
+      "reason": "Completion state identity mismatch"
+    },
+    {
+      "check": "state-profile-mismatch",
+      "reason": "Completion state identity mismatch"
+    },
+    {
+      "check": "state-version-mismatch",
+      "reason": "Completion state identity mismatch"
+    },
+    {
+      "check": "state-changes-not-list",
+      "reason": "Malformed completion state"
+    },
+    {
+      "check": "state-duplicate-method",
+      "reason": "Duplicate completion method state"
+    },
+    {
+      "check": "state-missing-added-method",
+      "reason": "Completion state no longer matches full semantic plan"
+    },
+    {
+      "check": "state-shadow-records",
+      "reason": "Completion state records must not shadow changes"
+    },
+    {
+      "check": "state-notes-tamper",
+      "reason": "Completion state no longer matches full semantic plan"
+    },
+    {
+      "check": "state-witness-not-list",
+      "reason": "Completion state no longer matches full semantic plan"
+    },
+    {
+      "check": "state-original-method-tamper",
+      "reason": "Completion state no longer matches full semantic plan"
+    },
+    {
+      "check": "state-original-class-tamper",
+      "reason": "local-optimize-start: expected exactly 1 candidate, found 0: "
+    },
+    {
+      "check": "state-output-class-tamper",
+      "reason": "Completion full class differs: smali_classes3/com/miui/securityscan/scanner/PrivacyLocalCompletionWorker.smali"
+    },
+    {
+      "check": "state-unsafe-output-path",
+      "reason": "Unsafe completion state file"
+    },
+    {
+      "check": "state-on-unpatched-output",
+      "reason": "Completion full class differs: smali_classes3/com/miui/securityscan/scanner/k.smali"
+    },
+    {
+      "check": "new-full-tree-anchor-on-replay",
+      "reason": "cached-home-entry: expected exactly 1 candidate, found 2: LAdditionalReviewedAnchor;->a3()V, Lcom/miui/securityscan/MainFragment;->a3()V"
+    }
+  ],
+  "run_directory": "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-antifraud-audit-20261106\\implementation\\independent-astra\\completion-tests\\run-20261107T105045607852Z",
+  "limits": "Host patch/state/preservation checks only. Actual smali behavioral execution is reported separately by the independent reviewer; no Android/ART/device/network/signing/digest operations."
+}

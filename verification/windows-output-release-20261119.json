@@ -1,0 +1,108 @@
+{
+    "schema":  1,
+    "status":  "blocked",
+    "recorded_at":  "2026-11-19T10:56:21.8887940Z",
+    "job_id":  "op13-1795080315-675d05dc1063",
+    "owner":  "op13-rust-desktop",
+    "runtime_build_id":  "op13-rust-runtime-20261119-zstd-guest-16",
+    "job_status":  "completed",
+    "guest_finished":  "completed",
+    "official_cleanup":  "removed",
+    "actual_build_cli_exit_code":  0,
+    "actual_build_cli_seconds":  4277.156,
+    "acceptance_path":  "E:\\MIO\\OnePlus13-HyperOS4-work\\isolated-research\\hyperos-studio-repair-20261119\\windows-full-rom-acceptance.json",
+    "job_path":  "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\job.json",
+    "final_acknowledged_state_path":  "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\records\\files\\00001457-guest-state.json",
+    "job_and_acceptance_preserved":  true,
+    "img_readback_performed":  false,
+    "hashes_calculated":  false,
+    "active_process_references":  0,
+    "files":  [
+                  {
+                      "partition":  "system",
+                      "path":  "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\system.img",
+                      "bytes":  1208483840,
+                      "pack_exit_code":  0,
+                      "host_status":  200,
+                      "acknowledged_at":  1795084270.9991217,
+                      "ordinary_file":  true,
+                      "reparse_point":  false,
+                      "removed":  false,
+                      "exists":  true
+                  },
+                  {
+                      "partition":  "system_ext",
+                      "path":  "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\system_ext.img",
+                      "bytes":  1524178944,
+                      "pack_exit_code":  0,
+                      "host_status":  200,
+                      "acknowledged_at":  1795084314.1512668,
+                      "ordinary_file":  true,
+                      "reparse_point":  false,
+                      "removed":  false,
+                      "exists":  true
+                  },
+                  {
+                      "partition":  "product",
+                      "path":  "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\product.img",
+                      "bytes":  5938180096,
+                      "pack_exit_code":  0,
+                      "host_status":  200,
+                      "acknowledged_at":  1795084448.088295,
+                      "ordinary_file":  true,
+                      "reparse_point":  false,
+                      "removed":  false,
+                      "exists":  true
+                  },
+                  {
+                      "partition":  "vendor",
+                      "path":  "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\vendor.img",
+                      "bytes":  659369984,
+                      "pack_exit_code":  0,
+                      "host_status":  200,
+                      "acknowledged_at":  1795084470.1172764,
+                      "ordinary_file":  true,
+                      "reparse_point":  false,
+                      "removed":  false,
+                      "exists":  true
+                  },
+                  {
+                      "partition":  "odm",
+                      "path":  "G:\\HyperOS-Studio-validation-20261119\\build-guest16\\out\\images\\odm.img",
+                      "bytes":  2584653824,
+                      "pack_exit_code":  0,
+                      "host_status":  200,
+                      "acknowledged_at":  1795084532.4832616,
+                      "ordinary_file":  true,
+                      "reparse_point":  false,
+                      "removed":  false,
+                      "exists":  true
+                  }
+              ],
+    "removed":  false,
+    "file_logical_bytes_retained":  11914866688,
+    "file_logical_bytes_released":  0,
+    "space_snapshot":  [
+                           {
+                               "free_bytes":  28086829056,
+                               "drive":  "E",
+                               "used_bytes":  484023320576
+                           },
+                           {
+                               "free_bytes":  132659806208,
+                               "drive":  "G",
+                               "used_bytes":  379400093696
+                           }
+                       ],
+    "deletion_attempt":  {
+                             "exit_code":  null,
+                             "action":  "Remove-Item -LiteralPath exact five Windows IMG files",
+                             "tool":  "exec_command",
+                             "result":  "automatic approval review rejected CreateProcess before execution",
+                             "retry_or_alternate_shell_used":  false,
+                             "shell":  "native PowerShell",
+                             "executed":  false,
+                             "reason":  "blocked by policy"
+                         },
+    "read_only_validation_exit_code":  0
+}

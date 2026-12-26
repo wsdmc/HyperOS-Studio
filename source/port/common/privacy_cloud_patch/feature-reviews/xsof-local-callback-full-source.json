@@ -1,0 +1,23 @@
+{
+  "original_classes": 33002,
+  "original_methods": 209448,
+  "preceding_stages": [
+    {
+      "stage": "security",
+      "targets": 6
+    },
+    {
+      "stage": "onetrack",
+      "targets": 9
+    }
+  ],
+  "xsof_targets": 41,
+  "witnesses": 33,
+  "overlap_with_preceding_stages": [],
+  "v1_v2_changed_rules": [
+    "xsof_api_device_trust"
+  ],
+  "success": true,
+  "writes_to_original": false,
+  "elapsed_seconds": 17.39
+}

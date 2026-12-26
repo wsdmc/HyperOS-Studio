@@ -1,0 +1,482 @@
+{
+  "state": "PASS_RECORDED_BUILD",
+  "record": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11",
+  "project": "/root/oneplus13-hyperos4-work/project",
+  "checked_at": "2026-11-09T11:31:00.365997+08:00",
+  "errors": [],
+  "checks": [
+    "entry selected phases completed",
+    "all supported phases complete in canonical order",
+    "entry project matches current project",
+    "both framework experiments enabled by executed entry",
+    "runtime module result records exist",
+    "retained original upstream failure recovered by verified continuation",
+    "runtime results contain every selected group/module",
+    "retired fingerprint/haptic/LHDC modules absent",
+    "every actual native integration command exit is zero",
+    "native installation completed before final policy",
+    "final policy compiled and written",
+    "policy record belongs to current project",
+    "final normal/debug policy compile exits succeeded",
+    "final policy metadata/freshness record complete",
+    "vendor/etc/selinux/vendor_property_contexts preserves exact display label for persist.vendor.disable_idle_fps",
+    "vendor/etc/selinux/vendor_property_contexts preserves existing prefix selector for persist.vendor.disable_idle_fps",
+    "vendor/etc/selinux/vendor_property_contexts preserves exact display label for persist.vendor.disable_idle_fps.threshold",
+    "vendor/etc/selinux/vendor_property_contexts preserves existing prefix selector for persist.vendor.disable_idle_fps.threshold",
+    "odm/etc/selinux/precompiled_property_contexts preserves exact display label for persist.vendor.disable_idle_fps",
+    "odm/etc/selinux/precompiled_property_contexts preserves existing prefix selector for persist.vendor.disable_idle_fps",
+    "odm/etc/selinux/precompiled_property_contexts preserves exact display label for persist.vendor.disable_idle_fps.threshold",
+    "odm/etc/selinux/precompiled_property_contexts preserves existing prefix selector for persist.vendor.disable_idle_fps.threshold",
+    "current log-repair record located",
+    "log-repair preflight project matches",
+    "twelve repair registry/preflight order matches",
+    "all twelve repair begin/end events in order",
+    "all twelve actual repair exits are zero",
+    "log-repair umbrella completed",
+    "both experiment build/reopen/publication driver completed",
+    "both requested current experiment carriers were selected",
+    "all actual experiment commands exited zero",
+    "current mi_odm model/marketname each unique",
+    "system global model matches current mi_odm",
+    "system global marketname matches current mi_odm",
+    "system_ext global model matches current mi_odm",
+    "system_ext global marketname matches current mi_odm",
+    "product global model matches current mi_odm",
+    "product global marketname matches current mi_odm",
+    "vendor global model matches current mi_odm",
+    "vendor global marketname matches current mi_odm",
+    "odm global model matches current mi_odm",
+    "odm global marketname matches current mi_odm",
+    "no OnePlus 15 display model/market/hostname remains"
+  ],
+  "execution": {
+    "execution_kind": "resumed_pipeline",
+    "original_apply_exit_code": 1,
+    "pipeline_completion_exit_code": 0,
+    "original_failures": [
+      {
+        "row_index": 35,
+        "row": {
+          "module": "common/fix_vendor_avc",
+          "group": "upstream-policy",
+          "exit_code": 1,
+          "seconds": 115.19,
+          "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_vendor_avc-20261109-110401-35.log",
+          "command": [
+            "bash",
+            "/root/oneplus13-hyperos4-work/port/port_main.sh",
+            "--project-dir",
+            "/root/oneplus13-hyperos4-work/project",
+            "common/fix_vendor_avc"
+          ],
+          "automatic_backup_created": false
+        }
+      }
+    ],
+    "continuation_record": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/continuation/result.json",
+    "resumed_steps": [
+      {
+        "phase": "upstream-policy",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/root/oneplus13-hyperos4-work/port/devices/oneplus13/run_port_modules.py",
+          "upstream-policy",
+          "--project",
+          "/root/oneplus13-hyperos4-work/project",
+          "--port",
+          "/root/oneplus13-hyperos4-work/port",
+          "--record-dir",
+          "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime"
+        ],
+        "started_at": "2026-11-09T11:20:22.964690+08:00",
+        "exit_code": 0,
+        "finished_at": "2026-11-09T11:24:11.450488+08:00"
+      },
+      {
+        "phase": "policy",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/root/oneplus13-hyperos4-work/port/devices/oneplus13/policy_merge.py",
+          "--project",
+          "/root/oneplus13-hyperos4-work/project",
+          "--record",
+          "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/policy",
+          "--runtime-record",
+          "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime",
+          "--native-policy",
+          "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/selected-native-policy.cil",
+          "--include-reference-sources"
+        ],
+        "started_at": "2026-11-09T11:24:11.472482+08:00",
+        "exit_code": 0,
+        "finished_at": "2026-11-09T11:30:59.782922+08:00"
+      }
+    ],
+    "prior_completed_phases": [
+      "base",
+      "display",
+      "services",
+      "runtime",
+      "native",
+      "voice",
+      "display-stack",
+      "scheduler",
+      "camera",
+      "xiaomi-camera",
+      "dolby",
+      "wallet",
+      "privacy",
+      "native-runtime",
+      "log-repairs"
+    ]
+  },
+  "original_failures": [
+    {
+      "row_index": 35,
+      "row": {
+        "module": "common/fix_vendor_avc",
+        "group": "upstream-policy",
+        "exit_code": 1,
+        "seconds": 115.19,
+        "log": "/root/oneplus13-hyperos4-work/records/full-log-repairs-20261108-r11/runtime/module-logs/common__fix_vendor_avc-20261109-110401-35.log",
+        "command": [
+          "bash",
+          "/root/oneplus13-hyperos4-work/port/port_main.sh",
+          "--project-dir",
+          "/root/oneplus13-hyperos4-work/project",
+          "common/fix_vendor_avc"
+        ],
+        "automatic_backup_created": false
+      }
+    }
+  ],
+  "entry_phases": [
+    "base",
+    "display",
+    "services",
+    "runtime",
+    "native",
+    "voice",
+    "display-stack",
+    "scheduler",
+    "camera",
+    "xiaomi-camera",
+    "dolby",
+    "wallet",
+    "privacy",
+    "native-runtime",
+    "log-repairs",
+    "upstream-policy",
+    "policy"
+  ],
+  "runtime_rows": 37,
+  "native_command_rows": 40,
+  "log_repairs": {
+    "record": "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11",
+    "state": "selected_repairs_completed",
+    "experiments": "already_applied_or_target_method_missing",
+    "published": []
+  },
+  "property_selector_checks": [
+    {
+      "path": "vendor/etc/selinux/vendor_property_contexts",
+      "key": "persist.vendor.disable_idle_fps",
+      "exact": [
+        [
+          "persist.vendor.disable_idle_fps",
+          "u:object_r:vendor_display_prop:s0",
+          "exact"
+        ]
+      ],
+      "prefix": [
+        [
+          "persist.vendor.disable_idle_fps",
+          "u:object_r:vendor_displayfeature_prop:s0"
+        ]
+      ]
+    },
+    {
+      "path": "vendor/etc/selinux/vendor_property_contexts",
+      "key": "persist.vendor.disable_idle_fps.threshold",
+      "exact": [
+        [
+          "persist.vendor.disable_idle_fps.threshold",
+          "u:object_r:vendor_display_prop:s0",
+          "exact"
+        ]
+      ],
+      "prefix": [
+        [
+          "persist.vendor.disable_idle_fps.threshold",
+          "u:object_r:vendor_displayfeature_prop:s0"
+        ]
+      ]
+    },
+    {
+      "path": "odm/etc/selinux/precompiled_property_contexts",
+      "key": "persist.vendor.disable_idle_fps",
+      "exact": [
+        [
+          "persist.vendor.disable_idle_fps",
+          "u:object_r:vendor_display_prop:s0",
+          "exact"
+        ]
+      ],
+      "prefix": [
+        [
+          "persist.vendor.disable_idle_fps",
+          "u:object_r:vendor_displayfeature_prop:s0"
+        ]
+      ]
+    },
+    {
+      "path": "odm/etc/selinux/precompiled_property_contexts",
+      "key": "persist.vendor.disable_idle_fps.threshold",
+      "exact": [
+        [
+          "persist.vendor.disable_idle_fps.threshold",
+          "u:object_r:vendor_display_prop:s0",
+          "exact"
+        ]
+      ],
+      "prefix": [
+        [
+          "persist.vendor.disable_idle_fps.threshold",
+          "u:object_r:vendor_displayfeature_prop:s0"
+        ]
+      ]
+    }
+  ],
+  "explicit_skips": [
+    {
+      "file": "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11/experiments/result.json",
+      "key": "/state",
+      "value": "already_applied_or_target_method_missing"
+    },
+    {
+      "file": "/root/oneplus13-hyperos4-work/log-repair-records/full-20261108-r11/defaults/output/plan.json",
+      "key": "/out_of_scope",
+      "value": [
+        {
+          "path": "system/system/priv-app/SystemHelper/SystemHelper.apk",
+          "size": 0,
+          "status": "out_of_scope",
+          "reason": "explicit user-approved exact-path empty APK exception; preserve file"
+        },
+        {
+          "path": "product/app/messaging/messaging.apk",
+          "size": 0,
+          "status": "out_of_scope",
+          "reason": "explicit user-approved exact-path empty APK exception; preserve file"
+        }
+      ]
+    }
+  ],
+  "identity_source": {
+    "model": [
+      "M154FF"
+    ],
+    "marketname": [
+      "Xiaomi 18 Pro Max"
+    ]
+  },
+  "partition_identity": {
+    "system": [
+      {
+        "path": "system/system/build.prop",
+        "line": 8,
+        "key": "ro.product.system.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "system/system/build.prop",
+        "line": 342,
+        "key": "ro.product.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "system/system/build.prop",
+        "line": 345,
+        "key": "ro.product.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "system/system/build.prop",
+        "line": 355,
+        "key": "ro.product.system.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      }
+    ],
+    "system_ext": [
+      {
+        "path": "system_ext/etc/build.prop",
+        "line": 8,
+        "key": "ro.product.system_ext.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "system_ext/etc/build.prop",
+        "line": 142,
+        "key": "ro.product.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "system_ext/etc/build.prop",
+        "line": 144,
+        "key": "ro.product.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "system_ext/etc/build.prop",
+        "line": 158,
+        "key": "ro.product.system_ext.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      }
+    ],
+    "product": [
+      {
+        "path": "product/etc/build.prop",
+        "line": 8,
+        "key": "ro.product.product.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "product/etc/build.prop",
+        "line": 285,
+        "key": "ro.product.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "product/etc/build.prop",
+        "line": 287,
+        "key": "ro.product.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "product/etc/build.prop",
+        "line": 298,
+        "key": "ro.product.product.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      }
+    ],
+    "vendor": [
+      {
+        "path": "vendor/build.prop",
+        "line": 8,
+        "key": "ro.product.vendor.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "vendor/build.prop",
+        "line": 275,
+        "key": "ro.product.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "vendor/build.prop",
+        "line": 277,
+        "key": "ro.product.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "vendor/build.prop",
+        "line": 291,
+        "key": "ro.product.vendor.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "vendor/odm_dlkm/etc/build.prop",
+        "line": 8,
+        "key": "ro.product.odm_dlkm.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "vendor/odm_dlkm/etc/build.prop",
+        "line": 21,
+        "key": "ro.product.odm_dlkm.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      }
+    ],
+    "odm": [
+      {
+        "path": "odm/build.prop",
+        "line": 147,
+        "key": "ro.product.odm.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "odm/build.prop",
+        "line": 150,
+        "key": "ro.product.odm.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "odm/build.prop",
+        "line": 157,
+        "key": "ro.product.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "odm/build.prop",
+        "line": 159,
+        "key": "ro.product.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "odm/etc/build.prop",
+        "line": 11,
+        "key": "ro.product.odm.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "odm/etc/build.prop",
+        "line": 14,
+        "key": "ro.product.odm.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      },
+      {
+        "path": "odm/etc/build.prop",
+        "line": 33,
+        "key": "ro.product.model",
+        "value": "M154FF",
+        "field": "model"
+      },
+      {
+        "path": "odm/etc/build.prop",
+        "line": 35,
+        "key": "ro.product.marketname",
+        "value": "Xiaomi 18 Pro Max",
+        "field": "marketname"
+      }
+    ]
+  },
+  "op15_display_residuals": [],
+  "device_runtime_verified": false,
+  "image_readback_or_hash": false
+}

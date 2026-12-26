@@ -1,0 +1,11 @@
+# Current release real paths; upstream replace semantics.
+replace	bin/idmanager
+replace	bin/mtd
+replace	etc/init/vendor.xiaomi.hardware.aidl.mtdservice-service.rc
+replace	etc/init/vendor.xiaomi.hardware.idmanager_qcom.rc
+replace	etc/vintf/manifest/manifest_vendor.xiaomi.hardware.aidl.mtdservice.xml
+replace	etc/vintf/manifest/vendor.xiaomi.hardware.idmanager.xml
+replace	lib64/libidprovision.so
+replace	lib64/libmt.so
+replace	lib64/libsecid.so
+replace	lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so

@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "id": "defaults",
+      "entry": "defaults/module/apply.sh",
+      "record_env": "DEFAULTS_RECORD_DIR",
+      "state": "offline_validated",
+      "validation": "defaults/HANDOFF.md",
+      "limitation": "Two user-excluded zero-byte SystemHelper/messaging inputs are retained and recorded out_of_scope at their exact known paths; other invalid APKs still fail",
+      "targets": [
+        "com.miui.daemon",
+        "system_ext/bin/qseelogd",
+        "system_ext/etc/init/init.qseelogd.rc"
+      ]
+    },
+    {
+      "id": "mimd-capability",
+      "entry": "thermal-power/freeze/module/apply.sh",
+      "record_env": "OP13_FREEZE_RECORD_DIR",
+      "state": "offline_validated",
+      "validation": "coordinator/evidence/mimd-review/V2_PASS.md",
+      "composition_validation": "coordinator/integration-ubuntu/MIMD_SLA_HANDOFF.md",
+      "candidate": "coordinator/integration-ubuntu/artifacts-mimd-sla/system_ext/framework/miui-services.jar",
+      "targets": [
+        "system_ext/framework/miui-services.jar"
+      ],
+      "runtime_verified": false,
+      "limitation": "V2 only: missing memory.mctrl.name stops dependent initialization; existing directories recheck capability and UID recovery avoids duplicate registration. Independent CFG/parameter review and current same-JAR Mimd plus corrected SLA composition/fresh passed. ART/boot, legacy kernel protocol, freeze and CPU results pending. V1 and old SLA combinations forbidden."
+    },
+    {
+      "id": "sla-capability",
+      "entry": "coordinator/sla/module/apply.sh",
+      "record_env": "OP13_SLA_RECORD_DIR",
+      "state": "offline_validated",
+      "validation": "coordinator/evidence/sla-logging-review/CORRECTION_REVIEW.md",
+      "limitation": "Corrected repeated-stack logging only; every original query, catch and result retained. Current build/fresh/actual DEX monitors and independent review passed. Old EMPTY/cache and earlier logging artifacts remain forbidden. ART, IPC, availability and CPU effects pending.",
+      "targets": [
+        "system_ext/framework/miui-services.jar"
+      ],
+      "independent_review": "coordinator/evidence/sla-logging-review/CORRECTION_REVIEW.md",
+      "candidate": "coordinator/sla/artifacts-logging-corrected/system_ext/framework/miui-services.jar",
+      "composition_validation": "coordinator/integration-ubuntu/MIMD_SLA_HANDOFF.md"
+    },
+    {
+      "id": "sidebar-lifecycle",
+      "entry": "ui-logs/sidebar/module/apply.sh",
+      "record_env": "OP13_SIDEBAR_RECORD_DIR",
+      "state": "offline_validated",
+      "validation": "coordinator/evidence/sidebar-review/FOLLOWUP.md",
+      "limitation": "Current APK built and 24 behavioral/path checks passed; actual sidebar interaction and exception disappearance remain unverified",
+      "targets": [
+        "product/priv-app/MIUISecurityCenter/MIUISecurityCenter.apk"
+      ],
+      "ubuntu_current_evidence": "ui-logs/sidebar/evidence/ubuntu-resume",
+      "candidate": "ui-logs/sidebar/evidence/ubuntu-resume/MIUISecurityCenter.apk",
+      "runtime_verified": false
+    },
+    {
+      "id": "native-rendering-logs",
+      "entry": "ui-logs/native-rendering/module/apply.sh",
+      "record_env": "OP13_UI_LOG_RECORD_DIR",
+      "state": "offline_validated",
+      "validation": "coordinator/evidence/ui-native-review/FINAL_REVIEW.md",
+      "limitation": "Two DEBUG print sites only; strict current consumer proof, 43 semantic and 21 CLI checks plus independent review passed. Display behavior and CPU benefit unverified",
+      "targets": [
+        "system_ext/lib64/libsurfaceflinger.so"
+      ],
+      "ubuntu_current_evidence": "ui-logs/native-rendering/evidence/ubuntu-resume/fresh-candidate-build.json",
+      "candidate": "ui-logs/native-rendering/evidence/ubuntu-resume/fresh-candidate/system_ext/lib64/libsurfaceflinger.so",
+      "runtime_verified": false
+    },
+    {
+      "id": "systemui-clock-logs",
+      "entry": "ui-logs/systemui-wallpaper/module/apply_systemui.sh",
+      "record_env": "OP13_RUNTIME_RECORD_DIR",
+      "state": "offline_validated",
+      "validation": "coordinator/evidence/systemui-review/FINAL_REVIEW.md",
+      "limitation": "Explicit SystemUI-only entry passed semantic and interface reviews and two public CLI composition rounds; device ART/lockscreen/wallet/FOD behavior remains unverified. Framework is an explicit parent experiment with dynamic current classpath/cache cleanup; runtime validation pending",
+      "targets": [
+        "system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk"
+      ],
+      "ubuntu_current_evidence": "ui-logs/systemui-wallpaper/evidence/ubuntu-resume/fresh-verification.json",
+      "candidate": "ui-logs/systemui-wallpaper/evidence/ubuntu-resume/MiuiSystemUI.apk",
+      "runtime_verified": false
+    },
+    {
+      "id": "mishare-interconnect",
+      "entry": "interconnect/module/apply.sh",
+      "record_env": "INTERCONNECT_RECORD",
+      "state": "offline_validated",
+      "validation": "interconnect/HANDOFF.md",
+      "limitation": "Current input build/fresh/two isolated apply rounds/export and independent offline review passed. Device Wi-Fi sharing/MiTouch behavior remains unverified.",
+      "targets": [
+        "product/priv-app/MIShare/MIShare.apk"
+      ],
+      "versionCode": 2147483647,
+      "versionName_preserved": true,
+      "device_validated": false,
+      "independent_review": "coordinator/evidence/mishare-review/HANDOFF.md"
+    },
+    {
+      "id": "mxbluetooth-lifecycle",
+      "entry": "interconnect/mxbluetooth/module/apply.sh",
+      "record_env": "MXBLUETOOTH_RECORD",
+      "state": "offline_validated",
+      "validation": "interconnect/HANDOFF.md",
+      "limitation": "Current input build/fresh/VM9/semantic11/Java12/two isolated apply rounds/export and independent offline review passed. Already executing ServiceConnection callback concurrency and device behavior remain unverified.",
+      "targets": [
+        "product/app/MiLinkOS4Cn/MiLinkOS4Cn.apk"
+      ],
+      "versionCode": 2147483647,
+      "versionName_preserved": true,
+      "device_validated": false,
+      "independent_review": "coordinator/evidence/mishare-review/HANDOFF.md"
+    }
+  ],
+  "policy_artifacts": [
+    {
+      "id": "logd-bluetooth-prop",
+      "rule": "coordinator/policy/delivery/sepolicy.rule",
+      "cil": "coordinator/policy/delivery/logd-bluetooth-prop.cil",
+      "bundle_manifest": "coordinator/policy/delivery/config/selinux_bundle.tsv",
+      "integration": "Existing scheduler_native provider already contains this grant; consume through existing SELinux pipeline",
+      "direct_apply": false
+    }
+  ],
+  "parent_integration": {
+    "entry": "devices/oneplus13/log_repairs/apply.sh",
+    "native": "devices/oneplus13/native_runtime",
+    "experiments": [
+      "framework-ui-logs"
+    ]
+  },
+  "withdrawn_modules": [
+    {
+      "id": "audio-hal",
+      "entry": "coordinator/audio-hal/module/apply.sh",
+      "record_env": "OP13_AUDIO_HAL_RECORD_DIR",
+      "state": "withdrawn_by_user",
+      "validation": "coordinator/audio-hal/HANDOFF.md",
+      "limitation": "Previous boot: actual HAL loaded tmpfs candidate and target latency prints were absent during LHDC playback; user confirmed normal sound. Device has rebooted; active mappings must be re-established and verified before a new test. Matched CPU benefit pending.",
+      "targets": [
+        "vendor/lib64/libbluetooth_audio_session_aidl_qti.so"
+      ],
+      "previous_state": "offline_validated",
+      "withdrawal_reason": "User requested withdrawal of Bluetooth HAL/JNI changes after reporting audio sample-rate/link-quality regression; does not assert the HAL log edit alone caused it.",
+      "withdrawal_scope": "No automatic execution; source retained as historical evidence. This registry change does not restore already patched project/device bytes.",
+      "withdrawal_evidence": "audio-logs/runtime-20261109/current-log-spam-20261109-160910/logcat.txt (research evidence)"
+    },
+    {
+      "id": "audio-apex",
+      "entry": "coordinator/audio-apex/module/apply.sh",
+      "record_env": "OP13_AUDIO_APEX_RECORD_DIR",
+      "state": "withdrawn_by_user",
+      "validation": "coordinator/audio-apex/HANDOFF.md",
+      "limitation": "Four JNI logging sites and current APEX build validated offline. Previous boot file-only tmpfs JNI test loaded and LHDC sound confirmed normal by user. Device has rebooted; no current mapping claim. Full APEX activation/verifier and matched CPU benefit pending.",
+      "targets": [
+        "system/system/apex/com.android.bt.apex"
+      ],
+      "previous_state": "offline_validated",
+      "withdrawal_reason": "User requested withdrawal of Bluetooth HAL/JNI changes after reporting audio sample-rate/link-quality regression; does not assert the HAL log edit alone caused it.",
+      "withdrawal_scope": "No automatic execution; source retained as historical evidence. This registry change does not restore already patched project/device bytes.",
+      "withdrawal_evidence": "audio-logs/runtime-20261109/current-log-spam-20261109-160910/logcat.txt (research evidence)"
+    },
+    {
+      "id": "charger-max-w-power",
+      "entry": "thermal-power/charger/module/apply.sh",
+      "record_env": "OP13_CHARGER_RECORD_DIR",
+      "state": "withdrawn_by_user",
+      "validation": "coordinator/evidence/charger-review/final-candidate-review.json",
+      "limitation": "Only max_w_power ENOENT one-second bounded backoff; other ChargerInfo messages remain. Current NDK candidate, independent review and actual public tools composition passed twice. Android loader, charging/hotplug and CPU effects pending. Old candidate forbidden.",
+      "targets": [
+        "odm/bin/hw/vendor.oplus.hardware.charger-V12-service"
+      ],
+      "previous_state": "offline_validated",
+      "withdrawal_reason": "Exact target max_w_power missing-node message still occurred 26 times in the 50.015-second 2026-11-09 16:09 sample; user requested replacing this backoff repair with ChargerInfo log property suppression.",
+      "withdrawal_scope": "No automatic execution; source retained as historical evidence. This registry change does not restore already patched project/device bytes.",
+      "withdrawal_evidence": "audio-logs/runtime-20261109/current-log-spam-20261109-160910/logcat.txt (research evidence)"
+    },
+    {
+      "id": "touchfeature-powerkeeper",
+      "entry": "vendor-interfaces/perf-interfaces/module/touchfeature-apply.sh",
+      "record_env": "OP13_TOUCHFEATURE_RECORD_DIR",
+      "state": "withdrawn_by_user",
+      "validation": "coordinator/evidence/powerkeeper-review/HANDOFF.md",
+      "limitation": "APK only, consume execution-time PowerKeeper after any thermal APK changes. AICR APK edits canceled in this scope. Bootclasspath miui-framework is an explicit parent experiment with dynamic current cache cleanup. Current clean-input five-module public composition passed twice; historical marked fixture must not be installed. Runtime cost/ACL/signing acceptance pending.",
+      "targets": [
+        "system_ext/app/PowerKeeper/PowerKeeper.apk"
+      ],
+      "previous_state": "offline_validated",
+      "withdrawal_reason": "16 getTransport missing-service messages were traced to six PowerKeeper caller groups and two system_server ITouchFeature groups in the 2026-11-09 sample. Capability fallback exists but queries/unsupported logs still repeat; user requested property suppression instead.",
+      "withdrawal_scope": "Disable automatic PowerKeeper code patch; restore current project carrier separately and preserve unrelated thermal changes."
+    }
+  ],
+  "selection_revision": "2026-11-09-selective-withdrawal",
+  "selection_note": "Retain eight regular modules and framework-ui-logs. MxBluetooth and existing appname repairs are outside the audio HAL/JNI withdrawal. TouchFeature code patches retired in both owners because observed service-query logs persist.",
+  "withdrawn_experiments": [
+    {
+      "id": "touchfeature-framework",
+      "state": "withdrawn_by_user",
+      "reason": "16 getTransport missing-service messages were traced to six PowerKeeper caller groups and two system_server ITouchFeature groups in the 2026-11-09 sample. Capability fallback exists but queries/unsupported logs still repeat; user requested property suppression instead.",
+      "target": "system_ext/framework/miui-framework.jar",
+      "source_retained": true
+    }
+  ]
+}

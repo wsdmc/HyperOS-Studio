@@ -1,0 +1,9531 @@
+{
+  "wrapper": {
+    "abi": {
+      "class": 64,
+      "machine": "AArch64",
+      "needed": [
+        "android.hardware.sensors@2.0.so",
+        "android.hardware.sensors@2.0-ScopedWakelock.so",
+        "android.hardware.sensors@2.1.so",
+        "libbase.so",
+        "libhidlbase.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "strong_imports": [
+        "_ZN7android14sp_report_raceEv",
+        "_ZN7android4base10LogMessage6streamEv",
+        "_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i",
+        "_ZN7android4base10LogMessageD1Ev",
+        "_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc",
+        "_ZN7android4hidl4base4V1_05IBase11linkToDeathERKNS_2spINS_8hardware20hidl_death_recipientEEEm",
+        "_ZN7android4hidl4base4V1_05IBase12getDebugInfoENSt3__18functionIFvRKNS2_9DebugInfoEEEE",
+        "_ZN7android4hidl4base4V1_05IBase12getHashChainENSt3__18functionIFvRKNS_8hardware8hidl_vecINS6_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android4hidl4base4V1_05IBase13unlinkToDeathERKNS_2spINS_8hardware20hidl_death_recipientEEE",
+        "_ZN7android4hidl4base4V1_05IBase14interfaceChainENSt3__18functionIFvRKNS_8hardware8hidl_vecINS6_11hidl_stringEEEEEE",
+        "_ZN7android4hidl4base4V1_05IBase19interfaceDescriptorENSt3__18functionIFvRKNS_8hardware11hidl_stringEEEE",
+        "_ZN7android4hidl4base4V1_05IBase21notifySyspropsChangedEv",
+        "_ZN7android4hidl4base4V1_05IBase21setHALInstrumentationEv",
+        "_ZN7android4hidl4base4V1_05IBase4pingEv",
+        "_ZN7android4hidl4base4V1_05IBase5debugERKNS_8hardware11hidl_handleERKNS4_8hidl_vecINS4_11hidl_stringEEE",
+        "_ZN7android7RefBase10onFirstRefEv",
+        "_ZN7android7RefBase13onLastWeakRefEPKv",
+        "_ZN7android7RefBase15onLastStrongRefEPKv",
+        "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+        "_ZN7android7RefBaseC2Ev",
+        "_ZN7android7RefBaseD2Ev",
+        "_ZN7android8hardware11hidl_stringC1Ev",
+        "_ZN7android8hardware11hidl_stringD1Ev",
+        "_ZN7android8hardware11hidl_stringaSEPKc",
+        "_ZN7android8hardware11hidl_stringaSERKS1_",
+        "_ZN7android8hardware7details14logAlwaysFatalEPKc",
+        "_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockC1EOS4_",
+        "_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockD1Ev",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback21notifySyspropsChangedEv",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback21setHALInstrumentationEv",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback4pingEv",
+        "_ZN7android8hardware7sensors4V2_016ISensorsCallback5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+        "_ZN7android8hardware7sensors4V2_08ISensors12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors21notifySyspropsChangedEv",
+        "_ZN7android8hardware7sensors4V2_08ISensors21setHALInstrumentationEv",
+        "_ZN7android8hardware7sensors4V2_08ISensors4pingEv",
+        "_ZN7android8hardware7sensors4V2_08ISensors5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback21notifySyspropsChangedEv",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback21setHALInstrumentationEv",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback4pingEv",
+        "_ZN7android8hardware7sensors4V2_116ISensorsCallback5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+        "_ZN7android8hardware7sensors4V2_18ISensors12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors21notifySyspropsChangedEv",
+        "_ZN7android8hardware7sensors4V2_18ISensors21setHALInstrumentationEv",
+        "_ZN7android8hardware7sensors4V2_18ISensors4pingEv",
+        "_ZN7android8hardware7sensors4V2_18ISensors5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+        "_ZNK7android7RefBase9decStrongEPKv",
+        "_ZNK7android7RefBase9incStrongEPKv",
+        "_ZNKSt3__16locale9use_facetERNS0_2idE",
+        "_ZNKSt3__18ios_base6getlocEv",
+        "_ZNSt3__112__next_primeEm",
+        "_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3_",
+        "_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev",
+        "_ZNSt3__122__libcpp_verbose_abortEPKcz",
+        "_ZNSt3__15ctypeIcE2idE",
+        "_ZNSt3__16localeD1Ev",
+        "_ZNSt3__18ios_base5clearEj",
+        "_ZdaPvm",
+        "_ZdlPvm",
+        "_Znam",
+        "_Znwm",
+        "__cxa_atexit",
+        "__cxa_finalize",
+        "__cxa_guard_acquire",
+        "__cxa_guard_release",
+        "__cxa_pure_virtual",
+        "__errno",
+        "dlclose",
+        "dlopen",
+        "dlsym",
+        "memcpy",
+        "memset"
+      ]
+    },
+    "methods": {
+      "sensorsHalGetSubHal_2_1": [
+        [
+          "bti",
+          "c"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x8, <linked-address>"
+        ],
+        [
+          "ldaprb",
+          "w9, [x8]"
+        ],
+        [
+          "mov",
+          "x8, x0"
+        ],
+        [
+          "tbz",
+          "w9, #0, local+44"
+        ],
+        [
+          "mov",
+          "w9, #0x2010000"
+        ],
+        [
+          "adrp",
+          "x0, <linked-address>"
+        ],
+        [
+          "add",
+          "x0, x0, #0x10"
+        ],
+        [
+          "str",
+          "w9, [x8]"
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #-0x20]!"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x10]"
+        ],
+        [
+          "mov",
+          "x29, sp"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x20, <linked-address>"
+        ],
+        [
+          "mov",
+          "x19, x8"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "bl",
+          "plt:__cxa_guard_acquire"
+        ],
+        [
+          "mov",
+          "x8, x19"
+        ],
+        [
+          "cbz",
+          "w0, local+132"
+        ],
+        [
+          "add",
+          "x0, x20, #0x10"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHalC1Ev"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x20, #0x10"
+        ],
+        [
+          "bl",
+          "plt:__cxa_atexit"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "bl",
+          "plt:__cxa_guard_release"
+        ],
+        [
+          "mov",
+          "x8, x19"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x20"
+        ],
+        [
+          "mov",
+          "w9, #0x2010000"
+        ],
+        [
+          "adrp",
+          "x0, <linked-address>"
+        ],
+        [
+          "add",
+          "x0, x0, #0x10"
+        ],
+        [
+          "str",
+          "w9, [x8]"
+        ],
+        [
+          "retaa",
+          ""
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHalC1Ev": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x40"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0x10]"
+        ],
+        [
+          "str",
+          "x21, [sp, #0x20]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "add",
+          "x29, sp, #0x10"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "add",
+          "x0, x0, #0x88"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android7RefBaseC2Ev"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x8, [x8, #0xe60]"
+        ],
+        [
+          "mov",
+          "w1, #2"
+        ],
+        [
+          "add",
+          "x9, x8, #0x200"
+        ],
+        [
+          "add",
+          "x10, x8, #0x18"
+        ],
+        [
+          "add",
+          "x8, x8, #0x138"
+        ],
+        [
+          "str",
+          "x9, [x19, #0x88]"
+        ],
+        [
+          "stp",
+          "x10, x8, [x19]"
+        ],
+        [
+          "bl",
+          "plt:dlopen"
+        ],
+        [
+          "movi",
+          "v0.2d, #0000000000000000"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "add",
+          "x8, x8, #0xb08"
+        ],
+        [
+          "mov",
+          "x9, x19"
+        ],
+        [
+          "str",
+          "x8, [x9, #0x20]!"
+        ],
+        [
+          "mov",
+          "w8, #0x3f800000"
+        ],
+        [
+          "stur",
+          "x0, [x9, #-0x10]"
+        ],
+        [
+          "str",
+          "x9, [x9, #0x20]"
+        ],
+        [
+          "stur",
+          "q0, [x9, #0x38]"
+        ],
+        [
+          "stur",
+          "q0, [x9, #0x48]"
+        ],
+        [
+          "str",
+          "xzr, [x9, #0x58]"
+        ],
+        [
+          "str",
+          "w8, [x9, #0x60]"
+        ],
+        [
+          "cbnz",
+          "x0, local+152"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x545"
+        ],
+        [
+          "mov",
+          "w0, #6"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc"
+        ],
+        [
+          "tbnz",
+          "w0, #0, local+208"
+        ],
+        [
+          "ldr",
+          "x0, [x19, #0x10]"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x651"
+        ],
+        [
+          "bl",
+          "plt:dlsym"
+        ],
+        [
+          "mov",
+          "x8, x0"
+        ],
+        [
+          "sub",
+          "x0, x29, #4"
+        ],
+        [
+          "stur",
+          "wzr, [x29, #-4]"
+        ],
+        [
+          "blr",
+          "x8"
+        ],
+        [
+          "str",
+          "x0, [x19, #0x50]"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "ldr",
+          "x21, [sp, #0x20]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0x10]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x40"
+        ],
+        [
+          "retaa",
+          ""
+        ],
+        [
+          "bl",
+          "plt:__errno"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "ldr",
+          "w21, [x0]"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x5ed"
+        ],
+        [
+          "adrp",
+          "x4, <linked-address>"
+        ],
+        [
+          "add",
+          "x4, x4, #0x545"
+        ],
+        [
+          "add",
+          "x0, x29, #0x18"
+        ],
+        [
+          "mov",
+          "w2, #0x2f"
+        ],
+        [
+          "mov",
+          "w3, #6"
+        ],
+        [
+          "mov",
+          "w5, #-1"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i"
+        ],
+        [
+          "add",
+          "x0, x29, #0x18"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base10LogMessage6streamEv"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x5d5"
+        ],
+        [
+          "mov",
+          "w2, #0xd"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x5e3"
+        ],
+        [
+          "mov",
+          "w2, #9"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x1, <linked-address>"
+        ],
+        [
+          "mov",
+          "w2, #0xe"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x624"
+        ],
+        [
+          "mov",
+          "w2, #0x10"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "add",
+          "x0, x29, #0x18"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base10LogMessageD1Ev"
+        ],
+        [
+          "str",
+          "w21, [x20]"
+        ],
+        [
+          "b",
+          "local+152"
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHalC2Ev": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x40"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0x10]"
+        ],
+        [
+          "str",
+          "x21, [sp, #0x20]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "add",
+          "x29, sp, #0x10"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x20]"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "str",
+          "x8, [x0]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x9, [x1, #0x28]"
+        ],
+        [
+          "str",
+          "x9, [x0, x8]"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x18]"
+        ],
+        [
+          "str",
+          "x8, [x0]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x9, [x1, #0x30]"
+        ],
+        [
+          "str",
+          "x9, [x0, x8]"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x10]"
+        ],
+        [
+          "str",
+          "x8, [x0]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x9, [x1, #0x38]"
+        ],
+        [
+          "str",
+          "x9, [x0, x8]"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #8]"
+        ],
+        [
+          "str",
+          "x8, [x0]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x9, [x1, #0x40]"
+        ],
+        [
+          "str",
+          "x9, [x0, x8]"
+        ],
+        [
+          "mov",
+          "x9, x0"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x60]"
+        ],
+        [
+          "str",
+          "x8, [x9, #8]!"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x10, [x1, #0x68]"
+        ],
+        [
+          "str",
+          "x10, [x9, x8]"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x58]"
+        ],
+        [
+          "str",
+          "x8, [x9]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x10, [x1, #0x70]"
+        ],
+        [
+          "str",
+          "x10, [x9, x8]"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x50]"
+        ],
+        [
+          "str",
+          "x8, [x9]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x10, [x1, #0x78]"
+        ],
+        [
+          "str",
+          "x10, [x9, x8]"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x48]"
+        ],
+        [
+          "str",
+          "x8, [x9]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x10, [x1, #0x80]"
+        ],
+        [
+          "str",
+          "x10, [x9, x8]"
+        ],
+        [
+          "ldr",
+          "x8, [x1]"
+        ],
+        [
+          "str",
+          "x8, [x0]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "ldr",
+          "x10, [x1, #0x88]"
+        ],
+        [
+          "str",
+          "x10, [x0, x8]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x8, [x1, #0x90]"
+        ],
+        [
+          "mov",
+          "w1, #2"
+        ],
+        [
+          "str",
+          "x8, [x9]"
+        ],
+        [
+          "bl",
+          "plt:dlopen"
+        ],
+        [
+          "movi",
+          "v0.2d, #0000000000000000"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "add",
+          "x8, x8, #0xb08"
+        ],
+        [
+          "mov",
+          "x9, x19"
+        ],
+        [
+          "str",
+          "x8, [x9, #0x20]!"
+        ],
+        [
+          "mov",
+          "w8, #0x3f800000"
+        ],
+        [
+          "stur",
+          "x0, [x9, #-0x10]"
+        ],
+        [
+          "str",
+          "x9, [x9, #0x20]"
+        ],
+        [
+          "stur",
+          "q0, [x9, #0x38]"
+        ],
+        [
+          "stur",
+          "q0, [x9, #0x48]"
+        ],
+        [
+          "str",
+          "xzr, [x9, #0x58]"
+        ],
+        [
+          "str",
+          "w8, [x9, #0x60]"
+        ],
+        [
+          "cbnz",
+          "x0, local+308"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x545"
+        ],
+        [
+          "mov",
+          "w0, #6"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc"
+        ],
+        [
+          "tbnz",
+          "w0, #0, local+364"
+        ],
+        [
+          "ldr",
+          "x0, [x19, #0x10]"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x651"
+        ],
+        [
+          "bl",
+          "plt:dlsym"
+        ],
+        [
+          "mov",
+          "x8, x0"
+        ],
+        [
+          "sub",
+          "x0, x29, #4"
+        ],
+        [
+          "stur",
+          "wzr, [x29, #-4]"
+        ],
+        [
+          "blr",
+          "x8"
+        ],
+        [
+          "str",
+          "x0, [x19, #0x50]"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "ldr",
+          "x21, [sp, #0x20]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0x10]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x40"
+        ],
+        [
+          "retaa",
+          ""
+        ],
+        [
+          "bl",
+          "plt:__errno"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "ldr",
+          "w21, [x0]"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x5ed"
+        ],
+        [
+          "adrp",
+          "x4, <linked-address>"
+        ],
+        [
+          "add",
+          "x4, x4, #0x545"
+        ],
+        [
+          "add",
+          "x0, x29, #0x18"
+        ],
+        [
+          "mov",
+          "w2, #0x2f"
+        ],
+        [
+          "mov",
+          "w3, #6"
+        ],
+        [
+          "mov",
+          "w5, #-1"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i"
+        ],
+        [
+          "add",
+          "x0, x29, #0x18"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base10LogMessage6streamEv"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x5d5"
+        ],
+        [
+          "mov",
+          "w2, #0xd"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x5e3"
+        ],
+        [
+          "mov",
+          "w2, #9"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x1, <linked-address>"
+        ],
+        [
+          "mov",
+          "w2, #0xe"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x624"
+        ],
+        [
+          "mov",
+          "w2, #0x10"
+        ],
+        [
+          "bl",
+          "function:_ZNSt3__124__put_character_sequenceB8nn200000IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m"
+        ],
+        [
+          "add",
+          "x0, x29, #0x18"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android4base10LogMessageD1Ev"
+        ],
+        [
+          "str",
+          "w21, [x20]"
+        ],
+        [
+          "b",
+          "local+308"
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHal8activateEib": [
+        [
+          "bti",
+          "c"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0x50]"
+        ],
+        [
+          "subs",
+          "w10, w1, #0x10, lsl #12"
+        ],
+        [
+          "csel",
+          "w1, w1, w10, lt"
+        ],
+        [
+          "ldr",
+          "x9, [x0]"
+        ],
+        [
+          "ldr",
+          "x16, [x9, #0x78]"
+        ],
+        [
+          "br",
+          "x16"
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHal5batchEill": [
+        [
+          "bti",
+          "c"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0x50]"
+        ],
+        [
+          "subs",
+          "w9, w1, #0x10, lsl #12"
+        ],
+        [
+          "csel",
+          "w1, w1, w9, lt"
+        ],
+        [
+          "ldr",
+          "x10, [x0]"
+        ],
+        [
+          "ldr",
+          "x16, [x10, #0x88]"
+        ],
+        [
+          "br",
+          "x16"
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHal5flushEi": [
+        [
+          "bti",
+          "c"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0x50]"
+        ],
+        [
+          "subs",
+          "w10, w1, #0x10, lsl #12"
+        ],
+        [
+          "csel",
+          "w1, w1, w10, lt"
+        ],
+        [
+          "ldr",
+          "x9, [x0]"
+        ],
+        [
+          "ldr",
+          "x16, [x9, #0x90]"
+        ],
+        [
+          "br",
+          "x16"
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHal10initializeERKNS_2spINS2_14implementation17IHalProxyCallbackEEE": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #-0x40]!"
+        ],
+        [
+          "str",
+          "x23, [sp, #0x10]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0x20]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "mov",
+          "x29, sp"
+        ],
+        [
+          "mov",
+          "x21, x0"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "mov",
+          "x19, x8"
+        ],
+        [
+          "ldr",
+          "x23, [x21, #0x58]!"
+        ],
+        [
+          "ldr",
+          "x22, [x1]"
+        ],
+        [
+          "cbz",
+          "x22, local+68"
+        ],
+        [
+          "ldr",
+          "x8, [x22]"
+        ],
+        [
+          "mov",
+          "x1, x21"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "add",
+          "x0, x22, x8"
+        ],
+        [
+          "bl",
+          "plt:_ZNK7android7RefBase9incStrongEPKv"
+        ],
+        [
+          "cbz",
+          "x23, local+92"
+        ],
+        [
+          "ldr",
+          "x8, [x23]"
+        ],
+        [
+          "mov",
+          "x1, x21"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "add",
+          "x0, x23, x8"
+        ],
+        [
+          "bl",
+          "plt:_ZNK7android7RefBase9decStrongEPKv"
+        ],
+        [
+          "ldr",
+          "x8, [x21]"
+        ],
+        [
+          "cmp",
+          "x23, x8"
+        ],
+        [
+          "b.eq",
+          "local+108"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android14sp_report_raceEv"
+        ],
+        [
+          "str",
+          "x22, [x20, #0x58]"
+        ],
+        [
+          "ldr",
+          "x21, [x20, #0x50]"
+        ],
+        [
+          "add",
+          "x1, x29, #0x18"
+        ],
+        [
+          "ldr",
+          "x8, [x20, #8]!"
+        ],
+        [
+          "str",
+          "x20, [x29, #0x18]"
+        ],
+        [
+          "ldur",
+          "x8, [x8, #-0x18]"
+        ],
+        [
+          "add",
+          "x0, x20, x8"
+        ],
+        [
+          "bl",
+          "plt:_ZNK7android7RefBase9incStrongEPKv"
+        ],
+        [
+          "ldr",
+          "x8, [x21]"
+        ],
+        [
+          "add",
+          "x1, x29, #0x18"
+        ],
+        [
+          "mov",
+          "x0, x21"
+        ],
+        [
+          "ldr",
+          "x9, [x8, #0xd8]"
+        ],
+        [
+          "mov",
+          "x8, x19"
+        ],
+        [
+          "blr",
+          "x9"
+        ],
+        [
+          "ldr",
+          "x8, [x29, #0x18]"
+        ],
+        [
+          "cbz",
+          "x8, local+192"
+        ],
+        [
+          "ldr",
+          "x9, [x8]"
+        ],
+        [
+          "add",
+          "x1, x29, #0x18"
+        ],
+        [
+          "ldur",
+          "x9, [x9, #-0x18]"
+        ],
+        [
+          "add",
+          "x0, x8, x9"
+        ],
+        [
+          "bl",
+          "plt:_ZNK7android7RefBase9decStrongEPKv"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "ldr",
+          "x23, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0x20]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x40"
+        ],
+        [
+          "retaa",
+          ""
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHal10postEventsERKNSt3__16vectorINS2_5EventENS7_9allocatorIS9_EEEENS1_4V2_014implementation14ScopedWakelockE": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x110"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0xb0]"
+        ],
+        [
+          "stp",
+          "x28, x27, [sp, #0xc0]"
+        ],
+        [
+          "stp",
+          "x26, x25, [sp, #0xd0]"
+        ],
+        [
+          "stp",
+          "x24, x23, [sp, #0xe0]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0xf0]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x100]"
+        ],
+        [
+          "add",
+          "x29, sp, #0xb0"
+        ],
+        [
+          "ldp",
+          "x27, x11, [x1]"
+        ],
+        [
+          "mov",
+          "x19, x2"
+        ],
+        [
+          "mov",
+          "x23, x1"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "stp",
+          "xzr, xzr, [x29, #-0x20]"
+        ],
+        [
+          "stur",
+          "xzr, [x29, #-0x10]"
+        ],
+        [
+          "cmp",
+          "x27, x11"
+        ],
+        [
+          "b.eq",
+          "local+604"
+        ],
+        [
+          "mov",
+          "x12, #0x3333333333333333"
+        ],
+        [
+          "mov",
+          "w13, #0x267e"
+        ],
+        [
+          "mov",
+          "x14, #-0x3333333333333334"
+        ],
+        [
+          "mov",
+          "x26, xzr"
+        ],
+        [
+          "movk",
+          "x12, #0x333, lsl #48"
+        ],
+        [
+          "movk",
+          "w13, #0x1fa, lsl #16"
+        ],
+        [
+          "mov",
+          "w28, #5"
+        ],
+        [
+          "movk",
+          "x14, #0xcccd"
+        ],
+        [
+          "str",
+          "x11, [sp]"
+        ],
+        [
+          "b",
+          "local+152"
+        ],
+        [
+          "str",
+          "x21, [x26]"
+        ],
+        [
+          "stp",
+          "w25, w28, [x26, #8]"
+        ],
+        [
+          "ldp",
+          "q0, q1, [sp, #0x50]"
+        ],
+        [
+          "ldp",
+          "q3, q2, [sp, #0x70]"
+        ],
+        [
+          "stp",
+          "q0, q1, [x26, #0x10]"
+        ],
+        [
+          "stp",
+          "q3, q2, [x26, #0x30]"
+        ],
+        [
+          "add",
+          "x26, x26, #0x50"
+        ],
+        [
+          "stur",
+          "x26, [x29, #-0x18]"
+        ],
+        [
+          "add",
+          "x27, x27, #0x50"
+        ],
+        [
+          "cmp",
+          "x27, x11"
+        ],
+        [
+          "b.eq",
+          "local+452"
+        ],
+        [
+          "ldr",
+          "w8, [x27, #0xc]"
+        ],
+        [
+          "cmp",
+          "w8, w13"
+        ],
+        [
+          "b.ne",
+          "local+140"
+        ],
+        [
+          "ldp",
+          "q0, q1, [x27, #0x10]"
+        ],
+        [
+          "ldr",
+          "w9, [x27, #8]"
+        ],
+        [
+          "ldur",
+          "x8, [x29, #-0x10]"
+        ],
+        [
+          "ldr",
+          "x21, [x27]"
+        ],
+        [
+          "add",
+          "w10, w9, #0x10, lsl #12"
+        ],
+        [
+          "cmp",
+          "w9, #0x10, lsl #12"
+        ],
+        [
+          "stp",
+          "q0, q1, [sp, #0x50]"
+        ],
+        [
+          "ldp",
+          "q2, q0, [x27, #0x30]"
+        ],
+        [
+          "csel",
+          "w25, w10, w9, lt"
+        ],
+        [
+          "cmp",
+          "x26, x8"
+        ],
+        [
+          "stp",
+          "q2, q0, [sp, #0x70]"
+        ],
+        [
+          "b.lo",
+          "local+108"
+        ],
+        [
+          "ldur",
+          "x22, [x29, #-0x20]"
+        ],
+        [
+          "sub",
+          "x24, x26, x22"
+        ],
+        [
+          "asr",
+          "x9, x24, #4"
+        ],
+        [
+          "mul",
+          "x26, x9, x14"
+        ],
+        [
+          "add",
+          "x9, x26, #1"
+        ],
+        [
+          "cmp",
+          "x9, x12"
+        ],
+        [
+          "b.hi",
+          "local+964"
+        ],
+        [
+          "sub",
+          "x8, x8, x22"
+        ],
+        [
+          "mov",
+          "x10, #-0x6666666666666667"
+        ],
+        [
+          "mov",
+          "x28, #0x3333333333333333"
+        ],
+        [
+          "str",
+          "x8, [sp, #8]"
+        ],
+        [
+          "asr",
+          "x8, x8, #4"
+        ],
+        [
+          "movk",
+          "x10, #0x199, lsl #48"
+        ],
+        [
+          "movk",
+          "x28, #0x333, lsl #48"
+        ],
+        [
+          "mul",
+          "x8, x8, x14"
+        ],
+        [
+          "cmp",
+          "x8, x10"
+        ],
+        [
+          "b.hs",
+          "local+292"
+        ],
+        [
+          "lsl",
+          "x8, x8, #1"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "csel",
+          "x28, x8, x9, hi"
+        ],
+        [
+          "cbz",
+          "x28, local+320"
+        ],
+        [
+          "cmp",
+          "x28, x12"
+        ],
+        [
+          "b.hi",
+          "local+968"
+        ],
+        [
+          "add",
+          "x8, x28, x28, lsl #2"
+        ],
+        [
+          "lsl",
+          "x0, x8, #4"
+        ],
+        [
+          "bl",
+          "plt:_Znwm"
+        ],
+        [
+          "b",
+          "local+324"
+        ],
+        [
+          "mov",
+          "x0, xzr"
+        ],
+        [
+          "mov",
+          "w9, #0x50"
+        ],
+        [
+          "ldp",
+          "q0, q1, [sp, #0x50]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "madd",
+          "x8, x26, x9, x0"
+        ],
+        [
+          "mov",
+          "x1, x22"
+        ],
+        [
+          "mov",
+          "x2, x24"
+        ],
+        [
+          "str",
+          "x21, [x8]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "madd",
+          "x21, x28, x9, x0"
+        ],
+        [
+          "mov",
+          "w28, #5"
+        ],
+        [
+          "stp",
+          "q0, q1, [x8, #0x10]"
+        ],
+        [
+          "ldp",
+          "q0, q1, [sp, #0x70]"
+        ],
+        [
+          "stp",
+          "w25, w28, [x8, #8]"
+        ],
+        [
+          "sub",
+          "x25, x8, x24"
+        ],
+        [
+          "add",
+          "x26, x8, #0x50"
+        ],
+        [
+          "mov",
+          "x0, x25"
+        ],
+        [
+          "stp",
+          "q0, q1, [x8, #0x30]"
+        ],
+        [
+          "bl",
+          "plt:memcpy"
+        ],
+        [
+          "stur",
+          "x25, [x29, #-0x20]"
+        ],
+        [
+          "stur",
+          "x21, [x29, #-0x10]"
+        ],
+        [
+          "cbz",
+          "x22, local+420"
+        ],
+        [
+          "ldr",
+          "x1, [sp, #8]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPvm"
+        ],
+        [
+          "mov",
+          "x12, #0x3333333333333333"
+        ],
+        [
+          "ldr",
+          "x11, [sp]"
+        ],
+        [
+          "mov",
+          "w13, #0x267e"
+        ],
+        [
+          "mov",
+          "x14, #-0x3333333333333334"
+        ],
+        [
+          "movk",
+          "x12, #0x333, lsl #48"
+        ],
+        [
+          "movk",
+          "w13, #0x1fa, lsl #16"
+        ],
+        [
+          "movk",
+          "x14, #0xcccd"
+        ],
+        [
+          "b",
+          "local+136"
+        ],
+        [
+          "ldur",
+          "x22, [x29, #-0x20]"
+        ],
+        [
+          "cmp",
+          "x22, x26"
+        ],
+        [
+          "b.eq",
+          "local+604"
+        ],
+        [
+          "ldp",
+          "x24, x8, [x23]"
+        ],
+        [
+          "sub",
+          "x25, x8, x24"
+        ],
+        [
+          "cmp",
+          "x25, #1"
+        ],
+        [
+          "b.lt",
+          "local+900"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x10]"
+        ],
+        [
+          "sub",
+          "x10, x9, x26"
+        ],
+        [
+          "cmp",
+          "x25, x10"
+        ],
+        [
+          "b.le",
+          "local+712"
+        ],
+        [
+          "sub",
+          "x23, x26, x22"
+        ],
+        [
+          "asr",
+          "x8, x25, #4"
+        ],
+        [
+          "mov",
+          "x10, #-0x3333333333333334"
+        ],
+        [
+          "asr",
+          "x11, x23, #4"
+        ],
+        [
+          "movk",
+          "x10, #0xcccd"
+        ],
+        [
+          "mul",
+          "x8, x8, x10"
+        ],
+        [
+          "mul",
+          "x27, x11, x10"
+        ],
+        [
+          "add",
+          "x8, x27, x8"
+        ],
+        [
+          "cmp",
+          "x8, x12"
+        ],
+        [
+          "b.hi",
+          "local+964"
+        ],
+        [
+          "sub",
+          "x21, x9, x22"
+        ],
+        [
+          "asr",
+          "x9, x21, #4"
+        ],
+        [
+          "mul",
+          "x9, x9, x10"
+        ],
+        [
+          "lsl",
+          "x10, x9, #1"
+        ],
+        [
+          "cmp",
+          "x10, x8"
+        ],
+        [
+          "csel",
+          "x8, x10, x8, hi"
+        ],
+        [
+          "mov",
+          "x10, #-0x6666666666666667"
+        ],
+        [
+          "movk",
+          "x10, #0x199, lsl #48"
+        ],
+        [
+          "cmp",
+          "x9, x10"
+        ],
+        [
+          "csel",
+          "x26, x8, x12, lo"
+        ],
+        [
+          "cbz",
+          "x26, local+784"
+        ],
+        [
+          "cmp",
+          "x26, x12"
+        ],
+        [
+          "b.hi",
+          "local+968"
+        ],
+        [
+          "add",
+          "x8, x26, x26, lsl #2"
+        ],
+        [
+          "lsl",
+          "x0, x8, #4"
+        ],
+        [
+          "bl",
+          "plt:_Znwm"
+        ],
+        [
+          "b",
+          "local+788"
+        ],
+        [
+          "ldr",
+          "x20, [x20, #0x58]"
+        ],
+        [
+          "add",
+          "x0, sp, #0x30"
+        ],
+        [
+          "mov",
+          "x1, x19"
+        ],
+        [
+          "add",
+          "x19, sp, #0x30"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockC1EOS4_"
+        ],
+        [
+          "ldr",
+          "x8, [x20]"
+        ],
+        [
+          "add",
+          "x2, sp, #0x30"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "mov",
+          "x1, x23"
+        ],
+        [
+          "ldr",
+          "x8, [x8, #0x80]"
+        ],
+        [
+          "blr",
+          "x8"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockD1Ev"
+        ],
+        [
+          "ldur",
+          "x0, [x29, #-0x20]"
+        ],
+        [
+          "cbz",
+          "x0, local+680"
+        ],
+        [
+          "ldur",
+          "x8, [x29, #-0x10]"
+        ],
+        [
+          "stur",
+          "x0, [x29, #-0x18]"
+        ],
+        [
+          "sub",
+          "x1, x8, x0"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPvm"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x100]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0xf0]"
+        ],
+        [
+          "ldp",
+          "x24, x23, [sp, #0xe0]"
+        ],
+        [
+          "ldp",
+          "x26, x25, [sp, #0xd0]"
+        ],
+        [
+          "ldp",
+          "x28, x27, [sp, #0xc0]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0xb0]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x110"
+        ],
+        [
+          "retaa",
+          ""
+        ],
+        [
+          "cmp",
+          "x24, x8"
+        ],
+        [
+          "b.eq",
+          "local+776"
+        ],
+        [
+          "mov",
+          "x9, x26"
+        ],
+        [
+          "ldr",
+          "q0, [x24]"
+        ],
+        [
+          "add",
+          "x9, x9, #0x50"
+        ],
+        [
+          "str",
+          "q0, [x26]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x24, #0x30]"
+        ],
+        [
+          "ldp",
+          "q2, q3, [x24, #0x10]"
+        ],
+        [
+          "add",
+          "x24, x24, #0x50"
+        ],
+        [
+          "cmp",
+          "x24, x8"
+        ],
+        [
+          "stp",
+          "q1, q0, [x26, #0x30]"
+        ],
+        [
+          "stp",
+          "q2, q3, [x26, #0x10]"
+        ],
+        [
+          "add",
+          "x26, x26, #0x50"
+        ],
+        [
+          "b.ne",
+          "local+724"
+        ],
+        [
+          "stur",
+          "x9, [x29, #-0x18]"
+        ],
+        [
+          "b",
+          "local+900"
+        ],
+        [
+          "stur",
+          "x26, [x29, #-0x18]"
+        ],
+        [
+          "b",
+          "local+900"
+        ],
+        [
+          "mov",
+          "x0, xzr"
+        ],
+        [
+          "mov",
+          "w8, #0x50"
+        ],
+        [
+          "madd",
+          "x8, x27, x8, x0"
+        ],
+        [
+          "add",
+          "x27, x8, x25"
+        ],
+        [
+          "mov",
+          "x9, x8"
+        ],
+        [
+          "ldr",
+          "q0, [x24]"
+        ],
+        [
+          "subs",
+          "x25, x25, #0x50"
+        ],
+        [
+          "str",
+          "q0, [x9]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x24, #0x30]"
+        ],
+        [
+          "ldp",
+          "q2, q3, [x24, #0x10]"
+        ],
+        [
+          "add",
+          "x24, x24, #0x50"
+        ],
+        [
+          "stp",
+          "q1, q0, [x9, #0x30]"
+        ],
+        [
+          "stp",
+          "q2, q3, [x9, #0x10]"
+        ],
+        [
+          "add",
+          "x9, x9, #0x50"
+        ],
+        [
+          "b.ne",
+          "local+804"
+        ],
+        [
+          "mov",
+          "w9, #0x50"
+        ],
+        [
+          "sub",
+          "x24, x8, x23"
+        ],
+        [
+          "mov",
+          "x1, x22"
+        ],
+        [
+          "mul",
+          "x9, x26, x9"
+        ],
+        [
+          "mov",
+          "x2, x23"
+        ],
+        [
+          "add",
+          "x25, x0, x9"
+        ],
+        [
+          "mov",
+          "x0, x24"
+        ],
+        [
+          "bl",
+          "plt:memcpy"
+        ],
+        [
+          "stp",
+          "x24, x27, [x29, #-0x20]"
+        ],
+        [
+          "stur",
+          "x25, [x29, #-0x10]"
+        ],
+        [
+          "cbz",
+          "x22, local+900"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "mov",
+          "x1, x21"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPvm"
+        ],
+        [
+          "ldr",
+          "x20, [x20, #0x58]"
+        ],
+        [
+          "add",
+          "x0, sp, #0x10"
+        ],
+        [
+          "mov",
+          "x1, x19"
+        ],
+        [
+          "add",
+          "x19, sp, #0x10"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockC1EOS4_"
+        ],
+        [
+          "ldr",
+          "x8, [x20]"
+        ],
+        [
+          "sub",
+          "x1, x29, #0x20"
+        ],
+        [
+          "add",
+          "x2, sp, #0x10"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "ldr",
+          "x8, [x8, #0x80]"
+        ],
+        [
+          "blr",
+          "x8"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockD1Ev"
+        ],
+        [
+          "ldur",
+          "x0, [x29, #-0x20]"
+        ],
+        [
+          "cbnz",
+          "x0, local+664"
+        ],
+        [
+          "b",
+          "local+680"
+        ],
+        [
+          "bl",
+          "function:_ZNKSt3__16vectorIN7android8hardware7sensors4V2_15EventENS_9allocatorIS5_EEE20__throw_length_errorB8nn200000Ev"
+        ],
+        [
+          "bl",
+          "function:_ZSt28__throw_bad_array_new_lengthB8nn200000v"
+        ]
+      ],
+      "_ZN7android8hardware7sensors4V2_16subhal14implementation11qsh_wrapper13SensorsSubHal18getSensorsList_2_1ENSt3__18functionIFvRKNS0_8hidl_vecINS2_10SensorInfoEEEEEE": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x50"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0x30]"
+        ],
+        [
+          "str",
+          "x19, [sp, #0x40]"
+        ],
+        [
+          "add",
+          "x29, sp, #0x30"
+        ],
+        [
+          "adrp",
+          "x9, <linked-address>"
+        ],
+        [
+          "add",
+          "x9, x9, #0xb50"
+        ],
+        [
+          "mov",
+          "x19, sp"
+        ],
+        [
+          "stp",
+          "x9, x0, [sp]"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0x50]"
+        ],
+        [
+          "str",
+          "x1, [sp, #0x10]"
+        ],
+        [
+          "mov",
+          "x1, sp"
+        ],
+        [
+          "str",
+          "x19, [sp, #0x20]"
+        ],
+        [
+          "ldr",
+          "x9, [x0]"
+        ],
+        [
+          "ldr",
+          "x9, [x9, #0xb8]"
+        ],
+        [
+          "blr",
+          "x9"
+        ],
+        [
+          "ldr",
+          "x0, [sp, #0x20]"
+        ],
+        [
+          "cmp",
+          "x0, x19"
+        ],
+        [
+          "b.eq",
+          "local+88"
+        ],
+        [
+          "cbz",
+          "x0, local+104"
+        ],
+        [
+          "mov",
+          "w8, #0x28"
+        ],
+        [
+          "b",
+          "local+92"
+        ],
+        [
+          "mov",
+          "w8, #0x20"
+        ],
+        [
+          "ldr",
+          "x9, [x0]"
+        ],
+        [
+          "ldr",
+          "x8, [x9, x8]"
+        ],
+        [
+          "blr",
+          "x8"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0x30]"
+        ],
+        [
+          "ldr",
+          "x19, [sp, #0x40]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x50"
+        ],
+        [
+          "retaa",
+          ""
+        ]
+      ]
+    },
+    "literals": [
+      "sensors.qsh.so",
+      "sensorsHalGetSubHal_2_1"
+    ],
+    "payload": {
+      "private_type_preserved": 33171070,
+      "extra_alias_type": 5,
+      "alias_handle_add": 65536,
+      "carrier_bytes": 80,
+      "data_offset": 16,
+      "original_private_events_preserved": true
+    }
+  },
+  "qsh": {
+    "reference_provenance": "The two sensors_timeutil method bodies are decoded from the previously reviewed 604-byte QSH guard window, split at their complete 228-byte and 376-byte symbol sizes. The old virtual address is not used to locate methods.",
+    "abi": {
+      "class": 64,
+      "machine": "AArch64",
+      "needed": [
+        "libsns_direct_channel_stub.so",
+        "libcdsprpc.so",
+        "libprotobuf-cpp-lite-21.12.so",
+        "liblog.so",
+        "libsnsapi.so",
+        "libqsh.so",
+        "libsnsdiaglog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libsensorslog.so",
+        "libhardware.so",
+        "libhidlbase.so",
+        "libjsoncpp.so",
+        "libui.so",
+        "libcwb_client_vendor.so",
+        "vendor.oplus.hardware.cwb@1.0.so",
+        "android.hardware.sensors@2.0.so",
+        "android.hardware.sensors@2.1.so",
+        "android.hardware.sensors@2.0-ScopedWakelock.so",
+        "android.hardware.graphics.allocator-V2-ndk.so",
+        "mapper.qti.so",
+        "libsnsutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "strong_imports": [
+        "AIMapper_loadIMapper",
+        "_Unwind_Resume",
+        "_Z11trigger_ssrv",
+        "_Z15sns_log_messageiPKcz",
+        "_ZN11sensors_log7set_tagEPKc",
+        "_ZN11sensors_log9get_levelEv",
+        "_ZN11sensors_log9set_levelENS_9log_levelE",
+        "_ZN11suid_lookup12request_suidENSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb",
+        "_ZN11suid_lookupC1ENSt3__18functionIFvRKNS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKNS0_6vectorI10sensor_uidNS5_ISB_EEEEEEE",
+        "_ZN11suid_lookupD1Ev",
+        "_ZN12sns_wakelock11get_n_locksEj",
+        "_ZN12sns_wakelock11put_n_locksEj",
+        "_ZN12sns_wakelock12get_instanceEv",
+        "_ZN13qsh_interface6createE19qsh_connection_type15qsh_conn_config",
+        "_ZN13sns_cal_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN13sns_cal_eventD1Ev",
+        "_ZN13sns_sar_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN13sns_sar_eventD1Ev",
+        "_ZN14oplus_wakelock3getEv",
+        "_ZN14oplus_wakelock3putEb",
+        "_ZN14oplus_wakelockC1ENSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE",
+        "_ZN14oplus_wakelockD1Ev",
+        "_ZN14sns_hall_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN14sns_hall_eventD1Ev",
+        "_ZN14sns_step_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN14sns_step_eventD1Ev",
+        "_ZN16sensors_diag_log13log_event_msgERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pc",
+        "_ZN16sensors_diag_log15log_request_msgERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pc",
+        "_ZN16sensors_diag_log16log_response_msgEjRKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEPc",
+        "_ZN16sensors_diag_log24update_client_connect_idEm",
+        "_ZN16sensors_diag_logC1Ev",
+        "_ZN16sensors_diag_logD1Ev",
+        "_ZN18sns_std_attr_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN18sns_std_attr_eventD1Ev",
+        "_ZN18sns_std_attr_value8CopyFromERKS_",
+        "_ZN18sns_std_attr_valueC1ERKS_",
+        "_ZN18sns_std_attr_valueC2EPN6google8protobuf5ArenaEb",
+        "_ZN18sns_std_attr_valueD1Ev",
+        "_ZN19sns_proximity_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN19sns_proximity_eventD1Ev",
+        "_ZN20sns_client_event_msgC2EPN6google8protobuf5ArenaEb",
+        "_ZN20sns_client_event_msgD1Ev",
+        "_ZN20sns_heart_rate_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN20sns_heart_rate_eventD1Ev",
+        "_ZN20sns_light_level_dataC2EPN6google8protobuf5ArenaEb",
+        "_ZN20sns_light_level_dataD1Ev",
+        "_ZN20sns_std_sensor_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN20sns_std_sensor_eventD1Ev",
+        "_ZN21sns_std_sensor_configC2EPN6google8protobuf5ArenaEb",
+        "_ZN21sns_std_sensor_configD1Ev",
+        "_ZN21sns_step_event_configC2EPN6google8protobuf5ArenaEb",
+        "_ZN21sns_step_event_configD1Ev",
+        "_ZN22sns_client_request_msg12InternalSwapEPS_",
+        "_ZN22sns_client_request_msg8CopyFromERKS_",
+        "_ZN22sns_client_request_msgC2EPN6google8protobuf5ArenaEb",
+        "_ZN22sns_client_request_msgD1Ev",
+        "_ZN24sns_offbody_detect_eventC2EPN6google8protobuf5ArenaEb",
+        "_ZN24sns_offbody_detect_eventD1Ev",
+        "_ZN24sns_screenshot_info_dataC2EPN6google8protobuf5ArenaEb",
+        "_ZN24sns_screenshot_info_dataD1Ev",
+        "_ZN29sns_direct_channel_config_msg32clear_channel_config_msg_payloadEv",
+        "_ZN29sns_direct_channel_config_msgC2EPN6google8protobuf5ArenaEb",
+        "_ZN29sns_direct_channel_config_msgD1Ev",
+        "_ZN29sns_direct_channel_create_msgC2EPN6google8protobuf5ArenaEb",
+        "_ZN29sns_direct_channel_create_msgD1Ev",
+        "_ZN4Json15parseFromStreamERKNS_10CharReader7FactoryERNSt3__113basic_istreamIcNS4_11char_traitsIcEEEEPNS_5ValueEPNS4_12basic_stringIcS7_NS4_9allocatorIcEEEE",
+        "_ZN4Json17CharReaderBuilderC1Ev",
+        "_ZN4Json17CharReaderBuilderD1Ev",
+        "_ZN4Json17CharReaderBuilderixERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+        "_ZN4Json5ValueC1ENS_9ValueTypeE",
+        "_ZN4Json5ValueC1Eb",
+        "_ZN4Json5ValueD1Ev",
+        "_ZN4Json5ValueaSEOS0_",
+        "_ZN4Json5ValueaSERKS0_",
+        "_ZN4Json5ValueixEPKc",
+        "_ZN4Json5ValueixERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+        "_ZN6google8protobuf11MessageLite14ParseFromArrayEPKvi",
+        "_ZN6google8protobuf11MessageLite15ParseFromStringERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+        "_ZN6google8protobuf13RepeatedFieldIjE7ReserveEi",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI12sns_std_suidJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI15sns_std_requestJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI26sns_std_request_batch_specJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI27sns_resampler_client_configJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI28sns_direct_channel_stream_idJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI32sns_direct_channel_set_ts_offsetJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI33sns_direct_channel_set_client_reqJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI36sns_direct_channel_remove_client_reqJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI37sns_client_request_msg_suspend_configJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI50sns_direct_channel_create_msg_shared_buffer_configJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf5Arena18CreateMaybeMessageI74sns_direct_channel_set_client_req_structured_mux_channel_stream_attributesJEEEPT_PS1_DpOT0_",
+        "_ZN6google8protobuf8internal14ArenaStringPtr12ClearToEmptyEv",
+        "_ZN6google8protobuf8internal14ArenaStringPtr3SetERKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEPNS0_5ArenaE",
+        "_ZN6google8protobuf8internal26fixed_address_empty_stringE",
+        "_ZN7android14sp_report_raceEv",
+        "_ZN7android19elapsedRealtimeNanoEv",
+        "_ZN7android4hidl4base4V1_05IBase11linkToDeathERKNS_2spINS_8hardware20hidl_death_recipientEEEm",
+        "_ZN7android4hidl4base4V1_05IBase12getDebugInfoENSt3__18functionIFvRKNS2_9DebugInfoEEEE",
+        "_ZN7android4hidl4base4V1_05IBase12getHashChainENSt3__18functionIFvRKNS_8hardware8hidl_vecINS6_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android4hidl4base4V1_05IBase13unlinkToDeathERKNS_2spINS_8hardware20hidl_death_recipientEEE",
+        "_ZN7android4hidl4base4V1_05IBase14interfaceChainENSt3__18functionIFvRKNS_8hardware8hidl_vecINS6_11hidl_stringEEEEEE",
+        "_ZN7android4hidl4base4V1_05IBase19interfaceDescriptorENSt3__18functionIFvRKNS_8hardware11hidl_stringEEEE",
+        "_ZN7android4hidl4base4V1_05IBase21notifySyspropsChangedEv",
+        "_ZN7android4hidl4base4V1_05IBase21setHALInstrumentationEv",
+        "_ZN7android4hidl4base4V1_05IBase4pingEv",
+        "_ZN7android4hidl4base4V1_05IBase5debugERKNS_8hardware11hidl_handleERKNS4_8hidl_vecINS4_11hidl_stringEEE",
+        "_ZN7android7RefBase10onFirstRefEv",
+        "_ZN7android7RefBase13onLastWeakRefEPKv",
+        "_ZN7android7RefBase15onLastStrongRefEPKv",
+        "_ZN7android7RefBase20onIncStrongAttemptedEjPKv",
+        "_ZN7android7RefBaseC2Ev",
+        "_ZN7android7RefBaseD2Ev",
+        "_ZN7android8hardware11hidl_stringC1Ev",
+        "_ZN7android8hardware11hidl_stringD1Ev",
+        "_ZN7android8hardware11hidl_stringaSEPKc",
+        "_ZN7android8hardware7details14logAlwaysFatalEPKc",
+        "_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockC1EOS4_",
+        "_ZN7android8hardware7sensors4V2_014implementation14ScopedWakelockD1Ev",
+        "_ZN7android8hardware7sensors4V2_08ISensors11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+        "_ZN7android8hardware7sensors4V2_08ISensors12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+        "_ZN7android8hardware7sensors4V2_08ISensors21notifySyspropsChangedEv",
+        "_ZN7android8hardware7sensors4V2_08ISensors21setHALInstrumentationEv",
+        "_ZN7android8hardware7sensors4V2_08ISensors4pingEv",
+        "_ZN7android8hardware7sensors4V2_08ISensors5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+        "_ZN7android8hardware7sensors4V2_18ISensors12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+        "_ZN7android8hardware7sensors4V2_18ISensors21notifySyspropsChangedEv",
+        "_ZN7android8hardware7sensors4V2_18ISensors21setHALInstrumentationEv",
+        "_ZN7android8hardware7sensors4V2_18ISensors4pingEv",
+        "_ZN7android8hardware7sensors4V2_18ISensors5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+        "_ZN9CwbClient12getScreenRGBEN7android9FloatRectElPNSt3__16vectorIiNS2_9allocatorIiEEEEPl",
+        "_ZN9CwbClient18activateScreenShotEN7android9FloatRectEb",
+        "_ZN9CwbClientC1Ev",
+        "_ZNK4Json5Value8asStringEv",
+        "_ZNK4Json5Value8isObjectEv",
+        "_ZNK6google8protobuf11MessageLite17SerializeToStringEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+        "_ZNK7android7RefBase9decStrongEPKv",
+        "_ZNK7android7RefBase9incStrongEPKv",
+        "_ZNK7android8hardware11hidl_handlecvPK13native_handleEv",
+        "_ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info",
+        "_ZNKSt3__16locale9use_facetERNS0_2idE",
+        "_ZNKSt3__18ios_base6getlocEv",
+        "_ZNKSt9exception4whatEv",
+        "_ZNSt11logic_errorC2EPKc",
+        "_ZNSt12length_errorD1Ev",
+        "_ZNSt12out_of_rangeD1Ev",
+        "_ZNSt13runtime_errorC1EPKc",
+        "_ZNSt13runtime_errorC1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE",
+        "_ZNSt13runtime_errorD1Ev",
+        "_ZNSt20bad_array_new_lengthC1Ev",
+        "_ZNSt20bad_array_new_lengthD1Ev",
+        "_ZNSt3__111this_thread9sleep_forERKNS_6chrono8durationIxNS_5ratioILl1ELl1000000000EEEEE",
+        "_ZNSt3__112__next_primeEm",
+        "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEmmmmmmPKc",
+        "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm",
+        "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEmc",
+        "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKcm",
+        "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEmmmmmm",
+        "_ZNSt3__113basic_filebufIcNS_11char_traitsIcEEE5closeEv",
+        "_ZNSt3__113basic_filebufIcNS_11char_traitsIcEEEC1Ev",
+        "_ZNSt3__113basic_filebufIcNS_11char_traitsIcEEED1Ev",
+        "_ZNSt3__113basic_istreamIcNS_11char_traitsIcEEE6sentryC1ERS3_b",
+        "_ZNSt3__113basic_istreamIcNS_11char_traitsIcEEED2Ev",
+        "_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3_",
+        "_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev",
+        "_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEED2Ev",
+        "_ZNSt3__114basic_ifstreamIcNS_11char_traitsIcEEE4openEPKcj",
+        "_ZNSt3__114basic_ofstreamIcNS_11char_traitsIcEEE4openEPKcj",
+        "_ZNSt3__115__thread_structC1Ev",
+        "_ZNSt3__115__thread_structD1Ev",
+        "_ZNSt3__115recursive_mutex4lockEv",
+        "_ZNSt3__115recursive_mutex6unlockEv",
+        "_ZNSt3__115recursive_mutexC1Ev",
+        "_ZNSt3__115recursive_mutexD1Ev",
+        "_ZNSt3__118condition_variable10notify_oneEv",
+        "_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE",
+        "_ZNSt3__118condition_variableD1Ev",
+        "_ZNSt3__119__shared_weak_count14__release_weakEv",
+        "_ZNSt3__119__shared_weak_countD2Ev",
+        "_ZNSt3__119__thread_local_dataEv",
+        "_ZNSt3__120__throw_system_errorEiPKc",
+        "_ZNSt3__15ctypeIcE2idE",
+        "_ZNSt3__15mutex4lockEv",
+        "_ZNSt3__15mutex6unlockEv",
+        "_ZNSt3__15mutexD1Ev",
+        "_ZNSt3__16chrono12steady_clock3nowEv",
+        "_ZNSt3__16localeD1Ev",
+        "_ZNSt3__16thread4joinEv",
+        "_ZNSt3__16threadD1Ev",
+        "_ZNSt3__18ios_base33__set_badbit_and_consider_rethrowEv",
+        "_ZNSt3__18ios_base4initEPv",
+        "_ZNSt3__18ios_base5clearEj",
+        "_ZNSt3__19basic_iosIcNS_11char_traitsIcEEED2Ev",
+        "_ZNSt3__19to_stringEd",
+        "_ZNSt3__19to_stringEf",
+        "_ZNSt3__19to_stringEi",
+        "_ZNSt3__19to_stringEl",
+        "_ZNSt3__19to_stringEm",
+        "_ZNSt3__19to_stringEy",
+        "_ZNSt9exceptionD1Ev",
+        "_ZNSt9exceptionD2Ev",
+        "_ZSt9terminatev",
+        "_ZTTNSt3__114basic_ifstreamIcNS_11char_traitsIcEEEE",
+        "_ZTTNSt3__114basic_ofstreamIcNS_11char_traitsIcEEEE",
+        "_ZTVN10__cxxabiv117__class_type_infoE",
+        "_ZTVN10__cxxabiv120__si_class_type_infoE",
+        "_ZTVNSt3__114basic_ifstreamIcNS_11char_traitsIcEEEE",
+        "_ZTVNSt3__114basic_ofstreamIcNS_11char_traitsIcEEEE",
+        "_ZTVSt12length_error",
+        "_ZTVSt12out_of_range",
+        "_ZTVSt9exception",
+        "_ZdaPv",
+        "_ZdlPv",
+        "_Znam",
+        "_Znwm",
+        "__cfi_slowpath",
+        "__cxa_allocate_exception",
+        "__cxa_atexit",
+        "__cxa_begin_catch",
+        "__cxa_end_catch",
+        "__cxa_finalize",
+        "__cxa_free_exception",
+        "__cxa_get_exception_ptr",
+        "__cxa_guard_abort",
+        "__cxa_guard_acquire",
+        "__cxa_guard_release",
+        "__cxa_pure_virtual",
+        "__cxa_rethrow",
+        "__cxa_throw",
+        "__errno",
+        "__gxx_personality_v0",
+        "__open_2",
+        "__stack_chk_fail",
+        "__system_property_get",
+        "_sns_std_attr_value_default_instance_",
+        "_sns_std_suid_default_instance_",
+        "abort",
+        "access",
+        "atan2f",
+        "atof",
+        "atoi",
+        "clock_nanosleep",
+        "close",
+        "closedir",
+        "expf",
+        "fclose",
+        "fmodf",
+        "fopen",
+        "fread",
+        "fseek",
+        "fsync",
+        "ftell",
+        "getauxval",
+        "gettid",
+        "lseek",
+        "memchr",
+        "memcmp",
+        "memcpy",
+        "memmove",
+        "memset",
+        "native_handle_clone",
+        "native_handle_close",
+        "native_handle_delete",
+        "opendir",
+        "poll",
+        "pow",
+        "powf",
+        "property_get",
+        "property_set",
+        "pthread_cond_clockwait",
+        "pthread_create",
+        "pthread_detach",
+        "pthread_self",
+        "pthread_setname_np",
+        "pthread_setspecific",
+        "read",
+        "readdir",
+        "remote_handle64_close",
+        "remote_handle64_open",
+        "sched_setscheduler",
+        "sns_direct_channel_close",
+        "sns_direct_channel_config",
+        "sns_direct_channel_create",
+        "sns_direct_channel_delete",
+        "sns_direct_channel_open",
+        "sscanf",
+        "stat",
+        "strcmp",
+        "strerror",
+        "strlen",
+        "strncmp",
+        "timer_create",
+        "timer_settime",
+        "vsnprintf",
+        "wmemchr",
+        "write"
+      ]
+    },
+    "methods": {
+      "_ZN20oplus_high_pwm_lightC2E10sensor_uid18sensor_wakeup_typei": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x100"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0xa0]"
+        ],
+        [
+          "stp",
+          "x28, x27, [sp, #0xb0]"
+        ],
+        [
+          "stp",
+          "x26, x25, [sp, #0xc0]"
+        ],
+        [
+          "stp",
+          "x24, x23, [sp, #0xd0]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0xe0]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0xf0]"
+        ],
+        [
+          "add",
+          "x29, sp, #0xa0"
+        ],
+        [
+          "mrs",
+          "x24, tpidr_el0"
+        ],
+        [
+          "mov",
+          "w20, w4"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "stur",
+          "x8, [x29, #-8]"
+        ],
+        [
+          "stp",
+          "x1, x2, [sp, #8]"
+        ],
+        [
+          "bl",
+          "plt:_ZN10qsh_sensorC2E10sensor_uid18sensor_wakeup_type"
+        ],
+        [
+          "adrp",
+          "x21, <linked-address>"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x25, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x21, [x21, #0xf60]"
+        ],
+        [
+          "mov",
+          "w9, #0x267e"
+        ],
+        [
+          "str",
+          "w20, [x19, #0x2a4]"
+        ],
+        [
+          "movk",
+          "w9, #0x1fa, lsl #16"
+        ],
+        [
+          "str",
+          "xzr, [x19, #0x2a8]"
+        ],
+        [
+          "add",
+          "x1, x21, #0x10"
+        ],
+        [
+          "str",
+          "w9, [x19, #0x90]"
+        ],
+        [
+          "sub",
+          "x8, x1, x25"
+        ],
+        [
+          "str",
+          "x1, [x19]"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b8"
+        ],
+        [
+          "b.hi",
+          "local+908"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+908"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x70]"
+        ],
+        [
+          "mov",
+          "w1, #0x267e"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "movk",
+          "w1, #0x1fa, lsl #16"
+        ],
+        [
+          "blr",
+          "x8"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "sub",
+          "x8, x1, x25"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b8"
+        ],
+        [
+          "b.hi",
+          "local+932"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+932"
+        ],
+        [
+          "sub",
+          "x8, x1, x25"
+        ],
+        [
+          "adrp",
+          "x9, <linked-address>"
+        ],
+        [
+          "add",
+          "x9, x9, #0x405"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "str",
+          "x9, [x19, #0xb0]"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+960"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+960"
+        ],
+        [
+          "mov",
+          "w0, #0x20"
+        ],
+        [
+          "bl",
+          "plt:_Znwm"
+        ],
+        [
+          "adrp",
+          "x9, <linked-address>"
+        ],
+        [
+          "add",
+          "x9, x9, #0xe91"
+        ],
+        [
+          "mov",
+          "w8, #0x21"
+        ],
+        [
+          "ldr",
+          "q0, [x9]"
+        ],
+        [
+          "ldur",
+          "q1, [x9, #0xb]"
+        ],
+        [
+          "mov",
+          "w10, #0x1b"
+        ],
+        [
+          "str",
+          "x8, [sp, #0x18]"
+        ],
+        [
+          "stp",
+          "x10, x0, [sp, #0x20]"
+        ],
+        [
+          "str",
+          "q0, [x0]"
+        ],
+        [
+          "stur",
+          "q1, [x0, #0xb]"
+        ],
+        [
+          "strb",
+          "wzr, [x0, #0x1b]"
+        ],
+        [
+          "add",
+          "x1, sp, #0x18"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_ZN10qsh_sensor19set_sensor_typenameERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE"
+        ],
+        [
+          "ldrb",
+          "w8, [sp, #0x18]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+332"
+        ],
+        [
+          "ldr",
+          "x0, [sp, #0x28]"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPv"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "strb",
+          "wzr, [x19, #0x2a0]"
+        ],
+        [
+          "sub",
+          "x8, x1, x25"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+984"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+984"
+        ],
+        [
+          "ldp",
+          "x27, x28, [x19, #0x1c8]"
+        ],
+        [
+          "cmp",
+          "x27, x28"
+        ],
+        [
+          "b.hs",
+          "local+408"
+        ],
+        [
+          "mov",
+          "w8, #0x300"
+        ],
+        [
+          "str",
+          "w8, [x27], #4"
+        ],
+        [
+          "mov",
+          "x26, x27"
+        ],
+        [
+          "str",
+          "x27, [x19, #0x1c8]"
+        ],
+        [
+          "b",
+          "local+680"
+        ],
+        [
+          "ldr",
+          "x23, [x19, #0x1c0]"
+        ],
+        [
+          "sub",
+          "x21, x27, x23"
+        ],
+        [
+          "asr",
+          "x26, x21, #2"
+        ],
+        [
+          "adds",
+          "x8, x26, #1"
+        ],
+        [
+          "b.hs",
+          "local+1104"
+        ],
+        [
+          "lsr",
+          "x9, x8, #0x3e"
+        ],
+        [
+          "cbnz",
+          "x9, local+1108"
+        ],
+        [
+          "sub",
+          "x9, x28, x23"
+        ],
+        [
+          "mov",
+          "x11, #0x7ffffffffffffffc"
+        ],
+        [
+          "lsr",
+          "x10, x9, #1"
+        ],
+        [
+          "cmp",
+          "x10, x8"
+        ],
+        [
+          "csel",
+          "x8, x10, x8, hi"
+        ],
+        [
+          "cmp",
+          "x9, x11"
+        ],
+        [
+          "mov",
+          "x9, #0x3fffffffffffffff"
+        ],
+        [
+          "csel",
+          "x22, x8, x9, lo"
+        ],
+        [
+          "cbz",
+          "x22, local+484"
+        ],
+        [
+          "lsl",
+          "x0, x22, #2"
+        ],
+        [
+          "bl",
+          "plt:_Znwm"
+        ],
+        [
+          "b",
+          "local+488"
+        ],
+        [
+          "mov",
+          "x0, xzr"
+        ],
+        [
+          "add",
+          "x10, x0, x26, lsl #2"
+        ],
+        [
+          "add",
+          "x8, x0, x22, lsl #2"
+        ],
+        [
+          "mov",
+          "w11, #0x300"
+        ],
+        [
+          "subs",
+          "x9, x27, x23"
+        ],
+        [
+          "mov",
+          "x26, x10"
+        ],
+        [
+          "str",
+          "w11, [x26], #4"
+        ],
+        [
+          "b.eq",
+          "local+652"
+        ],
+        [
+          "sub",
+          "x9, x9, #4"
+        ],
+        [
+          "cmp",
+          "x9, #0x1c"
+        ],
+        [
+          "b.lo",
+          "local+620"
+        ],
+        [
+          "sub",
+          "x11, x27, x0"
+        ],
+        [
+          "sub",
+          "x11, x11, x21"
+        ],
+        [
+          "cmp",
+          "x11, #0x20"
+        ],
+        [
+          "b.lo",
+          "local+620"
+        ],
+        [
+          "lsr",
+          "x9, x9, #2"
+        ],
+        [
+          "sub",
+          "x14, x27, #0x10"
+        ],
+        [
+          "add",
+          "x11, x9, #1"
+        ],
+        [
+          "and",
+          "x12, x11, #0x7ffffffffffffff8"
+        ],
+        [
+          "lsl",
+          "x9, x12, #2"
+        ],
+        [
+          "mov",
+          "x15, x12"
+        ],
+        [
+          "sub",
+          "x13, x27, x9"
+        ],
+        [
+          "sub",
+          "x9, x10, x9"
+        ],
+        [
+          "sub",
+          "x10, x10, #0x10"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x14, #-0x10]"
+        ],
+        [
+          "subs",
+          "x15, x15, #8"
+        ],
+        [
+          "sub",
+          "x14, x14, #0x20"
+        ],
+        [
+          "stp",
+          "q1, q0, [x10, #-0x10]"
+        ],
+        [
+          "sub",
+          "x10, x10, #0x20"
+        ],
+        [
+          "b.ne",
+          "local+580"
+        ],
+        [
+          "cmp",
+          "x11, x12"
+        ],
+        [
+          "mov",
+          "x27, x13"
+        ],
+        [
+          "mov",
+          "x10, x9"
+        ],
+        [
+          "b.eq",
+          "local+640"
+        ],
+        [
+          "mov",
+          "x9, x10"
+        ],
+        [
+          "ldr",
+          "w10, [x27, #-4]!"
+        ],
+        [
+          "cmp",
+          "x27, x23"
+        ],
+        [
+          "str",
+          "w10, [x9, #-4]!"
+        ],
+        [
+          "b.ne",
+          "local+624"
+        ],
+        [
+          "ldr",
+          "x23, [x19, #0x1c0]"
+        ],
+        [
+          "ldr",
+          "x28, [x19, #0x1d0]"
+        ],
+        [
+          "mov",
+          "x10, x9"
+        ],
+        [
+          "stp",
+          "x10, x26, [x19, #0x1c0]"
+        ],
+        [
+          "str",
+          "x8, [x19, #0x1d0]"
+        ],
+        [
+          "cbz",
+          "x23, local+680"
+        ],
+        [
+          "cmp",
+          "x28, x23"
+        ],
+        [
+          "b.mi",
+          "local+1128"
+        ],
+        [
+          "mov",
+          "x0, x23"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPv"
+        ],
+        [
+          "and",
+          "w8, w20, #0xfffffffe"
+        ],
+        [
+          "str",
+          "x26, [x19, #0x1c8]"
+        ],
+        [
+          "cmp",
+          "w8, #2"
+        ],
+        [
+          "b.ne",
+          "local+736"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x8, [x8, #0x40]"
+        ],
+        [
+          "ldr",
+          "x8, [x8]"
+        ],
+        [
+          "str",
+          "x8, [x19, #0x2a8]"
+        ],
+        [
+          "cbz",
+          "x8, local+736"
+        ],
+        [
+          "ldr",
+          "w9, [x8, #0x1c]"
+        ],
+        [
+          "cbnz",
+          "w9, local+736"
+        ],
+        [
+          "ldp",
+          "x10, x9, [sp, #8]"
+        ],
+        [
+          "str",
+          "w20, [x8, #0x1c]"
+        ],
+        [
+          "stp",
+          "x10, x9, [x8, #0xe0]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x8, <linked-address>"
+        ],
+        [
+          "ldarb",
+          "w8, [x8]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+1032"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "sub",
+          "x8, x1, x25"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b8"
+        ],
+        [
+          "b.hi",
+          "local+1008"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+1008"
+        ],
+        [
+          "ldur",
+          "q0, [x19, #0xb8]"
+        ],
+        [
+          "ldur",
+          "q1, [x19, #0xc8]"
+        ],
+        [
+          "ldr",
+          "x8, [x19, #0xd8]"
+        ],
+        [
+          "ldur",
+          "q2, [x19, #0xa8]"
+        ],
+        [
+          "stp",
+          "q0, q1, [sp, #0x70]"
+        ],
+        [
+          "ldur",
+          "q0, [x19, #0x78]"
+        ],
+        [
+          "ldur",
+          "q1, [x19, #0x88]"
+        ],
+        [
+          "str",
+          "x8, [sp, #0x90]"
+        ],
+        [
+          "stp",
+          "q0, q1, [sp, #0x30]"
+        ],
+        [
+          "ldur",
+          "q0, [x19, #0x98]"
+        ],
+        [
+          "stp",
+          "q0, q2, [sp, #0x50]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, sp, #0x30"
+        ],
+        [
+          "bl",
+          "plt:_ZN25qsh_intf_resource_manager15register_sensorE8sensor_t"
+        ],
+        [
+          "str",
+          "w0, [x19, #0x110]"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-8]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1216"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0xf0]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0xe0]"
+        ],
+        [
+          "ldp",
+          "x24, x23, [sp, #0xd0]"
+        ],
+        [
+          "ldp",
+          "x26, x25, [sp, #0xc0]"
+        ],
+        [
+          "ldp",
+          "x28, x27, [sp, #0xb0]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0xa0]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x100"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "mov",
+          "x0, #0x479d"
+        ],
+        [
+          "movk",
+          "x0, #0xd82, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x9a07, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0x1707, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+144"
+        ],
+        [
+          "mov",
+          "x0, #0x479d"
+        ],
+        [
+          "movk",
+          "x0, #0xd82, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x9a07, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0x1707, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "b",
+          "local+204"
+        ],
+        [
+          "mov",
+          "x0, #0xfef5"
+        ],
+        [
+          "movk",
+          "x0, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xecf7, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+252"
+        ],
+        [
+          "mov",
+          "x0, #0xfef5"
+        ],
+        [
+          "movk",
+          "x0, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xecf7, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+376"
+        ],
+        [
+          "mov",
+          "x0, #0x479d"
+        ],
+        [
+          "movk",
+          "x0, #0xd82, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x9a07, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0x1707, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+792"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "bl",
+          "plt:__cxa_guard_acquire"
+        ],
+        [
+          "cbz",
+          "w0, local+752"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "bl",
+          "plt:_ZN25qsh_intf_resource_managerC1Ev"
+        ],
+        [
+          "adrp",
+          "x0, <linked-address>"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x1, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0xdb8]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x2, <linked-address>"
+        ],
+        [
+          "bl",
+          "plt:__cxa_atexit"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "bl",
+          "plt:__cxa_guard_release"
+        ],
+        [
+          "b",
+          "local+752"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_add_overflow_minimal_abort"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-8]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1216"
+        ],
+        [
+          "bl",
+          "function:_ZNKSt3__16vectorI10sensor_uidNS_9allocatorIS1_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorI8sensor_tNS_9allocatorIS1_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIN7android8hardware7sensors4V2_15EventENS_9allocatorIS5_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS0_IfNS_9allocatorIfEEEENS1_IS3_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_10unique_ptrI6sensorNS_14default_deleteIS2_EEEENS_9allocatorIS5_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_4pairIffEENS_9allocatorIS2_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIbNS_9allocatorIbEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIfNS_9allocatorIfEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIhNS_9allocatorIhEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIiNS_9allocatorIiEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIjNS_9allocatorIjEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIlNS_9allocatorIlEEE20__throw_length_errorB8ne180000Ev"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_mul_overflow_minimal_abort"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x0, <linked-address>"
+        ],
+        [
+          "bl",
+          "plt:__cxa_guard_abort"
+        ],
+        [
+          "b",
+          "local+1184"
+        ],
+        [
+          "ldrb",
+          "w8, [sp, #0x18]"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+1184"
+        ],
+        [
+          "ldr",
+          "x0, [sp, #0x28]"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPv"
+        ],
+        [
+          "b",
+          "local+1184"
+        ],
+        [
+          "b",
+          "local+1180"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "function:_ZN10qsh_sensorD2Ev"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-8]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1216"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "bl",
+          "plt:_Unwind_Resume"
+        ],
+        [
+          "bl",
+          "plt:__stack_chk_fail"
+        ]
+      ],
+      "_ZN20oplus_high_pwm_light8activateEv": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x90"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0x70]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x80]"
+        ],
+        [
+          "add",
+          "x29, sp, #0x70"
+        ],
+        [
+          "mrs",
+          "x20, tpidr_el0"
+        ],
+        [
+          "movi",
+          "v0.2d, #0000000000000000"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "ldr",
+          "x8, [x20, #0x28]"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0xdfc"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0xf9b"
+        ],
+        [
+          "mov",
+          "w3, #0x52"
+        ],
+        [
+          "stur",
+          "x8, [x29, #-8]"
+        ],
+        [
+          "ldr",
+          "w4, [x0, #0x2a4]"
+        ],
+        [
+          "strb",
+          "wzr, [x0, #0x2a0]"
+        ],
+        [
+          "mov",
+          "w0, #2"
+        ],
+        [
+          "stur",
+          "q0, [sp, #0x4c]"
+        ],
+        [
+          "stp",
+          "q0, q0, [sp, #0x10]"
+        ],
+        [
+          "stp",
+          "q0, q0, [sp, #0x30]"
+        ],
+        [
+          "str",
+          "q0, [sp]"
+        ],
+        [
+          "bl",
+          "plt:_Z15sns_log_messageiPKcz"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x8, <linked-address>"
+        ],
+        [
+          "sub",
+          "x9, x1, x8"
+        ],
+        [
+          "sub",
+          "x9, x9, #0x10"
+        ],
+        [
+          "ror",
+          "x9, x9, #5"
+        ],
+        [
+          "cmp",
+          "x9, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+356"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x10, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w9, [x10, x9]"
+        ],
+        [
+          "tbz",
+          "w9, #2, local+356"
+        ],
+        [
+          "ldr",
+          "x9, [x19, #0x118]"
+        ],
+        [
+          "cbnz",
+          "x9, local+320"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "sub",
+          "x8, x1, x8"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+400"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+400"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_ZN10qsh_sensor8activateEv"
+        ],
+        [
+          "adrp",
+          "x0, <linked-address>"
+        ],
+        [
+          "add",
+          "x0, x0, #0x558"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x5a7"
+        ],
+        [
+          "mov",
+          "x1, sp"
+        ],
+        [
+          "bl",
+          "plt:property_get"
+        ],
+        [
+          "cbz",
+          "w0, local+264"
+        ],
+        [
+          "ldr",
+          "w8, [sp]"
+        ],
+        [
+          "mov",
+          "w9, #0x7274"
+        ],
+        [
+          "ldrb",
+          "w10, [sp, #4]"
+        ],
+        [
+          "movk",
+          "w9, #0x6575, lsl #16"
+        ],
+        [
+          "eor",
+          "w8, w8, w9"
+        ],
+        [
+          "orr",
+          "w8, w8, w10"
+        ],
+        [
+          "cbnz",
+          "w8, local+292"
+        ],
+        [
+          "mov",
+          "w8, #1"
+        ],
+        [
+          "strb",
+          "w8, [x19, #0x2a0]"
+        ],
+        [
+          "b",
+          "local+292"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0xa23"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0xf9b"
+        ],
+        [
+          "mov",
+          "w0, #1"
+        ],
+        [
+          "mov",
+          "w3, #0x59"
+        ],
+        [
+          "bl",
+          "plt:_Z15sns_log_messageiPKcz"
+        ],
+        [
+          "ldr",
+          "x0, [x19, #0x2a8]"
+        ],
+        [
+          "cbz",
+          "x0, local+320"
+        ],
+        [
+          "mov",
+          "w1, wzr"
+        ],
+        [
+          "mov",
+          "w2, #1"
+        ],
+        [
+          "bl",
+          "plt:_ZN17oplus_light_iface17config_connectionEhb"
+        ],
+        [
+          "ldr",
+          "x0, [x19, #0x2a8]"
+        ],
+        [
+          "bl",
+          "plt:_ZN17oplus_light_iface15send_brightnessEv"
+        ],
+        [
+          "ldr",
+          "x8, [x20, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-8]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+396"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x80]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0x70]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x90"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "mov",
+          "x0, #0xfef5"
+        ],
+        [
+          "movk",
+          "x0, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xecf7, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x8, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x9, [x19, #0x118]"
+        ],
+        [
+          "cbnz",
+          "x9, local+320"
+        ],
+        [
+          "b",
+          "local+148"
+        ],
+        [
+          "bl",
+          "plt:__stack_chk_fail"
+        ],
+        [
+          "mov",
+          "x0, #0xfef5"
+        ],
+        [
+          "movk",
+          "x0, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xecf7, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+188"
+        ]
+      ],
+      "_ZN20oplus_high_pwm_light10deactivateEv": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #-0x20]!"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x10]"
+        ],
+        [
+          "mov",
+          "x29, sp"
+        ],
+        [
+          "ldr",
+          "x1, [x0]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x19, <linked-address>"
+        ],
+        [
+          "sub",
+          "x8, x1, x19"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+160"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+160"
+        ],
+        [
+          "ldr",
+          "x8, [x0, #0x118]"
+        ],
+        [
+          "cbz",
+          "x8, local+200"
+        ],
+        [
+          "ldr",
+          "x8, [x0, #0x2a8]"
+        ],
+        [
+          "cbz",
+          "x8, local+104"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "mov",
+          "x0, x8"
+        ],
+        [
+          "mov",
+          "w1, wzr"
+        ],
+        [
+          "mov",
+          "w2, wzr"
+        ],
+        [
+          "bl",
+          "plt:_ZN17oplus_light_iface17config_connectionEhb"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "ldr",
+          "x1, [x0]"
+        ],
+        [
+          "sub",
+          "x8, x1, x19"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+216"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+216"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x20"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "b",
+          "plt:_ZN10qsh_sensor10deactivateEv"
+        ],
+        [
+          "mov",
+          "x8, #0xfef5"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "movk",
+          "x8, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x8, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x8, #0xecf7, lsl #48"
+        ],
+        [
+          "mov",
+          "x0, x8"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "ldr",
+          "x8, [x0, #0x118]"
+        ],
+        [
+          "cbnz",
+          "x8, local+72"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x20"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "mov",
+          "x8, #0xfef5"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "movk",
+          "x8, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x8, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x8, #0xecf7, lsl #48"
+        ],
+        [
+          "mov",
+          "x0, x8"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "b",
+          "local+144"
+        ]
+      ],
+      "_ZN20oplus_high_pwm_light27handle_sns_std_sensor_eventERK37sns_client_event_msg_sns_client_event": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0xc0"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0x90]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0xa0]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0xb0]"
+        ],
+        [
+          "add",
+          "x29, sp, #0x90"
+        ],
+        [
+          "movi",
+          "v0.2d, #0000000000000000"
+        ],
+        [
+          "mrs",
+          "x22, tpidr_el0"
+        ],
+        [
+          "mov",
+          "x21, #0xb35c"
+        ],
+        [
+          "ldr",
+          "x8, [x22, #0x28]"
+        ],
+        [
+          "movk",
+          "x21, #0xc787, lsl #16"
+        ],
+        [
+          "mov",
+          "x20, x1"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "movk",
+          "x21, #0xea31, lsl #32"
+        ],
+        [
+          "mov",
+          "x0, sp"
+        ],
+        [
+          "mov",
+          "x1, xzr"
+        ],
+        [
+          "mov",
+          "w2, wzr"
+        ],
+        [
+          "stur",
+          "x8, [x29, #-8]"
+        ],
+        [
+          "stp",
+          "q0, q0, [sp, #0x10]"
+        ],
+        [
+          "movk",
+          "x21, #0x1605, lsl #48"
+        ],
+        [
+          "str",
+          "q0, [sp]"
+        ],
+        [
+          "bl",
+          "plt:_ZN20sns_std_sensor_eventC2EPN6google8protobuf5ArenaEb"
+        ],
+        [
+          "mov",
+          "x0, #0x609f"
+        ],
+        [
+          "ldr",
+          "x1, [sp]"
+        ],
+        [
+          "movk",
+          "x0, #0x9a03, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x14ad, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xf49e, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x20]"
+        ],
+        [
+          "mov",
+          "x0, x21"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x20]"
+        ],
+        [
+          "mov",
+          "x0, x21"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x20, #0x18]"
+        ],
+        [
+          "mov",
+          "x0, sp"
+        ],
+        [
+          "and",
+          "x1, x8, #0xfffffffffffffffc"
+        ],
+        [
+          "bl",
+          "plt:_ZN6google8protobuf11MessageLite15ParseFromStringERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x8, <linked-address>"
+        ],
+        [
+          "movi",
+          "v0.2d, #0000000000000000"
+        ],
+        [
+          "sub",
+          "x8, x1, x8"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "stp",
+          "q0, q0, [sp, #0x40]"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "stp",
+          "q0, q0, [sp, #0x60]"
+        ],
+        [
+          "str",
+          "q0, [sp, #0x30]"
+        ],
+        [
+          "b.hi",
+          "local+400"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+400"
+        ],
+        [
+          "ldr",
+          "x1, [x20]"
+        ],
+        [
+          "mov",
+          "x0, x21"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x20]"
+        ],
+        [
+          "mov",
+          "x0, x21"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x20, #0x20]"
+        ],
+        [
+          "add",
+          "x8, sp, #0x30"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_ZN10qsh_sensor23create_sensor_hal_eventEm"
+        ],
+        [
+          "ldr",
+          "w8, [x19, #0x2a4]"
+        ],
+        [
+          "cmp",
+          "w8, #2"
+        ],
+        [
+          "b.eq",
+          "local+316"
+        ],
+        [
+          "cmp",
+          "w8, #3"
+        ],
+        [
+          "b.ne",
+          "local+352"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "add",
+          "x8, x8, #0xc90"
+        ],
+        [
+          "cmp",
+          "x1, x8"
+        ],
+        [
+          "b.ne",
+          "local+424"
+        ],
+        [
+          "add",
+          "x1, sp, #0x30"
+        ],
+        [
+          "mov",
+          "x2, sp"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_ZN20oplus_high_pwm_light30handle_fold_fusion_light_eventERN7android8hardware7sensors4V2_15EventER20sns_std_sensor_event"
+        ],
+        [
+          "b",
+          "local+352"
+        ],
+        [
+          "ldr",
+          "x1, [x19]"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "add",
+          "x8, x8, #0xc90"
+        ],
+        [
+          "cmp",
+          "x1, x8"
+        ],
+        [
+          "b.ne",
+          "local+448"
+        ],
+        [
+          "add",
+          "x1, sp, #0x30"
+        ],
+        [
+          "mov",
+          "x2, sp"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_ZN20oplus_high_pwm_light27handle_oplus_wise_rgb_eventERN7android8hardware7sensors4V2_15EventER20sns_std_sensor_event"
+        ],
+        [
+          "mov",
+          "x0, sp"
+        ],
+        [
+          "bl",
+          "plt:_ZN20sns_std_sensor_eventD1Ev"
+        ],
+        [
+          "ldr",
+          "x8, [x22, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-8]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+512"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0xb0]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0xa0]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0x90]"
+        ],
+        [
+          "add",
+          "sp, sp, #0xc0"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "mov",
+          "x0, #0xfef5"
+        ],
+        [
+          "movk",
+          "x0, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xecf7, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+216"
+        ],
+        [
+          "mov",
+          "x0, #0xd7d"
+        ],
+        [
+          "movk",
+          "x0, #0x157d, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0xd225, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xbe4d, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+296"
+        ],
+        [
+          "mov",
+          "x0, #0xd7d"
+        ],
+        [
+          "movk",
+          "x0, #0x157d, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0xd225, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xbe4d, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+336"
+        ],
+        [
+          "b",
+          "local+476"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "mov",
+          "x0, sp"
+        ],
+        [
+          "bl",
+          "plt:_ZN20sns_std_sensor_eventD1Ev"
+        ],
+        [
+          "ldr",
+          "x8, [x22, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-8]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+512"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_Unwind_Resume"
+        ],
+        [
+          "bl",
+          "plt:__stack_chk_fail"
+        ]
+      ],
+      "_ZN20oplus_high_pwm_light27handle_oplus_wise_rgb_eventERN7android8hardware7sensors4V2_15EventER20sns_std_sensor_event": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x150"
+        ],
+        [
+          "stp",
+          "d15, d14, [sp, #0xb0]"
+        ],
+        [
+          "stp",
+          "d13, d12, [sp, #0xc0]"
+        ],
+        [
+          "stp",
+          "d11, d10, [sp, #0xd0]"
+        ],
+        [
+          "stp",
+          "d9, d8, [sp, #0xe0]"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0xf0]"
+        ],
+        [
+          "stp",
+          "x28, x27, [sp, #0x100]"
+        ],
+        [
+          "stp",
+          "x26, x25, [sp, #0x110]"
+        ],
+        [
+          "stp",
+          "x24, x23, [sp, #0x120]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0x130]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x140]"
+        ],
+        [
+          "add",
+          "x29, sp, #0xf0"
+        ],
+        [
+          "mrs",
+          "x24, tpidr_el0"
+        ],
+        [
+          "mov",
+          "x22, #0x65f4"
+        ],
+        [
+          "mov",
+          "x19, x1"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "movk",
+          "x22, #0x3377, lsl #16"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "movk",
+          "x22, #0x85b2, lsl #32"
+        ],
+        [
+          "mov",
+          "x21, x2"
+        ],
+        [
+          "stur",
+          "x8, [x29, #-0x50]"
+        ],
+        [
+          "movk",
+          "x22, #0x54dd, lsl #48"
+        ],
+        [
+          "ldr",
+          "x1, [x2]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s8, [x8, #0x24]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s0, [x8]"
+        ],
+        [
+          "str",
+          "s0, [sp, #0x34]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s12, [x8, #4]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s13, [x8, #8]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s14, [x8, #0xc]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s15, [x8, #0x10]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s0, [x8, #0x2c]"
+        ],
+        [
+          "fcvtzs",
+          "w23, s0"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s11, [x8, #0x28]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s10, [x8, #0x30]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s9, [x8, #0x38]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "stp",
+          "xzr, xzr, [sp, #0x38]"
+        ],
+        [
+          "str",
+          "xzr, [sp, #0x48]"
+        ],
+        [
+          "ldr",
+          "s0, [x8, #0x3c]"
+        ],
+        [
+          "ldr",
+          "x8, [x20, #0x2a8]"
+        ],
+        [
+          "fcvtzs",
+          "w22, s0"
+        ],
+        [
+          "cbz",
+          "x8, local+516"
+        ],
+        [
+          "strh",
+          "w23, [x8, #0x55c]"
+        ],
+        [
+          "add",
+          "x1, sp, #0x38"
+        ],
+        [
+          "mov",
+          "w2, wzr"
+        ],
+        [
+          "ldr",
+          "x8, [x19]"
+        ],
+        [
+          "ldr",
+          "x0, [x20, #0x2a8]"
+        ],
+        [
+          "str",
+          "x8, [sp, #0x40]"
+        ],
+        [
+          "bl",
+          "plt:_ZN17oplus_light_iface14get_brightnessER15brightness_nodeb"
+        ],
+        [
+          "ldrh",
+          "w27, [sp, #0x4a]"
+        ],
+        [
+          "ldrh",
+          "w26, [sp, #0x48]"
+        ],
+        [
+          "ldrh",
+          "w25, [sp, #0x38]"
+        ],
+        [
+          "b",
+          "local+528"
+        ],
+        [
+          "mov",
+          "w25, wzr"
+        ],
+        [
+          "mov",
+          "w26, wzr"
+        ],
+        [
+          "mov",
+          "w27, wzr"
+        ],
+        [
+          "orr",
+          "w8, w26, w27"
+        ],
+        [
+          "ucvtf",
+          "s1, w25"
+        ],
+        [
+          "ucvtf",
+          "s2, w23"
+        ],
+        [
+          "ucvtf",
+          "s0, w8"
+        ],
+        [
+          "stp",
+          "s8, s9, [x19, #0x10]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x8, <linked-address>"
+        ],
+        [
+          "stp",
+          "s12, s13, [x19, #0x20]"
+        ],
+        [
+          "stp",
+          "s14, s15, [x19, #0x28]"
+        ],
+        [
+          "str",
+          "s2, [x19, #0x30]"
+        ],
+        [
+          "stp",
+          "s0, s1, [x19, #0x18]"
+        ],
+        [
+          "scvtf",
+          "s0, w22"
+        ],
+        [
+          "str",
+          "s0, [x19, #0x4c]"
+        ],
+        [
+          "ldr",
+          "x1, [x20]"
+        ],
+        [
+          "sub",
+          "x8, x1, x8"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+1504"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+1504"
+        ],
+        [
+          "ldp",
+          "q0, q1, [x19, #0x20]"
+        ],
+        [
+          "add",
+          "x1, sp, #0x50"
+        ],
+        [
+          "ldr",
+          "q2, [x19, #0x40]"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "stp",
+          "q0, q1, [sp, #0x70]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x19]"
+        ],
+        [
+          "str",
+          "q2, [sp, #0x90]"
+        ],
+        [
+          "stp",
+          "q1, q0, [sp, #0x50]"
+        ],
+        [
+          "bl",
+          "function:_ZN10qsh_sensor17can_submit_sampleEN7android8hardware7sensors4V2_15EventE"
+        ],
+        [
+          "tbz",
+          "w0, #0, local+1016"
+        ],
+        [
+          "ldp",
+          "x28, x21, [x20, #0x18]"
+        ],
+        [
+          "str",
+          "w23, [sp, #0x30]"
+        ],
+        [
+          "cmp",
+          "x28, x21"
+        ],
+        [
+          "b.hs",
+          "local+708"
+        ],
+        [
+          "ldr",
+          "q0, [x19]"
+        ],
+        [
+          "add",
+          "x23, x28, #0x50"
+        ],
+        [
+          "str",
+          "q0, [x28]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x19, #0x30]"
+        ],
+        [
+          "ldp",
+          "q2, q3, [x19, #0x10]"
+        ],
+        [
+          "stp",
+          "q1, q0, [x28, #0x30]"
+        ],
+        [
+          "stp",
+          "q2, q3, [x28, #0x10]"
+        ],
+        [
+          "b",
+          "local+1008"
+        ],
+        [
+          "str",
+          "w22, [sp, #0x24]"
+        ],
+        [
+          "ldr",
+          "x22, [x20, #0x10]"
+        ],
+        [
+          "mov",
+          "x9, #-0x3333333333333334"
+        ],
+        [
+          "movk",
+          "x9, #0xcccd"
+        ],
+        [
+          "sub",
+          "x8, x28, x22"
+        ],
+        [
+          "asr",
+          "x8, x8, #4"
+        ],
+        [
+          "mul",
+          "x23, x8, x9"
+        ],
+        [
+          "adds",
+          "x8, x23, #1"
+        ],
+        [
+          "b.hs",
+          "local+1528"
+        ],
+        [
+          "mov",
+          "x12, #0x3333333333333333"
+        ],
+        [
+          "str",
+          "x24, [sp, #0x28]"
+        ],
+        [
+          "movk",
+          "x12, #0x333, lsl #48"
+        ],
+        [
+          "cmp",
+          "x8, x12"
+        ],
+        [
+          "b.hi",
+          "local+1532"
+        ],
+        [
+          "sub",
+          "x9, x21, x22"
+        ],
+        [
+          "mov",
+          "x10, #-0x3333333333333334"
+        ],
+        [
+          "mov",
+          "x11, #-0x6666666666666667"
+        ],
+        [
+          "asr",
+          "x9, x9, #4"
+        ],
+        [
+          "movk",
+          "x10, #0xcccd"
+        ],
+        [
+          "movk",
+          "x11, #0x199, lsl #48"
+        ],
+        [
+          "mul",
+          "x9, x9, x10"
+        ],
+        [
+          "lsl",
+          "x10, x9, #1"
+        ],
+        [
+          "cmp",
+          "x10, x8"
+        ],
+        [
+          "csel",
+          "x8, x10, x8, hi"
+        ],
+        [
+          "cmp",
+          "x9, x11"
+        ],
+        [
+          "csel",
+          "x24, x8, x12, lo"
+        ],
+        [
+          "cbz",
+          "x24, local+840"
+        ],
+        [
+          "add",
+          "x8, x24, x24, lsl #2"
+        ],
+        [
+          "lsl",
+          "x0, x8, #4"
+        ],
+        [
+          "bl",
+          "plt:_Znwm"
+        ],
+        [
+          "mov",
+          "x12, #0x3333333333333333"
+        ],
+        [
+          "movk",
+          "x12, #0x333, lsl #48"
+        ],
+        [
+          "b",
+          "local+844"
+        ],
+        [
+          "mov",
+          "x0, xzr"
+        ],
+        [
+          "mov",
+          "w8, #0x50"
+        ],
+        [
+          "ldp",
+          "q0, q1, [x19, #0x20]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "madd",
+          "x9, x23, x8, x0"
+        ],
+        [
+          "ldr",
+          "q2, [x19, #0x40]"
+        ],
+        [
+          "cmp",
+          "x28, x22"
+        ],
+        [
+          "madd",
+          "x8, x24, x8, x0"
+        ],
+        [
+          "stp",
+          "q0, q1, [x9, #0x20]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x19]"
+        ],
+        [
+          "add",
+          "x23, x9, #0x50"
+        ],
+        [
+          "str",
+          "q2, [x9, #0x40]"
+        ],
+        [
+          "stp",
+          "q1, q0, [x9]"
+        ],
+        [
+          "b.eq",
+          "local+952"
+        ],
+        [
+          "ldr",
+          "x24, [sp, #0x28]"
+        ],
+        [
+          "ldur",
+          "q0, [x28, #-0x50]"
+        ],
+        [
+          "stur",
+          "q0, [x9, #-0x50]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x28, #-0x20]"
+        ],
+        [
+          "ldp",
+          "q2, q3, [x28, #-0x40]"
+        ],
+        [
+          "sub",
+          "x28, x28, #0x50"
+        ],
+        [
+          "cmp",
+          "x28, x22"
+        ],
+        [
+          "stp",
+          "q1, q0, [x9, #-0x20]"
+        ],
+        [
+          "stp",
+          "q2, q3, [x9, #-0x40]"
+        ],
+        [
+          "sub",
+          "x9, x9, #0x50"
+        ],
+        [
+          "b.ne",
+          "local+900"
+        ],
+        [
+          "ldr",
+          "x22, [x20, #0x10]"
+        ],
+        [
+          "ldr",
+          "x21, [x20, #0x20]"
+        ],
+        [
+          "b",
+          "local+956"
+        ],
+        [
+          "ldr",
+          "x24, [sp, #0x28]"
+        ],
+        [
+          "stp",
+          "x9, x23, [x20, #0x10]"
+        ],
+        [
+          "str",
+          "x8, [x20, #0x20]"
+        ],
+        [
+          "cbz",
+          "x22, local+1004"
+        ],
+        [
+          "sub",
+          "x8, x21, x22"
+        ],
+        [
+          "mov",
+          "x9, #-0x3333333333333334"
+        ],
+        [
+          "asr",
+          "x8, x8, #4"
+        ],
+        [
+          "movk",
+          "x9, #0xcccd"
+        ],
+        [
+          "mul",
+          "x8, x8, x9"
+        ],
+        [
+          "cmp",
+          "x8, x12"
+        ],
+        [
+          "b.hi",
+          "local+1560"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPv"
+        ],
+        [
+          "ldr",
+          "w22, [sp, #0x24]"
+        ],
+        [
+          "str",
+          "x23, [x20, #0x18]"
+        ],
+        [
+          "ldr",
+          "w23, [sp, #0x30]"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "mov",
+          "w10, #0xcccd"
+        ],
+        [
+          "mov",
+          "w11, #0xa"
+        ],
+        [
+          "ldr",
+          "w9, [x8, #0x514]"
+        ],
+        [
+          "movk",
+          "w10, #0xcccc, lsl #16"
+        ],
+        [
+          "add",
+          "w9, w9, #1"
+        ],
+        [
+          "umull",
+          "x10, w9, w10"
+        ],
+        [
+          "lsr",
+          "x10, x10, #0x23"
+        ],
+        [
+          "msub",
+          "w9, w10, w11, w9"
+        ],
+        [
+          "cmp",
+          "w9, #1"
+        ],
+        [
+          "str",
+          "w9, [x8, #0x514]"
+        ],
+        [
+          "b.ne",
+          "local+1232"
+        ],
+        [
+          "fcvtzs",
+          "w5, s11"
+        ],
+        [
+          "ldrb",
+          "w8, [x20, #0x2a0]"
+        ],
+        [
+          "cbz",
+          "w8, local+1196"
+        ],
+        [
+          "ldp",
+          "s7, s16, [x19, #0x20]"
+        ],
+        [
+          "ldr",
+          "x4, [x19]"
+        ],
+        [
+          "ldp",
+          "s17, s18, [x19, #0x28]"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1556"
+        ],
+        [
+          "fcvt",
+          "d17, s17"
+        ],
+        [
+          "fcvt",
+          "d18, s18"
+        ],
+        [
+          "ldr",
+          "s1, [sp, #0x34]"
+        ],
+        [
+          "fcvt",
+          "d0, s8"
+        ],
+        [
+          "ucvtf",
+          "d2, w25"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0xead"
+        ],
+        [
+          "fcvt",
+          "d1, s1"
+        ],
+        [
+          "ucvtf",
+          "d3, w23"
+        ],
+        [
+          "fcvt",
+          "d4, s10"
+        ],
+        [
+          "ucvtf",
+          "d5, w27"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x63a"
+        ],
+        [
+          "ucvtf",
+          "d6, w26"
+        ],
+        [
+          "fcvt",
+          "d7, s7"
+        ],
+        [
+          "fcvt",
+          "d16, s16"
+        ],
+        [
+          "stp",
+          "d17, d18, [sp, #8]"
+        ],
+        [
+          "mov",
+          "w0, #2"
+        ],
+        [
+          "mov",
+          "w3, #0xac"
+        ],
+        [
+          "mov",
+          "w6, w22"
+        ],
+        [
+          "str",
+          "d16, [sp]"
+        ],
+        [
+          "bl",
+          "plt:_Z15sns_log_messageiPKcz"
+        ],
+        [
+          "b",
+          "local+1248"
+        ],
+        [
+          "ldr",
+          "w8, [x20, #0xf8]"
+        ],
+        [
+          "cbz",
+          "w8, local+1300"
+        ],
+        [
+          "adds",
+          "w8, w8, #1"
+        ],
+        [
+          "b.vs",
+          "local+1528"
+        ],
+        [
+          "and",
+          "w9, w8, #1"
+        ],
+        [
+          "cmp",
+          "w8, #0"
+        ],
+        [
+          "cneg",
+          "w8, w9, lt"
+        ],
+        [
+          "str",
+          "w8, [x20, #0xf8]"
+        ],
+        [
+          "cbz",
+          "w8, local+1408"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1556"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x140]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0x130]"
+        ],
+        [
+          "ldp",
+          "x24, x23, [sp, #0x120]"
+        ],
+        [
+          "ldp",
+          "x26, x25, [sp, #0x110]"
+        ],
+        [
+          "ldp",
+          "x28, x27, [sp, #0x100]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0xf0]"
+        ],
+        [
+          "ldp",
+          "d9, d8, [sp, #0xe0]"
+        ],
+        [
+          "ldp",
+          "d11, d10, [sp, #0xd0]"
+        ],
+        [
+          "ldp",
+          "d13, d12, [sp, #0xc0]"
+        ],
+        [
+          "ldp",
+          "d15, d14, [sp, #0xb0]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x150"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "ldp",
+          "s7, s16, [x19, #0x20]"
+        ],
+        [
+          "ldr",
+          "x4, [x19]"
+        ],
+        [
+          "ldp",
+          "s17, s18, [x19, #0x28]"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1556"
+        ],
+        [
+          "fcvt",
+          "d17, s17"
+        ],
+        [
+          "fcvt",
+          "d18, s18"
+        ],
+        [
+          "ldr",
+          "s1, [sp, #0x34]"
+        ],
+        [
+          "fcvt",
+          "d0, s8"
+        ],
+        [
+          "ucvtf",
+          "d2, w25"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x337"
+        ],
+        [
+          "fcvt",
+          "d1, s1"
+        ],
+        [
+          "ucvtf",
+          "d3, w23"
+        ],
+        [
+          "fcvt",
+          "d4, s10"
+        ],
+        [
+          "ucvtf",
+          "d5, w27"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x63a"
+        ],
+        [
+          "ucvtf",
+          "d6, w26"
+        ],
+        [
+          "fcvt",
+          "d7, s7"
+        ],
+        [
+          "fcvt",
+          "d16, s16"
+        ],
+        [
+          "stp",
+          "d17, d18, [sp, #8]"
+        ],
+        [
+          "mov",
+          "w0, #2"
+        ],
+        [
+          "mov",
+          "w3, #0xbd"
+        ],
+        [
+          "b",
+          "local+1180"
+        ],
+        [
+          "ldp",
+          "s5, s6, [x19, #0x20]"
+        ],
+        [
+          "ldr",
+          "x4, [x19]"
+        ],
+        [
+          "ldp",
+          "s7, s16, [x19, #0x28]"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1556"
+        ],
+        [
+          "ldr",
+          "s1, [sp, #0x34]"
+        ],
+        [
+          "fcvt",
+          "d0, s8"
+        ],
+        [
+          "ucvtf",
+          "d2, w25"
+        ],
+        [
+          "ucvtf",
+          "d3, w23"
+        ],
+        [
+          "fcvt",
+          "d4, s10"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0xc93"
+        ],
+        [
+          "fcvt",
+          "d1, s1"
+        ],
+        [
+          "fcvt",
+          "d5, s5"
+        ],
+        [
+          "fcvt",
+          "d6, s6"
+        ],
+        [
+          "fcvt",
+          "d7, s7"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x63a"
+        ],
+        [
+          "fcvt",
+          "d16, s16"
+        ],
+        [
+          "mov",
+          "w0, #2"
+        ],
+        [
+          "mov",
+          "w3, #0xb6"
+        ],
+        [
+          "b",
+          "local+1180"
+        ],
+        [
+          "mov",
+          "x0, #0xfef5"
+        ],
+        [
+          "movk",
+          "x0, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xecf7, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+620"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_add_overflow_minimal_abort"
+        ],
+        [
+          "ldr",
+          "x8, [sp, #0x28]"
+        ],
+        [
+          "ldr",
+          "x8, [x8, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1556"
+        ],
+        [
+          "bl",
+          "function:_ZNKSt3__16vectorI10sensor_uidNS_9allocatorIS1_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorI8sensor_tNS_9allocatorIS1_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIN7android8hardware7sensors4V2_15EventENS_9allocatorIS5_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS0_IfNS_9allocatorIfEEEENS1_IS3_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_10unique_ptrI6sensorNS_14default_deleteIS2_EEEENS_9allocatorIS5_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_4pairIffEENS_9allocatorIS2_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIbNS_9allocatorIbEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIfNS_9allocatorIfEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIhNS_9allocatorIhEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIiNS_9allocatorIiEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIjNS_9allocatorIjEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIlNS_9allocatorIlEEE20__throw_length_errorB8ne180000Ev"
+        ],
+        [
+          "bl",
+          "plt:__stack_chk_fail"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_mul_overflow_minimal_abort"
+        ]
+      ],
+      "_ZN20oplus_high_pwm_light30handle_fold_fusion_light_eventERN7android8hardware7sensors4V2_15EventER20sns_std_sensor_event": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "sub",
+          "sp, sp, #0x160"
+        ],
+        [
+          "stp",
+          "d15, d14, [sp, #0xc0]"
+        ],
+        [
+          "stp",
+          "d13, d12, [sp, #0xd0]"
+        ],
+        [
+          "stp",
+          "d11, d10, [sp, #0xe0]"
+        ],
+        [
+          "stp",
+          "d9, d8, [sp, #0xf0]"
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #0x100]"
+        ],
+        [
+          "stp",
+          "x28, x27, [sp, #0x110]"
+        ],
+        [
+          "stp",
+          "x26, x25, [sp, #0x120]"
+        ],
+        [
+          "stp",
+          "x24, x23, [sp, #0x130]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0x140]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x150]"
+        ],
+        [
+          "add",
+          "x29, sp, #0x100"
+        ],
+        [
+          "mrs",
+          "x24, tpidr_el0"
+        ],
+        [
+          "mov",
+          "x22, #0x65f4"
+        ],
+        [
+          "mov",
+          "x19, x1"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "movk",
+          "x22, #0x3377, lsl #16"
+        ],
+        [
+          "mov",
+          "x20, x0"
+        ],
+        [
+          "movk",
+          "x22, #0x85b2, lsl #32"
+        ],
+        [
+          "mov",
+          "x21, x2"
+        ],
+        [
+          "stur",
+          "x8, [x29, #-0x50]"
+        ],
+        [
+          "movk",
+          "x22, #0x54dd, lsl #48"
+        ],
+        [
+          "ldr",
+          "x1, [x2]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s8, [x8, #0x24]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s0, [x8]"
+        ],
+        [
+          "str",
+          "s0, [sp, #0x44]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s12, [x8, #4]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s13, [x8, #8]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s14, [x8, #0xc]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s15, [x8, #0x10]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s0, [x8, #0x2c]"
+        ],
+        [
+          "fcvtzs",
+          "w23, s0"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s11, [x8, #0x28]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s10, [x8, #0x30]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s0, [x8, #0x34]"
+        ],
+        [
+          "fcvtzs",
+          "w25, s0"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "ldr",
+          "s9, [x8, #0x38]"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x21]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x8, [x21, #0x20]"
+        ],
+        [
+          "stp",
+          "xzr, xzr, [sp, #0x48]"
+        ],
+        [
+          "str",
+          "xzr, [sp, #0x58]"
+        ],
+        [
+          "ldr",
+          "s0, [x8, #0x3c]"
+        ],
+        [
+          "ldr",
+          "x8, [x20, #0x2a8]"
+        ],
+        [
+          "fcvtzs",
+          "w22, s0"
+        ],
+        [
+          "cbz",
+          "x8, local+552"
+        ],
+        [
+          "strh",
+          "w23, [x8, #0x55c]"
+        ],
+        [
+          "add",
+          "x1, sp, #0x48"
+        ],
+        [
+          "mov",
+          "w2, wzr"
+        ],
+        [
+          "ldr",
+          "x8, [x19]"
+        ],
+        [
+          "ldr",
+          "x0, [x20, #0x2a8]"
+        ],
+        [
+          "str",
+          "x8, [sp, #0x50]"
+        ],
+        [
+          "bl",
+          "plt:_ZN17oplus_light_iface14get_brightnessER15brightness_nodeb"
+        ],
+        [
+          "ldrh",
+          "w27, [sp, #0x5a]"
+        ],
+        [
+          "ldrh",
+          "w26, [sp, #0x58]"
+        ],
+        [
+          "ldrh",
+          "w28, [sp, #0x48]"
+        ],
+        [
+          "b",
+          "local+564"
+        ],
+        [
+          "mov",
+          "w28, wzr"
+        ],
+        [
+          "mov",
+          "w26, wzr"
+        ],
+        [
+          "mov",
+          "w27, wzr"
+        ],
+        [
+          "orr",
+          "w8, w26, w27"
+        ],
+        [
+          "ucvtf",
+          "s1, w28"
+        ],
+        [
+          "ucvtf",
+          "s2, w23"
+        ],
+        [
+          "ucvtf",
+          "s0, w8"
+        ],
+        [
+          "stp",
+          "s8, s9, [x19, #0x10]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x8, <linked-address>"
+        ],
+        [
+          "stp",
+          "s12, s13, [x19, #0x20]"
+        ],
+        [
+          "stp",
+          "s14, s15, [x19, #0x28]"
+        ],
+        [
+          "stp",
+          "s0, s1, [x19, #0x18]"
+        ],
+        [
+          "ucvtf",
+          "s0, w25"
+        ],
+        [
+          "scvtf",
+          "s1, w22"
+        ],
+        [
+          "stp",
+          "s2, s0, [x19, #0x30]"
+        ],
+        [
+          "str",
+          "s1, [x19, #0x4c]"
+        ],
+        [
+          "ldr",
+          "x1, [x20]"
+        ],
+        [
+          "sub",
+          "x8, x1, x8"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b3"
+        ],
+        [
+          "b.hi",
+          "local+1580"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #2, local+1580"
+        ],
+        [
+          "ldp",
+          "q0, q1, [x19, #0x20]"
+        ],
+        [
+          "add",
+          "x1, sp, #0x60"
+        ],
+        [
+          "ldr",
+          "q2, [x19, #0x40]"
+        ],
+        [
+          "mov",
+          "x0, x20"
+        ],
+        [
+          "stp",
+          "q0, q1, [sp, #0x80]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x19]"
+        ],
+        [
+          "str",
+          "q2, [sp, #0xa0]"
+        ],
+        [
+          "stp",
+          "q1, q0, [sp, #0x60]"
+        ],
+        [
+          "bl",
+          "function:_ZN10qsh_sensor17can_submit_sampleEN7android8hardware7sensors4V2_15EventE"
+        ],
+        [
+          "tbz",
+          "w0, #0, local+1056"
+        ],
+        [
+          "stp",
+          "w25, w23, [sp, #0x3c]"
+        ],
+        [
+          "ldp",
+          "x21, x23, [x20, #0x18]"
+        ],
+        [
+          "cmp",
+          "x21, x23"
+        ],
+        [
+          "b.hs",
+          "local+748"
+        ],
+        [
+          "ldr",
+          "q0, [x19]"
+        ],
+        [
+          "add",
+          "x25, x21, #0x50"
+        ],
+        [
+          "str",
+          "q0, [x21]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x19, #0x30]"
+        ],
+        [
+          "ldp",
+          "q2, q3, [x19, #0x10]"
+        ],
+        [
+          "stp",
+          "q1, q0, [x21, #0x30]"
+        ],
+        [
+          "stp",
+          "q2, q3, [x21, #0x10]"
+        ],
+        [
+          "b",
+          "local+1048"
+        ],
+        [
+          "str",
+          "w22, [sp, #0x2c]"
+        ],
+        [
+          "ldr",
+          "x22, [x20, #0x10]"
+        ],
+        [
+          "mov",
+          "x9, #-0x3333333333333334"
+        ],
+        [
+          "movk",
+          "x9, #0xcccd"
+        ],
+        [
+          "sub",
+          "x8, x21, x22"
+        ],
+        [
+          "asr",
+          "x8, x8, #4"
+        ],
+        [
+          "mul",
+          "x25, x8, x9"
+        ],
+        [
+          "adds",
+          "x8, x25, #1"
+        ],
+        [
+          "b.hs",
+          "local+1604"
+        ],
+        [
+          "mov",
+          "x12, #0x3333333333333333"
+        ],
+        [
+          "str",
+          "x24, [sp, #0x30]"
+        ],
+        [
+          "movk",
+          "x12, #0x333, lsl #48"
+        ],
+        [
+          "cmp",
+          "x8, x12"
+        ],
+        [
+          "b.hi",
+          "local+1608"
+        ],
+        [
+          "sub",
+          "x9, x23, x22"
+        ],
+        [
+          "mov",
+          "x10, #-0x3333333333333334"
+        ],
+        [
+          "mov",
+          "x11, #-0x6666666666666667"
+        ],
+        [
+          "asr",
+          "x9, x9, #4"
+        ],
+        [
+          "movk",
+          "x10, #0xcccd"
+        ],
+        [
+          "movk",
+          "x11, #0x199, lsl #48"
+        ],
+        [
+          "mul",
+          "x9, x9, x10"
+        ],
+        [
+          "lsl",
+          "x10, x9, #1"
+        ],
+        [
+          "cmp",
+          "x10, x8"
+        ],
+        [
+          "csel",
+          "x8, x10, x8, hi"
+        ],
+        [
+          "cmp",
+          "x9, x11"
+        ],
+        [
+          "csel",
+          "x24, x8, x12, lo"
+        ],
+        [
+          "cbz",
+          "x24, local+880"
+        ],
+        [
+          "add",
+          "x8, x24, x24, lsl #2"
+        ],
+        [
+          "lsl",
+          "x0, x8, #4"
+        ],
+        [
+          "bl",
+          "plt:_Znwm"
+        ],
+        [
+          "mov",
+          "x12, #0x3333333333333333"
+        ],
+        [
+          "movk",
+          "x12, #0x333, lsl #48"
+        ],
+        [
+          "b",
+          "local+884"
+        ],
+        [
+          "mov",
+          "x0, xzr"
+        ],
+        [
+          "mov",
+          "w8, #0x50"
+        ],
+        [
+          "ldp",
+          "q0, q1, [x19, #0x20]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "madd",
+          "x9, x25, x8, x0"
+        ],
+        [
+          "ldr",
+          "q2, [x19, #0x40]"
+        ],
+        [
+          "cmp",
+          "x21, x22"
+        ],
+        [
+          "madd",
+          "x8, x24, x8, x0"
+        ],
+        [
+          "stp",
+          "q0, q1, [x9, #0x20]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x19]"
+        ],
+        [
+          "add",
+          "x25, x9, #0x50"
+        ],
+        [
+          "str",
+          "q2, [x9, #0x40]"
+        ],
+        [
+          "stp",
+          "q1, q0, [x9]"
+        ],
+        [
+          "b.eq",
+          "local+992"
+        ],
+        [
+          "ldr",
+          "x24, [sp, #0x30]"
+        ],
+        [
+          "ldur",
+          "q0, [x21, #-0x50]"
+        ],
+        [
+          "stur",
+          "q0, [x9, #-0x50]"
+        ],
+        [
+          "ldp",
+          "q1, q0, [x21, #-0x20]"
+        ],
+        [
+          "ldp",
+          "q2, q3, [x21, #-0x40]"
+        ],
+        [
+          "sub",
+          "x21, x21, #0x50"
+        ],
+        [
+          "cmp",
+          "x21, x22"
+        ],
+        [
+          "stp",
+          "q1, q0, [x9, #-0x20]"
+        ],
+        [
+          "stp",
+          "q2, q3, [x9, #-0x40]"
+        ],
+        [
+          "sub",
+          "x9, x9, #0x50"
+        ],
+        [
+          "b.ne",
+          "local+940"
+        ],
+        [
+          "ldr",
+          "x22, [x20, #0x10]"
+        ],
+        [
+          "ldr",
+          "x23, [x20, #0x20]"
+        ],
+        [
+          "b",
+          "local+996"
+        ],
+        [
+          "ldr",
+          "x24, [sp, #0x30]"
+        ],
+        [
+          "stp",
+          "x9, x25, [x20, #0x10]"
+        ],
+        [
+          "str",
+          "x8, [x20, #0x20]"
+        ],
+        [
+          "cbz",
+          "x22, local+1044"
+        ],
+        [
+          "sub",
+          "x8, x23, x22"
+        ],
+        [
+          "mov",
+          "x9, #-0x3333333333333334"
+        ],
+        [
+          "asr",
+          "x8, x8, #4"
+        ],
+        [
+          "movk",
+          "x9, #0xcccd"
+        ],
+        [
+          "mul",
+          "x8, x8, x9"
+        ],
+        [
+          "cmp",
+          "x8, x12"
+        ],
+        [
+          "b.hi",
+          "local+1636"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "bl",
+          "plt:_ZdlPv"
+        ],
+        [
+          "ldr",
+          "w22, [sp, #0x2c]"
+        ],
+        [
+          "str",
+          "x25, [x20, #0x18]"
+        ],
+        [
+          "ldp",
+          "w25, w23, [sp, #0x3c]"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "mov",
+          "w10, #0xcccd"
+        ],
+        [
+          "mov",
+          "w11, #0xa"
+        ],
+        [
+          "ldr",
+          "w9, [x8, #0x518]"
+        ],
+        [
+          "movk",
+          "w10, #0xcccc, lsl #16"
+        ],
+        [
+          "add",
+          "w9, w9, #1"
+        ],
+        [
+          "umull",
+          "x10, w9, w10"
+        ],
+        [
+          "lsr",
+          "x10, x10, #0x23"
+        ],
+        [
+          "msub",
+          "w9, w10, w11, w9"
+        ],
+        [
+          "cmp",
+          "w9, #1"
+        ],
+        [
+          "str",
+          "w9, [x8, #0x518]"
+        ],
+        [
+          "b.ne",
+          "local+1280"
+        ],
+        [
+          "fcvtzs",
+          "w5, s11"
+        ],
+        [
+          "ldrb",
+          "w8, [x20, #0x2a0]"
+        ],
+        [
+          "cbz",
+          "w8, local+1244"
+        ],
+        [
+          "ldp",
+          "s16, s17, [x19, #0x20]"
+        ],
+        [
+          "ldr",
+          "x4, [x19]"
+        ],
+        [
+          "ldp",
+          "s18, s19, [x19, #0x28]"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1632"
+        ],
+        [
+          "ldr",
+          "s1, [sp, #0x44]"
+        ],
+        [
+          "fcvt",
+          "d0, s8"
+        ],
+        [
+          "ucvtf",
+          "d2, w28"
+        ],
+        [
+          "ucvtf",
+          "d3, w23"
+        ],
+        [
+          "ucvtf",
+          "d4, w25"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x4f7"
+        ],
+        [
+          "fcvt",
+          "d1, s1"
+        ],
+        [
+          "fcvt",
+          "d5, s10"
+        ],
+        [
+          "ucvtf",
+          "d6, w27"
+        ],
+        [
+          "ucvtf",
+          "d7, w26"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x10a"
+        ],
+        [
+          "fcvt",
+          "d16, s16"
+        ],
+        [
+          "fcvt",
+          "d17, s17"
+        ],
+        [
+          "fcvt",
+          "d18, s18"
+        ],
+        [
+          "fcvt",
+          "d19, s19"
+        ],
+        [
+          "mov",
+          "w0, #2"
+        ],
+        [
+          "mov",
+          "w3, #0x102"
+        ],
+        [
+          "str",
+          "d17, [sp, #8]"
+        ],
+        [
+          "stp",
+          "d18, d19, [sp, #0x10]"
+        ],
+        [
+          "mov",
+          "w6, w22"
+        ],
+        [
+          "str",
+          "d16, [sp]"
+        ],
+        [
+          "bl",
+          "plt:_Z15sns_log_messageiPKcz"
+        ],
+        [
+          "b",
+          "local+1296"
+        ],
+        [
+          "ldr",
+          "w8, [x20, #0xf8]"
+        ],
+        [
+          "cbz",
+          "w8, local+1348"
+        ],
+        [
+          "adds",
+          "w8, w8, #1"
+        ],
+        [
+          "b.vs",
+          "local+1604"
+        ],
+        [
+          "and",
+          "w9, w8, #1"
+        ],
+        [
+          "cmp",
+          "w8, #0"
+        ],
+        [
+          "cneg",
+          "w8, w9, lt"
+        ],
+        [
+          "str",
+          "w8, [x20, #0xf8]"
+        ],
+        [
+          "cbz",
+          "w8, local+1464"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1632"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x150]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0x140]"
+        ],
+        [
+          "ldp",
+          "x24, x23, [sp, #0x130]"
+        ],
+        [
+          "ldp",
+          "x26, x25, [sp, #0x120]"
+        ],
+        [
+          "ldp",
+          "x28, x27, [sp, #0x110]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp, #0x100]"
+        ],
+        [
+          "ldp",
+          "d9, d8, [sp, #0xf0]"
+        ],
+        [
+          "ldp",
+          "d11, d10, [sp, #0xe0]"
+        ],
+        [
+          "ldp",
+          "d13, d12, [sp, #0xd0]"
+        ],
+        [
+          "ldp",
+          "d15, d14, [sp, #0xc0]"
+        ],
+        [
+          "add",
+          "sp, sp, #0x160"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "ldp",
+          "s16, s17, [x19, #0x20]"
+        ],
+        [
+          "ldr",
+          "x4, [x19]"
+        ],
+        [
+          "ldp",
+          "s18, s19, [x19, #0x28]"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1632"
+        ],
+        [
+          "fcvt",
+          "d17, s17"
+        ],
+        [
+          "fcvt",
+          "d18, s18"
+        ],
+        [
+          "ldr",
+          "s1, [sp, #0x44]"
+        ],
+        [
+          "fcvt",
+          "d19, s19"
+        ],
+        [
+          "fcvt",
+          "d0, s8"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x38f"
+        ],
+        [
+          "fcvt",
+          "d1, s1"
+        ],
+        [
+          "ucvtf",
+          "d2, w28"
+        ],
+        [
+          "ucvtf",
+          "d3, w23"
+        ],
+        [
+          "ucvtf",
+          "d4, w25"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x10a"
+        ],
+        [
+          "fcvt",
+          "d5, s10"
+        ],
+        [
+          "ucvtf",
+          "d6, w27"
+        ],
+        [
+          "ucvtf",
+          "d7, w26"
+        ],
+        [
+          "fcvt",
+          "d16, s16"
+        ],
+        [
+          "stp",
+          "d18, d19, [sp, #0x10]"
+        ],
+        [
+          "str",
+          "d17, [sp, #8]"
+        ],
+        [
+          "mov",
+          "w0, #2"
+        ],
+        [
+          "mov",
+          "w3, #0x116"
+        ],
+        [
+          "b",
+          "local+1228"
+        ],
+        [
+          "ldp",
+          "s16, s17, [x19, #0x20]"
+        ],
+        [
+          "ldr",
+          "x4, [x19]"
+        ],
+        [
+          "ldp",
+          "s18, s19, [x19, #0x28]"
+        ],
+        [
+          "ldr",
+          "x8, [x24, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1632"
+        ],
+        [
+          "fcvt",
+          "d17, s17"
+        ],
+        [
+          "fcvt",
+          "d18, s18"
+        ],
+        [
+          "ldr",
+          "s1, [sp, #0x44]"
+        ],
+        [
+          "fcvt",
+          "d19, s19"
+        ],
+        [
+          "fcvt",
+          "d0, s8"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x783"
+        ],
+        [
+          "fcvt",
+          "d1, s1"
+        ],
+        [
+          "ucvtf",
+          "d2, w28"
+        ],
+        [
+          "ucvtf",
+          "d3, w23"
+        ],
+        [
+          "ucvtf",
+          "d4, w25"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x10a"
+        ],
+        [
+          "fcvt",
+          "d5, s10"
+        ],
+        [
+          "ucvtf",
+          "d6, w27"
+        ],
+        [
+          "ucvtf",
+          "d7, w26"
+        ],
+        [
+          "fcvt",
+          "d16, s16"
+        ],
+        [
+          "stp",
+          "d18, d19, [sp, #0x10]"
+        ],
+        [
+          "str",
+          "d17, [sp, #8]"
+        ],
+        [
+          "mov",
+          "w0, #2"
+        ],
+        [
+          "mov",
+          "w3, #0x10e"
+        ],
+        [
+          "b",
+          "local+1228"
+        ],
+        [
+          "mov",
+          "x0, #0xfef5"
+        ],
+        [
+          "movk",
+          "x0, #0xf9e9, lsl #16"
+        ],
+        [
+          "movk",
+          "x0, #0x19e4, lsl #32"
+        ],
+        [
+          "movk",
+          "x0, #0xecf7, lsl #48"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "b",
+          "local+660"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_add_overflow_minimal_abort"
+        ],
+        [
+          "ldr",
+          "x8, [sp, #0x30]"
+        ],
+        [
+          "ldr",
+          "x8, [x8, #0x28]"
+        ],
+        [
+          "ldur",
+          "x9, [x29, #-0x50]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ne",
+          "local+1632"
+        ],
+        [
+          "bl",
+          "function:_ZNKSt3__16vectorI10sensor_uidNS_9allocatorIS1_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorI8sensor_tNS_9allocatorIS1_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIN7android8hardware7sensors4V2_15EventENS_9allocatorIS5_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS0_IfNS_9allocatorIfEEEENS1_IS3_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_10unique_ptrI6sensorNS_14default_deleteIS2_EEEENS_9allocatorIS5_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorINS_4pairIffEENS_9allocatorIS2_EEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIbNS_9allocatorIbEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIfNS_9allocatorIfEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIhNS_9allocatorIhEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIiNS_9allocatorIiEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIjNS_9allocatorIjEEE20__throw_length_errorB8ne180000Ev|_ZNKSt3__16vectorIlNS_9allocatorIlEEE20__throw_length_errorB8ne180000Ev"
+        ],
+        [
+          "bl",
+          "plt:__stack_chk_fail"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_mul_overflow_minimal_abort"
+        ]
+      ],
+      "_ZN10qsh_sensor23create_sensor_hal_eventEm": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #-0x40]!"
+        ],
+        [
+          "str",
+          "x23, [sp, #0x10]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0x20]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "mov",
+          "x29, sp"
+        ],
+        [
+          "mov",
+          "x20, x1"
+        ],
+        [
+          "ldr",
+          "x1, [x0]"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x21, <linked-address>"
+        ],
+        [
+          "mov",
+          "x19, x8"
+        ],
+        [
+          "movi",
+          "v0.2d, #0000000000000000"
+        ],
+        [
+          "sub",
+          "x8, x1, x21"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "stp",
+          "q0, q0, [x19, #0x10]"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b8"
+        ],
+        [
+          "stp",
+          "q0, q0, [x19, #0x30]"
+        ],
+        [
+          "str",
+          "q0, [x19]"
+        ],
+        [
+          "b.hi",
+          "local+316"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+316"
+        ],
+        [
+          "sub",
+          "x8, x1, x21"
+        ],
+        [
+          "ldr",
+          "w9, [x0, #0x8c]"
+        ],
+        [
+          "sub",
+          "x8, x8, #0x10"
+        ],
+        [
+          "ror",
+          "x8, x8, #5"
+        ],
+        [
+          "str",
+          "w9, [x19, #8]"
+        ],
+        [
+          "cmp",
+          "x8, #0x1b8"
+        ],
+        [
+          "b.hi",
+          "local+356"
+        ],
+        [
+          "nop",
+          ""
+        ],
+        [
+          "adr",
+          "x9, <linked-address>"
+        ],
+        [
+          "ldrb",
+          "w8, [x9, x8]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+356"
+        ],
+        [
+          "ldr",
+          "w8, [x0, #0x90]"
+        ],
+        [
+          "str",
+          "w8, [x19, #0xc]"
+        ],
+        [
+          "bl",
+          "function:_ZN16sensors_timeutil12get_instanceEv"
+        ],
+        [
+          "adrp",
+          "x22, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x22, [x22, #0xd78]"
+        ],
+        [
+          "ldp",
+          "d1, d0, [x22]"
+        ],
+        [
+          "add",
+          "x8, x22, #0x30"
+        ],
+        [
+          "ldar",
+          "x8, [x8]"
+        ],
+        [
+          "ucvtf",
+          "d0, d0"
+        ],
+        [
+          "ucvtf",
+          "d1, d1"
+        ],
+        [
+          "fdiv",
+          "d0, d0, d1"
+        ],
+        [
+          "ucvtf",
+          "d1, x20"
+        ],
+        [
+          "fmul",
+          "d0, d0, d1"
+        ],
+        [
+          "fcvtzu",
+          "x23, d0"
+        ],
+        [
+          "adds",
+          "x21, x23, x8"
+        ],
+        [
+          "b.vs",
+          "local+392"
+        ],
+        [
+          "mov",
+          "x0, x21"
+        ],
+        [
+          "mov",
+          "w1, wzr"
+        ],
+        [
+          "bl",
+          "function:_ZN16sensors_timeutil32update_qtimer_to_realtime_offsetElb"
+        ],
+        [
+          "tbz",
+          "w0, #0, local+236"
+        ],
+        [
+          "add",
+          "x8, x22, #0x30"
+        ],
+        [
+          "ldar",
+          "x8, [x8]"
+        ],
+        [
+          "adds",
+          "x21, x23, x8"
+        ],
+        [
+          "b.vs",
+          "local+392"
+        ],
+        [
+          "mov",
+          "x8, #0xcd6500000000"
+        ],
+        [
+          "scvtf",
+          "d0, x21"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x79d"
+        ],
+        [
+          "movk",
+          "x8, #0x41cd, lsl #48"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x7f6"
+        ],
+        [
+          "fmov",
+          "d1, x8"
+        ],
+        [
+          "mov",
+          "w0, #4"
+        ],
+        [
+          "mov",
+          "w3, #0x3d9"
+        ],
+        [
+          "mov",
+          "x4, x20"
+        ],
+        [
+          "mov",
+          "x5, x21"
+        ],
+        [
+          "fdiv",
+          "d0, d0, d1"
+        ],
+        [
+          "str",
+          "x21, [x19]"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x30]"
+        ],
+        [
+          "ldr",
+          "x23, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0x20]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x40"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "b",
+          "plt:_Z15sns_log_messageiPKcz"
+        ],
+        [
+          "mov",
+          "x8, #0x479d"
+        ],
+        [
+          "mov",
+          "x22, x0"
+        ],
+        [
+          "movk",
+          "x8, #0xd82, lsl #16"
+        ],
+        [
+          "movk",
+          "x8, #0x9a07, lsl #32"
+        ],
+        [
+          "movk",
+          "x8, #0x1707, lsl #48"
+        ],
+        [
+          "mov",
+          "x0, x8"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "ldr",
+          "x1, [x22]"
+        ],
+        [
+          "mov",
+          "x0, x22"
+        ],
+        [
+          "b",
+          "local+96"
+        ],
+        [
+          "mov",
+          "x8, #0x479d"
+        ],
+        [
+          "mov",
+          "x21, x0"
+        ],
+        [
+          "movk",
+          "x8, #0xd82, lsl #16"
+        ],
+        [
+          "movk",
+          "x8, #0x9a07, lsl #32"
+        ],
+        [
+          "movk",
+          "x8, #0x1707, lsl #48"
+        ],
+        [
+          "mov",
+          "x0, x8"
+        ],
+        [
+          "bl",
+          "plt:__cfi_slowpath"
+        ],
+        [
+          "mov",
+          "x0, x21"
+        ],
+        [
+          "b",
+          "local+140"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_add_overflow_minimal_abort"
+        ]
+      ],
+      "_ZN16sensors_timeutil12get_instanceEv": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #-0x20]!"
+        ],
+        [
+          "str",
+          "x19, [sp, #0x10]"
+        ],
+        [
+          "mov",
+          "x29, sp"
+        ],
+        [
+          "adrp",
+          "x8, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x8, [x8, #0xd80]"
+        ],
+        [
+          "ldarb",
+          "w8, [x8]"
+        ],
+        [
+          "tbz",
+          "w8, #0, local+48"
+        ],
+        [
+          "ldr",
+          "x19, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x20"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "adrp",
+          "x0, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0xd80]"
+        ],
+        [
+          "bl",
+          "plt:__cxa_guard_acquire"
+        ],
+        [
+          "cbz",
+          "w0, local+32"
+        ],
+        [
+          "adrp",
+          "x19, <linked-address>"
+        ],
+        [
+          "mov",
+          "w9, #0xca00"
+        ],
+        [
+          "ldr",
+          "x19, [x19, #0xd78]"
+        ],
+        [
+          "movk",
+          "w9, #0x3b9a, lsl #16"
+        ],
+        [
+          "mrs",
+          "x8, cntfrq_el0"
+        ],
+        [
+          "stp",
+          "x8, x9, [x19]"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android19elapsedRealtimeNanoEv"
+        ],
+        [
+          "mov",
+          "x9, #0x5800"
+        ],
+        [
+          "mov",
+          "w10, #0x2710"
+        ],
+        [
+          "mov",
+          "x8, x19"
+        ],
+        [
+          "movk",
+          "x9, #0xf847, lsl #16"
+        ],
+        [
+          "str",
+          "x0, [x8, #0x10]!"
+        ],
+        [
+          "movk",
+          "x9, #0xd, lsl #32"
+        ],
+        [
+          "stp",
+          "x9, x10, [x19, #0x18]"
+        ],
+        [
+          "mov",
+          "w9, #0x14"
+        ],
+        [
+          "str",
+          "w9, [x19, #0x28]"
+        ],
+        [
+          "ldar",
+          "x8, [x8]"
+        ],
+        [
+          "mrs",
+          "x9, cntvct_el0"
+        ],
+        [
+          "ldp",
+          "d1, d0, [x19]"
+        ],
+        [
+          "ucvtf",
+          "d0, d0"
+        ],
+        [
+          "ucvtf",
+          "d1, d1"
+        ],
+        [
+          "fdiv",
+          "d0, d0, d1"
+        ],
+        [
+          "ucvtf",
+          "d1, x9"
+        ],
+        [
+          "fmul",
+          "d0, d0, d1"
+        ],
+        [
+          "fcvtzu",
+          "x9, d0"
+        ],
+        [
+          "subs",
+          "x8, x8, x9"
+        ],
+        [
+          "b.vs",
+          "local+200"
+        ],
+        [
+          "adrp",
+          "x0, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0xd80]"
+        ],
+        [
+          "str",
+          "x8, [x19, #0x30]"
+        ],
+        [
+          "ldr",
+          "x19, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x20"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "b",
+          "plt:__cxa_guard_release"
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_sub_overflow_minimal_abort"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "adrp",
+          "x0, <linked-address>"
+        ],
+        [
+          "ldr",
+          "x0, [x0, #0xd80]"
+        ],
+        [
+          "bl",
+          "plt:__cxa_guard_abort"
+        ],
+        [
+          "mov",
+          "x0, x19"
+        ],
+        [
+          "bl",
+          "plt:_Unwind_Resume"
+        ]
+      ],
+      "_ZN16sensors_timeutil32update_qtimer_to_realtime_offsetElb": [
+        [
+          "paciasp",
+          ""
+        ],
+        [
+          "stp",
+          "x29, x30, [sp, #-0x50]!"
+        ],
+        [
+          "stp",
+          "x26, x25, [sp, #0x10]"
+        ],
+        [
+          "stp",
+          "x24, x23, [sp, #0x20]"
+        ],
+        [
+          "stp",
+          "x22, x21, [sp, #0x30]"
+        ],
+        [
+          "stp",
+          "x20, x19, [sp, #0x40]"
+        ],
+        [
+          "mov",
+          "x29, sp"
+        ],
+        [
+          "adrp",
+          "x24, <linked-address>"
+        ],
+        [
+          "cmp",
+          "x0, #1"
+        ],
+        [
+          "ldr",
+          "x24, [x24, #0xd78]"
+        ],
+        [
+          "add",
+          "x8, x24, #0x10"
+        ],
+        [
+          "ldar",
+          "x23, [x8]"
+        ],
+        [
+          "b.lt",
+          "local+88"
+        ],
+        [
+          "mov",
+          "x19, x0"
+        ],
+        [
+          "cmp",
+          "x23, x0"
+        ],
+        [
+          "b.gt",
+          "local+96"
+        ],
+        [
+          "tbnz",
+          "w1, #0, local+96"
+        ],
+        [
+          "subs",
+          "x8, x19, x23"
+        ],
+        [
+          "b.vs",
+          "local+372"
+        ],
+        [
+          "ldr",
+          "x9, [x24, #0x18]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "b.ge",
+          "local+96"
+        ],
+        [
+          "mov",
+          "w0, wzr"
+        ],
+        [
+          "b",
+          "local+344"
+        ],
+        [
+          "add",
+          "x8, x24, #0x30"
+        ],
+        [
+          "adrp",
+          "x20, <linked-address>"
+        ],
+        [
+          "add",
+          "x20, x20, #0x12b"
+        ],
+        [
+          "ldar",
+          "x25, [x8]"
+        ],
+        [
+          "mov",
+          "w26, #1"
+        ],
+        [
+          "adrp",
+          "x21, <linked-address>"
+        ],
+        [
+          "add",
+          "x21, x21, #0x708"
+        ],
+        [
+          "mrs",
+          "x8, cntvct_el0"
+        ],
+        [
+          "ldp",
+          "d1, d0, [x24]"
+        ],
+        [
+          "ucvtf",
+          "d0, d0"
+        ],
+        [
+          "ucvtf",
+          "d1, d1"
+        ],
+        [
+          "fdiv",
+          "d0, d0, d1"
+        ],
+        [
+          "ucvtf",
+          "d1, x8"
+        ],
+        [
+          "fmul",
+          "d0, d0, d1"
+        ],
+        [
+          "fcvtzu",
+          "x22, d0"
+        ],
+        [
+          "bl",
+          "plt:_ZN7android19elapsedRealtimeNanoEv"
+        ],
+        [
+          "mov",
+          "x5, x0"
+        ],
+        [
+          "orr",
+          "x8, x0, x22"
+        ],
+        [
+          "tbnz",
+          "x8, #0x3f, local+192"
+        ],
+        [
+          "subs",
+          "x8, x5, x22"
+        ],
+        [
+          "b.vs",
+          "local+372"
+        ],
+        [
+          "add",
+          "x9, x24, #0x30"
+        ],
+        [
+          "stlr",
+          "x8, [x9]"
+        ],
+        [
+          "b",
+          "local+216"
+        ],
+        [
+          "mov",
+          "w0, #1"
+        ],
+        [
+          "mov",
+          "x1, x20"
+        ],
+        [
+          "mov",
+          "x2, x21"
+        ],
+        [
+          "mov",
+          "w3, #0xc6"
+        ],
+        [
+          "mov",
+          "x4, x22"
+        ],
+        [
+          "bl",
+          "plt:_Z15sns_log_messageiPKcz"
+        ],
+        [
+          "mrs",
+          "x8, cntvct_el0"
+        ],
+        [
+          "ldp",
+          "d1, d0, [x24]"
+        ],
+        [
+          "ucvtf",
+          "d0, d0"
+        ],
+        [
+          "ucvtf",
+          "d1, d1"
+        ],
+        [
+          "fdiv",
+          "d0, d0, d1"
+        ],
+        [
+          "ucvtf",
+          "d1, x8"
+        ],
+        [
+          "fmul",
+          "d0, d0, d1"
+        ],
+        [
+          "fcvtzu",
+          "x8, d0"
+        ],
+        [
+          "subs",
+          "x8, x8, x22"
+        ],
+        [
+          "b.lo",
+          "local+372"
+        ],
+        [
+          "ldr",
+          "x9, [x24, #0x20]"
+        ],
+        [
+          "ldr",
+          "w10, [x24, #0x28]"
+        ],
+        [
+          "cmp",
+          "x8, x9"
+        ],
+        [
+          "ccmp",
+          "w26, w10, #0, hi"
+        ],
+        [
+          "add",
+          "w26, w26, #1"
+        ],
+        [
+          "b.lt",
+          "local+124"
+        ],
+        [
+          "add",
+          "x8, x24, #0x10"
+        ],
+        [
+          "stlr",
+          "x19, [x8]"
+        ],
+        [
+          "add",
+          "x8, x24, #0x30"
+        ],
+        [
+          "ldar",
+          "x8, [x8]"
+        ],
+        [
+          "subs",
+          "x4, x8, x25"
+        ],
+        [
+          "b.vs",
+          "local+372"
+        ],
+        [
+          "subs",
+          "x5, x19, x23"
+        ],
+        [
+          "b.vs",
+          "local+372"
+        ],
+        [
+          "adrp",
+          "x1, <linked-address>"
+        ],
+        [
+          "add",
+          "x1, x1, #0x734"
+        ],
+        [
+          "adrp",
+          "x2, <linked-address>"
+        ],
+        [
+          "add",
+          "x2, x2, #0x708"
+        ],
+        [
+          "mov",
+          "w0, #3"
+        ],
+        [
+          "mov",
+          "w3, #0xcf"
+        ],
+        [
+          "bl",
+          "plt:_Z15sns_log_messageiPKcz"
+        ],
+        [
+          "mov",
+          "w0, #1"
+        ],
+        [
+          "ldp",
+          "x20, x19, [sp, #0x40]"
+        ],
+        [
+          "ldp",
+          "x22, x21, [sp, #0x30]"
+        ],
+        [
+          "ldp",
+          "x24, x23, [sp, #0x20]"
+        ],
+        [
+          "ldp",
+          "x26, x25, [sp, #0x10]"
+        ],
+        [
+          "ldp",
+          "x29, x30, [sp], #0x50"
+        ],
+        [
+          "autiasp",
+          ""
+        ],
+        [
+          "ret",
+          ""
+        ],
+        [
+          "bl",
+          "function:__ubsan_handle_sub_overflow_minimal_abort"
+        ]
+      ]
+    },
+    "literals": [],
+    "strict_memory_methods": [
+      "_ZN16sensors_timeutil12get_instanceEv",
+      "_ZN16sensors_timeutil32update_qtimer_to_realtime_offsetElb",
+      "_ZN10qsh_sensor23create_sensor_hal_eventEm",
+      "_ZN20oplus_high_pwm_light27handle_sns_std_sensor_eventERK37sns_client_event_msg_sns_client_event"
+    ],
+    "payload": {
+      "private_type": 33171070,
+      "carrier_bytes": 80,
+      "data_offset": 16,
+      "data_bytes": 64,
+      "raw_value_channels_and_backlight_pwm_hbm_sideband_preserved": true,
+      "scope": "Reviewed high_pwm wise RGB/fold handlers; no claim of all QSH or ADSP processing"
+    }
+  }
+}

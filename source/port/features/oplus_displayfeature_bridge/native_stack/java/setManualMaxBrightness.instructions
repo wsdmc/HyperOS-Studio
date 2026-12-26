@@ -1,0 +1,51 @@
+# Validation-only contract from the inspected current and OS4.0.29 method.
+# This content is never substituted into a ROM-owned method.
+    const-string v0, "android.view.android.hardware.display.IDisplayManager"
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->enforceInterface(Ljava/lang/String;)V
+    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
+    move-result-wide v0
+    :try_start_0
+    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
+    move-result v2
+    invoke-virtual {p1}, Landroid/os/Parcel;->readFloat()F
+    move-result v3
+    iget-object v4, p0, Lcom/android/server/display/DisplayManagerServiceImpl;->mDisplayPowerControllerImpl:Lcom/android/server/display/DisplayPowerControllerImpl;
+    invoke-virtual {v4, v3}, Lcom/android/server/display/DisplayPowerControllerImpl;->getMaxManualBrightness(F)F
+    move-result v4
+    iget-object v5, p0, Lcom/android/server/display/DisplayManagerServiceImpl;->mDisplayManager:Landroid/hardware/display/DisplayManager;
+    if-nez v5, :cond_0
+    iget-object v5, p0, Lcom/android/server/display/DisplayManagerServiceImpl;->mContext:Landroid/content/Context;
+    const-string v6, "display"
+    invoke-virtual {v5, v6}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object v5
+    check-cast v5, Landroid/hardware/display/DisplayManager;
+    iput-object v5, p0, Lcom/android/server/display/DisplayManagerServiceImpl;->mDisplayManager:Landroid/hardware/display/DisplayManager;
+    :cond_0
+    const-string v5, "DisplayManagerServiceImpl"
+    new-instance v6, Ljava/lang/StringBuilder;
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+    const-string/jumbo v7, "setBrightness displayId:"
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v6
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v6
+    const-string v7, ", manualMaxBrightness:"
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v6
+    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+    move-result-object v6
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v6
+    invoke-static {v5, v6}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
+    iget-object v5, p0, Lcom/android/server/display/DisplayManagerServiceImpl;->mDisplayManager:Landroid/hardware/display/DisplayManager;
+    invoke-virtual {v5, v2, v4}, Landroid/hardware/display/DisplayManager;->setBrightness(IF)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+    nop
+    const/4 v2, 0x1
+    return v2
+    :catchall_0
+    move-exception v2
+    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+    throw v2

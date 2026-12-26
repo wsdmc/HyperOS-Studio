@@ -1,0 +1,20 @@
+u:r:vendor_hal_qesdhal_default:s0 system     3479     1   11378956  13756 __skb_wait_for_more_packets 0 S qesdk-manager
+u:r:vendor_qesdsect:s0         system        3490     1   11140344   9704 __skb_wait_for_more_packets 0 S qesdk-secmanager
+u:r:hal_urcc_default:s0        root          3660     1   11230288  11788 binder_thread_read  0 S vendor.oplus.hardware.urcc-service
+u:r:vendor_sensors_qesdk:s0    system        3792     1   10999240   8612 __arm64_sys_nanosleep 0 S qsap_sensors
+u:r:vendor_perf_qesdk:s0       system        4319     1   10913156   9012 __arm64_sys_nanosleep 0 S qsap_qapeservice
+u:r:vendor_qesdk_app:s0        system        6763  3377   15688620 145896 do_epoll_wait       0 S vendor.qti.frameworks.utils
+u:r:kernel:s0                  root          7359     2          0      0 scheduler_thread    0 S [scheduler_thread]
+u:r:ksu:s0                     root          9423  4630   10810448   3524 pipe_read           0 S scheduler-logd
+u:r:ksu:s0                     root          9424  4630   10790080   5916 do_sys_poll         0 S scheduler-moded
+u:r:ksu:s0                     root          9468  4630   10792016   3884 pipe_read           0 S scheduler-logd
+u:r:hal_uniperf_default:s0     root          9469  4630   10855420   7544 do_sigtimedwait     0 S scheduler-uniperf-r1
+u:r:system_app:s0              system       10548  3377   16379488 195028 do_epoll_wait       0 S com.miui.powerkeeper
+vendor.qti.qesdsys.IQesdSys/default            u:object_r:vendor_qesdk_service:s0
+vendor.xiaomi.hardware.uniperf.IUniperf/default u:object_r:hal_uniperf_service:s0
+vendor.qti.qesdhalaidl.IQesdhal/default u:object_r:vendor_hal_qesdhalaidl_service:s0
+vendor.oplus.hardware.urcc.IUrcc/default u:object_r:hal_urcc_service:s0
+user=system seinfo=platform name=vendor.qti.frameworks.utils isPrivApp=true domain=vendor_qesdk_app type=system_app_data_file
+u:object_r:zygote_exec:s0     /system/bin/app_process64
+u:object_r:system_lib_file:s0 /system_ext/lib64/liboplus-uah-client.so
+u:object_r:system_lib_file:s0 /system_ext/lib64/vendor.oplus.hardware.urcc-V1-ndk.so

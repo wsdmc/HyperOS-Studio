@@ -1,0 +1,2 @@
+# Existing postboot grant; consumed by the existing Maga ExtraRules loader.
+allow logd bluetooth_prop file { getattr map open read }

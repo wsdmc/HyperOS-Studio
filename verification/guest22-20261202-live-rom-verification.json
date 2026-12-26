@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-12-02T22:15:25+0800",
+  "checks": {
+    "aon_v026_unit_and_replay": {
+      "passed": true,
+      "v025_replay": "frames=695 hands=132 up=0 down=0",
+      "hands_123043": "frames=361 hands=158 up=1 down=1"
+    },
+    "contract_unit_tests": {
+      "passed": true
+    },
+    "nfc_mitouch_props": {
+      "passed": true,
+      "mitouch": "1",
+      "mitouch_version": "3.1"
+    },
+    "aon_live_and_ota_drift": {
+      "passed": true,
+      "seconds": 8.67,
+      "binder_tx": {
+        "MIO_TX_PRIVACY_CAMERA": 16,
+        "MIO_TX_PRIVACY_GLOBAL": 6,
+        "MIO_TX_PRIVACY_TOGGLE": 8,
+        "MIO_TX_POWER_INTERACTIVE": 23,
+        "MIO_TX_APPOPS_CHECK": 1,
+        "MIO_OP_CAMERA": 26
+      }
+    },
+    "taiyi_and_clock_dynamic_ota": {
+      "passed": true,
+      "live_apply_seconds": 31.87,
+      "fast_recheck_seconds": 1.43,
+      "aod_versionCode": 2147483647,
+      "systemui_versionCode": 202602260,
+      "ota_obfuscated_smali_assembled": true,
+      "systemui_manifest_unchanged": true
+    },
+    "display_stack_parallel_benchmark": {
+      "passed": true,
+      "previous_display_stack_seconds": 129.87,
+      "runtime_build_seconds": 11.42,
+      "java_build_seconds": 113.39,
+      "concurrent_wall_seconds": 113.41,
+      "speedup_ratio": 1.15
+    },
+    "gamebooster_linear_brightness_chain": {
+      "passed": true,
+      "located_class": "Lcom/miui/common/utils/p;",
+      "changed_methods": [
+        "b(III)I",
+        "c(IFF)F",
+        "e(FFF)I"
+      ],
+      "preserved_int_delegators": [
+        "d(III)I"
+      ],
+      "slider_domain": "const float 65535.0f (0x477fff00)",
+      "scheduler_finalize_seconds": 16.88,
+      "privacy_stage_seconds": 325.44,
+      "sidebar_stage_seconds": 21.33,
+      "securitycenter_versionCode": 2147483647,
+      "original_signing_block_preserved": true,
+      "three_stage_chain_idempotent": true,
+      "ota_r8_rename_apktool_assembled": true,
+      "linear_curve_samples": {
+        "0%": {
+          "slider_in": 0,
+          "linear_brightness": 0.0012,
+          "slider_roundtrip": 0
+        },
+        "10%": {
+          "slider_in": 6554,
+          "linear_brightness": 0.101088,
+          "slider_roundtrip": 6554
+        },
+        "25%": {
+          "slider_in": 16384,
+          "linear_brightness": 0.250904,
+          "slider_roundtrip": 16384
+        },
+        "50%": {
+          "slider_in": 32768,
+          "linear_brightness": 0.500608,
+          "slider_roundtrip": 32768
+        },
+        "75%": {
+          "slider_in": 49151,
+          "linear_brightness": 0.750296,
+          "slider_roundtrip": 49151
+        },
+        "90%": {
+          "slider_in": 58982,
+          "linear_brightness": 0.900128,
+          "slider_roundtrip": 58982
+        },
+        "100%": {
+          "slider_in": 65535,
+          "linear_brightness": 1.0,
+          "slider_roundtrip": 65535
+        }
+      }
+    }
+  },
+  "status": "passed",
+  "runtime_build_id": "op13-rust-runtime-20261202-zstd-guest-22",
+  "nfc_gawk_verified": true
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "build_id": "op13-rust-runtime-20261211-zstd-guest-26",
+  "parent": "op13-rust-runtime-20261208-zstd-guest-25",
+  "entries": {
+    "source/port/features/oplus_displayfeature_bridge/native_stack/elf/patch.py": {
+      "action": "modify",
+      "declared_mode": "0644",
+      "source": "port/features/oplus_displayfeature_bridge/native_stack/elf/patch.py",
+      "zip_mode": "0644",
+      "guest_path": "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/elf/patch.py",
+      "guest_mode": "0644"
+    },
+    "source/port/features/oplus_displayfeature_bridge/native_stack/elf/test_patch.py": {
+      "action": "modify",
+      "declared_mode": "0644",
+      "source": "port/features/oplus_displayfeature_bridge/native_stack/elf/test_patch.py",
+      "zip_mode": "0644",
+      "guest_path": "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/elf/test_patch.py",
+      "guest_mode": "0644"
+    },
+    "source/port/features/oplus_displayfeature_bridge/native_stack/elf/test_bti.py": {
+      "action": "modify",
+      "declared_mode": "0644",
+      "source": "port/features/oplus_displayfeature_bridge/native_stack/elf/test_bti.py",
+      "zip_mode": "0644",
+      "guest_path": "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/elf/test_bti.py",
+      "guest_mode": "0644"
+    },
+    "source/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/cwb_migration.py": {
+      "action": "modify",
+      "declared_mode": "0644",
+      "source": "port/features/oplus_displayfeature_bridge/native_stack/native_fusion/cwb_migration.py",
+      "zip_mode": "0644",
+      "guest_path": "root/oneplus13-hyperos4-work/port/features/oplus_displayfeature_bridge/native_stack/native_fusion/cwb_migration.py",
+      "guest_mode": "0644"
+    },
+    "source/guest/runtime-build-id": {
+      "action": "modify",
+      "declared_mode": "0644",
+      "zip_mode": "0777",
+      "guest_path": "opt/op13/runtime-build-id",
+      "guest_mode": "0644"
+    },
+    "source/guest/dolby_migration.py": {
+      "action": "modify",
+      "declared_mode": "0644",
+      "zip_mode": "0777",
+      "guest_path": "opt/op13/dolby_migration.py",
+      "guest_mode": "0755"
+    },
+    "source/guest/test_dolby_migration.py": {
+      "action": "modify",
+      "declared_mode": "0644",
+      "zip_mode": "0644",
+      "guest_path": null
+    }
+  },
+  "baseline_metadata_entries": 15745,
+  "removed_directories": [],
+  "scope": "software source and runtime only"
+}

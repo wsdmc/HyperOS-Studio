@@ -1,0 +1,7 @@
+# Exact paths keep module labels when later policy merges append broad regexes.
+/system/system/fixko(/.*)? u:object_r:op13_fixko_file:s0
+/system/system/etc/init/op13_fixko\.rc u:object_r:system_file:s0
+/system/system/fixko u:object_r:op13_fixko_file:s0
+/system/system/fixko/load\.sh u:object_r:op13_fixko_file:s0
+/system/system/fixko/op13_fod_bridge\.ko u:object_r:op13_fixko_file:s0
+/system/system/fixko/op13_ltpo_restore\.ko u:object_r:op13_fixko_file:s0
